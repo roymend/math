@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par\medskip}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{153C53}
+\definecolor{sea}{HTML}{006967}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={The arithmetic exponent of one dense linear solve in characteristic zero}}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}One dense linear solve}
+\fancyhead[R]{\small\sffamily\bfseries\color{sea}Characteristic zero}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\brk}{\underline{\mathrm R}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\MM}{\mathrm M}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink} The arithmetic exponent of one dense linear solve\\[4pt]
+in characteristic zero\par}
+\medskip
+{\small 12 December 2026}
+\end{center}
+\begin{abstract}
+Over any field of characteristic zero, computing even one prescribed coordinate
+of $A^{-1}b$ for a generic $n\times n$ matrix and one right-hand side has
+arithmetic exponent $9/4$. We give a direct reduction from a rational circuit
+of size $s$ to a border decomposition of square matrix multiplication of side
+$\lfloor n/3\rfloor$ with at most $18s$ terms. Clearing divisions gives a
+denominator that vanishes whenever one generic diagonal parameter vanishes.
+A weighted two-sided substitution converts this condition into positive
+exponents on Gaussian pivots. A three-block test then recovers the matrix
+multiplication tensor from the cubic part. The only external complexity
+bounds needed are the matrix multiplication results of OpenAI~\cite{mm}.
+The exponent is also $9/4$ for a single circuit family required to work
+over every field.
+\end{abstract}
+
+\section{Statement and model}
+Let $F$ be a field, $A=(a_{ij})$ and $b=(b_i)$ independent indeterminates,
+and $x=A^{-1}b$ over $F(A,b)$. A circuit has free inputs and field constants,
+binary gates $+,-,\times,/$ of unit cost, and arbitrary reuse. Division is
+allowed by any nonzero rational function. Correctness means equality in the
+function field. No pivot is required to work at every nonsingular numerical
+input. There is no branching and no convention for singular systems.
+
+Let $S_F(n)$ denote the minimum cost for all of $x$, and $s_{F,i}(n)$ the
+minimum for $x_i$. The exponent of a cost function $C$ is the infimum of
+$\tau$ for which $C(n)=O(n^\tau)$.
+
+\begin{theorem}\label{thm}
+Suppose $\operatorname{char} F=0$. For $n\ge6$, $m=\lfloor n/3\rfloor$
+and every $1\le i\le n$,
+\[
+  \frac{m^{9/4}}{18}\ \le\ s_{F,i}(n)\ \le\ S_F(n)
+       \ \le\ O_{F,\epsilon}(n^{9/4+\epsilon})
+       \qquad(\epsilon>0).
+\]
+In particular both exponents are $9/4$, even if the requested index
+depends on $n$.
+\end{theorem}
+
+The tensor $\MM_m$ is the coefficient array of $\tr(ZXB)$ in three
+independent $m$-square matrices. Its rank is the minimum number of
+products of three linear forms, one in each group, whose sum is that
+trilinear form. Geometric border rank means membership in the Zariski
+closure of such bounded-rank arrays over an algebraic closure. We use
+\[
+ \brk(\MM_m)\ge m^{9/4}\quad(m\ge2),\qquad \omega_F=9/4
+ \tag{1}\label{external}
+\]
+from \cite[Corollary 1.2 and Theorem 1.1]{mm}.
+
+\section{Two elementary circuit reductions}
+\begin{lemma}\label{clear}
+From a size-$s$ circuit returning $x_i$ one obtains polynomials $P,Q$ with
+$Q\ne0$ and $P=x_iQ$. A joint division-free circuit uses at most $3s$
+multiplications, allowing arbitrary affine operations for free.
+\end{lemma}
+\begin{proof}
+Represent an input $u$ by $(u,1)$. Given pairs $(u,v),(w,z)$, use
+\[
+ (uz\pm wv,vz),\qquad (uw,vz),\qquad (uz,vw)
+\]
+for the three operation types. The denominator of a quotient is nonzero
+because $v\ne0$ and the divisor $w/z$ is nonzero. The other denominators
+are products of nonzero polynomials. Induction gives the claim, forming
+each pair only once regardless of fan-out.
+\end{proof}
+
+\begin{lemma}\label{cubic}
+If a scalar polynomial in three variable groups is computed by $r$
+multiplications and free affine operations, its part of multidegree
+$(1,1,1)$ has tensor rank at most $6r$.
+\end{lemma}
+\begin{proof}
+For multiplication gate $j$ with parents $g,h$, let $q_j=g_1 h_1$,
+where subscripts denote homogeneous parts by total degree. At every
+wire after gate $j$, using only gates through $j$, its quadratic part
+is a scalar linear combination of the $q_k$ for $k\le j$, and its cubic
+part has the form $\sum_{k\le j} q_k L_k$ with linear forms $L_k$.
+Both assertions start with zero and are preserved by affine operations.
+For products use
+\[
+ (gh)_2=g_0h_2+g_1h_1+g_2h_0,\qquad
+ (gh)_3=g_0h_3+g_1h_2+g_2h_1+g_3h_0 .
+\]
+In particular all uses of the same $q_k$ collect into one linear form.
+Each product of three linear forms contributes at most six terms of
+multidegree $(1,1,1)$, indexed by the permutations of the groups.
+\end{proof}
+
+\section{A diagonal pole in every position}
+Let $M,N$ be independent generic $n$-square matrices. With $b$ still
+independent, expand the polynomial of Lemma~\ref{clear} as
+\[
+ Q(M\diag(z_1,\ldots,z_n)N,b)=
+     \sum_{\alpha\in\mathcal S} c_\alpha(M,N,b) z^\alpha . \tag{2}\label{exp}
+\]
+The support $\mathcal S$ is nonempty, since setting all $z_j=1$ and $N=I$
+recovers $Q(M,b)$. It consists of precisely the exponents with nonzero
+polynomial coefficient in the independent parameters.
+
+\begin{lemma}\label{pole}
+For every $\alpha\in\mathcal S$ and every $j$, one has $\alpha_j\ge1$.
+\end{lemma}
+\begin{proof}
+Multiplying $Ax=b$ by $\operatorname{adj}(A)$ gives the polynomial identity
+\[
+   P\det A=Q(\operatorname{adj}(A)b)_i .
+\]
+After the substitution $A=M\diag(z)N$, set $z_j=0$. The determinant
+vanishes. The other factor $(\operatorname{adj}(A)b)_i$ remains a
+nonzero polynomial. Indeed take $M=I$, all other $z_k=1$, let $N$ swap
+coordinates $i,j$ (the identity if $i=j$), and let $b$ be all ones.
+Then $\operatorname{adj}(\diag(z))=e_{jj}$, so the factor equals
+$\det(N)(N^{-1})_{ij}=\pm1$. Here we used the identity
+$\operatorname{adj}(AB)=\operatorname{adj}(B)\operatorname{adj}(A)$,
+which follows for independent generic matrices by the inverse formula
+and hence holds by polynomial specialization. The polynomial ring in
+the remaining parameters is a domain, forcing the specialized $Q$
+to vanish. Coefficient comparison gives the claim.
+\end{proof}
+
+\section{Extracting the pivot powers}
+Choose strictly increasing positive integers $h_1,\ldots,h_n$ for which
+$h\cdot\alpha$ is injective on $\mathcal S$. Powers of a base larger
+than every digit in the support suffice. Write $a$ for the unique
+minimizer and $D=\diag(t^{h_1},\ldots,t^{h_n})$.
+
+\begin{lemma}\label{flag}
+Let $Y=L\diag(\gamma_1,\ldots,\gamma_n)U$ with $L$ unit lower triangular
+and $U$ unit upper triangular, all independent of $t$. Then
+\[
+ t^{-2h\cdot a}Q(MDYDN,b)\big|_{t=0}
+           =c_a(M,N,b)\prod_{j=1}^n\gamma_j^{a_j}. \tag{3}\label{limit}
+\]
+The expression on the left before evaluation is regular at zero.
+\end{lemma}
+\begin{proof}
+In \eqref{exp} make the replacements
+\[
+ M\longmapsto M(DLD^{-1}),\quad
+ N\longmapsto(D^{-1}UD)N,\quad z_j\longmapsto t^{2h_j}\gamma_j.
+\]
+The two conjugated matrices have polynomial entries in $t$ and reduce
+to $I$ at zero, since their strict triangular entries acquire positive
+powers. These replacements give exactly the argument $MDYDN$. No term
+outside $\mathcal S$ can appear because the missing coefficients in
+\eqref{exp} are zero polynomials. After normalization, each term has a
+factor $t^{2(h\cdot\alpha-h\cdot a)}$. Only $\alpha=a$ survives.
+\end{proof}
+
+We now fix values of $M,N,b$ in $F$ with $c_a\ne0$. Such values exist
+since $F$ is infinite. Indeed a nonzero polynomial has a nonvanishing
+value by induction on the variables, first keeping a nonzero coefficient
+of the last variable nonzero and then avoiding finitely many roots.
+Only the cleared polynomial circuit is used from this point on.
+
+\section{The three-block test}
+Use three successive blocks of size $m$ and an identity block of size
+$n-3m$, omitted from the display. Set
+\[
+ Y=\begin{pmatrix}I&X&0\\0&I&B\\ Z&0&I\end{pmatrix},\qquad
+ H_t=c_a^{-1} t^{-2h\cdot a}Q(MDYDN,b).
+\]
+We will compute one tensor entry at a time in the commutative algebra
+\[
+   E=F[u,v,w]/(u^2,v^2,w^2).
+\]
+Fix positions $(i,j),(k,\ell),(r,s)$ of $X,B,Z$, respectively, and
+write $e_{ij}$ for a matrix unit. Set
+\[
+ X=u e_{ij},\qquad B=v e_{k\ell},\qquad
+ Z=\lambda_r w e_{rs},\qquad \lambda_r=(a_{2m+r}\cdot 1_F)^{-1}.
+\]
+Lemma~\ref{pole} and characteristic zero make this inverse well defined.
+The coefficient of $uvw$ is precisely the desired trilinear coefficient
+after one common row scaling of the $Z$ variables. The preceding
+weighted substitution works over $E$ because its proof uses only
+polynomial identities and shifts of powers of $t$.
+
+Regard $X,B,Z$ henceforth as $n$-square matrices supported on their
+indicated blocks in $Y$. Put
+\[
+  L=I+Z-ZX,\qquad U=I+X+B,\qquad W=ZXB.
+\]
+Here $L$ is unit lower triangular and $U$ unit upper triangular.
+Direct multiplication gives
+\[
+  LU=Y-W,\qquad LW=W,\qquad WU=W.
+\]
+In the third diagonal block $W$ is zero unless $s=i$ and $j=k$,
+in which case its only entry is $\lambda_r uvw$ at $(r,\ell)$.
+If this entry lies below the diagonal then $Y=(L+W)U$. If it lies
+above the diagonal then $Y=L(U+W)$. In both cases every pivot is
+one, just as when $W=0$. In the remaining case $Y=L(I+W)U$. Now
+the only changed pivot has index $2m+r$ and contributes
+\[
+    (1+\lambda_r uvw)^{a_{2m+r}}
+       =1+a_{2m+r}\lambda_r uvw=1+uvw.
+\]
+Thus Lemma~\ref{flag} shows that the $uvw$ coefficient of $H_t$
+is a polynomial in $t$ with value at zero equal to
+$\mathbf{1}_{j=k}\mathbf{1}_{\ell=r}\mathbf{1}_{s=i}$.
+Putting these entries together gives a polynomial family of tensors
+whose value at zero is exactly $\MM_m$.
+
+For each $t\in F^\times$ the substitution into the cleared circuit is
+affine in the three data groups. The triangular factors served only to
+identify the constant coefficient. No gates are needed for them.
+Lemmas~\ref{clear} and~\ref{cubic} give rank at most $18s$ at every
+nonzero parameter. Every polynomial over $\overline F$ vanishing on
+all tensors of rank at most $18s$ therefore vanishes along this polynomial
+family at infinitely many parameters, hence also at zero. This proves
+$\brk(\MM_m)\le18s$. Equation~\eqref{external} proves the lower bound.
+
+\section{Matching exponent}
+For completeness we give the block inversion reduction underlying the
+fast elimination method of Strassen~\cite{strassen}. Split into equal
+square blocks and form
+\[
+ A=\begin{pmatrix}B&C\\D&E\end{pmatrix},\quad
+ R=B^{-1},\quad U=RC,\quad V=DR,\quad T=(E-DU)^{-1}.
+\]
+Then
+\[
+ A^{-1}=\begin{pmatrix}R+UTV&-UT\\-TV&T\end{pmatrix}.
+\]
+Multiplication on the left by $A$ gives top blocks $I,0$ by $BU=C$,
+and bottom blocks $V-(E-DU)TV=0$ and $(E-DU)T=I$.
+Pad by an identity block to the next power of two, and pad $b$ by
+zeros. Every recursive inverse is defined generically, since at the
+identity all the inverted blocks specialize to identities.
+
+For $\tau=9/4+\epsilon$, \eqref{external} supplies multiplication in
+$O_{F,\epsilon}(n^\tau)$ gates. At recursion level $j$ the two recursive
+calls per node and the bounded number of products per node cost in total
+$O_{F,\epsilon}(n^\tau 2^{j(1-\tau)})$ outside the children. The sum
+converges geometrically. Multiplication of the resulting inverse by $b$
+costs $O(n^2)$ more. Equivalently one may multiply by a square matrix
+with every column equal to $b$, at the cost of one extra matrix
+product. Taking $n=3m$ in the lower bound rules out every exponent
+below $9/4$, since $m^{9/4-\tau}$ is unbounded for $\tau<9/4$.
+This proves Theorem~\ref{thm}.
+
+\newpage
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{corollary}[Uniformity across fields]
+Among circuit families that use the same instructions over every field,
+the optimal arithmetic exponent for one dense solve is $9/4$. The same
+holds for one prescribed coordinate.
+\end{corollary}
+\begin{proof}
+Here the circuit for a given dimension uses integer constants interpreted
+in the field, and each division must be valid in the generic function
+field in every characteristic. Uniformity refers to the choice of field.
+We impose no time bound on generating the circuits from their dimensions.
+Taking the field to be $\mathbb Q$ already forces the lower bound of
+Theorem~\ref{thm}.
+
+For the upper bound use the integral circuit theorem of OpenAI~\cite{ring}
+over $\mathbb Z$. For every $\epsilon>0$ this gives division-free
+matrix multiplication circuits of size $O_\epsilon(n^{9/4+\epsilon})$
+whose output identities hold in the polynomial ring over $\mathbb Z$.
+Applying the unique map $\mathbb Z\to F$ preserves those identities.
+Use these same circuits in the block recursion above. The identity
+specialization certifies every division over every field, and the
+cost bound is independent of $F$. More explicitly, carry out the
+recursion in the localization of $\mathbb Z[A,b]$ at the multiplicative
+set of polynomials evaluating to $1$ at $(I,0)$. Any fraction there
+with value $1$ has numerator in this same set and is invertible.
+This proves inductively that the construction uses only allowed
+inversions. Each specialization to $F(A,b)$ is well defined because
+every inverted polynomial still evaluates to $1$ at $(I,0)$.
+\end{proof}
+
+\paragraph{Fixed positive characteristic.}
+The point where the lower bound uses characteristic zero is the
+rescaling of the last block. In characteristic $p$ a denominator
+$(\det A)^p$ is possible after multiplying the usual numerator and
+denominator by $(\det A)^{p-1}$. Its diagonal exponents are all $p$.
+Consequently this extraction alone gives no fixed-prime lower bound.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{mm} OpenAI.
+\href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{\emph{The matrix multiplication exponent is nine fourths}}.
+24 November 2026. Theorem 1.1, Corollary 1.2 and Section 2.4.
+\href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/docs/379.md}{Formalization guide}.
+\bibitem{ring} OpenAI. \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/MatrixExponent/Integral/RingFormula.lean}{\emph{Integral matrix multiplication exponent}},
+family 379, Lean theorem \texttt{Integral.square\_exponent} and
+\href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/MatrixExponent/Integral/Model.lean}{circuit definitions}.
+\bibitem{strassen} V. Strassen.
+\href{https://doi.org/10.1007/BF02165411}{Gaussian elimination is not optimal}.
+\emph{Numerische Mathematik} \textbf{13} (1969), 354--356.
+\end{thebibliography}
+\end{document}
