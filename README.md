@@ -28,11 +28,13 @@ The [complexity guide](complexity-theory/) groups 16 papers by the objects being
 
 ## Geometric topology
 
-**[Links of surfaces, collected edition](collections/surface-links/Links-of-Surfaces.pdf)** · [Five manuscripts](geometric-topology/) · [Proof guide and checks](geometric-topology/surface-links/CHECKS.md)
+**[Isotopy of connected surfaces in three-space and the three-sphere](geometric-topology/surface-isotopy/isotopy.pdf)** · [Reading guide](geometric-topology/surface-isotopy/) · [Algorithm](geometric-topology/surface-isotopy/source/chapter17.tex#L5) · [Main theorem](geometric-topology/surface-isotopy/source/chapter17.tex#L181)
 
-Can several linked or nested surfaces move to their targets at once? The [four papers on surface links](geometric-topology/surface-links/) study finite disjoint unions of compact tame surfaces in $\mathbb R^3$ and $S^3$. They allow boundary circles and one-sided components. Start with the [three-band example](geometric-topology/surface-links/source/03-simultaneous-isotopy.tex#L36), where every pair can be separated but the triple cannot.
+**When are two embeddings of a surface isotopic?** The main manuscript proposes a decision algorithm for compact connected tame surfaces of arbitrary genus in $\mathbb{R}^3$ and $S^3$, given finite piecewise linear models. It covers closed surfaces and surfaces with boundary, including nonorientable ones. It treats both ambient and ordinary isotopy, whether we compare the images alone or prescribe where each point must go.
 
-The [connected-surface manuscript](geometric-topology/surface-isotopy/) supplies the relative splitting argument used in the [general algorithm](geometric-topology/surface-links/papers/03-simultaneous-isotopy.pdf). The [prescribed-map test](geometric-topology/surface-links/papers/01-prescribed-maps.pdf), the [finite choices and torus tests](geometric-topology/surface-links/papers/02-torus-equations.pdf) and the [complete group invariant](geometric-topology/surface-links/papers/04-marked-diagrams.pdf) are proved without that splitting argument.
+The closed case in three-space addresses [Problem 3.32 in the Kirby problem list](https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf#page=154). Cutting along the surface gives two pieces. Even when the corresponding pieces are homeomorphic, the maps on the two sides must [agree on the surface](geometric-topology/surface-isotopy/source/chapter00.tex#L79). Each side can allow infinitely many boundary maps up to isotopy. The proposed proof uses [relative Heegaard splittings](geometric-topology/surface-isotopy/source/chapter00.tex#L318) to decide whether a common map exists.
+
+**Extensions.** [Four companion papers](geometric-topology/surface-links/) extend the algorithm to finite families of disjoint surfaces that may be linked or nested. They also give two direct decision procedures for special cases and a [complete group invariant](geometric-topology/surface-links/papers/04-marked-diagrams.pdf) for mixtures of closed and bordered surfaces. The [geometric topology guide](geometric-topology/) explains how the results fit together.
 
 ## Reading the formal proofs
 
