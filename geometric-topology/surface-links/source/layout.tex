@@ -1,0 +1,82 @@
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{graphicx,booktabs,xcolor,geometry,fancyhdr,enumitem,titlesec,needspace}
+\usepackage[unicode,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\geometry{left=1.13in,right=1.13in,top=1.08in,bottom=1.04in,
+          headheight=23pt,headsep=15pt,footskip=31pt}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{00685F}
+\definecolor{rust}{HTML}{91411D}
+\definecolor{slate}{HTML}{415D72}
+\definecolor{ruleblue}{HTML}{A7BFC7}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=rust,urlcolor=sea,bookmarksopen=true}
+\setlength{\parindent}{1.23em}
+\setlength{\parskip}{0pt plus .3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist{itemsep=.34em,topsep=.4em,parsep=0pt,leftmargin=1.85em}
+\setlist[itemize]{label={\color{sea}\textbullet}}
+\renewcommand{\labelenumi}{\textcolor{sea}{\sffamily\bfseries\arabic{enumi}.}}
+\renewcommand{\baselinestretch}{1.045}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=5000
+\raggedbottom
+\titleformat{\section}{\Large\bfseries\raggedright\color{ink}}
+  {\color{sea}\sffamily\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}\shorttitle}
+\fancyhead[R]{\sffamily\small\color{sea}Links of surfaces \seriesnumber}
+\fancyfoot[C]{\sffamily\small\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\color{sea}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\topic}[1]{\par\addvspace{.64\baselineskip}\noindent
+  {\bfseries\color{sea}#1}\enspace\ignorespaces}
+\newcommand{\claim}[1]{\par\addvspace{.64\baselineskip}\noindent
+  \phantomsection{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\finish}{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak
+  \hfill{\color{sea}\ensuremath{\square}}\par}
+\newcommand{\pf}{\par\addvspace{.45\baselineskip}\noindent\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\capline}[2]{\par\addvspace{.33\baselineskip}\noindent
+  {\small\textbf{\color{sea}Figure #1}\enspace #2\par}\addvspace{.55\baselineskip}}
+\newcommand{\sect}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Conf}{{\mdseries\scshape Configuration}}
+
+\graphicspath{{figures/}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sph}{S^3}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\hit}[2]{\hyperref[#1]{#2}}
+\newcommand{\paperhead}[2]{%
+  \thispagestyle{plain}\pdfbookmark[1]{Title and results}{start}
+  \noindent{\sffamily\small\bfseries\color{sea}GEOMETRIC TOPOLOGY\hfill
+     LINKS OF SURFACES\enspace\seriesnumber}\par
+  \vspace{5pt}{\color{ruleblue}\hrule}\vspace{.22in}
+  {\raggedright\noindent\fontsize{26}{29.5}\selectfont\bfseries\color{ink}#1\par}
+  \vspace{5pt}
+  \noindent{\large\raggedright\color{sea}#2\par}
+  \vspace{.2in}
+  \noindent{\sffamily\small\bfseries\color{sea}ABSTRACT}\par\nobreak
+  \vspace{4pt}\noindent\ignorespaces}
+\newcommand{\firstfoot}{\par\vfill
+  {\color{ruleblue}\hrule}\vspace{5pt}
+  \noindent{\small\sffamily\color{slate}December 2026\hfill Research manuscript}\par}
+\newcommand{\fig}[4]{\par\addvspace{.75\baselineskip}
+  \noindent\makebox[\linewidth][c]{\includegraphics[width=#2\linewidth]{#1.pdf}}\par
+  \capline{#3}{#4}}
+\newcommand{\beginrefs}{\pdfbookmark[1]{References}{sources}
+  \begingroup\renewcommand{\refname}{References}\small
+  \begin{thebibliography}{FMQR}\setlength{\itemsep}{.5em}}
+\newcommand{\closerefs}{\end{thebibliography}\endgroup
+  \vfill\noindent{\footnotesize\sffamily\color{slate}This manuscript and its arguments were developed with OpenAI Codex.}\par}
+\newenvironment{procedure}[1]{\par\addvspace{.68\baselineskip}\begingroup
+  \small\sffamily\raggedright\setlength{\parindent}{0pt}
+  {\color{ruleblue}\hrule}\vspace{5pt}{\bfseries\color{sea}#1}\par\nobreak\vspace{3pt}}
+  {\par\vspace{5pt}{\color{ruleblue}\hrule}\endgroup\par\addvspace{.7\baselineskip}}
+\newcommand{\step}[2]{\hangindent=\dimexpr#1em+1em\relax\hangafter=1\hspace*{#1em}#2\par}
+\AtBeginDocument{\let\plainsection\section
+  \renewcommand{\section}{\par\Needspace{5\baselineskip}\plainsection}}

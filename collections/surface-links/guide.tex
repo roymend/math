@@ -1,0 +1,100 @@
+% The collection builder supplies layout.tex and makes the paper links local.
+\documentclass[11pt,letterpaper,oneside]{article}
+\newcommand{\shorttitle}{Links of surfaces}
+\newcommand{\seriesnumber}{}
+\input{layout}
+\graphicspath{{./}}
+\hypersetup{pdftitle={Links of surfaces},pdfsubject={Reading guide}}
+\newcommand{\articlelink}[3]{\href{https://github.com/roymend/math/blob/main/geometric-topology/surface-links/papers/#1.pdf\#page=#2}{#3}}
+\newcommand{\one}[2]{\articlelink{01-prescribed-maps}{#1}{#2}}
+\newcommand{\two}[2]{\articlelink{02-torus-equations}{#1}{#2}}
+\newcommand{\three}[2]{\articlelink{03-simultaneous-isotopy}{#1}{#2}}
+\newcommand{\four}[2]{\articlelink{04-marked-diagrams}{#1}{#2}}
+\newcommand{\conn}[2]{\href{https://github.com/roymend/math/blob/main/geometric-topology/surface-isotopy/isotopy.pdf\#page=#1}{#2}}
+\newcommand{\ruler}{\par\addvspace{11pt}{\color{ruleblue}\hrule}\vspace{9pt}}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{sea}\small LINKS OF SURFACES\hfill #1}\par
+ \vspace{5pt}{\color{ruleblue}\hrule}\vspace{17pt}
+ \noindent{\fontsize{25}{29}\selectfont\bfseries\color{ink}#2\par}\vspace{10pt}}
+\newcommand{\entry}[2]{\ruler\noindent\makebox[38pt][l]{\sffamily\bfseries\color{slate}#1}%
+ \begin{minipage}[t]{\dimexpr\linewidth-39pt}\raggedright#2\end{minipage}\par}
+\newcommand{\rowtitle}[1]{{\large\bfseries #1\par}\vspace{3pt}}
+\newcommand{\rowlinks}[1]{\par\vspace{5pt}{\small\sffamily#1\par}}
+\newcommand{\sep}{\quad{\color{ruleblue}\textbar}\quad}
+\newcommand{\stage}[2]{\par\addvspace{11pt}\noindent{\bfseries\color{ink}#1}\par\nobreak
+ \vspace{2pt}\noindent#2\par}
+\begin{document}
+\pagestyle{empty}
+\pdfbookmark[1]{Links of surfaces}{cover}
+\noindent{\sffamily\bfseries\small\color{sea}GEOMETRIC TOPOLOGY\hfill COLLECTED EDITION}\par
+\vspace{6pt}{\color{ruleblue}\hrule}\vspace{34pt}
+\noindent{\fontsize{39}{45}\selectfont\bfseries\color{ink}Links of surfaces\par}
+\vspace{7pt}
+\noindent{\Large\color{sea}Simultaneous isotopy in three-space and the three-sphere\par}
+\vspace{32pt}
+\noindent\makebox[\linewidth][c]{\three{3}{\includegraphics[width=.645\linewidth]{cover.pdf}}}\par
+\vspace{18pt}
+{\centering\small\color{slate}A diagram of three Borromean bands. Every pair separates.\\
+ \three{3}{Why the three together do not \enspace$\longrightarrow$}\par}
+\vfill
+\noindent{\large\bfseries\color{ink}Four papers and the connected-surface manuscript\par}
+\vspace{7pt}
+\noindent\hyperlink{guide}{Reading guide}\sep\hyperlink{proofs}{Following the general proof}\sep
+\href{https://github.com/roymend/math/tree/main/geometric-topology/surface-links}{Sources on GitHub}\par
+\vspace{12pt}{\color{ruleblue}\hrule}\vspace{6pt}
+\noindent{\sffamily\small\color{slate}December 2026\hfill AI-assisted research manuscripts for review}\par
+
+\clearpage
+\pdfbookmark[1]{Reading guide}{contents}
+\hypertarget{guide}{}\head{READING GUIDE}{Which comparison do you need?}
+\noindent A surface link is a finite disjoint union of compact tame surfaces in three dimensions. A prescribed map fixes the correspondence of points at the last time. For images the final map is free. Both problems let the boundary move. Ordinary isotopy and ambient isotopy give the same answers under these conventions.
+
+\entry{I}{\rowtitle{\one{1}{Prescribed maps of surface links}}
+Can a single motion realize all the prescribed point correspondences? Cut all the surfaces together and force each boundary map by a finite graph.
+\rowlinks{\one{5}{Extension criterion}\sep\one{7}{Reducible regions}\sep\one{10}{Decision procedure}}}
+
+\entry{II}{\rowtitle{\two{1}{Torus equations for surface links}}
+A direct algorithm handles free spheres, tori, disks, annuli, M\"obius bands and pairs of pants, with other components prescribed. A second procedure solves torus gluings along a forest.
+\rowlinks{\two{5}{Two slopes}\sep\two{6}{Finite algorithm}\sep\two{12}{Matrix algorithm}\sep\two{13}{Examples}}}
+
+\entry{III}{\rowtitle{\three{1}{Simultaneous isotopy of surface links}}
+The general comparison allows arbitrary genera, closed and bordered components, and any mixture of prescribed and free maps. Its proof uses the connected manuscript below.
+\rowlinks{\three{2}{Statements}\sep\three{9}{Reduction}\sep\three{14}{Algorithm}\sep\three{16}{A product with one end fixed}}}
+
+\entry{IV}{\rowtitle{\four{1}{A complete group invariant for surface links}}
+One group per complementary region suffices. The proof of completeness uses the surface of local orientations and the boundary fundamental classes. It is independent of the general decision algorithm.
+\rowlinks{\four{4}{Isomorphisms}\sep\four{5}{Lift actions}\sep\four{6}{Factor recovery}\sep\four{10}{Completeness}}}
+
+\entry{MS}{\rowtitle{\conn{1}{Isotopy of connected surfaces in three-space\\and the three-sphere}}
+The full earlier manuscript, including the simultaneous boundary calculation used in Paper III. The relative splitting proof is the central argument to review.
+\rowlinks{\conn{2}{Contents}\sep\conn{38}{Configurations}\sep\conn{242}{Algorithm}\sep\conn{247}{Proof}}}
+
+\vfill
+\noindent{\small\sffamily\color{slate}Click a page number to return here.\hfill
+ \hyperlink{proofs}{Following the general proof \enspace$\longrightarrow$}}\par
+
+\clearpage
+\pdfbookmark[1]{Following the general proof}{proof}
+\hypertarget{proofs}{}\head{PROOF GUIDE}{Following the general proof}
+\noindent Start with \three{14}{Paper III, \S12}. The algorithm calls the simultaneous solver proved inside the earlier manuscript, denoted MS here. The connected endpoint theorem alone would give no test for compatibility of several boundary restrictions.
+
+\stage{1\enspace From a motion to the boundary of the cut}
+{\one{3}{Paper I, \S2} identifies the possible endpoints. The \one{4}{incidence tree} records where the exterior point belongs in three-space. The \one{5}{lift criterion} and \one{7}{relative sum lemma} retain the actual maps on the old boundaries, including spheres.}
+
+\stage{2\enspace From all the surfaces to one configuration}
+{\three{6}{Paper III, \S5} embeds the interval bundles simultaneously. In \three{7}{\S6} the two sides meet at a prescribed annulus. The \three{8}{collar argument} leaves all allowable twists in the trimmed surface. Verify \three{9}{both directions of the reduction} and \three{13}{the simultaneous capping step}.}
+
+\stage{3\enspace Which subroutine is required?}
+{Compare \three{5}{Paper III, \S4} with \conn{38}{MS, \S2.1}. The precise conditional statement is \conn{40}{MS, Proposition 2.1}. Its incompressible case is available first. The other cases use the boundary actions of splittings. The \conn{48}{multiset argument} permits any finite number of unknowns.}
+
+\stage{4\enspace How the relative calculation is supplied}
+{Read the \conn{23}{relative splitting assertion} and \conn{77}{Proposition 5.1} of MS. The induction is over the \conn{90}{ambient data}. Connectivity of presentations is \conn{61}{Proposition 3.2}. The two graph arguments culminate in \conn{188}{Proposition 12.2} and \conn{241}{Proposition 16.2}. Their uniqueness and recognition steps are essential. The order of the calls and the conclusion are in \conn{246}{\S17.3} and \conn{247}{\S17.4}.}
+
+\stage{5\enspace Returning to a link}
+{\three{10}{Paper III, \S\S9--10} gives the deduction from MS. On a successful branch the lifts descend through the original quotient. This is where one recovers the whole link, including the portions of the collars omitted from the configuration.}
+
+\ruler
+\noindent{\small\color{slate}The unrestricted decision theorem shares the dependence on the relative splitting proof in MS. The direct procedures of I and II and the invariant theorem of IV have separate proofs. These are mathematical algorithms. This edition contains no claim of independent peer review or formal verification.}\par
+\vfill
+\noindent{\sffamily\small\hyperlink{guide}{$\longleftarrow$\enspace Reading guide}\hfill
+ \one{1}{Begin Paper I \enspace$\longrightarrow$}}\par
+\end{document}

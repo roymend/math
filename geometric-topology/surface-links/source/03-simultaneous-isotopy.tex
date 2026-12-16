@@ -1,0 +1,384 @@
+% Build from source/ with tectonic --untrusted 03-simultaneous-isotopy.tex
+\documentclass[11pt,letterpaper,oneside]{article}
+\newcommand{\seriesnumber}{III}
+\newcommand{\shorttitle}{Simultaneous isotopy of surface links}
+\input{layout}
+\hypersetup{pdftitle={Simultaneous isotopy of surface links},pdfsubject={Links of Surfaces III}}
+\begin{document}
+\paperhead{Simultaneous isotopy\\of surface links}
+  {One boundary problem for all components}
+
+Let a surface link be a finite disjoint union of compact tame surfaces in $\R^3$ or $S^3$. We reduce simultaneous isotopy to finitely many boundary problems in embedded three-manifolds. A link may have both closed and bordered components, and the latter may be nonorientable. The algorithm treats ambient and ordinary isotopy, permits permutations or labels, and allows prescribed point correspondences on any selected components. There is no bound on genus, the number of components or the number of boundary circles.
+
+The reduction uses one cut along the entire union and an embedded interval bundle for each free component. A prescribed map across each seam couples the two sides without admitting an extra twist. We prove the reduction in both directions and derive the decision algorithm from the configuration calculation proved in the connected-surface manuscript \cite{MS}. We identify exactly where its relative splitting argument enters. We also show how to separate independent subproblems after the cut.
+
+\fig{three}{.83}{1}{Three rectangular cores and a section through two disjoint spanning disks. Thin bands around the cores can be separated in pairs. The triple cannot be separated. Section~\ref{borromean} computes the obstruction.}
+
+\topic{The issue.} A motion of a disconnected surface must keep all its components disjoint at the same times. Even simultaneous answers for every proper sublink need not determine the answer for the link. Here the constraints are imposed on one map of each complementary region.
+\firstfoot
+
+\clearpage
+\section{Statement and proof structure}\label{statement}
+
+A PL model consists of an oriented triangulated three-sphere containing a surface subcomplex $S=\bigsqcup_{i=1}^n S_i$, with a marked exterior point for $\R^3$. The $S_i$ are the connected components and include their boundary. Write $S'$ for a second such input. We are given allowed bijections $\sigma$ of components and for some matched components a specified PL homeomorphism $f_i:S_i\to S'_{\sigma(i)}$ on subdivisions. One can give the assignments as a finite list, or require labels and generate the list by permutations. An unprescribed component is \emph{free}.
+
+For an ambient match we ask for an isotopy of the ambient identity whose last map restricts to all the selected $f_i$, with arbitrary correspondences on free components. An ordinary match asks for a continuous family of embeddings of the whole disjoint union from inclusion to some such final correspondence. No regularity of the intermediate embeddings is imposed. Boundary circles, called rims, can move. For marked embeddings $e_0,e_1$ of the same source take the map $e_1e_0^{-1}$ on the images.
+
+\claim{Theorem 1.1 (reduction).}\label{reduction} The two questions have the same answer. They reduce effectively to a finite disjunction of instances of the simultaneous boundary problem of \sect{interface}. Only zero additional powers on intervening annuli are required in the input instances. The reduction is independent of any splitting algorithm.
+
+\claim{Theorem 1.2 (decision).}\label{decision} For the above finite models, \hit{algorithm}{\textsc{CompareLinks}} halts and decides both questions in either ambient space. On success an oriented PL match realizing the endpoint data can be recovered.
+
+\topic{How the proof is divided.} The shared cutting and sphere-decomposition arguments are proved in \cite{I}. Sections~\ref{cut}--\ref{proof} below prove \hit{reduction}{Theorem 1.1}. Sections~\ref{solver}--\ref{algorithm} derive \hit{decision}{Theorem 1.2} using the earlier manuscript \cite{MS} as part of the proof. Its Proposition 2.1 first gives a conditional implication. The splitting calculation needed to apply that implication is the one established in the first part of the proof of its Theorem 17.1. We give the chain of results below, including the order of induction. Thus the general decision result shares the mathematical dependence on that research manuscript, which remains open for review.
+
+The direct decisions of \cite{I,II} avoid this dependence in their ranges. Sections~\ref{blocks}--\ref{example} give additional criteria for avoiding the relative splitting step. The closed image case in three-space is the question recorded by Lackenby in \cite[Problem 3.32]{K3}. See also Baroni's genus-two algorithm \cite{Bar}.
+
+\clearpage
+\section{An obstruction that disappears on every pair}\label{borromean}
+
+Here are coordinates for Figure~1. This version of the Borromean rings computation \cite[pp.~23--24]{AT} works with finite polyhedra. Use three rectangular core curves $A,B,C$, each the boundary of the indicated rectangle.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}l}
+ &\text{plane}&\text{rectangle in that plane}\\[2pt]
+ A&z=0& |x|\leq2,\quad |y|\leq1\\
+ B&x=0& |y|\leq2,\quad |z|\leq1\\
+ C&y=0& |z|\leq2,\quad |x|\leq1 .
+\end{array}
+\]
+On each plane increase both half-widths by $1/10$ for an outer rectangle and decrease both by $1/10$ for an inner one. Use the closed band between them. Compare the result with three such annuli in disjoint balls.
+
+\topic{Each pair.} Translate the second band in the $x$ direction with the first fixed. Its points at $z=0$ have $|y|\geq 1.9$, while the first band has $|y|\leq 1.1$. They remain disjoint, including at the start. Cyclic permutation of coordinates treats the other pairs. These translations give ordinary matches to separated pairs, hence ambient matches by \cite[Lemma 2.1]{I}. Separated round or rectangular planar bands with these labels can be moved to any chosen separated copies by shrinking and moving the containing balls \cite[Thm.~3.1]{FMQR}.
+
+\topic{The triple.} Bound $A$ by its flat rectangle. For $B$ use the graph
+\[
+   x=3\min\{2-|y|,\,1-|z|\},\qquad |y|\leq2,\quad |z|\leq1 .
+\]
+Its boundary is $B$. At $z=0$, $|y|\leq1$ the graph has $x=3$, outside the first disk. The disks are disjoint. Follow $C$ upward at $x=1$. It crosses the bent disk at $z=-2/3$, the flat disk at $0$, then the bent disk at $2/3$. On the downward side at $x=-1$ it crosses only the flat disk. The two crossings of each disk have opposite signs.
+
+Delete small open tubes of $A,B$, leaving proper disks after trimming. The exterior is a deformation retract of the complement of those two cores by radial retraction in the tubes. Map a bicollar of each trimmed disk around its own circle in a wedge of two circles, taking the transverse coordinate once around the circle and the rest of the exterior to the wedge point. These disjoint bicollars can be chosen so thin that with suitable coorientations $C$ reads $bab^{-1}a^{-1}$. The word is reduced and nontrivial. Thus $C$ cannot contract in the complement of $A\cup B$. A match to separated bands would give such a contraction inside the inverse image of one ball, even if the components could be permuted.
+
+\topic{A circular diagram.} Draw three circles of radius $91$ at the vertices of an equilateral triangle of side $114$, with $B$ above $A$, $C$ above $B$ and $A$ above $C$ at their respective crossings. Each pair separates by raising the upper band. Put the disks of $A,B$ at heights $-1,1$. Travel around $C$ starting at entry into $A$ from outside both projected disks. The order is $A,B,A,B$. Indeed the two arcs inside the disks have centers $60^\circ$ apart and equal half-angle $\arccos(57/91)$ between $30^\circ$ and $60^\circ$. Give $C$ successive heights $-2,2,-2,2$ there and interpolate monotonically. The four intervening arcs lie over $A$ only, both disks, $B$ only and neither. The same test reads $ab^{-1}a^{-1}b$ with upward crossings positive. Again the three bands cannot lie in separate balls.
+
+\clearpage
+\section{The common cut}\label{cut}
+
+We use \cite[Lemma 2.1, Theorems 4.1 and 6.1]{I}. We specify the consequences here to make explicit which maps, orientations and equivalences enter the reduction.
+
+The endpoint theorem of Craggs \cite[Thm.~2]{CraA} applies to the whole finite union, since a disk or half-disk chart is connected after deletion of its center. In particular there are no local cut points. For tame representatives and the passage to PL markings see \cite[\S\S2, 5]{I}. Thus an ordinary match and an ambient match are equivalent to an oriented sphere homeomorphism carrying the link by the chosen correspondences, with the following extra condition in three-space. It must carry the source region containing infinity to the target region containing infinity. Within that region the point itself can be corrected, and an isotopy of the sphere can then be taken fixing the point. We can use PL witnesses for PL input.
+
+Delete face gluings across the surface triangles, retaining the tetrahedra and all identifications forced by the other gluings. Let
+\[
+                  q:\bigsqcup_v M_v\longrightarrow S^3
+\]
+be the resulting quotient back to the input sphere. Its restriction to the interior is a homeomorphism to the open complement. For $c$ closed components there are $c+1$ regions by mod-two Alexander duality. Their graph with the closed components as edges is a tree. Each separates and gives two distinct incident regions. A bordered component belongs to one region of the complement of the closed surfaces and does not divide it. Record it at the corresponding vertex. Root the tree only for three-space.
+
+Write $\widetilde S_i$ for the cover of local orientations and $\tau$ for sheet exchange. The whole boundary over $S_i$ is
+\[
+     \Sigma(S_i)=\widetilde S_i/
+       (z\sim\tau z \text{ when } z\in\partial\widetilde S_i).
+\]
+The identified rim circles are the \emph{seams}. A closed component has two copies, each oriented as boundary of its piece. A bordered component has a connected double, orientable even for a one-sided surface. The lift forced by the ambient orientation is
+\begin{equation}\label{lift}
+          L(f_i)[x,o]=[f_i(x),(f_i)_*o].
+\end{equation}
+For a chosen component and tree match $\lambda$, preserving the root when present, require that the lifts send each boundary to the indicated target boundary. Write $L(f)$ for the union of the lifts. The unknowns must satisfy
+\begin{equation}\label{whole}
+ L(f)|_{\partial M_v}
+       \text{ extends over }M_v\longrightarrow M'_{\lambda(v)}
+       \text{ by an oriented homeomorphism, for all }v .
+\end{equation}
+These conditions are necessary and sufficient. Extensions identify quotient fibers, so they descend simultaneously. Agreement up to isotopy on each whole boundary suffices, by correcting in collars. In particular the choices of $f_i$ in \eqref{whole} precede all the extension tests.
+
+\clearpage
+\section{The boundary problem we will use}\label{interface}
+
+The following is a restricted instance of the configuration problem defined in \cite[\S2.1]{MS}. We call it \Conf. Each input has an oriented finite union of three-spheres with finitely many disjoint compact connected oriented three-manifolds with nonempty boundary in it, called pieces. Their orientations are induced by the ambient spheres. There is a specified matching of pieces, boundary parts and incident data. Use the following boundary parts.
+\begin{enumerate}
+\item On certain whole boundary components prescribe oriented PL maps.
+\item On other components use horizontal boundaries of actual orientable interval bundles, together with intervening annuli. Interiors of the bundles are disjoint from one another and from the pieces. Their horizontal boundaries lie on the pieces. The two ends of a product may be on the same piece. Specify the matching of the bundles, horizontal ends and rim circles.
+\item Prescribe the map on each intervening annulus, with actual values on its rims. A horizontal region is either closed or has these same prescribed circle values at its boundary.
+\end{enumerate}
+A product requires the same base homeomorphism on both ends under the two product identifications. This includes the specified permutation of ends. On the horizontal boundary of a twisted bundle require the unique orientation-compatible lift of a base homeomorphism to the orientation cover. There is no extra determinant restriction here. Horizontal classes are relative to the chosen rim maps.
+
+\topic{Question.} Can one choose these maps so that the induced map on the entire boundary of each piece extends by an oriented homeomorphism to its assigned mate? The test is about all pieces simultaneously. It allows uncovered regions in the ambient spheres. A solution need not furnish a map of those regions.
+
+\topic{Comparison with the full problem.} In \cite[\S2.1]{MS} powers along the intervening annuli can satisfy arbitrary affine integral equations and congruences. We start each at zero relative to its prescribed map, imposing the equation $k=0$. One must retain that equation through any subsequent redistribution of powers. The optional sign on the determinant of real first homology of a capped nonorientable base is left free, or both signs can be tried. Closed rigid components in item 1 are allowed rigid regions in that formulation.
+
+The embedding hypothesis matters. During elimination an entire chain of bundles can enter one calculation, and the topology of its ambient sphere is used in \cite[\S\S2.5--2.6]{MS}. Merely specifying abstract pairings of boundary surfaces would leave this hypothesis unchecked. We now construct all the bundles in the original ambient sphere, before making any cuts on reducing spheres.
+
+\clearpage
+\section{Realizing all the bundles at once}\label{bundles}
+
+Choose disjoint PL inward collars $\partial M_v\times[0,2]$ in the cut pieces, starting at height $t=0$ and avoiding the marked interior point. Remove $t<1$ and identify the remaining piece $P_v$ with $M_v$ by compressing the longer collar to $[1,2]$. The map $q$ embeds the union of these $P_v$ in the sphere. Transfer the boundary coordinates to $t=1$. On each prescribed component put the entire map \eqref{lift} in the rigid part and leave its collars out of the list of bundles.
+
+\topic{Free closed components.} Over a closed $S_i$ the two collars up to height $1$ join at $t=0$ under $q$, forming $S_i\times[-1,1]$. The ends are on the pieces of its two incident vertices. The tree match selects which ends are paired with which targets. A single base map giving the required boundary orientations has exactly the two restrictions of \eqref{lift}. The possibility of an end exchange, when allowed, is included in this construction.
+
+\topic{Free components with boundary.} In the original surface take disjoint collars $C\times[0,2]$ of all rims $C$, with $u=0$ at the rim. Call the surface with $u<1$ removed $R$. For the collar of the cut boundary use the coordinates of \sect{cut}. The image under $q$ of the part over $R$ and $0\leq t\leq1$ is
+\begin{equation}\label{bundle}
+ E_R=(\widetilde R\times[0,1])/
+       ((z,0)\sim(\tau z,0)).
+\end{equation}
+In a disk or half-disk chart two half intervals join to one interval, and a change of local orientation interchanges the ends. This gives the product for orientable $R$ and the orientable twisted bundle otherwise. Its horizontal boundary is $\widetilde R$ at $t=1$. For an orientable bordered component both ends meet the same $P_v$. A twisted bundle has one horizontal surface.
+
+\fig{collar}{.92}{2}{Transverse section at a rim. At $t=0$ identify $s$ with $-s$. The horizontal faces at $t=1$ are blue. The rust part of that level is a prescribed annulus.}
+
+The only identifications in these collars are the ones just specified at $t=0$. The induced map from each compact quotient into the sphere is injective, hence an embedding, PL in the cut charts. Distinct bundles are disjoint, and each meets the pieces exactly in its horizontal boundary. The construction uses no choices about unlinking the components.
+
+\clearpage
+\section{The seam data}\label{seams}
+
+Orient the rim circles temporarily for coordinates. Over a rim collar use $(x,s)\in C\times[-2,2]$ on the cut boundary, with $u=|s|$. The $s>0$ sheet is the one whose local orientation induces the chosen direction on $C$ by the outward-normal-first rule. The seam is $s=0$. On the transferred boundary of $P_v$ put
+\[
+                      Q_C=C\times[-1,1].
+\]
+The $Q_C$ and the horizontal boundaries in \eqref{bundle} cover precisely the boundary component over $S_i$. Their interiors are disjoint. The transverse quotient of the portion of the three-dimensional collar over $Q_C$ is
+\[
+       ([-1,1]\times[0,1])/
+              ((s,0)\sim(-s,0)).
+\]
+It is a disk. Split at $s=0$ and glue the two rectangles along the arc consisting of the common side and the bottom edge of each. This unused solid torus has the seam annulus and the vertical side of the bundle as its boundary. We will recover it by descent.
+
+For each free bordered component branch over rim bijections and the two directions at each rim. Choose an actual PL circle map $r_C:C\to C'$ of the chosen degree $\epsilon_C=\pm1$ in the temporary coordinates. In the orientable case also branch over the two assignments of product ends. For the twisted case there is only one horizontal surface. On $Q_C$ prescribe the map
+\begin{equation}\label{seam}
+                  (x,s)\longmapsto (r_C(x),\epsilon_C s).
+\end{equation}
+Use $r_C$ on the corresponding boundary of the trimmed base $R$ at $u=1$. The sign in \eqref{seam} is forced, since a local orientation inducing the chosen direction must be carried to one inducing the transported direction. Thus the orientations of the annulus and the assignments of its two ends are both determined. Relative twist on $Q_C$ is zero.
+
+\topic{Feasibility before the piece tests.} For an orientable base the signs, measured using coherent boundary orientations, must agree with the global sign selected by the end assignment. Both global signs exist on standard models by reflection. Permute any two cap disks by a homeomorphism in the disk neighborhood of the disks and a joining arc missing all other caps. This realizes arbitrary rim permutations on either type of surface.
+
+On a nonorientable base a single direction can also be reversed independently. After capping use a M\"obius neighborhood of a one-sided circle joined by an arc to the chosen disk, avoiding all other disks. In such a band put this cap in a small symmetric rectangle about the core by an interior change of coordinates. In the strip model $(x,y)\sim(x+1,-y)$ the map $[x,y]\mapsto[x+a(y),y]$ with $a$ even, PL, one near the rectangle and zero near the outer rim, is well defined with inverse given by $-a$. It reflects that rectangle and fixes the outside.
+
+\clearpage
+\section{No twisting is lost in normalization}\label{normal}
+
+The cap construction in \sect{seams} can be made on standard surface models by classification. For instance use a crosscap disjoint from the cap disks and take a regular neighborhood of its core, a joining arc and one cap. The last two parts enlarge a M\"obius band by a disk along a boundary arc, so the result is again a M\"obius band. The cap can be repositioned by the surface Disc Theorem \cite[Thm.~3.34]{RS}. Exact circle values of the given degrees can be arranged as follows.
+
+\claim{Lemma 7.1.}\label{strip} For a map $f:S_i\to S'_j$ inducing a selected rim assignment there is an isotopic map $f^\circ$ given over the strips $0\leq u\leq1$ by
+\begin{equation}\label{base}
+                (x,u)\longmapsto(r_C(x),u)
+\end{equation}
+and elsewhere by a homeomorphism $g:R\to R'$ with the prescribed boundary values. The lift is \eqref{seam} on each $Q_C$. A PL initial map permits a PL final map. Every such $g$ is allowed by the normalization.
+
+\pf On each target rim correct $f|_C$ to $r_C$ by applying $r_C(f|_C)^{-1}$. This orientation-preserving circle map is isotopic to the identity by interpolation of increasing degree-one lifts to the real line. Taper the isotopy in a target collar. For PL data triangulate the strip between the two increasing maps using a common subdivision and a diagonal in every rectangle. Periodic affine interpolation has positive horizontal slope on each triangle, since one horizontal side lies on one of the increasing maps. This makes the end correction PL. Denote the corrected homeomorphism again by $f$.
+
+For $0\leq d\leq1$ write $j_d$ for the map of the source onto the surface with $u<d$ deleted, equal to the identity off the collars and rescaling $[0,2]$ linearly onto $[d,2]$. Write $j'_d$ for the target version. Set
+\[
+   f_d=
+   \begin{cases}
+     j'_d f j_d^{-1} & \text{on the trimmed surface at }d,\\
+     (x,u)\mapsto(r_C(x),u)& \text{on the strips }0\le u\le d .
+   \end{cases}
+\]
+The rules agree at $u=d$, and each map is a homeomorphism since it maps the two parts bijectively to their counterparts. The formulas vary continuously, including at $d=0$ by uniform convergence of the rescalings and agreement on the rims. They give the desired isotopy from $f$ to $f^\circ=f_1$. Formula \eqref{lift} gives \eqref{seam}. Conversely any such $g$ glues directly to \eqref{base}.\finish
+
+The point of the rescaling is that all original collar twists can remain in $g$. Requiring $g$ to be trivial in a mapping class group relative to the rims would lose choices. Allowing an independent power on a seam would add choices.
+
+\clearpage
+\section{Exactness of the reduction}\label{proof}
+
+\claim{Proof of Theorem 1.1.} Try every permitted component bijection, type-preserving tree match and side assignment, imposing the root if required. Check prescribed maps on the whole doubles. For the remaining components make the choices of \sect{seams}. The construction in \sect{bundles} gives instances of \Conf\ with the additional powers constrained to be zero. We show
+\[
+ \text{a link match exists}\quad\Longleftrightarrow\quad
+             \text{some constructed instance has a solution}.
+\]
+
+\topic{From a match.} Choose the induced discrete data and use a PL match as in \sect{cut}. Leave prescribed maps unchanged. On free closed components use the actual maps as product variables. Normalize the other free components by \hit{strip}{Lemma 7.1}. The disjoint union of the resulting isotopies lifts by \eqref{lift} and gives one isotopy of the entire cut boundary, keeping its prescribed components fixed. Compose the original extensions in target collars to obtain extensions realizing the normalized lifts. Transfer those extensions to the trimmed pieces $P_v$ by the collar identifications. The closed and trimmed maps are exactly the required base maps, including for any product with both ends on the same piece.
+
+Although the rescaling argument uses a continuous isotopy, the final surface correspondences are PL. If PL extensions are needed, first descend the corrected extensions in \eqref{whole}. Apply the PL endpoint statement of \cite[Lemma 2.1]{I} to the resulting full PL correspondence and cut again. The induced permutation of the regions is fixed by the orientations of the closed components or by uniqueness of the one region. This gives a PL solution in the same branch.
+
+\topic{From a solution.} Read the single map on each free closed base. For a free bordered component take the map of its trimmed base and restore every strip by \eqref{base}. For a prescribed component keep its given map. The lifts now agree with the assembled boundary data. In the case of classes, choose the actual lifts of these base representatives. The relative isotopies on the horizontal parts agree with the intervening annuli at every shared rim, so they glue to an isotopy on the full boundary. If extension was tested only up to whole-boundary isotopy, use a collar once more to obtain the exact lifts.
+
+Return from $P_v$ to $M_v$ by the collar identifications. Condition \eqref{whole} holds. The extensions descend under $q$ and the target quotient, reconstructing all the unused regions over rims and prescribed components. No slope test on an arbitrary solid torus filling has to be added. The tree condition gives the required mark for three-space.
+
+\topic{Effectivity.} All choices are finite. For a component with $b>0$ rims there are at most $2^b b!$ rim assignments and at most two end assignments. The covers, lifts and quotients are finite face constructions. Disjoint PL collars exist by \cite[Cor.~2.26]{RS} and can be found by the search of \cite[\S8]{I}. This completes the reduction.\finish
+
+\clearpage
+\section{The simultaneous solver}\label{solver}
+
+We now pass from exact boundary problems to decisions. For traceability we take the version of \cite{MS} specified in the references. The result used is an intermediate conclusion \emph{before} specialization to one connected surface. We record it separately since the connected endpoint theorem alone would not justify this step.
+
+\claim{Proposition 9.1 (configuration calculation of \cite{MS}).}\label{config} The problem \Conf\ of \sect{interface} is decidable for any finite number of pieces and bundles. The same holds when the pieces initially have reducing spheres. If every free horizontal region is incompressible in its incident piece after sphere decomposition, the calculation does not require the relative splitting part of \cite{MS}.
+
+\pf We give the derivation from the results of \cite{MS}. The section and proposition numbers in this proof refer to that manuscript. The dependencies are
+\[
+\begin{array}{c}
+\text{Propositions 3.2, 12.2 and 16.2 with the inductions of \S\S6.2, 17.4}\\
+\Downarrow\\
+\text{relative splitting lists with recognition (\S0.8)}\\
+\Downarrow\quad\text{Proposition 5.1}\\
+\text{boundary actions of ordered and one-sided splittings (\S2.1)}\\
+\Downarrow\quad\text{Proposition 2.1}\\
+\text{decision of the simultaneous boundary equations.}
+\end{array}
+\]
+
+\topic{First, the independent case.} Lemmas 1.1--1.3 and \S\S2.2--2.6 give the incompressible case of Proposition 2.1 without the splitting subroutine. The hypothesis concerns the free faces. Rigid regions can require compression. A cut in an incompressible free face at the essential curves of \S2.3 preserves injection for its retained essential subregions. The third step of \S2.6 has no free compression body top to retain in this case. Hence the splitting calls at compressible faces never occur. This establishes the earlier calculation used inside the construction of relative lists.
+
+\topic{The relative list being used.} On a compact connected irreducible oriented submanifold of a sphere with nonempty boundary, take incompressible horizontal regions and intervening annuli with marked middle circles, with the disk and sphere conventions of Chapters 5--6. An ordered ordinary splitting has two ordered compression bodies with common connected top and one rim in each indicated annulus. In the one-sided version an interval neighborhood of a connected nonorientable surface has a compression body on the outside. The common horizontal surface is the orientation cover. One keeps a choice of orientation of the determinant line of real first homology of the capped nonorientable surface when requested. The list is up to oriented homeomorphisms fixed on the entire exterior boundary, through a given Euler genus. It must recognize the class of a given splitting.
+
+\clearpage
+\topic{Why the list result applies.} Use the induction of \S17.4 on the ambient weight in \S6.2, simultaneously for all genus bounds, cuts and markings. The auxiliary embedding of \S6.1 is made once per new core. Inside the induction the smaller calculations inherit the ambient descriptions. The elementary cases are handled in Chapters 5--6. At a hyperbolic distinguished block use Proposition 12.2, with the shorter suture computations taken first at the same ambient data and fixed kernel. At a Seifert block, torus product or solid torus use Proposition 16.2. Each uses the list calculations on strictly smaller ambient inputs. These are the two alternatives of the construction of \S17.2.
+
+For precision, the inference from these graph results uses all the assertions of Lemma 0.10. A vertex has an actual output class. Edges preserve that class, so each graph component gives one class. Conversely every output admits a presentation and a computable reading to a vertex. The agreement of readings under moves and transports in \S\S12.5 and 16.6--16.7, together with connectivity in Proposition 3.2 and the markings of Chapter 4, makes the component independent of the presentation. A reading preserves the output, so passing from an output to a component and back fixes the output. The extra-vertex assertion in the two graph comparisons gives a reading of each vertex's own output into its component. This proves the reverse composite is the identity too. In the hyperbolic case take the indicated finite coset orbits after the kernel calculation. The searches in \S\S12.4 and 16.5 use the coverage statements there, before deciding equivalence of the outputs. Finiteness of a covering list by itself would not suffice.
+
+This is the relative splitting assertion used in Proposition 5.1. Its hypotheses there concern the irreducible cores after the horizontal compressions and summand operations. That proposition returns the boundary actions on the compressed surfaces together with extension requirements on the remaining plain compression bodies, including the suture and determinant conditions of \S2.1. When used within the relative induction the calculation at an incompressible smaller core uses the list on that core and the independent case already obtained. It does not call unrestricted configuration recognition at the same ambient weight.
+
+\topic{Application to configurations.} We now have the subroutine required in Proposition 2.1. That proposition quantifies over two \emph{finite configurations} in unions of spheres, allowing several ends on one piece, rigid regions and affine conditions on annular powers. In \sect{interface} the rigid whole components need no extra power, each intervening annulus has the equation $k=0$, and the free regions have exactly the indicated product or twisted identifications. Our data are therefore a special case. The sphere convention is part of \S2.1. For our inputs \sect{capping} below also proves it directly. To see explicitly what remains coupled, let $x$ denote all the free base maps, let $p_v(x)$ be the resulting entire boundary map on piece $v$, and write $E_v$ for its extension predicate. The problem of Proposition 2.1 with the above incidences and zero powers has the form
+\[
+              \exists\, x\quad\forall\, v\quad E_v(p_v(x)).
+\]
+An identification at two ends introduces a single coordinate of $x$ in the occurrences on both ends. The choice of $x$ precedes the choice of $v$, even when each $E_v$ sees only some coordinates. Proposition 2.1 decides precisely this condition.\finish
+
+\clearpage
+\section{Elimination and termination}\label{termination}
+
+We spell out how the last induction just invoked treats several unknowns. This also specifies which of the operations in \cite{MS} to run. References to numbered steps in this section are to \cite[\S2.6]{MS}.
+
+First reduce the elementary surfaces and relative powers by \cite[\S2.2]{MS}. With no remaining free region, the simultaneous lattice test on each piece is \cite[Lemma 1.1]{MS}. Combine the lattice memberships with all surviving integer equations and congruences. Until then count one weight per free variable. Use the orientable base for a product and the horizontal orientation cover for a twisted bundle. Its weight is
+\[
+             w(R)=(-\chi(R),\,3g(R)-3+b(R)),
+\]
+ordered lexicographically, with the torus assigned $(0,0)$. Here $b$ counts boundary circles. The remaining entries are nonnegative after removal of elementary cases.
+\begin{enumerate}
+\item If both ends of a product compress, or the horizontal surface of a twisted bundle compresses, extract the relative compression bodies of \cite[Lemma 1.2]{MS}. Across that actual bundle they give an ordered or one-sided splitting. Use the boundary actions above and the first step's suture equations for the old collar powers. In particular moving a marked middle circle by one turn changes the two side powers with opposite signs in a common chart. Their total must still satisfy the original equation. A nonseparating compression increases Euler characteristic by two. For a separating compression the sum increases by two, and neither output has Euler characteristic above one, since a sphere would require a redundant disk. Thus each surviving front has smaller weight. On a twisted bundle this calculation is on the horizontal cover.
+\item Otherwise compute the incompressible boundary descriptions of \cite[Lemma 1.3]{MS} after the indicated auxiliary compressions. When a finite list of necessary images yields a cut, use the refinement of \cite[\S2.3]{MS} and impose the original restrictions upon reassembly. A nonseparating cut changes $(g,b)$ to $(g-1,b+2)$, lowering the second coordinate by one at fixed Euler characteristic. A separating essential nonperipheral cut of a negative Euler characteristic surface has two negative parts, each strictly improving the first coordinate. A torus gives an annulus. On a twisted end refine by the curve together with its deck translate, retaining only the essential complementary pieces as in \cite[\S2.3]{MS}.
+\item For the remaining whole bundle faces substitute along products, keeping the boundary powers and sign choices. The closed chains require \cite[\S\S2.4--2.5]{MS}. The argument excluding two twisted ends uses the embedded bundles. On completing the grouped third step, every new relation of the previous maximum weight can be consumed immediately by the first step, since surviving faces of that weight are compression body tops. After these consumptions there are no entries of that weight.
+\end{enumerate}
+The strict decreases and the two directions of the replacements are those of \cite[\S2.6]{MS}. The multiset order is well founded. For instance encode $(a,b)$ by the ordinal $\omega a+b$ and sum the corresponding powers of $\omega$ in decreasing order. This argument permits any finite initial multiplicities. The proof neither bounds the number of variables by one nor assumes the initial incidence tree remains a tree during internal operations.
+
+\clearpage
+\section{Summing spheres and the actual embeddings}\label{capping}
+
+Here we give the promised implementation of the sphere convention. It is useful both before invoking \hit{config}{Proposition 9.1} and for the smaller comparisons of \sect{blocks}. All pieces have the original boundary labels from \sect{cut}.
+
+Use \cite[Lemma 5.1 and Theorem 6.1]{I} on the pieces $P_v$. Keep the full sets of boundary components at each irreducible factor and branch only over compatible assignments to target factors. In our initial configurations each cut is along an interior reducing sphere. Each side must contain an original boundary, so the total number of cuts in either input is at most $n-1$ for $n>0$. Sphere boundaries remain present, even when their factor is a ball.
+
+\claim{Lemma 11.1.}\label{cap} For every such assignment the test on the factors is again an instance of \sect{interface}. Passing to the disjunction of these tests preserves the answer for each fixed set of original surface maps, and therefore for the free comparison too.
+
+\pf At each cut also cut the current ambient sphere on the very same sphere and cap both sides. The two new ambient manifolds are spheres by PL Schoenflies \cite[\S3.2]{FMQR}. The cutting sphere lies inside one piece and misses the bundles, the other pieces and all the boundary parts. Each connected untouched object therefore stays intact in one new sphere. The pieces meeting the cut are exactly the prescribed capped pieces. Iteration preserves the entire family of horizontal identifications, including when a piece supporting several ends splits into factors. Every connected chain of actual bundles still lies in one sphere.
+
+For fixed PL surface maps, \cite[Theorem 6.1]{I} gives precisely the necessity and sufficiency of the tests on the factors over the old maps. In the necessity direction use a PL witness as in \sect{proof}. For the converse we need only factor maps in the indicated whole-boundary classes. If initially topological, isotope each factor map to a PL map by \cite[Thm.~2(2)]{Ham} using the transported PL structure. This preserves its boundary class. Assemble those actual PL restrictions by \cite[Theorem 6.1]{I} first, and only then correct the boundary values on the whole pieces by collars. Only the old boundary prescriptions matter. The assignments of the finitely many boundary components to factors are already determined by the selected side and component data. Taking the disjunction commutes with the choice of the surface maps.\finish
+
+The point at infinity is tested on the original tree. There is no requirement to match it inside an auxiliary capped factor. Indeed it may be moved anywhere in its original open region after reassembly. The same observation explains why two systems with no closed components have identical answers in three-space and the three-sphere.
+
+\clearpage
+\section{The algorithm for links}\label{algorithm}
+
+\begin{procedure}{CompareLinks$(S,S',\text{assignments})$}
+\step{0}{Handle the empty case. Reject incompatible lists of component types.}
+\step{0}{Construct the two cuts, incidence trees, marks and collars.}
+\step{0}{For every permitted component and tree match}
+\step{2}{discard incompatible labels, root or sides forced by prescribed maps.}
+\step{2}{Use those prescribed lifts on the whole corresponding boundaries.}
+\step{2}{For each compatible choice of free ends, rim bijections and directions}
+\step{4}{construct all embedded bundles and the fixed seam maps \eqref{seam}.}
+\step{4}{Split and cap simultaneously in the ambient spheres.}
+\step{4}{Discard incompatible matches of the original boundary partitions.}
+\step{4}{Test the resulting simultaneous equations by Proposition 9.1.}
+\step{4}{If the test succeeds, return yes.}
+\step{0}{Return no.}
+\end{procedure}
+
+\claim{Proof of Theorem 1.2.} The type comparison and all preliminary operations are effective by \sect{proof} and \hit{cap}{Lemma 11.1}. There are at most $n!$ component matches, at most $(c+1)!$ region matches and at most
+\[
+             2^n\prod_{i:\ \partial S_i\ne\varnothing}
+                           2^{b_i} b_i!,\qquad b_i=|\pi_0(\partial S_i)| ,
+\]
+choices of ends and rims per match before consistency checks. Every call has the specified input of \hit{config}{Proposition 9.1}. The order of the terminating subprocedures is given in \sect{solver} and \sect{termination}. A successful branch gives a simultaneous solution by \hit{cap}{Lemma 11.1} and a link match by \hit{reduction}{Theorem 1.1}. Conversely an actual match supplies a branch there and survives the summand tests, so the configuration calculation accepts. Exhausting the branches proves a negative answer.
+
+On success search over subdivisions for an oriented simplicial isomorphism of the sphere pairs respecting the discrete assignment, the specified point maps and any exterior point. One may first choose the successful component assignment, or search all permitted ones. Existence follows from \cite[Lemma 2.1 and \S5]{I}, and the finite search at each size is described in \cite[\S8]{I}. This supplies a witness without extracting a motion from the internal relative lists.\finish
+
+For wholly prescribed maps one may omit \hit{config}{Proposition 9.1} and use \cite[Theorem 1.1]{I}. When all free surfaces have nonnegative Euler characteristic or are pairs of pants, \cite[Theorem 1.1]{II} computes all possible tuples of lifted classes. These simpler routes have independent proofs.
+
+\clearpage
+\section{Separating independent subproblems}\label{blocks}
+
+Fix the assignments of components, boundary copies and factors, leaving the free rim data undecided. Consider the following graph, which is formed \emph{before} any internal elimination. Its vertices are the capped source factors. Each free closed component gives one edge joining the factors that carry its two boundary copies. Attach each free bordered component to the unique factor carrying its double. A prescribed map supplies fixed data wherever its copies occur.
+
+\claim{Proposition 13.1.}\label{separation} This graph is a forest. Within the fixed assignment, solvability is the conjunction of independent tests, one on each connected component of the forest.
+
+\pf Associate each factor with its region in the original incidence tree. The edges of a cycle would give distinct tree edges forming a closed walk. Removing the first edge of such a walk would separate its endpoints, making return impossible without reusing it. Thus there is no cycle. Each extension condition is confined to a vertex. Each free map appears in the conditions at one vertex or at the two vertices joined by its edge. Hence no unknown occurs in different connected components. The assignment also matches the corresponding target graph because the factor partition and boundary copies were respected. One can omit other pieces and bundles when testing a component, by the unused-region rule of \sect{interface}. Conversely combine the solutions, using the same prescribed maps on both sides of any omitted prescribed edge. Restore the sums by \hit{cap}{Lemma 11.1} and use \sect{proof}.\finish
+
+\claim{Corollary 13.2.}\label{small} Before solving the independent subproblems one may prescribe actual representatives for every free sphere, torus, disk, annulus, M\"obius band or pair of pants, at the cost of finite branching. Every free torus edge removed this way separates its former tree into two independent tests after the choice.
+
+\pf Use the lists of \cite[\S\S3--4]{II}. For a closed torus compute the two homology kernels in the sides of the \emph{whole original sphere} after forgetting every other surface. This is necessary for any global solution. The resulting finite list covers every possible restriction in class, even if the pieces after the simultaneous cut have very different homology kernels. The lists on the other types likewise cover all lifted classes. Within a branch replace the lifts simultaneously and correct on the whole boundary in collars. Conversely every match of the prescribed representatives is a match of the original problem. Apply \hit{separation}{Proposition 13.1} after making the choices.\finish
+
+\topic{A useful distinction.} A free closed component couples two factors. A free bordered component can give two horizontal faces but its double belongs to a single factor. Once a lift on a whole boundary component is known, the factor on which it lies needs only that actual representative. No independent rim choice is then necessary.
+
+\clearpage
+\section{A prescribed end of a product}\label{force}
+
+There is another way to dispense with free maps, this time without a genus bound. We continue to work before assigning any free rim data.
+
+\claim{Proposition 14.1.}\label{forced} Suppose a matched factor is $D\times I$ for a connected closed oriented surface of positive genus, and the class of the map at one end is already fixed. Either the branch can be rejected or one can effectively fix the other end in class. If that end belongs to a free component, the component can be replaced by a prescribed surface map without changing solvability in this branch.
+
+\pf Products are recognizable here. Use \cite[Thms.~1.3(2), 1.4]{Bar} to test boundary irreducibility and then to compare with the standard product by the empty pattern. The standard product has injective boundary and is irreducible. Embed it as a collar of the standard genus-$g$ surface in a sphere. An interior sphere cannot separate its two ends, since projection to $D$ would make the fundamental class of one end equal up to sign to the image of a sphere class, zero by asphericity. A side with no boundary is a ball by \cite[\S5]{I}. A product must match a product. Find charts by \cite[\S8]{I}.
+
+Write $c,c'$ for the product identifications from the first end to the second, respecting the assigned order. For a given first-end representative $p_0$, put $p_1=c'p_0 c^{-1}$. Homotopy along the fibers shows that the second restriction of any extension is homotopic to $p_1$, hence isotopic by \cite[Thm.~8.1]{FM}. Conversely these classes extend by the product map with interval reversal if needed. Compare a previously fixed second map with $p_1$ by \cite[Thm.~1.2]{Bar}.
+
+If the second end is a copy of a free closed component, project $p_1$ to the original surface. Its lift realizes the chosen assignment and determines the other copy too. If the second end is a bordered double with sheet involutions $J,J'$, test whether $p_1J$ and $J'p_1$ are isotopic. By \cite[Thm.~4.1]{IV} and Dehn--Nielsen--Baer this is equivalent to the class of $p_1$ containing a surface lift. This uses only the model theorem of \cite{IV}, proved there without any decision result for links. On success find such a base homeomorphism by PL enumeration and the isotopy test on the double. Failure in either comparison rejects the branch.
+
+Taking this actual map as prescribed preserves all extensions by collar correction. In the closed case an isotopy of one copy projects to an isotopy downstairs and lifts on the other copy. In the bordered case the whole double is the only boundary copy. Hence no condition at any other factor is lost.\finish
+
+The two ends here cannot be copies of the same surface. A closed component has copies at distinct original vertices, and a bordered double has only one copy.
+
+\clearpage
+\section{A class of examples in arbitrary genus}\label{example}
+
+\claim{Corollary 15.1.} The comparison is decidable independently of \cite{MS} when, in each surviving assignment, the finite lists of \hit{small}{Corollary 13.2} followed by repeated use of \hit{forced}{Proposition 14.1} leave no free surface.
+
+\pf Each new prescription removes a free surface, or checks a fixed compatibility. Scan the finite product list until a scan makes no change, rejecting any inconsistent datum. At every stage there are finitely many branches and the preceding results preserve the disjunction of their answers. After exhaustion apply the prescribed test \cite[Theorem 1.1]{I}. The criterion for this procedure to suffice is itself decidable from the finite assignments and recognized products.\finish
+
+\topic{Surfaces with prescribed surrounding boundaries.} Start with any finite set of disjoint compact surfaces, of any genera and with or without rims. For each free bordered surface $S_i$ include as an additional prescribed component a nearby copy of $\Sigma(S_i)$ at positive height in its cut collar, viewed in the sphere by $q$. For a free closed surface include a nearby parallel copy on a chosen side. Make the same construction in the target. Require corresponding components to match, and give the maps of these additional closed surfaces. They are part of the link and need only reach their prescribed positions at the end.
+
+The collars may be chosen disjoint, even for linked surfaces. Cutting along the enlarged link isolates the product between the specified parallel boundary and the original boundary copy. In the bordered case the cut at its lower end restores the double. For positive genus the product is irreducible as proved in \sect{force}. Thus in any compatible assignment one end is prescribed and the other is forced. Spherical cases are already covered by the finite lists. All remaining extension conditions on the exteriors of these neighborhoods are tested jointly by \cite{I}. In this way the relative splitting step can be avoided for this class with arbitrary linking and genus.
+
+\topic{What changes for linked surfaces.} A single irreducible factor can carry several boundary doubles and sides of closed surfaces. Its one extension condition relates all these maps. In the general algorithm it is submitted once with all its incident data. In particular one cannot replace the simultaneous solver by a routine deciding unmarked isotopy of a connected surface on its own. A cited result for that narrower endpoint problem would supply no information about which boundary actions occur together.
+
+\topic{Which motions have been decided.} For ordinary isotopy the final ambient motion need not extend the supplied path. For images the correspondence of points may be chosen, including on every free rim. For prescribed maps it is retained exactly, with no fixed-rim condition at intermediate times. Intersecting surfaces, noncompact surfaces and isotopies relative to a separate fixed subset of the ambient space fall outside this argument.
+
+\clearpage
+\beginrefs
+\bibitem[MS]{MS} \href{https://github.com/roymend/math/tree/e3af725a29b4223dcb37fb88873e04d656ba3dca/geometric-topology/surface-isotopy}{Isotopy of connected surfaces in three-space and the three-sphere}.
+Research manuscript, December 2026, revision \texttt{e3af725}. See Proposition 2.1 and the proof of Theorem 17.1 in \S17.4.
+
+\bibitem[I]{I} \href{https://github.com/roymend/math/blob/main/geometric-topology/surface-links/papers/01-prescribed-maps.pdf}{Prescribed maps of surface links}. Links of Surfaces I, December 2026.
+
+\bibitem[II]{II} \href{https://github.com/roymend/math/blob/main/geometric-topology/surface-links/papers/02-torus-equations.pdf}{Torus equations for surface links}. Links of Surfaces II, December 2026.
+
+\bibitem[IV]{IV} \href{https://github.com/roymend/math/blob/main/geometric-topology/surface-links/papers/04-marked-diagrams.pdf}{A complete group invariant for surface links}. Links of Surfaces IV, December 2026.
+
+\bibitem[Bar]{Bar} F. Baroni,
+\href{https://doi.org/10.2140/agt.2025.25.4719}{Classification of genus-two surfaces in $S^3$}.
+Algebr. Geom. Topol. 25 (2025), 4719--4785.
+The theorem numbers here refer to the \href{https://msp.org/agt/2025/25-8/agt-v25-n8-p08-s.pdf}{published article}. See also \href{https://arxiv.org/abs/2309.05387v1}{arXiv:2309.05387v1}.
+
+\bibitem[K3]{K3} R. I. Baykur, R. C. Kirby and D. Ruberman (eds.),
+\href{https://doi.org/10.1090/surv/295}{K3: A New Problem List in Low-Dimensional Topology}.
+Mathematical Surveys and Monographs 295, Amer. Math. Soc., 2026.
+\href{https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf\#page=154}{Problem 3.32}, recorded by M. Lackenby, pp.~154--155 of the preliminary version.
+
+\bibitem[FM]{FM} B. Farb and D. Margalit,
+\href{https://doi.org/10.1515/9781400839049}{A Primer on Mapping Class Groups}.
+Princeton Mathematical Series 49, Princeton University Press, 2012.
+
+\bibitem[CraA]{CraA} R. F. Craggs,
+\href{https://www.ams.org/journals/notices/196701/196701FullIssue.pdf\#page=71}{Small ambient isotopies of a 3-manifold which transform one embedding of a polyhedron into another}.
+Notices Amer. Math. Soc. 14 (1967), p.~71, abstract 642-37, Theorem 2. See also the full paper, \href{https://doi.org/10.4064/fm-68-3-225-256}{Fund. Math. 68 (1970), 225--256}, Theorem 8.2.
+
+\bibitem[FMQR]{FMQR} S. Friedl, L. Munser, J. P. Quintanilha and Y. Santos Rego,
+\href{https://doi.org/10.1017/S0013091524000087}{Canonical decompositions and algorithmic recognition of spatial graphs}.
+Proc. Edinb. Math. Soc. (2) 67 (2024), 388--430.
+See \href{https://epub.uni-regensburg.de/59195/1/canonical-decompositions-and-algorithmic-recognition-of-spatial-graphs-1.pdf}{\S\S6--7} for the pattern and sphere tests, including the Haken--Matveev theorem from S. Matveev, \emph{Algorithmic Topology and Classification of 3-Manifolds}, 2nd ed., Springer, 2007, Theorem 6.1.6.
+
+\bibitem[Ham]{Ham} A. J. S. Hamilton,
+\href{https://doi.org/10.1093/qmath/27.1.63}{The triangulation of 3-manifolds}.
+Quart. J. Math. Oxford Ser. (2) 27 (1976), 63--70.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/hamiltontri.pdf}{Lemma 3} states the relative theorem of Waldhausen.
+
+\bibitem[AT]{AT} A. Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}. Cambridge University Press, 2002.
+
+\bibitem[RS]{RS} C. P. Rourke and B. J. Sanderson,
+\href{https://doi.org/10.1007/978-3-642-81735-9}{Introduction to Piecewise-Linear Topology}.
+Ergebnisse der Mathematik und ihrer Grenzgebiete 69, Springer, 1972.
+\closerefs
+\end{document}

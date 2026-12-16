@@ -1,0 +1,278 @@
+% Build from source/ with tectonic --untrusted 04-marked-diagrams.tex
+\documentclass[11pt,letterpaper,oneside]{article}
+\newcommand{\seriesnumber}{IV}
+\newcommand{\shorttitle}{A complete group invariant for surface links}
+\input{layout}
+\hypersetup{pdftitle={A complete group invariant for surface links},pdfsubject={Links of Surfaces IV}}
+\begin{document}
+\paperhead{A complete group invariant\\for surface links}
+  {Doubles, peripheral maps and the incidence tree}
+
+We give a finite algebraic diagram classifying finite disjoint unions of compact tame surfaces in $\R^3$ and $S^3$. Closed, bordered and one-sided components may occur together. For closed surfaces this is the fundamental tree of Bellettini, Paolini and Wang, with a convention for prescribed correspondences. A bordered component supplies an arrow from the group of its closed double and an orientation-reversing involution on that group up to conjugacy. Its permitted changes of marking are exactly the orientation-preserving outer automorphisms commuting with this involution.
+
+One group per complementary region suffices, even if the region is reducible. Relations among the images of the boundary fundamental classes detect the partition into irreducible factors. Quotienting by the other boundary images recovers each factor group. These arguments give a proof of completeness independent of an isotopy decision algorithm.
+
+\fig{region}{.89}{1}{A Hopf pair of bands, a separate band and a disk. All four boundary groups map to a single region group. The last arrow has trivial domain and retains its place in the diagram.}
+
+\topic{An example of the recovery.} In Figure~1 the region group is $\Z^2*\Z$. In its second homology the first two classes are opposite generators and the last two vanish. The resulting three groups of boundary components are $\{1,2\}$, $\{3\}$ and $\{4\}$. The proof in \sect{partition} explains why this calculation works for every link.
+\firstfoot
+
+\clearpage
+\section{The classification problem}\label{statement}
+
+Let $S=\bigsqcup_i S_i$ be a finite union of pairwise disjoint embedded compact connected surfaces, including all their rims, in the oriented three-sphere or three-space. Use tame images with finite PL models. For three-space compactify and remember the point at infinity. A match can allow any permutation, require labels, or prescribe the final homeomorphisms on selected components. Given two embeddings of a fixed source one can prescribe identification of corresponding source points. The boundary circles may move.
+
+\claim{Theorem 1.1.}\label{main} The diagram of \sect{data} with the algebraic isomorphisms of \sect{rules} is a complete invariant of surface links under ambient isotopy, with the changes just described. It is also complete for ordinary isotopy through embeddings of the whole union, including paths with wild intermediate images. A representative of the diagram is computable from a finite PL model.
+
+Here completeness means that the existence of an allowed diagram isomorphism is equivalent to the existence of a geometric match. We do not require a geometric realization of every specified isomorphism on all the region groups. The allowed actions at the surface groups will be realized.
+
+\topic{Earlier results.} Bellettini, Paolini and Wang gave the group diagram for a connected closed surface \cite{BPW1} and the fundamental tree for a possibly disconnected closed surface \cite[Thm.~1.1, Cor.~1.4]{BPW}. Their proof uses a generalized Kneser theorem \cite[Thm.~1.5]{BPW}. For one bordered component, the marked inclusion with changes of marking defined by surface lifts appears in \cite[\S0.6, Cor.~0.9]{MS}. Below we give a group-theoretic description of that action, combine the two types of data and prove completeness using boundary classes in group homology. We use the ambient sphere in the proof that peripheral images normally generate a factor group.
+
+\topic{Proof outline.} First identify exactly which isomorphisms of the domain groups arise from surface maps. Then recover the factors using only the diagram. Finally convert the group isomorphisms into simultaneous extensions of the chosen boundary maps. We use the relative decomposition and descent results of \cite{I}. The separate question of deciding diagram isomorphism, given a realization promise, is treated in \sect{decision}.
+
+\topic{Conventions.} All homology groups in this paper use $\Z$. Group homology $H_i(G)$ means $H_i(K(G,1))$. An outer isomorphism is an isomorphism taken up to conjugation in its target. Changing base points along paths has exactly this ambiguity. Inner automorphisms act trivially on group homology by the free homotopy interpretation in \cite[Thm.~1B.8, Prop.~1B.9]{AT}.
+
+\clearpage
+\section{One group per region}\label{data}
+
+Cut the sphere along the whole surface link as in \cite[\S\S3--4]{I}. This gives a compact oriented three-manifold $M_v$ at each complementary region $v$. Its interior is the open region. Keep the following data.
+\begin{enumerate}
+\item The incidence tree of regions with one edge for each closed component, and a label at the appropriate vertex for each bordered component. In three-space keep the root at infinity. Record the type of every surface, including orientability and number of rims, its component label if any and the incidences of its boundary copies below.
+\item One group $G_v=\pi_1(M_v)$ per vertex, including trivial groups.
+\item For each surface type fix a single model $F$. Use the orientation cover $\widetilde F$ with sheet involution $\tau$, and form
+\[
+      \Sigma(F)=\widetilde F/
+      (z\sim\tau z\text{ for }z\in\partial\widetilde F).
+\]
+Give this double the orientation determined by the local orientations on the sheets. Denote its sheet exchange by $J$. A bordered $F$ gives a connected closed oriented surface $D=\Sigma(F)$ of genus $1-\chi(F)$ and an orientation-reversing involution $J$ fixing the seams. A closed $F$ gives copies $D^+,D^-$ labelled by an arbitrary orientation on $F$ and its opposite. Both are identified with $F$ by projection.
+\item Choose a marking $a_i:F\to S_i$ of each component, using the actual source marking for parametrized embeddings. A component $D$ of $\Sigma(F)$ indexes one boundary surface on its incident $M_v$. Record the arrow
+\begin{equation}\label{arrow}
+        k_D:\Pi_D=\pi_1(D)\longrightarrow G_v,\qquad
+        k_D=(\iota_D\circ L(a_i)|_D)_* .
+\end{equation}
+Here $L(a_i)[x,o]=[a_i(x),(a_i)_*o]$ and $\iota_D$ includes the resulting boundary component in $M_v$. Use the intersection form $\omega_D$ on the abelianization of $\Pi_D$ with the indicated orientation. For a bordered component also keep $j_D=[J_*]\in\Out(\Pi_D)$. The forms and involutions belong to the fixed models.
+\end{enumerate}
+
+Choose paths when computing the arrows. None of them is required to be injective. For example a meridian can vanish in one of the adjacent groups. There is no extra vertex for a bordered surface. Its two local sides have already been coupled in its one domain group. An empty link has a single vertex with trivial group and no surface data.
+
+\clearpage
+\section{Isomorphisms of diagrams}\label{rules}
+
+Match the trees, types, incidences, labels and any roots. Match the boundary copies accordingly. Choose one isomorphism $\alpha_v:G_v\to G'_{v'}$ at each matched vertex. For a surface component choose the domain changes $\gamma_D:\Pi_D\to\Pi'_{D'}$ by the rules below, up to inner automorphisms. All arrows at $v$ must satisfy
+\begin{equation}\label{eqdiag}
+           \alpha_v k_D\ \sim\ k'_{D'}\gamma_D .
+\end{equation}
+The symbol $\sim$ permits a single conjugation in $G'_{v'}$ for the whole arrow. Distinct arrows have independent conjugating elements. This absorbs changes of paths, including changes in representatives of the outer classes.
+
+\topic{Free closed component.} Identify the two domain groups by projection to $F$. Use the same outer isomorphism on both copies. Require
+\[
+                 \gamma_{D,\mathrm{ab}}^*\omega_{D'}=\omega_D
+\]
+on each indicated pair of copies. In terms of one orientation on the model the change preserves the form for a sheet-preserving assignment and negates it for an exchange. For the sphere both assignments are allowed, even though its group cannot distinguish the sheets.
+
+\topic{Free bordered component.} In the common model for this type use precisely the group
+\begin{equation}\label{central}
+ \Gamma_F=\{\gamma\in\Out(\Pi_D):
+       \gamma_{\mathrm{ab}}^*\omega_D=\omega_D,\quad \gamma j_D=j_D\gamma\}.
+\end{equation}
+Both conditions are algebraic. In particular the commutation is in the \emph{outer} automorphism group. Requiring literal commutation of arbitrary based representatives would introduce a dependence on the chosen paths.
+
+\topic{Prescribed component.} For a prescribed map $f_i$ take the actual permutation of copies and outer actions of the lift of $(a'_{\sigma(i)})^{-1}f_i a_i$. These are part of the input to the comparison. For parametrized embeddings of one source this is the identity, with the corresponding copies kept fixed. The prescription of the sheet permutation still matters for a sphere.
+
+Model identification for equal types is understood in these rules. For image comparisons a change of the freely chosen marking $a_i$ precomposes the arrows by induced lift actions. These are allowed by the rules, since lifts preserve boundary orientations and commute with sheet exchange. All changes are invertible and compose by the same rules. For marked comparisons the fixed prescriptions are transported along any changes of coordinates.
+
+\clearpage
+\section{Which actions come from lifts?}\label{realize}
+
+\claim{Theorem 4.1.}\label{liftthm} For a bordered $F$, the image of the homeomorphisms of $F$ on the group of the double by orientation-preserving lifts is exactly \eqref{central}. The closed rule of \sect{rules} likewise gives exactly the actions of lifts of a single homeomorphism, including the copy assignment.
+
+\pf Every lift has the stated properties by the local orientation formula. Recall that each closed oriented surface of positive genus is aspherical. Its first homology has positive rank, so the universal cover is a noncompact simply connected surface. It has zero top homology, and is contractible by Hurewicz and Whitehead \cite[Thms.~4.32, 4.5]{AT}. For the converse on a closed component of positive genus, the Dehn--Nielsen--Baer theorem \cite[Thm.~8.1]{FM} gives a homeomorphism in the required outer class. The intersection form picks its orientation sign, since the form is nonzero and a reversal negates it. Hence it induces exactly the chosen assignment. For a sphere choose the required orientation sign directly.
+
+For a bordered component with spherical double the action is trivial and the identity realizes it. With torus double the base is an annulus or a M\"obius band. The involution acts with determinant $-1$ and two rational eigenlines. A commuting integral automorphism acts by a sign on each primitive eigenvector. Determinant one forces the signs equal. Both $\pm I$ occur. Reflection in the first coordinate of the strip with $(x,y)\sim(x+1,\pm y)$ reverses a preserved rim. Its seam projects to a nonzero homology class, so the lift acts by $-I$.
+
+Suppose the genus of $D$ is at least two. Give $D$ a conformal structure for which $J$ is anticonformal. To do this triangulate $F$, lift the triangles to the double and give each an equilateral metric, gluing isometrically. Straighten the flat metric across edges. At a vertex of cone angle $\theta$ use the oriented polar coordinate $r^{2\pi/\theta}\exp(2\pi i\phi/\theta)$. These charts define a Riemann surface. The sheet exchange reverses the flat orientation and acts by a reflection followed by rotation in the cone charts.
+
+By Dehn--Nielsen--Baer a class $\gamma$ in \eqref{central} has an orientation-preserving representative $u$. Choose the unique extremal quasiconformal representative $h$ of its homotopy class by Teichm\"uller's existence and uniqueness theorems \cite[Thms.~11.8--11.9]{FM}, using this conformal structure with markings differing by $u$. The map $JhJ^{-1}$ has the same dilatation, since conjugation uses conformal similarities with reversed orientation. It is in the same homotopy class by outer commutation and \cite[Prop.~1B.9]{AT}. Uniqueness gives $JhJ^{-1}=h$ as actual maps.
+
+Consequently $h$ descends to a homeomorphism of $D/J=F$. Since $h$ preserves orientation it is the forced lift on the two local sides, and continuity determines the seam values. This proves surjectivity. One can take PL representatives downstairs by \cite[Appendix, Thm.~A4]{Eps}. The lifted isotopy leaves the outer actions unchanged.\finish
+
+\clearpage
+\section{Recovering the partition into factors}\label{partition}
+
+We recover the grouping of the boundary components without including any cutting spheres in the data. Fix a vertex $v$, let $\mathcal D_v$ be its boundary copies and abbreviate $G=G_v$. For each $D$ let $[D]_{\rm gr}\in H_2(\Pi_D)$ denote the image of its oriented fundamental class under a classifying map. It is the usual oriented generator in positive genus, and zero for a sphere. Define
+\[
+ z_D=(k_D)_*[D]_{\rm gr}\in H_2(G),\qquad
+ \mathcal R_v=\ker\left(\Z^{\mathcal D_v}\longrightarrow H_2(G),\
+                           (a_D)\longmapsto\sum_D a_D z_D\right).
+\]
+The classes are intrinsic under the domain rules since \hit{liftthm}{Theorem 4.1} realizes those rules by maps preserving the indicated boundary orientations.
+
+Split $M_v$ on interior reducing spheres and cap as in \cite[\S\S5--6]{I}. The resulting irreducible factors $P$ embed in three-spheres, and each has a nonempty set $B_P$ of old boundary components. If the input is empty skip this construction and compare the two empty links directly.
+
+\claim{Proposition 5.1.}\label{partlem} The kernel $\mathcal R_v$ consists of exactly the vectors constant on each $B_P$. In particular two boundary copies belong to the same factor precisely when their coordinates agree in every vector of $\mathcal R_v$.
+
+\pf Choose paths along the sum tree. Van Kampen gives
+\begin{equation}\label{free}
+                      G\cong\mathop{*}_{P} G_P,\qquad G_P=\pi_1(P),
+\end{equation}
+since attaching or removing an interior ball does not affect the fundamental group and summing spheres are simply connected. Each boundary arrow into $G$ factors through its own $G_P$ up to conjugacy. The maps $H_2(G_P)\to H_2(G)$ have independent images and are injective. Indeed the retraction killing all the other free factors is the identity on this one and induces zero in positive homology on the others.
+
+Each $P$ is aspherical. A ball is contractible and all other factors are orientable irreducible manifolds with nonempty boundary \cite[Cor.~3.9]{Hat}. Thus $H_2(G_P)=H_2(P)$ under the classifying map. Naturality identifies the classes from $B_P$ with the usual images of the oriented boundary classes in $H_2(P)$, including the zero class for a ball. The exact sequence
+\[
+     H_3(P,\partial P)\xrightarrow{\partial}
+        H_2(\partial P)\longrightarrow H_2(P)
+\]
+gives precisely one generating relation among them. The first group is infinite cyclic and its generator maps to the sum of all oriented boundary classes \cite[Thm.~3.43 and proof]{AT}. Hence on $B_P$ the kernel consists of constant vectors. Independence across factors finishes the proof, since the indicator of one block separates it from every other.\finish
+
+\clearpage
+\section{Recovering the groups and their arrows}\label{quotients}
+
+Let $B$ be one of the blocks just recovered. Form the quotient
+\begin{equation}\label{quot}
+        G_B=G_v/\langle\!\langle
+                   k_D(\Pi_D): D\in\mathcal D_v\setminus B
+                            \rangle\!\rangle .
+\end{equation}
+Double brackets denote normal closure in the whole group. In particular the quotient is independent of the choices of conjugates. Retain the composites of the remaining arrows into $G_B$.
+
+\claim{Lemma 6.1.}\label{kill} If $P$ is a connected compact PL three-dimensional submanifold of $S^3$ with nonempty boundary, then the images of all its boundary groups together normally generate $\pi_1(P)$.
+
+\pf Let a homomorphism $\beta:\pi_1(P)\to H$ kill each of those images. Realize it by a map $b:P\to K(H,1)$ using \cite[Prop.~1B.9]{AT}. The restriction to each boundary component is nullhomotopic by the same proposition. Homotope all these restrictions to the same point and extend the homotopy to $P$ by the homotopy extension property \cite[Prop.~0.16]{AT}. The resulting map extends constantly over the closure of the complement, regardless of its number of components. Since $\pi_1(S^3)=1$, the induced homomorphism is trivial. The homotopy changed $\beta$ at most by conjugation. Apply this argument to the quotient by the stated normal closure.\finish
+
+\claim{Proposition 6.2.}\label{recover} For $B=B_P$ the group in \eqref{quot} is isomorphic to $\pi_1(P)$ with all arrows indexed by $B$ equal up to conjugation to the original arrows of the capped factor.
+
+\pf Use \eqref{free}. For each other factor all its peripheral images are killed. They normally generate that factor by \hit{kill}{Lemma 6.1}, so its group is killed entirely. Conversely projection onto $G_P$ kills all these images. The induced projection and the inclusion of the remaining factor in the quotient are inverse isomorphisms. Connecting paths affect the remaining arrows only by conjugation.\finish
+
+A diagram isomorphism preserves the relation groups after reindexing, by \eqref{eqdiag} and functoriality. It therefore matches the blocks. Formula \eqref{quot} sends the one isomorphism at $v$ to isomorphisms of the corresponding factor groups over exactly the same boundary actions. These arguments require neither an algorithm for computing second homology from an arbitrary group presentation nor a choice of a preferred free product decomposition.
+
+Spherical boundaries deserve mention. A zero class makes its coordinate unrestricted, hence a singleton block, as it must for the ball cut off at a sphere. Different zero classes remain separate. A single torus bounding a solid torus also gives a zero class, but its domain and quotient group distinguish it from a sphere.
+
+\clearpage
+\section{Realizing a whole boundary map}\label{wald}
+
+\claim{Lemma 7.1.}\label{waldlemma} Let $P,P'$ be matched irreducible factors and let $p:\partial P\to\partial P'$ be an orientation-preserving PL homeomorphism. Write $i,i'$ for boundary inclusions. If there is an isomorphism $\alpha:\pi_1(P)\to\pi_1(P')$ such that
+\begin{equation}\label{waldsquare}
+          \alpha\, (i|_D)_*\ \sim\ (i' p|_D)_*
+               \quad \text{on every connected component }D\subset\partial P,
+\end{equation}
+then $p$ extends over an orientation-preserving PL homeomorphism $P\to P'$.
+
+\pf A sphere boundary gives balls on both sides and coning suffices. In the other cases $P$ and $P'$ are aspherical by \cite[Cor.~3.9]{Hat}. Realize $\alpha$ by a map $u:P\to P'$ using \cite[Prop.~1B.9]{AT}. Realizing the inverse likewise shows that $u$ is a homotopy equivalence. On each $D$, condition \eqref{waldsquare} means exactly that $u|_D$ is freely homotopic in $P'$ to $i'p|_D$. Indeed, change the path to the base point by the conjugator, then apply based uniqueness in the same mapping property. The homotopies are on disjoint components and can be prescribed independently. Extend them by \cite[Prop.~0.16]{AT} to make $u$ equal to $p$ on the boundary.
+
+Here are details for making this map PL relative to the boundary. Realize the target triangulation $K$ in the simplex on all its vertices. A closed polyhedral neighborhood of $K$ in the simplex retracts to $K$ by a PL retraction. In fact, in the first barycentric subdivision $K$ has become a full subcomplex $L$. In the next subdivision take the subcomplex spanned by barycenters of faces $\eta$ meeting $L$. Send each such barycenter to the barycenter of the face $\eta\cap L$ and extend linearly over chains. The intersections are nested, the map fixes $L$, and every simplex meeting $L$ is in this neighborhood. For the latter assertion a chain containing a face lying in $L$ consists entirely of faces meeting $L$.
+
+Triangulate the source compatibly with the PL boundary map and subdivide finely. Interpolate the values of $u$ at vertices affinely in the large target simplex. This fixes the boundary map exactly. Uniform continuity puts the interpolant and its straight-line homotopy to $u$ in the retracting neighborhood. Compose with the retraction.
+
+Finally insert an outer product collar in both manifolds. Extend the PL map over this collar by $p$ times the identity. Identify the enlarged manifolds with the old ones by rescaling longer collars. We still have a homotopy equivalence and now the preimage of the boundary is exactly the boundary.
+
+\clearpage
+\topic{Sufficiently large target.} For compact orientable irreducible manifolds with nonempty boundary, the target is sufficiently large or a handlebody \cite[Def.~7.1, Prop.~7.3]{FMQR}. In the first case a closed two-sided incompressible surface of positive genus has injective fundamental group by the loop theorem \cite[Cor.~3.3]{Hat}. It witnesses sufficient largeness in Hamilton's formulation. The relative homeomorphism theorem of Waldhausen in \cite[Lemma 3]{Ham} applies to our proper PL homotopy equivalence that is already a homeomorphism on the boundary. It gives a PL homeomorphism rel boundary.
+
+\topic{Handlebody target.} Choose disjoint meridian disks cutting $P'$ to a ball. Their boundary preimages under $p$ are nullhomotopic in $P$ by \eqref{waldsquare} and injectivity of $\alpha$. By Dehn's lemma \cite[Cor.~3.2]{Hat} they bound embedded disks in $P$. Choose these disks successively, putting a new disk transverse to the earlier disjoint ones. Intersections are circles since their boundaries are disjoint. Replace the portion of the new disk inside a circle innermost on an earlier disk by a pushed-off copy of that innermost subdisk. This removes intersections and creates none. Thus all disks can be taken disjoint.
+
+After cutting, the boundary is a single sphere, by exactly the same boundary surgery as in the target. Every cut component has boundary. Each is irreducible because a sphere in its interior bounds a ball in $P$ and the proper disks, being disjoint from that sphere and meeting $\partial P$, cannot enter the ball. Thus the cut gives one ball. Extend over the disks and then over this ball by coning. Each pair of disk copies uses identical maps, with the side assignment prescribed by $p$. This glues to the required homeomorphism. In both cases preservation of the boundary orientation forces the ambient orientation.\finish
+
+\topic{Why the arrows share an isomorphism.} At the start of the proof the same map $u$ must restrict correctly up to free homotopy on every boundary component. Independent choices of $\alpha$ on the different arrows need not supply such a map. On the other hand, the homotopies correcting $u$ on those components are independent. This accounts for exactly one $\alpha$ per factor but a separate conjugation for each arrow.
+
+As a simple illustration take $P=P'=T^2\times I$. Both inclusions induce isomorphisms. Each boundary torus separately allows every matrix of determinant one. The two squares in \eqref{waldsquare} with a common $\alpha$ force equality of the matrices in product coordinates, just as the product homeomorphism requires.
+
+\clearpage
+\section{Completeness}\label{complete}
+
+\claim{Proof of Theorem 1.1.} A match of links carries complementary regions to regions, preserves the exterior if required and induces a map of the cuts by \cite[Theorem 4.1]{I}. Its boundary maps are the prescribed lifts of its surface restrictions. The induced isomorphisms of groups satisfy \eqref{eqdiag} by functoriality with changes of connecting paths. The orientation and sheet conditions hold by \hit{liftthm}{Theorem 4.1}. This gives necessity.
+
+Conversely let a diagram isomorphism be given. For each free component use \hit{liftthm}{Theorem 4.1} to choose a PL homeomorphism $h_i$ of its model inducing the selected domain actions and copy matching. Define
+\[
+               f_i=a'_{\sigma(i)} h_i a_i^{-1}.
+\]
+For prescribed components take the actual prescribed PL maps. Outer ambiguity in choosing $h_i$ does not affect \eqref{eqdiag}, since changing a domain homomorphism by an inner automorphism only conjugates its composite. The lifts $L(f_i)$ give an oriented map on every boundary of the cut, and the incident copies agree with the selected tree match.
+
+At each region the isomorphism $\alpha_v$ carries the kernel in \sect{partition} to the target kernel. Match the corresponding blocks by \hit{partlem}{Proposition 5.1} and take the quotient isomorphisms of \hit{recover}{Proposition 6.2}. The commuting squares \eqref{eqdiag} descend under these quotients to \eqref{waldsquare} for the actual lifts, using the markings to identify the domains with the boundary surfaces. In particular every factor has one isomorphism serving its entire boundary.
+
+Apply \hit{waldlemma}{Lemma 7.1} to get the simultaneous factor maps. Restore the summing balls by \cite[Theorem 6.1]{I} and descend through the cut quotient by \cite[Theorem 4.1]{I}. The tree matching preserves the required exterior and all assigned sides. The ambient and ordinary statements now follow from \cite[Lemma 2.1 and \S5]{I}. No assertion of the configuration calculation is needed.
+
+To compute a diagram, take the finite cut, choose markings by the PL search of \cite[\S8]{I} after surface classification, and use maximal trees of the one-skeleta to write group presentations. Each remaining edge gives a generator and each triangle a relation \cite[\S1.2]{AT}. The same edge paths compute inclusion words and the sheet involution. For the intersection forms use oriented standard polygonal models or signed transverse intersections of basis cycles. This gives finite data and finishes the proof.\finish
+
+\topic{A second representation.} One may instead store the partition, one group per irreducible factor and the boundary arrows into those groups. These data suffice by the last part of the proof and are invariant by \cite[Theorem 6.1]{I}. Conversely they reconstruct the regional diagram by the free products \eqref{free}. Thus the two descriptions carry the same classification information.
+
+\clearpage
+\section{Reading the diagram in examples}\label{examples}
+
+\topic{The mixture in Figure 1.} Take a zero-framed Hopf pair of annuli and a zero-framed unknotted annulus and disk, with the three groups of surfaces in separate balls. Cutting a thin band in a tube adds a collar to the core exterior. The Hopf pair gives $T^2\times I$ and the isolated band a solid torus \cite[\S9]{I}. A single disk gives a ball since its one cut boundary is spherical and the bound on reducing cuts is zero. Separating the three groups by spheres and capping gives these three factors. Thus
+\[
+                 G_v=\Z^2*\Z*1,\qquad
+       (z_1,z_2,z_3,z_4)=(z,-z,0,0)
+\]
+where $z$ generates $H_2(G_v)$. Indeed a wedge of a torus and a circle is a classifying space for $\Z^2*\Z$. Its universal cover consists of planes and lines glued at points with incidence a tree, since a cycle would give a nonempty reduced free product word equal to one. Each finite subtree gives a contractible union by successively retracting leaves. Compact sphere maps into this locally finite complex have image in finite subtrees. Thus the cover is contractible by Whitehead's theorem. The first two tori carry opposite boundary orientations in the product. Consequently the kernel consists of $(a,a,b,c)$. Killing the images of the third and fourth arrows gives $\Z^2$, killing the first two and fourth gives $\Z$, and killing the first three gives the trivial group.
+
+\topic{The signed framing of a band.} Fix a zero-framed product tube $S^1\times D^2$ about an unknot. Write $t\in\R/2\pi\Z$ for the core angle and use an oriented complex coordinate on the disk. For $0<\delta<1$ consider the annuli
+\[
+        (t,x)\longmapsto(t,x e^{ikt}),\qquad
+                   -\delta\le x\le\delta,\quad k\in\Z.
+\]
+All have the same cut manifold, a solid torus. In the double of the model annulus take $a$ to be the seam at $x=\delta$ traversed in the direction of increasing $t$. Take $b$ around the doubled interval at one fixed $t$, oriented so that $(a,b)$ is a positive basis. Orient the tube by the core followed by the disk. On the exterior torus the positive basis is then the zero longitude followed by the positive meridian of the core, by the outward-normal-first convention.
+
+In each slit disk the circle of the doubled interval can be pushed to the outer circle. In coordinates rotated by $kt$ the slit is constant, so $a$ goes to longitude plus $k$ meridians and $b$ to a meridian. The longitude dies in the exterior and the meridian generates it. The resulting arrow is
+\[
+                       \Z^2\longrightarrow\Z,\qquad (p,q)\longmapsto kp+q .
+\]
+The two domain choices $\pm I$ and the target signs preserve this family only at equal $k$, by comparing first the coefficient of $q$ and then that of $p$. With unrestricted torus reparametrization every primitive such row would be equivalent.
+
+\clearpage
+\section{Deciding isomorphism with a realization promise}\label{decision}
+
+Completeness by itself does not decide nonisomorphism. We describe the precise additional input for which the geometric algorithms give this decision. Use fixed surface models, their standard domain presentations, finite presentations for the regional groups and words for all the arrows. For prescribed components supply the actions and sheet assignments of specified model maps, or take identity markings. Require that both inputs arise from surface links with the recorded data, up to isomorphism of the regional groups and choices of paths. This includes all choices of copies and markings. If initially given up to free changes of model, one can absorb these into the markings by \hit{liftthm}{Theorem 4.1}.
+
+\claim{Proposition 10.1.}\label{positive} Isomorphisms have enumerable positive certificates. Under the realization promise there is an algorithm to find a realizing PL model. In particular the partition and quotients of \sect{partition} and \sect{quotients} can be computed on promised inputs.
+
+\pf Try the finite discrete assignments. For every group isomorphism enumerate images of generators in both directions. Require derivations that all relators go to the identity and that both composites equal the identity on generators. Derivations of a word equality in a presented group are enumerable, by writing a difference word as a product of conjugates of relators and their inverses in the free group. For \eqref{eqdiag} use one enumerated conjugator per whole arrow. Treat equality in the outer commutation condition in \eqref{central} likewise. The form conditions are integer matrix checks on known surface abelianizations. Enumerate all these data by increasing total length. Each true isomorphism has finite witnesses and every successful witness is sound.
+
+Now enumerate finite surface subcomplexes in subdivisions of a standard PL sphere with the required labels, choices of a marked complement region and PL model markings. Test the surface condition by links in the subcomplex. PL subdivisions and witnesses can be enumerated by \cite[\S8]{I}. Every tame input has a PL model of this kind, using a common subdivision of the sphere triangulations and of the source markings. Compute the diagram of each candidate by \sect{complete} and dovetail the positive searches with the given input, keeping its model coordinates fixed. The promise forces eventual success. The same enumeration applies if the exterior point is arbitrary within its chosen region, since it can be moved there. The sphere procedure of \cite[\S5]{I} on that model now computes the partition, and \eqref{quot} gives finite presentations by adding words killing the indicated generators.\finish
+
+\claim{Corollary 10.2.} On promised inputs any decision procedure for the corresponding geometric match gives one for diagram isomorphism.
+
+\pf Recover two marked realizations. If a prescribed map is given only by its permitted action and copy assignment, enumerate PL model maps and certificates that the induced actions agree up to inner automorphisms. This search succeeds by \hit{liftthm}{Theorem 4.1}. Any one realization of the prescription suffices by \hit{main}{Theorem 1.1}, which uses just this action and assignment. Apply the geometric test. In particular \cite{I,II} give the direct cases and \cite{III} gives the general case with its stated dependence on \cite{MS}. There is no need to decide in advance whether an arbitrary diagram satisfies the promise.\finish
+
+\clearpage
+\beginrefs
+\bibitem[I]{I} \href{https://github.com/roymend/math/blob/main/geometric-topology/surface-links/papers/01-prescribed-maps.pdf}{Prescribed maps of surface links}. Links of Surfaces I, December 2026.
+
+\bibitem[II]{II} \href{https://github.com/roymend/math/blob/main/geometric-topology/surface-links/papers/02-torus-equations.pdf}{Torus equations for surface links}. Links of Surfaces II, December 2026.
+
+\bibitem[III]{III} \href{https://github.com/roymend/math/blob/main/geometric-topology/surface-links/papers/03-simultaneous-isotopy.pdf}{Simultaneous isotopy of surface links}. Links of Surfaces III, December 2026.
+
+\bibitem[MS]{MS} \href{https://github.com/roymend/math/tree/e3af725a29b4223dcb37fb88873e04d656ba3dca/geometric-topology/surface-isotopy}{Isotopy of connected surfaces in three-space and the three-sphere}.
+Research manuscript, December 2026, revision \texttt{e3af725}. See \S0.6 and Corollary 0.9 for the marked inclusion.
+
+\bibitem[BPW1]{BPW1} G. Bellettini, M. Paolini and Y.-S. Wang,
+\href{https://doi.org/10.1142/S0218216519500913}{A complete invariant for connected surfaces in the 3-sphere}.
+J. Knot Theory Ramifications 29 (2020), 1950091.
+
+\bibitem[BPW]{BPW} G. Bellettini, M. Paolini and Y.-S. Wang,
+\href{https://doi.org/10.1142/S0218216521500449}{A complete invariant for closed surfaces in the three-sphere}.
+J. Knot Theory Ramifications 30 (2021), 2150044. Numbering follows \href{https://arxiv.org/abs/1909.09328}{arXiv:1909.09328}.
+
+\bibitem[Eps]{Eps} D. B. A. Epstein,
+\href{https://doi.org/10.1007/BF02392203}{Curves on 2-manifolds and isotopies}.
+Acta Math. 115 (1966), 83--107.
+
+\bibitem[FM]{FM} B. Farb and D. Margalit,
+\href{https://doi.org/10.1515/9781400839049}{A Primer on Mapping Class Groups}.
+Princeton Mathematical Series 49, Princeton University Press, 2012.
+
+\bibitem[FMQR]{FMQR} S. Friedl, L. Munser, J. P. Quintanilha and Y. Santos Rego,
+\href{https://doi.org/10.1017/S0013091524000087}{Canonical decompositions and algorithmic recognition of spatial graphs}.
+Proc. Edinb. Math. Soc. (2) 67 (2024), 388--430.
+See \href{https://epub.uni-regensburg.de/59195/1/canonical-decompositions-and-algorithmic-recognition-of-spatial-graphs-1.pdf}{\S\S6--7} for the pattern and sphere tests, including the Haken--Matveev theorem from S. Matveev, \emph{Algorithmic Topology and Classification of 3-Manifolds}, 2nd ed., Springer, 2007, Theorem 6.1.6.
+
+\bibitem[Ham]{Ham} A. J. S. Hamilton,
+\href{https://doi.org/10.1093/qmath/27.1.63}{The triangulation of 3-manifolds}.
+Quart. J. Math. Oxford Ser. (2) 27 (1976), 63--70.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/hamiltontri.pdf}{Lemma 3} states the relative theorem of Waldhausen.
+
+\bibitem[AT]{AT} A. Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}. Cambridge University Press, 2002.
+
+\bibitem[Hat]{Hat} A. Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{Notes on Basic 3-Manifold Topology}. Cornell University, author's notes.
+\closerefs
+\end{document}

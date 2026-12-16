@@ -1,8 +1,8 @@
 # Mathematics
 
-[Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/surface-isotopy/) · [Lean proofs](lean/)
+[Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/) · [Lean proofs](lean/)
 
-This repository contains 22 research manuscripts with PDFs and LaTeX sources. The 21 papers in tensor geometry and complexity theory have companion Lean 4 proofs. The topology manuscript proposes a decision procedure and is open for review.
+This repository contains 26 research manuscripts with PDFs and LaTeX sources. The 21 papers in tensor geometry and complexity theory have companion Lean 4 proofs. The five geometric topology manuscripts present mathematical proofs and algorithms for review.
 
 ## Tensor Geometry and Classical Complexity
 
@@ -10,7 +10,7 @@ This repository contains 22 research manuscripts with PDFs and LaTeX sources. Th
 
 What does it cost for two tensor indices to agree? At a spectral point, the logarithmic value of sharing one bit behaves like a distance. The papers use that observation to study tensor rank, arithmetic lower bounds and approximation. Other arguments use graph width, symmetry and counting logic.
 
-Three ways into the collection are the [exact formula for odd cycle complements](tensor-geometry/papers/02-odd-cycle-complements.pdf), the [clique lower bound with missing terms](complexity-theory/algebraic-complexity/papers/06-clique-polynomials.pdf) and a [two-variable counterexample about subgraph counting](complexity-theory/graph-polynomials/papers/11-subgraph-counterexample.pdf). The Roman numerals below refer to the collected edition.
+Three ways into the collection are the [exact formula for odd cycle complements](tensor-geometry/papers/02-odd-cycle-complements.pdf), the [clique lower bound with missing terms](complexity-theory/algebraic-complexity/papers/06-clique-polynomials.pdf) and a [two-variable counterexample about subgraph counting](complexity-theory/graph-polynomials/papers/11-subgraph-counterexample.pdf). Roman numerals in the next two sections refer to this collected edition.
 
 ## Tensor geometry
 
@@ -28,9 +28,11 @@ The [complexity guide](complexity-theory/) groups 16 papers by the objects being
 
 ## Geometric topology
 
-**[Isotopy of connected surfaces in three-space and the three-sphere](geometric-topology/surface-isotopy/isotopy.pdf)** · [Reading guide](geometric-topology/surface-isotopy/) · [LaTeX source](geometric-topology/surface-isotopy/source/) · [Decision algorithm](geometric-topology/surface-isotopy/source/chapter17.tex)
+**[Links of surfaces, collected edition](collections/surface-links/Links-of-Surfaces.pdf)** · [Five manuscripts](geometric-topology/) · [Proof guide and checks](geometric-topology/surface-links/CHECKS.md)
 
-When can one embedded surface be moved onto another? The manuscript treats ordinary and ambient isotopy of compact connected tame surfaces in $\mathbb{R}^3$ and $S^3$, including surfaces with boundary and nonorientable surfaces. It considers both images and parametrized embeddings given finite piecewise linear models.
+Can several linked or nested surfaces move to their targets at once? The [four papers on surface links](geometric-topology/surface-links/) study finite disjoint unions of compact tame surfaces in $\mathbb R^3$ and $S^3$. They allow boundary circles and one-sided components. Start with the [three-band example](geometric-topology/surface-links/source/03-simultaneous-isotopy.tex#L36), where every pair can be separated but the triple cannot.
+
+The [connected-surface manuscript](geometric-topology/surface-isotopy/) supplies the relative splitting argument used in the [general algorithm](geometric-topology/surface-links/papers/03-simultaneous-isotopy.pdf). The [prescribed-map test](geometric-topology/surface-links/papers/01-prescribed-maps.pdf), the [finite choices and torus tests](geometric-topology/surface-links/papers/02-torus-equations.pdf) and the [complete group invariant](geometric-topology/surface-links/papers/04-marked-diagrams.pdf) are proved without that splitting argument.
 
 ## Reading the formal proofs
 

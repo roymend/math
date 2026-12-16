@@ -2,11 +2,17 @@
 
 *Boundary maps and relative Heegaard splittings* · December 2026
 
-[Mathematics](../../) · **[Read the manuscript (PDF, 253 pages)](isotopy.pdf)** · [LaTeX source](source/) · [References](source/references.tex)
+[Mathematics](../../) · [Geometric topology](../) · **[Read the manuscript (PDF, 253 pages)](isotopy.pdf)** · [LaTeX source](source/) · [References](source/references.tex)
 
 When do two embeddings of a surface differ by a motion of the surrounding space? What changes if only the surface has to move through embeddings? The manuscript proposes a uniform decision procedure for both questions, given finite piecewise linear models of **compact connected tame surfaces**. Genus and the number of boundary circles are unrestricted.
 
 The proposed proof is open for review. The closed case in three-space addresses the connected case of Problem 3.32, recorded by Marc Lackenby in [*K3: A New Problem List in Low-Dimensional Topology*](https://doi.org/10.1090/surv/295). The paper gives mathematical algorithms and pseudocode. The repository has no full implementation or Lean formalization of this result.
+
+## Links of surfaces
+
+The [four companion papers](../surface-links/) treat finite unions of disjoint surfaces, with arbitrary linking and nesting. The [collected edition](../../collections/surface-links/Links-of-Surfaces.pdf) includes this manuscript in full. It is called MS there.
+
+[Paper III](../surface-links/papers/03-simultaneous-isotopy.pdf) uses the [configuration problem of §2.1](source/chapter02.tex#L5), where several unknowns and several pieces are already allowed. The proof of [Theorem 17.1](source/chapter17.tex#L181) obtains the required boundary calculation before specializing to connected inputs. The [proof guide](../surface-links/CHECKS.md) traces that use. [Paper IV](../surface-links/papers/04-marked-diagrams.pdf) gives an algebraic description of the permitted changes of marking for a bordered surface and extends the invariant to arbitrary mixtures of components.
 
 ## Versions of the problem
 
