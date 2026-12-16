@@ -1,0 +1,122 @@
+% Compile with pdflatex (at least twice) or Tectonic.
+\documentclass[11pt,oneside,openany,letterpaper]{book}
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXrevision\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,graphicx,xcolor,geometry,fancyhdr,enumitem}
+\usepackage{titlesec,caption}
+\usepackage[unicode,pdfencoding=auto,hypertexnames=false,bookmarksnumbered=true]{hyperref}
+\geometry{left=1.19in,right=1.19in,top=1.14in,bottom=1.1in,
+          headheight=23pt,headsep=16pt,footskip=33pt}
+\definecolor{ink}{HTML}{152E43}
+\definecolor{sea}{HTML}{00645F}
+\definecolor{brick}{HTML}{913D22}
+\definecolor{slate}{HTML}{425B6D}
+\definecolor{ruleblue}{HTML}{9FB5BE}
+\hypersetup{pdftitle={Isotopy of connected surfaces in three-space and the three-sphere},
+  pdfsubject={Boundary maps, relative Heegaard splittings and the recognition problem},
+  colorlinks=true,linkcolor=sea,citecolor=brick,urlcolor=sea,linktoc=all,
+  bookmarksopen=true,bookmarksopenlevel=0}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt plus .42pt}
+\setlength{\emergencystretch}{1.35em}
+\setlist{itemsep=.26em,topsep=.36em,parsep=0pt,leftmargin=1.9em}
+\setlist[itemize]{label={\color{sea}\textbullet}}
+\renewcommand{\labelenumi}{\textcolor{sea}{\sffamily\bfseries\arabic{enumi}.}}
+\captionsetup{font=small,labelfont={bf,sf,color=sea},labelsep=quad}
+\renewcommand{\baselinestretch}{1.045}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=5000
+\raggedbottom
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{1}
+\titleformat{\chapter}[display]
+  {\normalfont\raggedright\bfseries\color{ink}}
+  {\color{sea}\sffamily\small CHAPTER\enspace\thechapter}{6pt}
+  {\fontsize{23}{26}\selectfont}
+  [\vspace{4pt}{\color{ruleblue}\titlerule}]
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\raggedright\bfseries\color{ink}}
+  {}{0pt}{\fontsize{23}{26}\selectfont}
+  [\vspace{4pt}{\color{ruleblue}\titlerule}]
+\titlespacing*{\chapter}{0pt}{-18pt}{18pt}
+\titleformat{\section}{\large\bfseries\raggedright\color{ink}}
+  {\textcolor{sea}{\sffamily\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .55ex minus .2ex}{.95ex}
+\titleformat{\subsection}{\normalsize\bfseries\raggedright\color{sea}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{2ex plus .5ex}{.7ex}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\enspace #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}\nouppercase{\leftmark}}
+\fancyhead[R]{\sffamily\small\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\color{sea}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\newcommand{\assertion}[1]{\par\addvspace{.76\baselineskip}\noindent
+  {\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\topic}[1]{\par\addvspace{.57\baselineskip}\noindent
+  {\bfseries\color{sea}#1}\enspace\ignorespaces}
+\newcommand{\pf}{\par\addvspace{.42\baselineskip}\noindent\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\qend}{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak
+  \hfill{\color{sea}\ensuremath{\square}}\par\addvspace{.42\baselineskip}}
+\newcommand{\sref}[2]{\hyperref[#1]{#2}}
+\newcommand{\carry}[1]{\nobreak\hspace{.15em}{\sffamily\footnotesize #1}}
+\begin{document}
+\frontmatter
+\pdfbookmark[0]{Title and abstract}{start}
+\begin{titlepage}
+\thispagestyle{empty}
+\color{ink}
+{\sffamily\small\bfseries\color{sea}GEOMETRIC TOPOLOGY\hfill RESEARCH MANUSCRIPT\par}
+\vspace{5pt}{\color{ruleblue}\hrule}
+\vspace*{.65in}
+{\fontsize{31}{35}\selectfont\bfseries\raggedright
+Isotopy of connected\\[2pt]surfaces in three-space\\[2pt]and the three-sphere\par}
+\vspace{14pt}
+{\Large\color{sea}\raggedright Boundary maps and relative Heegaard splittings\par}
+\vspace*{.46in}
+{\Large\color{ink}
+\[
+   \pi_1(A)\ \xleftarrow{\,i_A\,}\
+   \bigl(\pi_1(S),\omega_S\bigr)\
+   \xrightarrow{\,i_B\,}\ \pi_1(B)
+\]\par}
+\vspace*{.45in}
+{\sffamily\small\bfseries\color{sea}ABSTRACT\par}
+\vspace{.62em}
+\noindent
+\input{abstract}
+\vfill
+{\color{ruleblue}\hrule}
+\vspace{6pt}
+{\sffamily\small\color{slate}December 2026\hfill 57K35\enspace\textperiodcentered\enspace 57K30\enspace\textperiodcentered\enspace 57K10\par}
+\end{titlepage}
+\cleardoublepage
+\setcounter{page}{2}
+\pdfbookmark[0]{Contents}{contents}
+\tableofcontents
+\input{notation}
+\mainmatter
+\setcounter{chapter}{-1}
+\input{chapter00}
+\input{chapter01}
+\input{chapter02}
+\input{chapter03}
+\input{chapter04}
+\input{chapter05}
+\input{chapter06}
+\input{chapter07}
+\input{chapter08}
+\input{chapter09}
+\input{chapter10}
+\input{chapter11}
+\input{chapter12}
+\input{chapter13}
+\input{chapter14}
+\input{chapter15}
+\input{chapter16}
+\input{chapter17}
+\backmatter
+\input{references}
+\end{document}
