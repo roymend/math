@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Gate orbits, rigid circuits and width on square matrices},pdfsubject={Tensor geometry and classical complexity, IX}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-9}{IX}}\quad\textcolor{slate}{Gate orbits and width}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-9}{IX}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Gate orbits, rigid circuits and\\[2pt]width on square matrices\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{On square matrices we give a direct proof of the
+bounded-width presentation theorem for symmetric circuits, skew
+circuits and formulas. A bound on the number of images of each
+gate suffices even if extensions of the input permutations were
+chosen separately. The proof controls the support of an entire
+formula path by its last gate. Conversely, we give a construction
+with unique extensions, preserving the formula and skew conditions.
+For three classes of reduced homomorphism sums the resulting orbit
+bounds recognize the width of the given sum. In polynomial degree
+and length these tests coincide with ordinary size and with two
+border size tests.}
+
+\section{Symmetry and size}\label{sec:models}
+
+Fix a field $F$ of characteristic zero. The group
+$\Gamma=S_n\times S_n$ acts on matrix variables by
+$(\sigma,\tau)X_{ij}=X_{\sigma i,\tau j}$. An internal gate takes
+an unbounded sum or product of two multisets, one of direct inputs
+(field constants or variables), the other of internal children.
+Empty sums and products have values zero and one. Dependencies
+are acyclic and an output is specified. Input labels agree whenever
+they designate the same scalar or variable.
+
+A lift of $\pi\in\Gamma$ is a permutation of internal gates fixing
+the output, preserving operations, and taking each pair of multisets
+to the corresponding pair after applying $\pi$ to inputs and the
+lift to internal children. For the general test, choose one lift for
+each $\pi$. Measure the maximum, over gates $g$, of
+$|\{\widehat\pi g:\pi\in\Gamma\}|$. This definition even permits
+choices without a composition law. For the rigid test require that
+the output be the unique sink, every permutation have a unique lift,
+and also bound the orbits of input labels. The latter cost is at
+most $n^2+1$. Uniqueness makes the lifts a group action. A bound
+on the full set of images under all lifts implies the general test
+and follows from the rigid construction for the same polynomial
+family at polynomial cost.
+
+Use the following correspondences throughout.
+\[
+\begin{array}{lll}
+\toprule
+\text{Symmetric model}&\text{Width}&\text{Ordinary model}\\\midrule
+\text{Circuit}&\tw&\text{Circuit}\\
+\text{Skew circuit}&\pw&\text{Algebraic branching program}\\
+\text{Formula}&\td&\text{Formula}\\\bottomrule
+\end{array}
+\]
+At a skew product at most one internal child occurrence is allowed.
+In a formula both multisets at every gate have no repeats, and
+an internal child has at most one parent. Direct inputs may feed
+several gates. Compare \cite[Definitions~2.1--2.3 and Lemma~2.4]{DPS}.
+The size in the symmetric tests is the largest orbit just described.
+The total number of gates is unrestricted.
+
+Use bipartite patterns $P$ with left and right sides distinguished,
+edge multiplicities and no isolated vertices, including the empty
+pattern. A width-$k$ presentation of $f_n$ is any finite linear
+combination of
+\[
+      \Hom_{P,n}=\sum_{a:L\to[n],\,b:R\to[n]}
+                            \prod_{uv\in E(P)}X_{a(u),b(v)}
+\]
+with each pattern of the designated width at most $k$. Width uses
+the simple graph and the conventions of \cite[\S2]{P7}.
+
+\begin{theorem}[Square presentation theorem]\label{thm:present}
+For arbitrary $f_n\in F[X_{ij}:i,j\in[n]]$ the following are
+equivalent for each line of the table.
+\begin{enumerate}
+\item There is a common $k$ giving width-$k$ presentations.
+\item There are symmetric computations of polynomial orbit size.
+\item There are rigid symmetric computations of polynomial orbit size.
+\end{enumerate}
+In the upper bound the internal orbit size is at most $(n+1)^{k+1}$.
+Conversely, an internal orbit bound $n^b$ yields width at most
+$4b+4$ for sufficiently large $n$ depending only on $b$.
+\end{theorem}
+
+The presentation correspondence for circuits goes back to Dawar,
+Pago and Seppelt \cite[Theorem~1.1]{Dawar}. For formulas and skew
+circuits see Dwivedi, Pago and Seppelt \cite[Theorems B and C]{DPS}.
+We prove the square case including the chosen-lift convention,
+the explicit support argument and a rigidity construction that
+preserves simple wires for formulas. The proof below requires a
+common dimension on the two sides. A polynomial in the sum of two
+unrestricted dimensions calls for a different analysis.
+
+\begin{theorem}[Recognition of the given list]\label{thm:tests}
+At each $n$ let $f_n$ be given by a reduced list of pairwise
+nonisomorphic patterns with nonzero coefficients $c_i$. Assume
+one of the following conditions for the family.
+\begin{enumerate}
+\item The sum of the two side sizes in each term is at most $n$
+and the list length is eventually at most $\exp(n^{1/2-\delta})$
+for fixed $0<\delta<1/2$.
+\item Each side of each pattern has size at most $(1-\eta)n$
+for fixed $\eta>0$.
+\item At each $n$ every nontrivial nonnegative integer combination
+of the $c_i$ is nonzero.
+\end{enumerate}
+Either symmetric test in Theorem~\ref{thm:present} is equivalent
+to bounded width of the given lists. In the last two cases there
+is no length restriction. If in addition list length and actual
+degree are polynomially bounded, the following five tests are each
+equivalent to that same width bound.
+\begin{itemize}
+\item Polynomial size in the corresponding ordinary model.
+\item Polynomial Zariski border size simultaneously through the
+actual degree.
+\item Polynomial Zariski border size separately for the degrees
+up to the actual degree, with a common polynomial bound.
+\item Polynomial symmetric orbit size.
+\item Polynomial rigid symmetric orbit size.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:present} and the change-of-presentation
+assertion of \cite[Theorem~1.2]{P8}. The first case also holds
+under the integer bit bound of \cite[\S5]{P8}. For the three
+arithmetic tests apply \cite[Theorem~1.1]{P8}, with ordinary size
+and border conventions as there. In particular the only role of the
+spectral lower bound here is in the comparison with ordinary size.
+\end{proof}
+
+\begin{corollary}\label{cor:single}
+For any sequence of single patterns both symmetric tests recognize
+bounded width. If the number of edges with multiplicity is polynomial
+in $n$, all five tests coincide, with no volume or monotonicity
+condition.
+\end{corollary}
+\begin{proof}
+The coefficient one satisfies the third hypothesis. This gives,
+in particular, the pathwidth and treedepth comparisons asked about
+in \cite[p.~14, following Corollary~3.6]{DPS} for the indicated
+models, without a complexity conjecture as a premise.
+\end{proof}
+
+\section{Small supports from small orbits}\label{sec:support}
+
+A name is a row or column index with its sort. For a set $S$ of
+names let $\Gamma_S$ be the pointwise stabilizer. In any
+$\Gamma$-set a support of $x$ is a set $S$ with $\Gamma_S x=\{x\}$.
+Choose one support of minimum cardinality. If $S$ is such a support,
+$T$ is any support and $|S|+|T|<n$, then $S\subseteq T$. Indeed if
+$i\in S\setminus T$, choose a fresh name $j$ of the same sort outside
+$S\cup T$. The swap $(i\,j)$ fixes $x$. Conjugating by permutations
+fixing $S$ shows that $i$ may be swapped with any same-sort name
+outside $S$ while fixing $x$. Together these permutations generate
+$\Gamma_{S\setminus\{i\}}$, a contradiction. Thus a minimum
+support of size below $n/2$ is unique and moves equivariantly.
+
+Call $x$ distinguishable with $c$ names if whenever $\pi x\ne x$
+there is $U$, $|U|\le c$, such that
+\[
+                \sigma x\ne\pi\tau x
+                         \qquad(\sigma,\tau\in\Gamma_U).
+\]
+\begin{lemma}\label{lem:orbits}
+For fixed integers $b,c\ge0$ and all sufficiently large $n$,
+a distinguishable object as above with at most $n^b$ images
+has minimum support of size at most $2b$.
+\end{lemma}
+\begin{proof}
+Choose $j=\lfloor n/(2(c+1)+1)\rfloor$. Then
+$2(c+1)j<n$ and eventually $\binom{j}{b+1}>n^b$.
+If $T$ fails to support $x$, take $\pi\in\Gamma_T$ moving it and
+adjoin the distinguishing $U$ to $T$. The old orbit contains
+both the new orbit and its disjoint $\pi$-translate. If the
+minimum support size exceeded $cj$, repeating from $\varnothing$
+for $j$ steps would give at least $2^j>n^b$ images.
+
+Let $S$ be a minimum support. Now $2|S|<n$. If one sort contained
+$b+1$ of its names, relocate those names to an arbitrary set of
+$b+1$ fresh names of that sort. Distinct sets give distinct minimum
+supports of the images, hence at least $\binom{n-|S|}{b+1}>n^b$
+images. Each sort therefore contributes at most $b$.
+\end{proof}
+
+\begin{lemma}[Gate data and formula paths]\label{lem:data}
+Suppose the chosen lifts give at most $n^b$ images per gate.
+For sufficiently large $n$, at every gate the pair of multisets
+of direct input values and internal child values has a support
+of size at most $2b$. The same holds jointly for the ordered data
+along any output-to-gate path in a formula. Minimum supports of
+these paths are nested as a path is extended.
+\end{lemma}
+\begin{proof}
+Values are polynomials. Renaming their variables defines a genuine
+group action. By induction on gates their data and values are
+renamed under every lift, so the data have no more images than
+the gate. Write $K=2b+2$. Direct inputs have supports of size at
+most two and a gate's data support its value.
+
+A multiset of objects each supported on at most $K$ names is
+distinguishable with $2K$ names. Select an element whose multiplicity
+changes and fix supports of it and its $\pi^{-1}$-image. One of
+these occurs in the original multiset, and the other inherits a
+support by translation. The multiplicity discrepancy persists.
+For a pair choose a changed component. Applying Lemma~\ref{lem:orbits}
+inductively proves the gate claim.
+
+An ordered list of such data is distinguishable with $K$ names
+by fixing a changed entry. More generally, any list of gate data
+whose image is determined by the image of one gate has the same
+orbit bound and hence support bound. In a formula the image of a
+child determines its parent's image, so this applies to entire
+paths. A support of a longer path supports every prefix. The
+minimum-support inclusion above proves nesting.
+\end{proof}
+
+\section{From gates to expressions with named indices}\label{sec:expr}
+
+An expression with free names in $S$ assigns a polynomial to each
+assignment of these names to indices of the right sort. Evaluate at
+the identity assignment to recover an ordinary polynomial. We use
+the following operations, with a nonnegative budget $k$.
+\begin{itemize}
+\item Constants, sums, scalar multiples and multiplication of the
+current expression by $X_{ij}$ for a row and column name in $S$.
+Here $X_{ij}$ denotes the entry at the assigned values.
+\item Products of expressions in the circuit and formula cases.
+\item Substitution of free names by names of the same sort, possibly
+identifying several, or adding unused free names.
+\item Summation over a new index $i$ in a body with names
+$S\cup\{i\}$, leaving names $S$. For circuit or skew expressions
+require $|S|\le k$ and keep the budget in the body. For formulas
+require $k>0$ and use $k-1$ in the body.
+\end{itemize}
+These operations are equivariant in the following sense. Applying
+$\pi$ to the assigned values gives the result of renaming all
+variables by $\pi$. This follows by induction, with reindexing in
+a sum. In particular $S$ supports the polynomial obtained at the
+identity.
+
+For the following argument fix a total budget $d$. Write
+$\mathcal E(S)$ for the polynomials so obtained with parameter
+$k=d$ in the first two models and $k=d-|S|$ for formulas, where
+$|S|\le d$. At fixed $S$ this is an $F$-vector space. Write
+$R_S p=|\Gamma_S|^{-1}\sum_{\pi\in\Gamma_S}\pi p$.
+
+\begin{lemma}[Forgetting names]\label{lem:avg}
+If $S\subseteq U$, $|U|\le d$ and $p\in\mathcal E(U)$, then
+$R_S p\in\mathcal E(S)$.
+\end{lemma}
+\begin{proof}
+Take $i\in U\setminus S$, $T=U\setminus\{i\}$. Sum the body over
+all values for $i$ and subtract once for each same-sort name already
+in $T$ the body with $i$ replaced by that name. Divide by the number
+of remaining values, positive since $i$ itself remains. At the
+identity assignment the result is the mean of $(i\,j)p$ over
+the remaining names $j$ of that sort, by equivariance. Its
+$R_S$-average is unchanged since every swap fixes $S$. The result
+belongs to $\mathcal E(T)$, as each formula binding can spend the
+unit freed by dropping $i$. Continue until $T=S$. At that stage the
+polynomial is fixed by $\Gamma_S$, so its average is itself.
+\end{proof}
+
+\begin{lemma}[Multiset products]\label{lem:newton}
+Let $B$ be any commutative $F$-algebra and $D$ a unital
+$F$-subalgebra. If the power sums of a finite multiset in $B$
+belong to $D$, then its product belongs to $D$.
+\end{lemma}
+\begin{proof}
+Name each position separately and write $p_j$ for the power sums.
+Newton's identity
+\[
+                  r e_r=\sum_{j=1}^r(-1)^{j-1}e_{r-j}p_j
+\]
+follows by multiplying the logarithmic derivative of
+$\prod_i(1+x_i z)$ by that product and comparing coefficients.
+Beginning with $e_0=1$ and dividing by $r$ proves membership
+of every elementary symmetric function, including the product.
+\end{proof}
+
+\step{The multiplication issue for skew circuits}
+The space $\mathcal E(S)$ always contains one. Its multipliers
+\[
+ D(S)=\{u:q u\in\mathcal E(S)\text{ for every }q\in\mathcal E(S)\}
+\]
+form a unital subalgebra contained in $\mathcal E(S)$. In the
+circuit and formula cases the two are equal. If $x$ is a direct
+input and $|S|+2\le d$, then $R_S(x^r)\in D(S)$ for every $r$.
+Enlarge $S$ by at most the two names of $x$ and use the entry
+multiplication rule repeatedly. For circuits and formulas average
+$x^r$ down by Lemma~\ref{lem:avg}. For skew expressions first lift
+any $q\in\mathcal E(S)$ to that larger set with unused names,
+multiply by $x^r$ and average down. The result is $q R_S(x^r)$
+since $S$ supports $q$.
+
+\begin{proposition}\label{prop:expand}
+Under the hypotheses of Lemma~\ref{lem:data}, the output has an
+expression at the empty set of budget $4b+4$. At arbitrary $n$
+without the orbit bound a budget $2n+2$ suffices.
+\end{proposition}
+\begin{proof}
+Take $d=4b+4$. At gate $g$ choose $S$ to be the minimum support of
+its data, using the whole ancestor path's data for formulas.
+Inductively we show that its value belongs to $\mathcal E(S)$.
+Each internal child's value belongs to $\mathcal E(U)$ for some
+$U$ containing $S$ with $|U|\le d$. For a formula use the nested
+path supports from Lemma~\ref{lem:data}. Otherwise take the union
+of the two supports, extending the child's expression by unused
+names. Also $|S|+2\le d$.
+
+Both multisets of values at $g$ are invariant under $\Gamma_S$.
+For any invariant multiset $M$,
+\[
+                   \sum_{x\in M}x^r=\sum_{x\in M}R_S(x^r).
+\]
+For sums, take $r=1$ and average each child down. For products,
+the direct inputs have all these power sums in $D(S)$ by the
+multiplier argument. Their product is a multiplier by
+Lemma~\ref{lem:newton}. In the circuit and formula cases the
+internal children's powers can be formed before averaging, so the
+same argument puts their product in $\mathcal E(S)$. For a skew
+product the internal part is one or a single invariant value, which
+we can average down. This proves the induction. At the output
+the singleton data list is fixed by all permutations.
+
+For the unrestricted finite-order bound keep all $2n$ names at all
+gates and use $d=2n+2$. The gate argument still applies, and the
+output is invariant, so averaging it down to the empty set leaves
+it unchanged.
+\end{proof}
+
+\section{Closing the expressions into graphs}\label{sec:graph}
+
+\begin{proposition}\label{prop:graph}
+An expression of budget $k$ at the empty set gives a width-$k$
+presentation.
+\end{proposition}
+\begin{proof}
+Allow a graph fragment with internal vertices and named external
+edge ends. Each edge has one end of each sort. Sum over assignments
+to the internal vertices and use the given assignment on the
+external names. Keep every internal vertex incident with an edge.
+An expression expands into a finite linear combination of these
+values. The constant one uses an empty fragment, an entry contributes
+a single edge with two external ends, and multiplication takes
+disjoint internal vertices and retains common names. A change of
+names relabels the free ends. A sum over an index turns all its
+occurrences into a single new internal vertex. If the name never
+occurs, simply multiply the coefficient by $n$.
+
+To track width, use the elimination plans of \cite[Lemma~2.1]{P7}.
+The invariant is that in any completion the internal vertices
+admit a plan of budget $k$, provided they remain distinct, external
+names refer to vertices outside them, and every adjacency of an
+internal vertex is accounted for by some displayed incidence.
+External vertices may be identified. These conditions suffice
+because only outside neighbors matter to the boundary test.
+
+The empty set needs no removals. A product of fragments allows
+a split into the two internal sets since there is no edge between
+them. Empty parts can be omitted. In the skew case each permitted
+multiplication has a factor with empty interior. Relabeling changes
+only the interpretation of the external names. After binding a
+used name remove the new vertex first. The outside boundary has
+size at most the number of remaining free names, hence at most
+$k$ in the circuit and skew cases. In the formula case the body
+already has budget $k-1$. Regard the removed vertex as the old
+external name to invoke the induction hypothesis on the body.
+This proves the invariant. With no external names the fragment
+itself is the required pattern.
+\end{proof}
+
+Propositions~\ref{prop:expand} and \ref{prop:graph} prove the
+lower direction of Theorem~\ref{thm:present}. Absorb a polynomial
+orbit bound into $n^b$ eventually and use the finite-order estimate
+for the initial exceptions.
+
+\newpage
+\section{An equivariant dynamic program}\label{sec:program}
+
+\begin{proposition}\label{prop:program}
+A width-$k$ presentation over any field gives a rooted computation
+in the designated symmetric model with internal orbit bound
+$(n+1)^{k+1}$. It can be built with at most one direct input per
+gate and with injective gate addresses consisting of a fixed color
+and a finite ordered array of optional names. Under the chosen lifts
+colors stay fixed and the names are permuted in their respective
+sorts.
+\end{proposition}
+\begin{proof}
+We describe the bookkeeping explicitly because using a previously
+computed table twice can spoil the formula condition. Tables are
+supplied by a set of distinct output gates, currently unused as
+children. Every other gate feeds some later gate. Give each layer
+its own color and index its gates by assignments on a set $W$ of
+vertices. The address records these values as sorted names in
+fixed positions. Disjoint computations can be run in parallel
+using separate colors, padding the arrays with blanks to a common
+positive length. A layer indexed by $W$ with $|W|\le d$ has
+orbit bound $(n+1)^d$. Appending a layer uses all previous outputs
+as children, once each in a formula. In particular a single final
+output gives a rooted computation.
+
+Suppose $n>0$. For a plan on $U$ with remaining parameter $k'$
+and $\partial U\subseteq W$ disjoint from $U$, compute the table
+of sums of products over edges touching $U$, summing over $U$ and
+using the assignment on $W$ for exposed ends. Require $|W|\le d$,
+and $|W|+k'\le d$ for formulas or $k'+1\le d$ otherwise.
+\begin{itemize}
+\item Use a constant-one layer for $U=\varnothing$.
+At a split, use two disjoint computations with the same $W$,
+then multiply pointwise. Splits never occur for the skew model.
+\item At a removal of $x$, let $B=W$ for formulas and
+$B=\partial U$ otherwise. In both cases $|B|<d$. Recurse on
+$U\setminus\{x\}$ with $B\cup\{x\}$, decreasing $k'$ by one
+in the formula case. These names contain the new boundary.
+For each edge touching $U$ that did not touch the smaller set,
+append a pointwise multiplication by the single variable read
+from the assignment. Each occurrence gets its own layer.
+\item Sum along the $x$ coordinate. Each old entry feeds exactly
+one new sum. If the requested set $W$ was larger than $B$, add
+a layer reading the entry indexed by the restriction to $B$.
+Every assignment on $B$ extends. Formulas have $W=B$ at this step.
+\end{itemize}
+All operations commute with permuting the assignment names, so
+these permutations give the desired lifts. Starting with all
+vertices, $W=\varnothing$ and $d=k+1$ is valid by the width-plan
+equivalence of \cite[Lemma~2.1]{P7}. At $n=0$ use the constant
+value of each pattern. Scale the single outputs by their respective
+coefficients and sum disjoint computations, again giving fresh
+colors to the gates. Empty lists use zero.
+\end{proof}
+
+\newpage
+\section{Forcing the lift}\label{sec:rigid}
+
+\begin{proposition}\label{prop:rigid}
+Over a characteristic-zero field the addressed construction of
+Proposition~\ref{prop:program} can be made rigid with the same
+internal orbit bound and the same type of computation.
+\end{proposition}
+\begin{proof}
+For each original gate $g$ retain a raw gate with its operation and
+direct input, but read the wrapped versions of internal children.
+The wrapper of $g$ is a sum of the raw gate and a private marker
+for each address position $i$. Use the wrapper of the original
+output as the new output.
+
+A marker is a product with no internal children. Its direct inputs
+are zero, a positive integer encoding the triple
+\[
+          (\text{color of }g,\ i,\ %
+               \text{blank, row or column at position }i),
+\]
+and, for a nonblank name, all variables in that row or column.
+Choose distinct integers for distinct triples. Characteristic zero
+makes the codes distinct nonzero scalars. These inputs have no
+repeats and the marker is zero. The raw and wrapped values therefore
+agree with the original values by induction. Applying an old lift
+to $g$ and keeping $i$ fixed is a lift with the same orbit bound
+on each kind of new gate. The wrapper adds no skew product.
+A formula has no duplicated internal children, each marker and raw
+gate feeds its own wrapper, and each wrapper inherits at most one
+parent. The unique sink property persists.
+
+Every lift must send a marker to a marker, since these alone have
+at least two direct inputs. The integer code determines the color,
+position and sort. Within a sort the variables determine the name.
+Each marker has just one parent, its wrapper. Thus all coordinates
+of the image wrapper are forced by the given input permutation.
+The address array is nonempty, even when filled with blanks,
+and addresses are injective. This fixes the image of every wrapper,
+its markers, and its remaining child, the raw gate. Hence the lift
+is unique.
+\end{proof}
+
+Taking $(n+1)^{k+1}+n^2+1$ as a common bound includes direct
+inputs as well. Forgetting uniqueness and the extra rootedness
+condition gives the general test. This completes the proof of
+Theorem~\ref{thm:present}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{DPS} P. Dwivedi, B. Pago and T. Seppelt, \href{https://doi.org/10.1145/3798129.3800779}{\emph{Lower bounds in algebraic complexity via symmetry and homomorphism polynomials}}, STOC 2026, 631--640. Numbering from the \href{https://arxiv.org/pdf/2601.09343v1}{full version, arXiv:2601.09343v1}.
+
+\bibitem{P7} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/07-graph-width.pdf}{\emph{Short graph witnesses for arithmetic width}}, Tensor Geometry and Classical Complexity, paper VII, 2026.
+
+\bibitem{Dawar} A. Dawar, B. Pago and T. Seppelt, \href{https://arxiv.org/pdf/2502.06740v4}{\emph{Symmetric algebraic circuits and homomorphism polynomials}}, arXiv:2502.06740v4, 2026.
+
+\bibitem{P8} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/08-homomorphism-width.pdf}{\emph{Width and cancellation in homomorphism polynomials}}, Tensor Geometry and Classical Complexity, paper VIII, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

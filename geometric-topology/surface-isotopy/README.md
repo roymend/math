@@ -2,7 +2,7 @@
 
 *Boundary maps and relative Heegaard splittings* · December 2026
 
-**[Read the manuscript (PDF, 253 pages)](isotopy.pdf)** · [LaTeX source](source/) · [References](source/references.tex)
+[Mathematics](../../) · **[Read the manuscript (PDF, 253 pages)](isotopy.pdf)** · [LaTeX source](source/) · [References](source/references.tex)
 
 When do two embeddings of a surface differ by a motion of the surrounding space? What changes if only the surface has to move through embeddings? The manuscript proposes a uniform decision procedure for both questions, given finite piecewise linear models of **compact connected tame surfaces**. Genus and the number of boundary circles are unrestricted.
 

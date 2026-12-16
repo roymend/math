@@ -332,14 +332,16 @@ Since $H_*\ge2$ and
 The auxiliary identity wire may have dimension $2^{m^2}$ because its entire price cancels. The only overhead is the cost of the two additions. This cancellation uses an exact polar equation. An approximate decomposition with a polar error tending to zero would require a separate analysis. Likewise, replacing the trace by its square twists all three inputs and removes the two unsquared slots used in the reduction.
 
 \paragraph{Verification.}
-The accompanying Lean 4 modules \texttt{Quartic}, \texttt{Extract} and \texttt{Pairing} implement the normal form. \texttt{Switch} proves Lemma~\ref{lem:ex}, \texttt{Iterate} proves Lemma~\ref{lem:iterate}, and \texttt{TiltBound} proves the estimate used in \texttt{ordered\_polar} (Theorem~\ref{thm:polar}). The finite trace and product bounds use \texttt{TraceBound}, \texttt{ProductBound} and \texttt{Statements}. In \texttt{PrimeBounds.lean}, the theorems \texttt{twisted\_trace}, \texttt{twisted\_product} and \texttt{right\_twisted\_product} supply the uniform conclusions. The text and the formalization were prepared with OpenAI Codex.
+The accompanying \href{https://github.com/roymend/math/blob/main/lean/prime-bounds/PROOFS.md\#a-lower-bound-for-frobenius-twisted-matrix-multiplication-in-characteristic-two}{Lean 4 modules} \texttt{Quartic}, \texttt{Extract} and \texttt{Pairing} implement the normal form. \texttt{Switch} proves Lemma~\ref{lem:ex}, \texttt{Iterate} proves Lemma~\ref{lem:iterate}, and \texttt{TiltBound} proves the estimate used in \texttt{ordered\_polar} (Theorem~\ref{thm:polar}). The finite trace and product bounds use \texttt{TraceBound}, \texttt{ProductBound} and \texttt{Statements}. In \href{https://github.com/roymend/math/blob/main/lean/prime-bounds/PrimeBounds.lean}{\texttt{PrimeBounds.lean}}, the theorems \texttt{twisted\_trace}, \texttt{twisted\_product} and \texttt{right\_twisted\_product} supply the uniform conclusions. The text and the formalization were prepared with OpenAI Codex.
 
 \begin{thebibliography}{9}
 \bibitem{E} OpenAI.
 \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.
 Preprint, November 24, 2026. Family 379, especially Theorem 1.2, Section 3.2 and Proposition 3.3.
 \bibitem{M} OpenAI. \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{\emph{The matrix multiplication exponent is nine fourths}}. Preprint, November 24, 2026. Family 379, Theorem 1.1.
-\bibitem{S} \emph{Adding a Euclidean sheet to a spectral space}. Companion paper in this collection, December 2026. Theorem 1.1, Corollaries 4.2, 5.2 and 5.3. Distributed with the same Lean development.
+\bibitem{S} \href{https://github.com/roymend/math/blob/main/tensor-geometry/papers/Sheets.pdf}{\emph{Adding a Euclidean sheet to a spectral space}}.
+December 2026. Section~2 and Corollaries~4.2 and~5.3.
+\href{https://github.com/roymend/math/blob/main/lean/prime-bounds/PROOFS.md\#adding-a-euclidean-sheet-to-a-spectral-space}{Guide to the Lean proofs}.
 \bibitem{Str} V.~Strassen.
 \href{https://doi.org/10.1515/crll.1973.264.184}{Vermeidung von Divisionen}.
 \emph{J. Reine Angew. Math.} \textbf{264} (1973), 184--202.

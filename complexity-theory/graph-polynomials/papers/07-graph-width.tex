@@ -1,0 +1,631 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Short graph witnesses for arithmetic width},pdfsubject={Tensor geometry and classical complexity, VII}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-7}{VII}}\quad\textcolor{slate}{Short graph witnesses}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-7}{VII}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Short graph witnesses\\[2pt]for arithmetic width\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{The graphs used to prove arithmetic lower bounds
+must sometimes fit in far less space than the whole pattern in which
+they occur. For every fixed split grid, complete binary tree or path,
+large enough treewidth, pathwidth or treedepth respectively gives an
+occurrence using an arbitrarily small fraction of the size of the
+smaller side of a bipartite pattern. We describe an incidence parity
+test that accepts these occurrences. Even more general occurrences
+accepted by the test still force large width when the witness is large.
+We give the graph arguments and the corresponding dynamic programs
+for homomorphism polynomials.}
+
+\section{Patterns and witnesses}\label{sec:intro}
+
+A pattern $P$ has two finite vertex sets $L,R$ and a finite set of
+edge occurrences. Each occurrence joins a specified left to a
+specified right vertex. Parallel occurrences are allowed, and no vertex
+is isolated. The empty pattern is allowed. Put $l=|L|$, $r=|R|$.
+Its homomorphism polynomial on an $n\times n$ matrix is
+\[
+ \Hom_P(X)=\sum_{a:L\to[n],\, b:R\to[n]}
+                      \prod_{e=uv}X_{a(u),b(v)} ,
+ \qquad u\in L,\ v\in R .
+\]
+There are no injectivity restrictions. The polynomial counts edge
+multiplicity, while all widths below use the underlying simple graph.
+
+We pair each width with a model and a family of witness graphs $G$.
+\[
+\begin{array}{lll}
+\toprule
+\text{Width}&\text{Model}&\text{Witness}\\\midrule
+\tw&\text{Arithmetic circuit}&\text{Split grid of side }s\ge1\\
+\pw&\text{Algebraic branching program}&\text{Binary tree of height }h\ge1\\
+\td&\text{Arithmetic formula}&\text{Path on }d\ge2\text{ vertices}\\
+\bottomrule
+\end{array}
+\]
+Binary trees here are complete. In the split grid replace each square
+grid vertex by two adjacent ends $0,1$. Each forward step in a row or
+column runs from end $1$ at its tail to end $0$ at its head. Forget
+the directions. The three families are simple, have no isolated
+vertices and have maximum degree three. They serve as fixed hard
+state sums in \cite[Theorem~1.1]{P5}, following the method of
+\cite{Paths}.
+
+Use the following notion of occurrence, designed to be detected
+by a polynomial substitution. Call an edge of $G$ a wire and its
+two incidences ports. Name one port at each witness vertex as a
+reference. A vertex of $P$ is either ordinary, a hub labeled by a
+vertex $u$ of $G$, or an interior vertex labeled by a wire $e$.
+Mark some edge occurrences of $P$ active, each with one wire label.
+Require the following.
+\begin{enumerate}
+\item Each end of an occurrence active for $e$ is an interior vertex
+of $e$ or a hub labeled by an endpoint of $e$.
+\item For each port $(u,e)$ there is exactly one incidence of an
+occurrence active for $e$ at a hub labeled $u$.
+\item At each interior vertex the active degree is even. At each
+hub labeled $u$, for every port at $u$ the count for that port plus
+the count for the reference port is even.
+\end{enumerate}
+We call $P$ \emph{eligible for $G$ with budget $B$} when such a
+marking exists with at most $B$ active occurrences. The definition
+allows unused labels and extra even components. At the unique hub
+incidence of the reference port, all the other ports at that witness
+vertex must occur too. Thus each $u$ has a single active hub $h(u)$,
+and these hubs are distinct.
+
+\begin{theorem}[Short occurrences]\label{thm:short}
+For any fixed witness $G$ in the table and positive integer $A$,
+there is a width threshold depending only on $G,A$ such that any
+pattern exceeding that width in the corresponding row is eligible
+for $G$ with some budget $B$ satisfying
+\[
+                           AB\le\min(l,r).
+\]
+\end{theorem}
+
+\begin{theorem}[Obstructions]\label{thm:obstruct}
+For each integer $k\ge0$ a pattern of the indicated width at most
+$k$ is ineligible, at every budget, for
+\begin{enumerate}
+\item a split grid of side $s>9(k+1)$ in the treewidth case,
+\item the complete binary tree of height $2\cdot3(k+1)+1$ in the
+pathwidth case,
+\item a path of order $d\ge 2^k$, $d\ge2$, in the treedepth case.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:short} lets a reduction fit markers into the host.
+Theorem~\ref{thm:obstruct} allows us to kill every pattern of a
+given bounded width using one test, even when the competing list of
+patterns is very long.
+
+\section{Width as an elimination rule}\label{sec:plan}
+
+A tree decomposition consists of a tree of bags covering the vertices,
+containing the ends of each edge together somewhere, with the bags
+of any one vertex forming a connected subtree. Treewidth at most
+$k$ means that bags of size at most $k+1$ suffice. Pathwidth requires
+a path of bags. Treedepth is zero on the empty graph, takes the
+maximum on disjoint unions, and on a nonempty connected graph is
+one plus the smallest depth obtainable by deleting a vertex.
+
+Let $\partial U$ denote the \emph{outer vertex boundary} of a set $U$
+in $P$. A plan for $U$ can stop at the empty set. Otherwise it may
+split $U$ into two nonempty parts with no edges between, or remove
+$x\in U$ and continue on $U\setminus\{x\}$. In the circuit and
+branching program cases require $|\partial U|\le k$ at every removal.
+Forbid splits for branching programs. For formulas allow splits and
+charge one level per removal, allowing at most $k$ along each branch.
+
+\begin{lemma}\label{lem:plan}
+For each of the three models, a plan on all vertices with parameter
+$k$ is equivalent to the corresponding width bound.
+\end{lemma}
+\begin{proof}
+The formula case is the recursive definition. For a plan of either
+other kind let $U_x$ be the set just before removing $x$ and use bag
+$\{x\}\cup\partial U_x$. Order these sets by containment, joining
+each to its nearest strict ancestor, with an empty root if necessary.
+The sets are nested or disjoint with no edges between the disjoint
+parts. An edge's earlier removed end belongs to the boundary when
+the later end is removed. If $v\in\partial U_x$, the bag of $v$
+is ancestral to that of $x$ and $v$ is on every intermediate
+boundary, witnessed by its neighbor in $U_x$. This gives a
+decomposition and without splits it is linear.
+
+Conversely root the tree of bags, at an end for a path. Give each
+vertex the highest bag containing it as its apex. Adjacent vertices
+have comparable apices. At each current $U$ maintain that boundary
+apices are no deeper than any apex in $U$. Pick $x\in U$ with
+shallowest apex. If all apices of $U$ are at or below this apex in
+its subtree, every boundary vertex occurs in the apex bag of $x$.
+Indeed its common bag with a neighbor in $U$ is below that apex,
+and its own apex is no deeper. Thus $|\partial U|\le k$ and we
+may remove $x$, preserving the invariant. Otherwise split off the
+vertices under that apex. No edge crosses by comparability and
+minimal depth. Both parts inherit the invariant. This split cannot
+be necessary along a path.
+\end{proof}
+
+\begin{proposition}[Evaluation]\label{prop:dp}
+Suppose $h$ patterns have width at most $k$ in a fixed row of the
+table, degree (number of edge occurrences) at most $d$, and at most
+$n$ vertices of each sort. Any linear combination of their
+homomorphism polynomials on $[n]^2$ can be computed over any field
+in the corresponding model at size at most
+\[
+             2+3h\left(4n(n+1)^{k+1}(n+1)(d+1)+2\right).
+\]
+If a side can exceed $n$, one may replace $n$ in the bound by a common
+upper bound on $n$ and both side sizes, for example $n+d$.
+\end{proposition}
+\begin{proof}
+At $U$ store the sum over assignments on $U$ of the product over
+all edges touching $U$, with the assignment on $\partial U$ fixed.
+At a split multiply the two values, since the two edge lists are
+disjoint. When adding $x$ back, sum over the $n$ possible names for
+$x$. Multiply the child entry by each incident factor not already
+counted there. This computes the stated value by partitioning
+assignments according to the name of $x$.
+
+In the circuit and branching program cases every boundary used has
+size at most $k+1$. Removing $x$ adds at most that vertex to a
+boundary of size at most $k$, and splitting cannot enlarge it.
+Cache each table with at most $(n+1)^{k+1}$ entries. With the children
+available an entry costs at most $(n+1)(d+1)$ construction units in
+the sense of \cite[Lemma~2.1]{P5}. In the linear case each added
+factor is a single variable, so this is an ABP construction.
+For formulas expand each child afresh. Along any branch at most $k$
+removals duplicate the child, giving at most $(n+1)^k$ copies of
+any node, with at most $(n+1)(d+1)$ local work per copy.
+There is one removal per vertex and at most one fewer splits than
+vertices for a nonempty pattern. Empty sets return one for free.
+There are thus at most $4n$ charged plan nodes per pattern.
+Scale and add each result and apply the compilation bound in
+\cite{P5}. With $n=0$ the individual values are zero or one.
+The same counts hold with the larger common bound as claimed.
+\end{proof}
+
+\section{What parity preserves}\label{sec:parity}
+
+\begin{lemma}\label{lem:parity}
+Let $f$ label the vertices of an eligible pattern by an additive
+commutative monoid in which $a+a=0$ for all $a$. For each wire
+$e=uv$ we have
+\[
+           \sum_{xy\ {\rm active\ for}\ e}(f(x)+f(y))
+                         = f(h(u))+f(h(v)).
+\]
+\end{lemma}
+\begin{proof}
+Group the incidences of that wire by vertex. Every interior contribution
+vanishes by evenness. Each of its two ports has a single contribution,
+at the active hub of its owner.
+\end{proof}
+
+Label each hub by the vertex it represents and each wire interior by
+a fixed one of its two endpoint labels. Label ordinary vertices
+arbitrarily. Write $\lambda$ for this map, so $\lambda h$ is the
+identity. Taking $f$ to be the indicator of a set $U$ modulo two
+shows the following.
+\begin{equation}\label{eq:shadow}
+ \begin{gathered}
+ \text{If exactly one of }h(u),h(v)\text{ belongs to }U
+        \text{ for a wire }uv,\\
+ \text{then some }x\in\partial U\text{ has }\lambda(x)\in\{u,v\}.
+ \end{gathered}
+\end{equation}
+Indeed some occurrence active for that wire crosses the cut.
+We call $(h,\lambda)$ with this property a shadow of $G$ in $P$.
+Since every witness degree is at most three, the number of witness
+edges leaving $h^{-1}(U)$ is at most $3|\partial U|$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruct}]
+We need only a shadow. For circuits follow a plan from the full set
+until it retains more than one third and at most two thirds of the
+hubs. While above two thirds, a split has a child above one third
+and a removal loses at most one hub. This works for at least three
+hubs. Every boundary encountered has size at most $k+1$. A balanced
+split-grid cut has at least $s/3$ edges by \cite[Section~5]{P5}.
+Thus $s\le9(k+1)$.
+
+For an ABP the reverse order of hub removal gives a vertex ordering
+of the witness in which each prefix has at most $3(k+1)$ edges leaving
+it. This contradicts the cutwidth bound for the complete binary tree
+of height $2\cdot3(k+1)+1$ \cite{Slots}.
+
+For the path call a consecutive interval of witness vertices clear
+at $U$ when its hubs all lie in $U$ and none of its labels occurs
+on $\partial U$. We claim it has length less than $2^k$ if the
+remaining plan has depth $k$. At a split it remains clear on the
+side containing its first hub. Indeed the new boundary is contained
+in the old one, so \eqref{eq:shadow} forbids two successive hubs
+from separating. Removing a vertex $x$ can affect only the label
+$\lambda(x)$. The two intervals strictly to the left and right of
+that label remain clear and each has length less than $2^{k-1}$ by
+induction. Adding at most the one missing label proves the claim,
+with the empty set immediate. At the root the entire path is clear.
+\end{proof}
+
+\section{Packing short occurrences}\label{sec:pack}
+
+A minor model consists of disjoint nonempty connected branch sets and
+an edge joining the corresponding sets for every required adjacency.
+The following are the graph inputs. We detail the linkage arguments
+in Sections~\ref{sec:link}--\ref{sec:cross} to make explicit the form
+of these classical results used here.
+\begin{enumerate}
+\item For each $n$ there is a treewidth threshold forcing an ordinary
+$n\times n$ grid minor \cite[Theorem~12.4.4]{Diestel}.
+\item Pathwidth greater than $w$ forces every forest on at most
+$w+2$ vertices as a minor \cite{Sey}.
+\item Treedepth greater than $k$ forces a simple path of $k$ edges.
+For the last statement, if no such path exists, in each nonempty
+connected region start from any vertex and remove it. In each remaining
+component continue from a neighbor of the vertex just removed.
+Every chain of removals is a simple path, so has at most $k$ vertices.
+Disjoint components can be separated for free.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:short}]
+Put $t=3A$. Sufficiently large width gives a minor of $t$ disjoint
+copies of $G$. For paths use consecutive sections of a path of at
+least $td$ vertices. For trees apply the forest result to the
+disjoint union. For split grids first use an ordinary square grid
+of side $2st$. Take $t$ disjoint squares of side $2s$ and divide
+each into $2$-by-$2$ cells. In each cell the upper left vertex is
+end $0$ and the other three form the connected set for end $1$.
+Horizontal and vertical contacts give the required edges.
+
+In each branch set take the at most three attachment points of the
+chosen joining edges, counted with multiplicities. Inside a spanning
+tree of the set one can join them to one hub by paths meeting only
+there. For three points use the median of the three tree paths.
+For repetitions choose the repeated point, and for one or two points
+choose an attachment. Zero-length paths are permitted. Each wire now
+consists of a joining edge and its two paths. Mark its occurrences
+active and its internal vertices as interiors. These paths satisfy
+the port and parity conditions. Distinct copies use disjoint vertices.
+Across all copies the active degree at every vertex is at most three.
+Counting active occurrences from the left and again from the right
+gives total at most $3\min(l,r)$. One copy therefore has size
+$B\le\min(l,r)/A$.
+\end{proof}
+
+\section{Linkages and the forest theorem}\label{sec:link}
+
+We include proofs of the qualitative graph inputs, using the sweep
+argument of Seymour \cite{Sey} and the grid strategy in \cite{Diestel}.
+They work on finite undirected graphs. Inside a vertex set $U$, a
+linkage of order $k$ between terminal sets $A,B$ means $k$ disjoint
+connected sets each meeting both. One can use simple paths,
+including singleton paths. A cut partitions $U$ as $L,S,R$ with
+no $L$--$R$ edges, no $A$ in $R$ and no $B$ in $L$. Its order is
+$|S|$.
+
+\begin{lemma}[Vertex Menger theorem]\label{lem:menger}
+If every such cut has order at least $k$, there is a linkage of
+order $k$.
+\end{lemma}
+\begin{proof}
+Induct on $|U|$, the case $k=0$ being immediate. If there is a cut
+of order $k$ with both sides nonempty, link $A$ to $S$ in $L\cup S$
+and $S$ to $B$ in $S\cup R$. The two instances inherit the cut
+condition, since any smaller cut extends by putting the opposite
+side back. Each linkage uses all $k$ separator vertices exactly once.
+Join the matching paths there.
+
+Otherwise reserve a common terminal if there is one, deleting it and
+reducing $k$ by one. Any cut after deletion extends with that vertex
+in the separator. If there is a nonterminal, delete it without
+reducing $k$. A violating cut would restore to order at most $k$,
+hence exactly $k$. Both sides would be nonempty, since each terminal
+set has at least $k$ members and the restored separator contains a
+nonterminal. This is impossible. In the remaining case the two
+terminal sets partition $U$. An edge joins them, since otherwise a
+cut of order zero suffices. Reserve that edge and delete both endpoints,
+reducing $k$ by one. A violating cut would restore to order at most
+$k$ and again have both sides nonempty, because its separator would
+contain one vertex outside each terminal set.
+\end{proof}
+
+\begin{proposition}[Forest exclusion]\label{prop:forest}
+If $\pw(P)>w$ then every rooted forest on at most $w+2$ vertices
+is a minor of $P$.
+\end{proposition}
+\begin{proof}
+A state is a pair $(A,B)$ of forgotten and seen sets with
+$A\subseteq B$ and every neighbor of $A$ in $B$. The front is
+$B\setminus A$ and its size is the order of the state. Starting
+empty, we may enlarge $B$ or add one vertex to $A$ provided the
+state stays valid and of order at most $w+1$. No reachable state
+sees the whole graph. Otherwise we could forget the remaining
+vertices, and the sequence of fronts would be a path decomposition.
+
+Order states by inclusion in both coordinates. Call a reachable state
+maximal if no strictly larger reachable state has equal or smaller
+order. Every reachable state can be advanced to such a state without
+increasing its final order, by finiteness. Each vertex of a maximal
+front has an unseen neighbor, since otherwise we could forget it.
+
+Here is the required linkage property. Let $a$ be maximal of order
+$p\le w$, see a new vertex to reach $a'$, and advance to a maximal
+$b\ge a'$ of order at most $p+1$. A minimum-order state $c$ in the
+interval $[a',b]$ is reachable. To see this, intersect every state
+$d$ of a sweep to $b$ with $c$ coordinatewise. Both intersections
+and unions are valid, and their orders add to the sum of the two
+original orders. As $d\cup c$ lies in the interval, the intersection
+has order at most that of $d$. Each step projects to the same kind
+of step or a repetition. Thus $c$ is reachable. Its order must exceed
+$p$ by maximality of $a$, so both $c$ and $b$ have order $p+1$.
+
+Inside $B_b\setminus A_{a'}$, every cut $(L,S,R)$ from the front
+of $a'$ to that of $b$ gives the state
+$(A_{a'}\cup L,B_b\setminus R)$ in that interval, of order $|S|$.
+The terminal conditions give both inclusions, and $L\subseteq A_b$
+and the absence of $L$--$R$ edges give validity. Lemma~\ref{lem:menger}
+therefore links the two fronts by $p+1$ disjoint paths.
+
+Build the forest in parent-before-child order. Start with a maximal
+state of order zero. Keep disjoint connected branch sets in the
+seen set, one per forest vertex already built, each meeting the
+front in its own vertex. To add a child use an unseen neighbor of
+its parent's front vertex, and for a root use any unseen vertex.
+If the new count is at most $w+1$, apply the linkage just proved.
+Extend each branch along its own path to the new front. These paths
+avoid the forgotten set and exhaust the old front at their distinct
+starting vertices, so disjointness is preserved. The last vertex,
+if it is number $w+2$, needs only the new singleton, with no further
+advance. Forget the choice of roots to obtain the minor.
+\end{proof}
+
+\section{Connected sets outside a region}\label{sec:region}
+
+For the grid proof, fix a finite nonempty index set $I$ and $k>0$.
+At a region $C$ use disjoint connected sets $H_i$ outside $C$.
+We allow some to be empty. They cover $\partial C$ and each has
+at most $k$ vertices adjacent to $C$. Write $N(H_i)$ for its
+neighbors. Call the configuration rich if all sets are nonempty
+and inside $C$ there is a linkage of order $k$ between $N(H_i)$
+and $N(H_j)$ for every ordered pair, including $i=j$.
+
+\begin{lemma}\label{lem:rich}
+Treewidth greater than $(|I|+1)k$ gives a rich configuration.
+\end{lemma}
+\begin{proof}
+If none exists, construct a circuit plan with parameter $(|I|+1)k$
+on any such region by induction on its size. Start with the whole
+graph and empty exterior sets. We always have $|\partial C|\le |I|k$.
+
+If a set has fewer than $k$ active vertices (those adjacent to $C$),
+remove a neighboring vertex of $C$ and append it to this set. If
+the set has no active vertices, replace it by any singleton taken
+from $C$, assuming $C$ nonempty. This preserves the conditions.
+
+Otherwise some pair lacks the required linkage. Take a minimum cut
+$(L,S,R)$ for that pair. By Lemma~\ref{lem:menger}, $|S|<k$.
+Both $L,R$ are proper subsets of $C$ since each terminal set is
+nonempty inside $C$. For the subproblem $R$ replace the first
+exterior set $H_i$ by all vertices reachable from it within
+$H_i\cup L\cup S$. All of $S$ is reached. Indeed if $T$ is this
+reachable set, $(L\cap T,S\cap T,C\setminus T)$ is a cut for the
+same pair and minimality forces $S\subseteq T$. In the replacement
+only vertices of $S$ can be adjacent to $R$, and the remaining sets
+still cover every other boundary vertex. Do the reflected operation
+for $L$. Recursively solve the two subproblems. Remove the vertices
+of $S$ first and split the rest into $L$ and $R$, omitting empty
+pieces. During removal the boundary is at most $|I|k+k$.
+This proves the desired plan, contradicting Lemma~\ref{lem:plan}.
+\end{proof}
+
+\newpage
+\section{Rerouting and ordered crossings}\label{sec:cross}
+
+An $(m,d)$-crossing consists of $m$ disjoint directed simple paths
+called rows and $d$ pairwise disjoint connected sets called columns,
+each meeting every row. The rows are paths of the undirected graph
+with a chosen traversal direction. Along each row \emph{all} visits
+to a column precede all visits to any later column.
+
+\subsection{An order shared by the paths}
+
+Fix disjoint connected sets called candidate columns inside $U$ and
+a linkage of order $h>0$ from $A$ to $B$. Thin the graph on $U$
+to a minimal edge set retaining the connectivity of all columns
+and the existence of such a linkage. Choose $h$ disjoint simple
+$A$--$B$ paths there. Call this a critical choice.
+
+\begin{lemma}\label{lem:critical}
+If one of the chosen paths meets at least $2hd$ candidate columns
+from a collection, we can select $d$ of them in an order respected
+by all $h$ paths. For a path missing some columns, the order is
+required only for columns that it visits.
+\end{lemma}
+\begin{proof}
+Order the given columns by first arrival on the given path.
+Assume $d>0$ and delete the edge entering column number $h+1$
+at first arrival. Its ends lie in no common column, so every column
+remains connected. Minimality and Lemma~\ref{lem:menger} give a
+cut of order less than $h$ after deletion. Each of the other $h-1$
+paths meets its separator, so each does so exactly once and the
+broken path misses it entirely. The prefix of the broken path is
+on the left and the suffix on the right. On all paths every visit
+to the left precedes every visit to the right.
+
+At least one of the first $h$ columns misses the separator, hence
+lies entirely on the left. Retain it. All columns arriving after
+number $h+1$ which miss the separator lie entirely on the right.
+Discarding the first $h+1$ and at most $h-1$ later columns that hit
+the separator removes at most $2h$ from further consideration.
+Iterate on the remaining collection in the original critical choice.
+\end{proof}
+
+\begin{lemma}\label{lem:route}
+Suppose there is no $(m,d)$-crossing, $m,d\ge1$. For a set of requests
+indexed by a subset of a finite set $J$ with $p$ active requests, put
+\[
+ R_0=1,\qquad h=R_{p-1}+m,\qquad
+ R_p=|J|\,h^m(2hd)+h+1\quad(p\ge1).
+\]
+If each active terminal pair separately admits a linkage of order
+$R_p$ in $U$, then one can route all active pairs simultaneously by
+vertex-disjoint connected sets in $U$.
+\end{lemma}
+\begin{proof}
+Induct on $p$. Use the linkage for the first request as candidate
+columns. For each remaining request make a critical choice of $h$
+paths with these columns. If deleting some column leaves linkage
+order at least $R_{p-1}$ for all remaining requests, apply induction
+and reserve that column for the first request.
+
+Otherwise assign each column a failed request and $m$ indices of its
+paths meeting that column. Such indices exist because the avoiding
+paths alone would otherwise suffice. At most $|J|h^m$ records are
+possible. Some record occurs on at least $2hd$ columns. Apply
+Lemma~\ref{lem:critical} on one of its $m$ paths to obtain $d$
+ordered columns meeting all those paths. This gives the forbidden
+crossing.
+\end{proof}
+
+\subsection{A grid inside a crossing}
+
+\begin{lemma}\label{lem:rows}
+Let a connected set meet $m>n^2$ disjoint connected row pieces.
+One can order $n$ distinct pieces so each consecutive pair is
+joined inside the union of the set and the pieces by a connected
+set missing all other \emph{selected} pieces.
+\end{lemma}
+\begin{proof}
+Make an auxiliary graph on the pieces. Join two if they can be
+linked inside the given connected set while meeting no third piece.
+This graph is connected, by following a path and recording successive
+changes of piece. Take distances from one root. If some distance is
+at least $n$, use $n$ consecutive vertices along a shortest path.
+Otherwise there are at most $n$ levels, and one contains at least
+$n$ vertices. Choose them in any order. Join consecutive choices
+by descending to the root and back, meeting only lower levels in
+between. The auxiliary edges lift to connected sets in the original
+column, using entire intermediate row pieces to join successive
+links if needed.
+\end{proof}
+
+\begin{proposition}\label{prop:grid}
+For $n\ge1$, an $(m,d)$-crossing with $m>n^2$ and $d>m^n n^2$
+contains an $n\times n$ grid minor. Consequently there is a
+treewidth threshold for this minor.
+\end{proposition}
+\begin{proof}
+Slice each row into $d$ consecutive pieces, one for each column,
+putting every contact with that column in its piece. This is possible
+by the order of the crossing. The regions consisting of each column
+and all its pieces are pairwise disjoint. Apply Lemma~\ref{lem:rows}
+within each region. Among at most $m^n$ choices of ordered rows,
+one occurs in at least $n^2$ columns. Divide the ordered columns
+into $n$ consecutive groups, with $n$ of these chosen columns in
+each group.
+
+Take as preliminary branch sets the $n$ selected rows restricted
+to each of the $n$ groups, giving the horizontal adjacencies.
+Within each group use a separate chosen column for each successive
+pair of rows. In that region, follow the connection of
+Lemma~\ref{lem:rows} from the first row just to the first entry into
+the second. Add its prefix up to that last edge to the first branch
+set. This adds the vertical adjacency and avoids every other
+branch set. The separate regions ensure disjointness.
+
+Finally take $m=n^2+1$, $d=m^n n^2+1$ and $I$ the $n^2$ grid
+vertices. Use $J=I\times I$, $k=R_{|J|}$ of Lemma~\ref{lem:route}.
+If the treewidth exceeds $(|I|+1)k$, either there is a crossing
+as above or Lemma~\ref{lem:rich} gives exterior sets and separate
+order-$k$ linkages for all ordered pairs of their neighborhoods.
+In the latter case route the requests simultaneously in $C$ by
+Lemma~\ref{lem:route}. Add each routed set to the exterior set of
+its first index. The enlarged sets are connected, remain disjoint
+and touch for every required adjacency. This proves the threshold
+claim. The arithmetic application uses its finiteness alone.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{P5} \href{https://github.com/roymend/math/blob/main/complexity-theory/algebraic-complexity/papers/05-weighted-state-sums.pdf}{\emph{Weighted state sums and coefficient limits in three arithmetic models}}, Tensor Geometry and Classical Complexity, paper V, 2026.
+
+\bibitem{Paths} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf}{\emph{Paths, trees and grids separate Valiant's hierarchy}}, November 24, 2026 edition.
+
+\bibitem{Slots} OpenAI, \emph{Coefficient decompositions}, Lean revision \texttt{231fff3d84}. See the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/CircuitSlotBorder.lean\#L29}{balanced circuit decomposition}, the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/ABPFirstCutBorder.lean\#L68}{first cut for branching programs}, the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/FormulaWirePartitions.lean\#L17}{formula partition bound} and the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/BinaryTreeCutwidth.lean\#L94}{binary tree cutwidth bound}.
+
+\bibitem{Diestel} R. Diestel, \href{https://www.prip.tuwien.ac.at/staffpages/yll/docs/graph_theory_book_diestel.pdf\#page=273}{\emph{Graph Theory}}, second edition, Springer, 2000, \S12.4, especially Theorem~12.4.4 and Lemmas~12.4.5--12.4.9.
+
+\bibitem{Sey} P. Seymour, \href{https://arxiv.org/abs/2309.05100}{\emph{A shorter proof of the path-width theorem}}, arXiv:2309.05100, 2023.
+\end{thebibliography}
+\endgroup
+\end{document}

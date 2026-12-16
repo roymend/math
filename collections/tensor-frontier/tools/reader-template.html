@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Proof index · @TITLE@</title>
+<style>
+:root{--ink:#16334a;--jade:#00695f;--slate:#435d70;--paper:#f6f7f6;--line:#d2dedf;--panel:#fff;--wash:#eef5f3;--hit:#f9f4df;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;line-height:1.16;text-wrap:balance}
+h1{margin:12px 0 14px;font-weight:500;font-size:clamp(2.25rem,4vw,3.5rem)}
+h2{margin:2rem 0 .65rem;font-size:1.6rem}
+h2 span{color:var(--jade);padding-right:.44em}
+h2 a{color:inherit;text-decoration:none}
+h3{font-size:1rem;margin:0}
+a{color:var(--jade);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{text-decoration:underline;text-decoration-thickness:2px}
+p{margin:.6rem 0 .96rem;max-width:84ch}
+.kicker{color:var(--jade);font-weight:700;font-size:.76rem;letter-spacing:.105em;text-transform:uppercase}
+.wrap{max-width:1064px;margin:auto;padding-inline:clamp(.75rem,4vw,2rem)}
+#top{padding-top:2.3rem;border-top:5px solid var(--jade)}
+.intro,.meta{color:var(--slate)}
+.links,header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1rem}
+header,nav{justify-content:space-between}
+.links{font-size:.88rem}
+nav{margin:1rem 0 1.2rem}
+.controls{background:var(--panel);position:sticky;top:0;border-block:1px solid var(--line);z-index:1}
+.filters{padding-block:.8rem;display:grid;align-items:center;gap:10px;grid-template-columns:1fr 1fr auto}
+input,select,button{font:inherit;background:var(--panel);color:inherit;border:1px solid #849ea7;padding:.52rem .69rem;border-radius:.34rem;min-width:0;height:2.76rem}
+input,select{width:100%}
+button{cursor:pointer;font-size:.94rem}
+button:hover{background:var(--wash)}
+#count{font-size:.88rem;font-variant-numeric:tabular-nums;font-weight:600;color:var(--slate)}
+.status{display:flex;gap:1rem;align-items:center;justify-content:space-between;grid-column:1/-1}
+.status .links{gap:.35rem}
+.status button{border:0;font-size:.84rem;height:auto;padding:.25rem .5rem;color:var(--jade)}
+main{padding-bottom:4rem}
+article+article{margin-top:2.4rem}
+section{margin:1.05rem 0;background:var(--panel);border:1px solid var(--line);padding:1.2rem 1.45rem .6rem;border-radius:.35rem}
+section p{font-size:.965rem}
+details{border-top:1px solid var(--line);scroll-margin-top:10rem}
+summary{cursor:pointer;padding:.69rem 0;color:var(--jade);font-weight:600}
+summary:hover{background:var(--wash)}
+summary code{padding-left:.35em}
+code{font-family:Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere;font-size:.9rem}
+pre{background:var(--wash);border-left:3px solid var(--jade);padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;margin:.75rem 0 1rem;line-height:1.55}
+.declaration{padding:.15rem 0 .2rem}
+details:target summary{background:var(--hit)}
+:focus-visible{outline:3px solid #ae6100;outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:730px){
+.filters{grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
+input{grid-column:1/-1}
+section{padding:.85rem .77rem .4rem}
+.status{gap:.15rem;flex-wrap:wrap}
+.status .links{gap:.2rem}
+.status button{padding:.2rem}
+h2{font-size:1.35rem}
+code{font-size:.84rem}
+details{scroll-margin-top:12rem}
+}
+@media(prefers-color-scheme:dark){
+:root{--ink:#e2eff7;--jade:#7bd3c4;--slate:#b7ccd9;--paper:#121d25;--line:#34505b;--panel:#192931;--wash:#19373b;--hit:#4e3c10;color-scheme:dark}
+}
+@media print{
+.controls,nav{display:none}
+section,details,pre{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="top" class="wrap">
+<div class="kicker">@TITLE@</div>
+<h1>From papers to proofs</h1>
+<p>Find a paper, theorem name, proof step or phrase in a Lean statement. Open a name to see the type printed by Lean. Each name omits the prefix <code>TensorFrontier.</code></p>
+<p class="meta">The 484 entries include definitions, intermediate steps and variants. The notes explain how groups of entries fit into each argument. The printed types can hide implicit arguments and coercions. The source gives the full definitions.</p>
+<nav><div class="links"><a href="@VOLUME@">Collected papers</a><a href="CONCORDANCE.md">Concordance</a><a href="@LEAN@/STATUS.md">Verification record</a></div><a href="#results">Skip to results</a></nav>
+</div>
+<noscript><p class="wrap">The complete index is below. Use the browser’s search command to find a declaration.</p></noscript>
+<div class="controls" hidden>
+<div class="wrap filters" role="search" aria-label="Filter formal statements">
+<input type="search" id="query" autocomplete="off" aria-label="Search the proof index" placeholder="Search names, notes or types">
+<select id="paper" aria-label="Select paper">
+<option value="">All 17 papers</option>
+@OPTIONS@
+</select>
+<button type="button" id="reset">Clear</button>
+<div class="status"><div id="count" role="status" aria-live="polite"></div><div class="links"><button id="expand" type="button">Open all shown</button><button id="close" type="button">Close all</button></div></div>
+</div>
+</div>
+<main id="results" class="wrap">
+<p id="empty" hidden>No entries match. Try fewer words or choose another paper.</p>
+@PROOFS@
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const query=get("query"), sel=get("paper"), bar=document.querySelector(".controls");
+const tidy=s=>s.normalize("NFKC").toLowerCase().replaceAll("tensorfrontier.","").replace(/\s+/g," ").trim();
+const rows=[...document.querySelectorAll("article")].map(article=>{
+  const heading=article.querySelector("h2").textContent+" "+article.querySelector(".intro").textContent;
+  const groups=[...article.querySelectorAll("section")].map(group=>{
+    const note=heading+" "+group.querySelector("h3").textContent+" "+group.querySelector("p").textContent;
+    const items=[...group.querySelectorAll("details")].map(box=>({box,text:tidy(note+" "+box.textContent)}));
+    return {group,items};
+  });
+  return {article,groups};
+});
+function filter(move){
+  const words=tidy(query.value).split(" ").filter(Boolean);
+  let n=0, a=0;
+  for(const {article,groups} of rows){
+    let total=0;
+    const ok=!sel.value||sel.value===article.dataset.paper;
+    for(const {group,items} of groups){
+      let seen=0;
+      for(const {box,text} of items){
+        box.hidden=!ok||!words.every(w=>text.includes(w));
+        if(!box.hidden)seen++;
+      }
+      group.hidden=!seen;
+      total+=seen;
+    }
+    article.hidden=!total;
+    n+=total;
+    if(total)a++;
+  }
+  get("empty").hidden=!!n;
+  get("count").textContent=n+" of 484 entries · "+a+(a===1?" paper":" papers");
+  get("results").style.scrollMarginTop=(bar.offsetHeight+12)+"px";
+  if(move&&bar.getBoundingClientRect().top<1)get("results").scrollIntoView();
+}
+query.addEventListener("input",()=>filter(true));
+sel.addEventListener("change",()=>filter(true));
+get("reset").addEventListener("click",()=>{
+  query.value=sel.value="";
+  filter(true);
+  query.focus({preventScroll:true});
+});
+get("expand").addEventListener("click",()=>document.querySelectorAll("details:not([hidden])").forEach(x=>x.open=true));
+get("close").addEventListener("click",()=>document.querySelectorAll("details[open]").forEach(x=>x.open=false));
+function jump(){
+  const target=get(location.hash.slice(1));
+  if(!target||target.tagName!=="DETAILS")return;
+  if(target.hidden){query.value=sel.value="";filter(false)}
+  target.open=true;
+  requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+}
+bar.hidden=false;
+filter(false);
+jump();
+window.addEventListener("hashchange",jump);
+</script>
+</body>
+</html>

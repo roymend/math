@@ -1,0 +1,403 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A cone obstruction to the semidefinite bound for graph prices},pdfsubject={Tensor geometry and classical complexity, III}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-3}{III}}\quad\textcolor{slate}{Graph prices on expanders}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-3}{III}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries A cone obstruction to the semidefinite\\[2pt]bound for graph prices\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{The geometric relaxation of the graph tensor exponent
+can exceed the Max-Cut semidefinite optimum by more than one five-hundredth
+of the number of edges, even along a family of connected regular expanders
+with vanishing eigenvalue ratio. The construction puts unit points on
+a Euclidean cone over the complement graph. We prove the required
+comparison inequality directly and count walks on a family of binary
+coset graphs to bound their semidefinite values. This answers the two
+questions about the relaxation in Tomar's discussion of expanders.}
+
+\section{Two upper bounds that fail}\label{sec:main}
+
+Let $G=(V,E)$ be a nonempty finite simple graph. For a distance table
+$D$ of points indexed by $V$, put
+\[
+ C(D)=\max_{p\in\Delta_V}2\sum_{i,j}p_i p_jD_{ij},
+ \qquad
+ \kappa(G)=\sup_{D\ne 0}\frac{\sum_{ij\in E}D_{ij}}{C(D)} .
+\]
+Here $\Delta_V$ is the probability simplex, the double sum is ordered
+and the edge sum counts each edge once. We allow any list of points
+in any $\cat$ space. Equal mass on two labels shows that $C(D)$
+dominates every entry. We take value zero for a one-vertex graph.
+The Max-Cut relaxation uses unit vectors in a common real Euclidean
+space of arbitrary finite positive dimension,
+\[
+ \SDP(G)=\sup_{\|v_i\|=1}
+            \sum_{ij\in E}\frac{1-\langle v_i,v_j\rangle}{2}.
+\]
+Both optimizations dominate the largest cut, as one sees by using
+two points or two opposite vectors.
+
+The attraction of $\kappa$ is that the spectral prices of graph
+tensors give feasible distance tables after normalization
+\cite[Proposition~8.4]{Tomar}, \cite[Proposition~2.2]{P1}.
+Could comparison geometry alone put these prices below $\SDP$?
+For an $r$-regular graph, could it at least bound them by
+$(1/2+O(\sigma/r))|E|$ when all adjacency eigenvalues other than $r$
+have modulus at most $\sigma$? We consider the proposed bounds on
+$\kappa$ in \cite[\S10.2, p.~57]{Tomar}.
+
+\begin{theorem}\label{thm:gap}
+For $j\ge4$ put $q=2^{2j+1}$. On $\F_q^2$ join distinct points whose
+difference has the form $(u,u^3)$. This graph is connected and
+triangle-free, has degree $r=q-1$ and satisfies the eigenvalue condition
+with $\sigma=1+\sqrt{2q}$. Moreover,
+\[
+ \SDP(G)\le\frac8{15}|E|,\qquad
+ \kappa(G)\ge\frac{2}{2+\sqrt3}|E|
+               >\left(\frac8{15}+\frac1{500}\right)|E|.
+\]
+For any $C,R\in\R$ and $\eps>0$ a member has $r>R$, $\sigma/r<\eps$
+and $\kappa(G)>(1/2+C\sigma/r)|E|$.
+\end{theorem}
+
+For example, $j=4$ gives $262144$ vertices, $r=511$ and $\sigma=33$.
+The obstruction concerns the full geometric relaxation. A metric
+constructed on a cone need not come with a spectral realization.
+The corresponding question about the actual exponent and Zhou's
+spectral problem \cite[Problem~8.1]{Zhou} remain open here.
+
+\section{The two distances}\label{sec:table}
+
+We first isolate the part of the argument that uses curvature.
+
+\begin{lemma}\label{lem:table}
+Every nonempty finite simple graph admits a list of points in a
+$\cat$ space with table
+\[
+ D_{ii}=0,\quad D_{ij}=2 \ (ij\in E),\quad
+ D_{ij}=\sqrt3 \ (i\ne j,\ ij\notin E).
+\]
+\end{lemma}
+
+The space is assembled from sectors of angle $120^\circ$. We prove
+the lemma in Section~\ref{sec:link}. To see why precisely these
+distances help, consider the following application.
+
+\begin{proposition}\label{prop:triangle}
+For a triangle-free graph, $\kappa(G)\ge 2|E|/(2+\sqrt3)$.
+\end{proposition}
+\begin{proof}
+If $E$ is empty the assertion is immediate. Let $A$ denote adjacency,
+let $p\in\Delta_V$, and write $s=Ap$, $h=\sum_i p_i s_i$. The
+neighborhoods of the ends of an edge are disjoint, so $s_i+s_j\le1$
+on edges. Multiply by $p_i p_j$ and sum over oriented edges. We get
+\[
+  2\sum_i p_i s_i^2\le h,\qquad
+  0\le \sum_i p_i(s_i-1/2)^2\le 1/4-h/2 .
+\]
+Thus $h\le1/2$, the triangle-free case of the Motzkin--Straus
+bound \cite{MS}. The table of Lemma~\ref{lem:table} satisfies
+\[
+ 2p^{\mathsf T}Dp
+ =2\sqrt3\left(1-\sum_i p_i^2\right)+2(2-\sqrt3)h
+ \le 2+\sqrt3 .
+\]
+Each edge contributes two to the numerator. Taking the maximum
+in the denominator proves the result.
+\end{proof}
+
+\section{Comparison on an equilateral link}\label{sec:link}
+
+Draw an interval of length $\ell=2\pi/3$ between each distinct
+\emph{nonadjacent} pair in $G$. Identify endpoints carrying the same
+label. Keep even the isolated vertices. Give this graph of directions
+the path distance capped at $\pi$, denoted by $\delta$, taking
+distance $\pi$ between components. The cap preserves the triangle
+inequality. A shortest route of length less than $\pi$ exists and
+contains at most one whole edge, since $2\ell>\pi$. Every simple
+circuit has length at least $3\ell=2\pi$. In particular a route
+of length less than $\pi$ is unique if shortest, since two such
+routes would enclose a shorter circuit.
+
+For an observer $z$ put $F(x)=\cos\delta(z,x)$. The following sine
+inequality is the essential step of the cone construction. It also
+explains why the cap causes no difficulty.
+
+\begin{lemma}\label{lem:sine}
+Let $w$ lie at distances $s,t$ from $x,y$ along a shortest route
+of length $s+t<\pi$. For every observer,
+\begin{equation}\label{eq:sine}
+       \sin t\, F(x)+\sin s\, F(y)\le\sin(s+t)\,F(w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Parameterize a single edge $uv$ from $u$ by $a\in[0,\ell]$. If
+$z$ is on it at $b$, then $F(a)=\cos(a-b)$. Otherwise let
+$A=\delta(z,u)$ and $B=\delta(z,v)$. Entry through an endpoint gives
+\[
+ \delta(z,a)=\min(\pi,A+a,B+\ell-a),\qquad
+ A+\ell=B,\ \ B+\ell=A,\ \ \text{or}\ \ A+B+\ell\ge2\pi .
+\]
+For the alternatives, if a distance equals $\pi$, use
+$|A-B|\le\ell$. Otherwise take shortest routes to the endpoints.
+If one uses this edge we get the corresponding equality. If neither
+does, their union connects the endpoints without this edge and closes
+a circuit with it, of length at most $A+B+\ell$.
+
+At any chosen $a_0$ we can support $F$ from above on the whole edge
+by a function $\cos(a+d)$ with equality at $a_0$. Suppose entry through
+$u$ gives the value there and either $A+\ell=B$ or $A+B+\ell\ge 2\pi$.
+Use $d=A$. Indeed all three distances in the minimum dominate
+$\min(A+a,2\pi-A-a)$, which has the required cosine. Reverse the
+orientation for entry through $v$. In the two equality cases the
+nearer endpoint always works until the cap. At the cap use
+$d=\pi-a_0$ since $\delta(z,a)\ge\pi-|a-a_0|$.
+The sine addition formulas give equality in \eqref{eq:sine} for the
+support through $w$, hence the inequality for $F$.
+
+At a junction $u$ of two different edges, the reverse triangle
+inequality gives $F(a)\le\cos(A-a)$ on either outgoing edge.
+On at least one we have $F(a)\le\cos(A+a)$. For $A=\pi$ the
+two bounds coincide. For $A<\pi$ the latter bound holds on any
+edge that does not start a shortest route to $z$, by the preceding
+endpoint alternatives, with $z=u$ immediate. There is at most one
+edge starting such a route. Pairing the plus and minus supports
+proves \eqref{eq:sine} across the junction with $w=u$.
+
+Finally, consider four successive marks of gaps $a,b,c$ with $b>0$.
+Inequality~\eqref{eq:sine} for each consecutive triple implies it
+for the first, third and fourth marks. Multiply the two inequalities
+by $\sin c$ and $\sin(a+b)$ respectively and eliminate the value
+at the second mark, using
+\[
+ \sin(a+b)\sin(b+c)-\sin a\sin c=\sin b\sin(a+b+c).
+\]
+Reflection eliminates the third mark instead. Subdivide at the
+junctions and at $w$ and eliminate the unwanted marks. Coincident
+marks may be omitted, and the endpoint cases are equalities.
+\end{proof}
+
+\subsection{From directions to distances}\label{sec:cone}
+
+For clarity we give the comparison argument behind the cone in this
+case. For the general Euclidean cone theorem see \cite[II.3.14]{BH}.
+Take nonnegative radii, with all radius-zero points identified, and put
+\[
+ d((r,x),(s,y))^2=r^2+s^2-2rs\cos\delta(x,y).
+\]
+Take the nonnegative root. Symmetry and separation follow at once.
+For $a,b\ge0$ and $\theta=\delta(x,y)$ there are a direction $u$
+and length $h\ge0$ satisfying
+\begin{equation}\label{eq:cos}
+ h^2=a^2+b^2+2ab\cos\theta,\qquad
+ a F(x)+b F(y)\le h F(u)\quad\text{for every observer }z .
+\end{equation}
+When $0<\theta<\pi$ take the planar sum of two vectors of lengths
+$a,b$ at angle $\theta$. If both vanish the assertion is immediate.
+Otherwise let the sum have length $h$ and angle $v$ from the first.
+Then $a\sin\theta=h\sin(\theta-v)$ and $b\sin\theta=h\sin v$.
+Use the direction $u$ at distance $v$ along the short route and
+apply Lemma~\ref{lem:sine}. At $\theta=0$ add the lengths. At
+$\theta=\pi$ subtract the smaller from the larger, using the direction
+of the larger. Here $F(x)+F(y)\le0$ by the triangle inequality for
+$\delta$.
+
+For $P=(r,x)$ and $Q=(s,y)$ put $a=(1-t)r$, $b=ts$ for $0\le t\le1$.
+Expanding the squared distances in \eqref{eq:cos} gives a point
+$M_t=(h,u)$ such that, simultaneously for all $Z$,
+\begin{equation}\label{eq:cmp}
+ d(Z,M_t)^2\le(1-t)d(Z,P)^2+t d(Z,Q)^2-t(1-t)d(P,Q)^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:cmp}
+For any symmetric nonnegative separating distance function with zero
+diagonal, the existence of these points for all $P,Q,t$ implies the
+metric triangle inequality and geodesic $\cat$ comparison.
+\end{lemma}
+\begin{proof}
+Let $a=d(Z,P)$, $b=d(Z,Q)$ and $L=d(P,Q)$. If $ab>0$, insert
+$t=a/(a+b)$ in \eqref{eq:cmp}. Nonnegativity gives $L^2\le(a+b)^2$.
+The zero cases follow by separation. Using the endpoints as observers
+now gives distances exactly $tL$ and $(1-t)L$ to $M_t$, since their
+sum must be at least $L$. Taking $Z=M_s$ gives
+$d(M_s,M_t)\le |s-t|L$, with equality by the reverse triangle
+inequality. For the segment from $M_s$ to $M_v$, use its own
+comparison point at fraction $t$, with observer $M_{(1-t)s+tv}$.
+The right side is zero. Thus \eqref{eq:cmp} holds on every subsegment,
+which is the desired comparison.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:table}]
+Use the directions of the original vertices, at radius one.
+Two distinct directions have angle $\ell$ on a complement edge
+and $\pi$ otherwise, giving the two stated distances.
+\end{proof}
+
+\section{Three walks and the semidefinite value}
+
+The graphs of Theorem~\ref{thm:gap} are the classical Kasami graphs
+\cite[\S1]{BCH}. In coding terminology the syndrome records the sum
+of selected field elements and the sum of their cubes. A one-bit
+change translates the syndrome by $(u,u^3)$. We give the walk count
+so that the quantitative argument is independent of any spectral
+classification of the graphs.
+
+\begin{lemma}\label{lem:walk}
+Over a finite field of characteristic two and size $q$ on which
+cubing is bijective, let $A$ be adjacency for the displayed generators,
+$B=A+I$ and $J$ the all-ones matrix. Then
+\[
+ B^3=2q B+(q-2)J .
+\]
+\end{lemma}
+\begin{proof}
+Including the zero generator counts a loop. For a prescribed first
+coordinate $a$ of the displacement, the three steps have unique first
+coordinates of the form $a+u,a+v,a+u+v$ with $(u,v)$ arbitrary. Their
+cubes sum to $a^3+uv(u+v)$. The extra term is zero on the union of
+three lines through zero, hence at $3q-2$ pairs. For a nonzero
+target write $v=tu$, $t\ne0,1$. Each such $t$ gives one solution
+since $u^3t(1+t)$ takes the target exactly once. Equivalently, for
+any function $g$ on the field,
+\[
+ \sum_{u,v}g(uv(u+v))=2q g(0)+(q-2)\sum_z g(z).
+\]
+Applying this count to the second coordinate proves the identity.
+\end{proof}
+
+\begin{lemma}\label{lem:spectrum}
+For any nonempty simple graph, if $B^3=c^2 B+kJ$ with $k\ne0$ then
+the graph is connected. With $c>0$ and arbitrary $k$ the same
+identity implies
+\[
+  |\langle f,Af\rangle|\le(1+c)\|f\|^2
+         \qquad\left(\textstyle\sum_i f_i=0\right).
+\]
+\end{lemma}
+\begin{proof}
+Vertices in distinct components would give a zero entry in both
+$B$ and $B^3$, impossible for $k\ne0$. On zero-sum vectors $B^3f=c^2Bf$.
+Symmetry gives
+\[
+ 0\le\|B^2f-c^2f\|^2=c^4\|f\|^2-c^2\|Bf\|^2 .
+\]
+Expanding $\|Bf\pm cf\|^2\ge0$ now bounds
+$|\langle f,Bf\rangle|$ by $c\|f\|^2$. Subtract the identity.
+\end{proof}
+
+\begin{proposition}\label{prop:sdp}
+If $G$ is $r$-regular with $r>0$ and
+$|\langle f,Af\rangle|\le\sigma\|f\|^2$ on the zero-sum subspace,
+$\sigma\ge0$, then
+\[
+                  \SDP(G)\le(1/2+\sigma/(2r))|E|.
+\]
+\end{proposition}
+\begin{proof}
+Subtracting the mean in a scalar coordinate separates off a constant
+vector whose contribution is nonnegative, with zero cross term.
+Thus $\langle f,Af\rangle\ge-\sigma\|f\|^2$ for arbitrary $f$.
+Sum this over the coordinates of the unit vectors to obtain
+$2\sum_{ij\in E}\langle v_i,v_j\rangle\ge-\sigma |V|$.
+Now $|V|r=2|E|$, giving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+In our fields $q\equiv2\bmod 3$, so cubing is bijective. There are
+$q-1$ distinct nonzero generators, each its own inverse. A triangle
+would give distinct nonzero $u,v$ with
+$u^3+v^3=(u+v)^3$, contradicting $uv(u+v)\ne0$.
+Lemmas~\ref{lem:walk} and~\ref{lem:spectrum} give connectedness and
+the asserted quadratic bound. Every eigenvector with eigenvalue
+different from $r$ has zero sum, by summing its eigenvalue equation.
+
+For $q\ge512$, $\sqrt{2q}\le q/16$ and $15(1+q/16)\le q-1$.
+Thus $\sigma/r\le1/15$, and Proposition~\ref{prop:sdp} gives
+the upper bound. Use Proposition~\ref{prop:triangle} and
+$\sqrt3<26/15$ for the strict lower bound.
+Finally $r\to\infty$ and $\sigma/r\to0$, while the lower bound on
+$\kappa(G)/|E|$ stays strictly above $1/2$.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Tomar} T. S. Tomar, \href{https://hexagonmath.org/pdf/2612.00226v5}{\emph{Euclidean prices for tensors and graphs}}, Hexagon 2612.00226v5, 2026.
+
+\bibitem{P1} \href{https://github.com/roymend/math/blob/main/tensor-geometry/papers/01-spectral-prices.pdf}{\emph{Spectral prices for wires, stars and shared labels}}, Tensor Geometry and Classical Complexity, paper I, 2026.
+
+\bibitem{Zhou} H. Zhou, \href{https://arxiv.org/abs/2611.38525v3}{\emph{Asymptotic spectral geometry and the complexity of tensors}}, arXiv:2611.38525v3, 2026.
+
+\bibitem{MS} T. S. Motzkin and E. G. Straus, \href{https://doi.org/10.4153/CJM-1965-053-6}{\emph{Maxima for graphs and a new proof of a theorem of Tur\'an}}, Canadian Journal of Mathematics 17 (1965), 533--540.
+
+\bibitem{BH} M. R. Bridson and A. Haefliger, \href{https://doi.org/10.1007/978-3-662-12494-9}{\emph{Metric Spaces of Non-Positive Curvature}}, Grundlehren der mathematischen Wissenschaften 319, Springer, 1999.
+
+\bibitem{BCH} D. de Caen and E. R. van Dam, \href{https://pure.uvt.nl/ws/files/323283/dam2.pdf}{\emph{Association schemes related to Kasami codes and Kerdock sets}}, Designs, Codes and Cryptography 18 (1999), 89--102.
+\end{thebibliography}
+\endgroup
+\end{document}

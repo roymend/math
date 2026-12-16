@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A two-variable counterexample to the logical vertex cover conjecture},pdfsubject={Tensor geometry and classical complexity, XI}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-11}{XI}}\quad\textcolor{slate}{Logical vertex cover}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\subg}{\operatorname{sub}}
+\newcommand{\vc}{\operatorname{vc}}
+\newcommand{\lvc}{\operatorname{lvc}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-11}{XI}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries A two-variable counterexample to the\\[2pt]logical vertex cover conjecture\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{Take a bipartite pattern with every edge from the
+first half of the rows to the entire column set. Its normalized
+subgraph polynomial has counting width at most two on rational
+matrices. It has rigid symmetric circuits of quadratic total size
+and ordinary arithmetic formulas of cubic size. Yet both the graph
+and its bipartite complement have unbounded vertex cover number.
+This disproves Conjecture~7.7 of Dawar, Pago and Seppelt, including
+on square hosts.}
+
+\section{The pattern}\label{sec:question}
+
+Let $G$ be a simple bipartite graph on $n$ left and $m$ right
+vertices, including any isolated vertices. Its normalized subgraph
+polynomial on an $n\times m$ matrix of variables over $\Q$ is
+\begin{equation}\label{eq:sub}
+ \subg_G(X)=
+ \frac{1}{|\operatorname{Aut}(G)|}
+   \sum_{\sigma\in S_n,\ \tau\in S_m}
+         \prod_{ij\in E(G)}X_{\sigma(i),\tau(j)} .
+\end{equation}
+Automorphisms preserve the sides, so the denominator counts the
+pairs of permutations preserving adjacency. It is positive since it includes the identity pair.
+All injections of a side into the corresponding host side are
+permutations at these dimensions. Evaluating the formal polynomial
+on a rational matrix gives the same normalized sum by preservation
+of finite sums and products. If a dimension is zero every product
+is empty, every permutation pair preserves the pattern and the
+answer is one.
+
+The logical vertex cover number here is
+$\lvc(G)=\min\{\vc(G),\vc(\overline G)\}$, where $\overline G$
+is the bipartite complement in the full rectangle and $\vc$ is the
+minimum number of vertices meeting every edge. Dawar, Pago and
+Seppelt \cite[\S3.1, Definitions~5.1 and 7.5, Conjecture~7.7]{Dawar}
+propose an equivalence between bounded logical vertex cover,
+bounded counting width on weighted inputs, polynomial orbit size
+of symmetric circuits, and polynomial total size of symmetric
+circuits. We use the numbering in version 4 of the full paper.
+
+Let $r=\lfloor n/2\rfloor$ and define $H_{n,m}$ to have exactly
+the edges $ij$ with $1\le i\le r$ and $1\le j\le m$.
+The remaining $n-r$ rows are isolated. Their presence is essential
+when taking the complement.
+
+\begin{theorem}\label{thm:counter}
+The family $\subg_{H_{n,m}}$ has all the following properties.
+\begin{enumerate}
+\item Its counting width on rational matrices is at most two.
+\item It has rigid symmetric circuits with at most
+$2nm+9n^2+16n+7$ gates and wires combined. The same bound
+holds for the orbit of any gate, including an input.
+\item Its ordinary binary formula size is at most
+$2+3(n+1)\big(n(2m+3)+2\big)$.
+\item At $n=m=2a$ the logical vertex cover number is at least $a$.
+\end{enumerate}
+Thus conditions 2, 3 and 4 of the conjecture can hold
+simultaneously while condition 1 fails.
+\end{theorem}
+
+\begin{proof}[Proof of the cover assertion]
+If a vertex cover contains all columns it has size at least $2a$.
+Otherwise an omitted column forces every one of the $a$ complete
+rows into the cover. The complement has the remaining $a$ rows
+complete, so the same argument applies to it.
+\end{proof}
+
+\section{Why two variables suffice}\label{sec:logic}
+
+The domain consists of disjoint row and column sorts, with equality
+and binary predicates $E_q$ for each $q\in\Q$ indicating an entry
+of value $q$ on a row-column pair. Counting quantifiers ask for an
+exact number of witnesses, equivalently the difference of consecutive
+threshold tests. Counting width at most two requires equal polynomial
+values on any two matrices of the same dimensions agreeing on all
+counting sentences with two variable symbols.
+
+\begin{lemma}\label{lem:hist}
+If $X,Y$ agree on these sentences, there is a row permutation
+$\rho$ and, for each row $i$, a possibly different permutation
+$\pi_i$ of the columns such that
+\[
+                    X_{ij}=Y_{\rho(i),\pi_i(j)}
+                    \qquad\text{for every }i,j .
+\]
+\end{lemma}
+\begin{proof}
+Let $h_i(q)$ count the entries equal to $q$ in row $i$. Fix a
+candidate histogram $h:\Q\to\N$. In either matrix, for each row
+whose histogram differs from $h$, pick one rational at which it
+differs. The union $S$ of these finitely many probes has the
+property that testing equality with $h$ on $S$ suffices for all
+rows of both matrices. For these inputs the formula
+\[
+ \operatorname{Row}(x)\ \wedge\
+            \bigwedge_{q\in S} \exists^{=h(q)}y\, E_q(x,y)
+\]
+therefore selects precisely the desired rows. An outer counting
+quantifier on $x$ gives agreement on their number. Each test is a
+finite sentence, even though the language has a predicate for each
+rational and the set of probes may depend on the two matrices.
+Match rows of the same histogram by bijections between the equal
+fibers. Within each matched pair similarly match columns of each
+value. These are the required permutations.
+\end{proof}
+
+\begin{proof}[Proof of the counting assertion]
+For every selected row the product in \eqref{eq:sub} uses the
+entire row. It is unaffected by reordering the entries in that row.
+Match the row permutations in the two sums by
+$\sigma\mapsto\rho\circ\sigma$. Lemma~\ref{lem:hist} gives equality
+of each product after reordering within the matched rows. The
+common normalization then proves the assertion.
+\end{proof}
+
+\section{The polynomial after normalization}\label{sec:normalize}
+
+Put $R_i=\prod_{j=1}^m X_{ij}$. For $m>0$,
+\begin{equation}\label{eq:identity}
+             \subg_{H_{n,m}}(X)
+               =\sum_{\substack{A\subseteq[n]\\|A|=r}}
+                                      \prod_{i\in A}R_i
+               =[z^r]\prod_{i=1}^n(1+zR_i).
+\end{equation}
+Indeed the selected rows of a permutation pair are
+$\sigma(\{1,\ldots,r\})$. Every subset of size $r$ occurs, by
+extending a bijection to its complement. The stabilizer of the
+original selection is exactly the automorphism group, since a row
+has positive degree precisely when selected. Left multiplication
+by any permutation pair with selection $A$ identifies the stabilizer
+with the fiber over $A$. Each product over $A$ therefore occurs
+with precisely the multiplicity divided out in \eqref{eq:sub}.
+Expanding the polynomial in $z$ proves the second equality.
+For $m=0$ the stabilizer argument no longer distinguishes rows,
+and the constant-one convention in \S\ref{sec:question} applies.
+
+Choose $n+1$ distinct rationals $t$ forming a set $T$. Lagrange
+interpolation gives constants $\lambda_t$ with
+$\sum_{t\in T}\lambda_t t^j=\ind_{j=r}$ for $0\le j\le n$.
+It follows that for $m>0$
+\begin{equation}\label{eq:inter}
+             \subg_{H_{n,m}}(X)
+                 =\sum_{t\in T}\lambda_t\prod_{i=1}^n(1+tR_i).
+\end{equation}
+For instance, on four rows with positive column count this gives
+$\sum_{i<j}R_iR_j$. The normalization has removed all dependence
+on how the two chosen and the two omitted rows are ordered.
+
+\section{A circuit with unique lifts}\label{sec:circuit}
+
+A symmetric circuit allows unbounded sums and products. Each
+permutation pair of the two input sorts must extend to a permutation
+of gates preserving the output, operations and wires. Rigidity
+means the extension is unique. We use no parallel wires and
+identify input gates with identical labels.
+
+For $n,m>0$ realize \eqref{eq:inter} with the gates in the table.
+A direct input is a variable or rational, and the last column
+counts wires from earlier internal gates to each new gate.
+\[
+\begin{array}{llrrr}
+\toprule
+\text{Gate}&\text{Value}&\text{Number}&\text{Direct}&\text{Internal}\\
+\midrule
+ B_i & R_i & n&m&0\\
+ C_{t,i} & tB_i & n(n+1)&1&1\\
+ D_{t,i} & 1+C_{t,i} & n(n+1)&1&1\\
+ P_t & \prod_i D_{t,i} & n+1&0&n\\
+ Q_t & \lambda_tP_t & n+1&1&1\\
+ O & \sum_t Q_t & 1&0&n+1\\\bottomrule
+\end{array}
+\]
+All gates have a path to $O$. The row permutation acts on $i$
+wherever it occurs. A column permutation simply permutes the input
+wires of each $B_i$. These rules give a lift for every pair.
+
+\begin{lemma}\label{lem:rigid}
+If a circuit as above admits lifts and distinct internal gates
+have distinct triples of operation, direct input set and internal
+child set, then all lifts are unique. The orbit of each gate is
+bounded by total size.
+\end{lemma}
+\begin{proof}
+For a given input permutation compare two lifts by induction on
+the original gates in topological order. The transformed triples
+agree when all earlier images agree, and determine a unique target.
+Internal images are internal gates, while used input labels are
+mapped to used input labels. Each set has size at most total size.
+\end{proof}
+
+In the table, different $B_i$ use disjoint nonempty variable sets.
+The $C_{t,i}$ are distinguished by $t$ and their base child, and
+the $D_{t,i}$ by their scaled child. Different $P_t$ have disjoint
+nonempty sets of children. The $Q_t$ are distinguished by $P_t$
+even if two interpolation weights coincide. Different layers
+are distinguished by operation, direct inputs or child layer.
+This proves rigidity by Lemma~\ref{lem:rigid}.
+
+\newpage
+\subsection{The exact wire count}\label{sec:cost}
+The internal gate count is $2n^2+5n+3$. There are
+$nm+2n^2+3n+1$ wires from direct inputs and $3n^2+5n+2$
+internal wires, giving
+\[
+                         nm+5n^2+8n+3
+\]
+wires in all. These counts for the displayed network also hold
+for arbitrary rational weights at $n+1$ samples. The number of
+distinct inputs is at most the number of direct wires. Adding
+these bounds gives $2nm+9n^2+16n+7$. If either dimension is zero,
+a product gate with sole input one suffices.
+
+\section{Ordinary formulas}\label{sec:formula}
+
+In a formula recompute each row product separately for each $t$.
+In the construction units of \cite[Lemma~2.1]{P5}, making and
+multiplying the $m$ variables costs at most $2m$, and scaling and
+adding one brings this to $2m+2$. Multiply the $n$ factors for
+a cost at most $n(2m+3)$. Scaling a sample and adding it to the
+sum costs two more. With $n+1$ samples the conversion to binary
+formulas gives the third bound of Theorem~\ref{thm:counter}.
+The constant case is included. This completes the proof.
+
+The feature used here is the complete use of the column set.
+The patterns have linear order on square hosts. The sublinear-size
+result \cite[Theorem~7.8]{Dawar} imposes a different hypothesis
+and is unaffected by this example.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Dawar} A. Dawar, B. Pago and T. Seppelt, \href{https://arxiv.org/pdf/2502.06740v4}{\emph{Symmetric algebraic circuits and homomorphism polynomials}}, arXiv:2502.06740v4, 2026.
+
+\bibitem{P5} \href{https://github.com/roymend/math/blob/main/complexity-theory/algebraic-complexity/papers/05-weighted-state-sums.pdf}{\emph{Weighted state sums and coefficient limits in three arithmetic models}}, Tensor Geometry and Classical Complexity, paper V, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

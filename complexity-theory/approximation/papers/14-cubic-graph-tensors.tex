@@ -1,0 +1,561 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Cubic graph tensors with seven equal objectives},pdfsubject={Tensor geometry and classical complexity, XIV}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-14}{XIV}}\quad\textcolor{slate}{Cubic graph tensors and maximum cuts}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\usepackage{tikz}
+\newcommand{\cut}{\operatorname{mc}}
+\newcommand{\err}{\operatorname{err}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-14}{XIV}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Cubic graph tensors with\\[1pt]seven equal objectives\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{From a loopless cubic multigraph on $n>0$ vertices
+with maximum cut $M$ we construct a simple triangle-free cubic
+graph on $21n$ vertices. Its maximum cut, two distance optima and
+four binary graph tensor exponents all equal $30n+M$. The four
+exponents include changes of support-preserving coefficients at
+every power and passage to border rank. They work over every
+field, with dimension eight at each vertex. Replacing each internal
+edge by a modified bipartite graph gives a version at any prescribed
+fixed girth. The proof assigns the loss on internal edges to the
+cost of rounding three terminals to a common cut.}
+
+\section{The identity}\label{sec:main}
+A cubic network has three ports at each vertex and an involution
+on ports taking each to a port of another vertex. An edge is a
+pair of matched ports. This convention allows parallel edges.
+Simplicity means that the three neighbors of each vertex are
+distinct. Write $\cut(H)$ for the maximum number of edges of $H$
+crossing a cut. We count an undirected edge once, equivalently
+summing over ports and dividing by two.
+
+\subsection{The two distance problems}
+A pseudometric $d$ on a finite set is normalized if
+\begin{equation}\label{eq:mass}
+     2\sum_{x,y}w_xw_y d(x,y)\le\left(\sum_xw_x\right)^2
+                              \qquad(w_x\ge0).
+\end{equation}
+For a graph $G$ with vertex set the given set, let $\kappa_P(G)$
+be the supremum of $\sum_{xy\in E(G)}d(x,y)$ over such tables
+satisfying Ptolemy's inequality
+\[
+          d(a,c)d(b,e)\le d(a,b)d(c,e)+d(a,e)d(b,c).
+\]
+Let $\kappa(G)$ be the analogous supremum over normalized tables
+realized by points in a $\cat$ space. The convention on geodesic
+segments is that of \cite[\S2]{P1}. Coincident sites are allowed.
+A cut places the two sides at zero and one on a line. With total
+weights $A,B$ on the two sides, \eqref{eq:mass} becomes
+$4AB\le(A+B)^2$.
+
+\subsection{The four exponents}
+For a simple graph take the binary graph tensor $T_G$ over $F$.
+A local index at a vertex assigns a bit to each incident edge.
+The entry is one if the bits agree at the ends of every edge
+and zero otherwise. In the $s$th power group the $s$ indices
+at each vertex, so a bit has become a binary string of length $s$.
+On this power consider four costs $r_s$.
+\begin{enumerate}
+\item Ordinary tensor rank over $F$.
+\item The minimum rank over $F$ among arrays with exactly the
+same support.
+\item Border rank after extending scalars to $\overline F$,
+using the Zariski closure of rank at most $r$.
+\item The minimum of this border rank over arrays over $F$ with
+exactly the same support.
+\end{enumerate}
+The exponent of each test is $\inf_{s\ge1}s^{-1}\log_2 r_s$.
+The support in the second and fourth tests is fixed separately
+at every power. Coefficients need not be powers of any common
+choice. The ordinary exponent is the base-two logarithm of
+asymptotic rank.
+
+\begin{theorem}\label{thm:seven}
+For every loopless cubic network $H$ with $n>0$ vertices and
+$M=\cut(H)$ there is a simple triangle-free cubic graph $G$ on
+$21n$ vertices with
+\begin{equation}\label{eq:equal}
+           \cut(G)=\kappa(G)=\kappa_P(G)=30n+M.
+\end{equation}
+Over every field all four exponents of $T_G$ equal this same
+number, and the four normalized logarithms converge to it.
+For each integer $g>0$ there is also a simple cubic construction
+of girth at least $g$ with
+\[
+  |V(G)|=(21+60s_g)n,\qquad
+   \text{common value}=c_g n+M,\qquad c_g=30(3s_g+1),
+\]
+where $s_g$ is the order of the permutation group on the words
+of length at most $g$ over three letters. In both constructions
+the local dimension is eight. Every destination port is computable
+from its address and at most one source port query.
+\end{theorem}
+
+For example four source vertices forming $K_4$ have maximum cut
+four. In the first construction the $84$-vertex graph has $126$
+edges and the common value is $124$. The tensor therefore has
+asymptotic rank $2^{124}$. Its description by the graph is far
+smaller than its array of entries.
+
+Zhou \cite[Theorem~5.22]{Zhou} gives additive hardness for the
+ordinary exponent on simple unweighted graphs. Tomar
+\cite[Corollary~8.24 and Proposition~8.25]{Tomar} studies gaps
+via triangle partitions, including line graphs of cubic graphs.
+We seek an exact identity on cubic outputs, with an offset
+controlled by the source order. The geometric input for tensor
+rank is the spectral theory of \cite{Euc} and the mass constraint
+of \cite[Lemma~5.1]{ZMass}, in the form proved in \cite{P1}.
+
+\section{A common pair of rounding sites}\label{sec:rounding}
+
+\begin{lemma}\label{lem:ptolemy}
+One has $\cut(G)\le\kappa(G)\le\kappa_P(G)$.
+\end{lemma}
+\begin{proof}
+We have seen the cut realization. To check Ptolemy, take a
+quadrilateral $a,b,c,e$ with successive side lengths $x,y,z,w$
+and diagonals $A=d(a,c)$, $B=d(b,e)$. If a side vanishes use
+the coincidence of its endpoints in the realization. Otherwise
+compare the points at fractions $s,t$ of the two diagonals. Apply
+the $\cat$ squared-distance inequality on the first segment,
+then on the second against each endpoint of the first. Their
+squared distance is nonnegative, giving
+\[
+ s(1-s)A^2+t(1-t)B^2\le (1-s)(1-t)x^2+s(1-t)y^2
+                            +stz^2+(1-s)tw^2 .
+\]
+Put $S=xw+yz$, $T=xy+wz$, $s=xw/S$, $t=xy/T$.
+After division by $xyzw$ and multiplication by $S^2T^2$,
+\[
+                  T^2 A^2+S^2 B^2\le2ST(xz+yw).
+\]
+Subtract $(TA-SB)^2$ on the left and divide by $2ST$.
+\end{proof}
+
+For the rest of the rounding argument use a normalized Ptolemaic
+pseudometric. Two equal masses give $d(x,y)\le1$. Write
+$\delta(x,y)=1-d(x,y)$. Four equal masses at any four labels
+give
+\begin{equation}\label{eq:four}
+                 \sum_{1\le i<j\le4}d(x_i,x_j)\le4.
+\end{equation}
+Coincident labels are allowed by adding their masses. In particular
+use $x,y,y,z$ to get
+\begin{equation}\label{eq:even}
+             d(x,z)\le2\delta(x,y)+2\delta(y,z).
+\end{equation}
+
+\begin{lemma}[Diameter rounding]\label{lem:diameter}
+Fix a diameter $P,Q$. Put $\eta(u)=\min(d(u,P),d(u,Q))$.
+Then for every $v$ one has $\eta(u)\le4\delta(u,v)$.
+\end{lemma}
+\begin{proof}
+Order the pair to have $a=d(u,P)\le b=d(u,Q)$. Write $c=d(v,P)$,
+$e=d(v,Q)$, $r=d(u,v)$ and $D=d(P,Q)$. We claim $b+c+e\ge D+r$.
+For $a=0$ this follows from $b=D$ and $c=r$. Otherwise, if the
+claim fails, $X=r-b$ and $Y=D-c$ have $X+Y>e$. Each is at most
+$e$ by the triangle inequality, so both are positive. Ptolemy
+then gives
+\[
+                ae\ge Dr-bc=DX+bY\ge a(X+Y)>ae.
+\]
+The claim and \eqref{eq:four} imply
+$a\le4-2(D+r)\le4(1-r)$ since $D\ge r$.
+\end{proof}
+
+\section{The 21 vertices}\label{sec:local}
+Replace each source vertex by three terminals $t_i$, one for
+each port, and two branches sharing just these terminals.
+Suppressing the branch index, a branch has vertices $r_i,z_i$
+for $i=1,2,3$ and $a,b,c$, with the following oriented list
+of internal edges for each $i$.
+\begin{equation}\label{eq:lines}
+       (t_i,r_i),\quad (a,r_i),\quad (z_i,r_i),\quad
+                              (z_i,b),\quad(z_i,c).
+\end{equation}
+Edges are undirected. The order records the two shores.
+For each source edge join the two terminals of its ports.
+
+\begin{center}
+\begin{tikzpicture}[x=1.47cm,y=.78cm,
+  front/.style={circle,draw=jade,fill=jade!9,minimum size=7mm,inner sep=0pt},
+  rear/.style={circle,draw=ink,fill=ink!7,minimum size=7mm,inner sep=0pt},
+  every node/.style={font=\small}]
+\foreach \i/\y in {1/2,2/0,3/-2}{
+ \node[front] (t\i) at (0,\y) {$t_{\i}$};
+ \node[rear] (r\i) at (1.35,\y) {$r_{\i}$};
+ \node[front] (z\i) at (3.8,\y) {$z_{\i}$};
+ \draw[ink] (t\i)--(r\i)--(z\i);
+ \draw[dashed,jade] (-.87,\y)--(t\i);
+}
+\node[front] (a) at (2.54,1.06) {$a$};
+\node[rear] (b) at (5.25,1.4) {$b$};
+\node[rear] (c) at (5.25,-1.4) {$c$};
+\foreach \i in {1,2,3}{
+ \draw[ink] (r\i)--(a);
+ \draw[ink] (z\i)--(b);
+ \draw[ink] (z\i)--(c);
+}
+\end{tikzpicture}
+
+\small One branch. Dashed edges lead to the terminals of other copies.
+\end{center}
+
+Every nonterminal has degree three. Each terminal has one port
+in each branch and one for the external matching. Even parallel
+source edges have distinct pairs of terminals. Triangles inside
+a copy are excluded by bipartiteness, and any triangle meeting
+multiple copies would need two incident external edges. This
+gives simplicity, degree three and triangle-freeness. An internal
+port has a fixed local mate. An external port consults the
+source mate and points to its terminal's external port.
+
+\subsection{Paying the cost of a common decision}
+
+Write
+\[
+       E=\min_{U\in\{P,Q\}}\sum_{i=1}^3d(t_i,U).
+\]
+For every point $x$, rounding $x$ to its nearer endpoint gives
+\begin{equation}\label{eq:via}
+              E\le\sum_i d(t_i,x)+3\eta(x).
+\end{equation}
+We state the calculation for costs that will also apply when we
+replace an edge. A nonnegative number $f$ is admissible for
+$(u,v)$ if there exist $w,z$ with
+\begin{equation}\label{eq:admissible}
+      \delta(u,w)\le f,\qquad d(u,z)+2\delta(z,v)\le2f .
+\end{equation}
+For the edge itself take $f=\delta(u,v)$, $w=v$, $z=u$.
+Lemma~\ref{lem:diameter} gives $\eta(u)\le4f$. For two such costs
+$f,f'$ with the same second endpoint $v$,
+\begin{equation}\label{eq:join}
+                      d(u,u')\le2(f+f').
+\end{equation}
+Indeed use the triangle inequality via $z,z'$ and
+\eqref{eq:even} through $v$.
+
+\begin{lemma}[One branch]\label{lem:branch}
+Assign admissible costs $A_i,B_i,C_i,L_i,R_i$ to the five
+ordered edges in \eqref{eq:lines}, in order. The sum of the
+fifteen costs is at least $E/2$.
+\end{lemma}
+\begin{proof}
+Denote sums over $i$ by dropping subscripts, and let
+$D_i=L_i+R_i$, $D=\sum_iD_i$. First use $x=a$ in \eqref{eq:via}.
+Equation~\eqref{eq:join} gives $\sum_i d(t_i,a)\le2(A+B)$,
+while $3\eta(a)\le4B$ by summing the three rounding estimates.
+Thus
+\begin{equation}\label{eq:apex}
+                         E\le2A+6B.
+\end{equation}
+Next average the two estimates for $d(z_i,z_j)$ through $b$ and
+$c$ in \eqref{eq:join}. This gives $d(z_i,z_j)\le D_i+D_j$,
+hence $\sum_jd(z_j,z_i)\le D+D_i$. The estimates through $r_j$
+give
+\[
+          \sum_jd(t_j,z_i)\le2A+2C+D+D_i.
+\]
+At $z_i$ take the convex combination of its three rounding
+estimates with weights $1/4,3/8,3/8$. It gives
+$3\eta(z_i)\le3C_i+(9/2)D_i$. Apply \eqref{eq:via} with each
+$z_i$ and sum to find
+\[
+                     3E\le6A+9C+(17/2)D .
+\]
+Divide by nine and add one sixth of \eqref{eq:apex}. The result
+is $E/2\le A+B+C+(17/18)D$, as required.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:equal}]
+Fix one diameter pair on the entire graph. Apply the lemma with
+edge deficits to both branches of a copy. Their $30$ lengths
+plus $E$ sum to at most $30$. Choose the endpoint giving $E$ as
+the cut label of the source vertex. Along an external edge the
+triangle inequality bounds the length by the cut indicator plus
+the errors at its two terminals, since $d(P,Q)\le1$. Each
+terminal is used once. Summing gives $\kappa_P(G)\le30n+M$.
+
+For the reverse inequality take a source maximum cut. In each
+copy place the first shore in \eqref{eq:lines} on the side of
+its original vertex and the other shore opposite. All internal
+edges cross and the original cut is preserved on the external
+matching. Apply Lemma~\ref{lem:ptolemy}.
+\end{proof}
+
+\section{Replacing each internal edge}\label{sec:plug}
+Take a finite nonempty set $X$ of size $s$, a distinguished
+$o\in X$ and three permutations $\sigma_0,\sigma_1,\sigma_2$
+of $X$ with $\sigma_0$ the identity. Form a bipartite cubic
+network on vertices $T_x,F_x$ with edges $T_x F_{\sigma_i(x)}$.
+For each ordered edge $(u,v)$ in \eqref{eq:lines} use a fresh
+copy. Delete $T_o F_o$ from the zeroth matching, remove the old
+edge, and insert $u F_o$ and $T_o v$. This puts $u,T_x$ on one
+shore and $v,F_x$ on the other. Each new piece has $3s+1$ edges,
+including the two attachments. All degrees remain three.
+If the three matchings give distinct neighbors, the result is
+simple. The external matching is unchanged, so the same one-query
+rule works.
+
+\begin{lemma}\label{lem:matching}
+The sum $f$ of the deficits on the $3s+1$ edges satisfies
+\eqref{eq:admissible} for the old ordered pair $(u,v)$.
+\end{lemma}
+\begin{proof}
+Use $w=F_o$ for the first inequality. Put $S_o=u$, $S_x=T_x$
+otherwise. For $y=\sigma_1^{-1}(x)$ use \eqref{eq:even} to get
+\[
+       d(u,T_y)\le d(u,S_x)+2\delta(S_x,F_x)+2\delta(T_y,F_x).
+\]
+Summing over $x$ cancels all distances from $u$ except $d(u,T_o)$,
+since $y$ runs through $X$ and $d(u,S_o)=0$. Thus
+\[
+     d(u,T_o)\le 2\sum_x\delta(S_x,F_x)
+                    +2\sum_y\delta(T_y,F_{\sigma_1(y)}).
+\]
+Add $2\delta(T_o,v)$ and use nonnegativity of the deficits
+on matching two. This proves the claim with $z=T_o$.
+\end{proof}
+
+Consequently Lemma~\ref{lem:branch} applies with the new costs,
+giving an upper bound of $30(3s+1)n+M$ on $\kappa_P$. The lifted
+cut extends to the two shores of every new piece, crossing all
+its edges. In fact a source cut of value $m$ lifts to a cut of
+value $30(3s+1)n+m$. This proves equality for all three
+combinatorial and geometric objectives for any such replacement.
+
+\subsection{A finite choice forcing girth}\label{sec:words}
+For $g>0$ let $W$ be the words of length at most $g$ on
+$\{0,1,2\}$. For a letter $i$ let $\tau_i$ interchange $w$
+and $iw$ whenever $|w|<g$ and $w$ does not begin with $i$.
+These transpositions are disjoint. Fix every unmatched word.
+Use
+\[
+       X=\operatorname{Sym}(W),\quad o=\mathrm{id},\qquad
+             \sigma_i(x)=\tau_0\circ\tau_i\circ x .
+\]
+Thus $\sigma_0=\mathrm{id}$. Associate to $T_x$ the permutation
+$x$, and to $F_x$ the permutation $\tau_0\circ x$. In either
+direction, following edge $i$ left-composes the associated
+permutation by $\tau_i$.
+
+Fix any start $v$ in the original bipartite piece and choose a
+word mapped to the empty word by its associated permutation.
+At any vertex let the height be the length of the image of this
+same word. The three neighbors of $v$ give the three different
+one-letter words, proving simplicity. Below height $g$, at most
+one direction fails to increase the height by one. It follows
+that any nonempty subset with two directions inside at each
+vertex has size at least $g$. This is still true with one
+exceptional vertex having just one direction inside. Start there
+if necessary, then realize successively the heights
+$0,1,\ldots,g-1$.
+
+\begin{proposition}\label{prop:girth}
+The replacement with the above permutations has girth at least $g$.
+\end{proposition}
+\begin{proof}
+Take a nonempty set of output vertices with at least two neighbors
+inside at every vertex. It meets some new piece because the edges
+between old vertices are a matching. Consider its nonempty
+intersection with that piece, testing directions in the original
+bipartite graph before the edge was cut. Every vertex has at least
+one direction inside. The only possible failure of the second
+direction is a present endpoint of the removed edge whose other
+endpoint is absent. This happens at most once. The height argument
+gives at least $g$ vertices. In particular this applies to the
+vertices of any simple cycle, which proves the assertion also
+with girth $+\infty$ for a forest.
+\end{proof}
+
+Each of $30$ edges per source vertex adds $2s_g$ vertices.
+This gives the order in Theorem~\ref{thm:seven}. The constant
+depends very strongly on $g$ and we use it only for fixed $g$.
+
+\section{Rank bounds that survive arbitrary coefficients}\label{sec:ranks}
+
+\begin{lemma}[Diagonal test]\label{lem:diagonal}
+Let $J$ be finite. For a table of array indices $f(x,y)$,
+$x,y\in J$, suppose each local coordinate reads only $x$ or only
+$y$, with the choice fixed for that coordinate. If
+$U(f(x,y))\ne0$ exactly when $x=y$ and $U$ lies in the Zariski
+closure of the rank-at-most-$r$ set, then $|J|\le r$.
+\end{lemma}
+\begin{proof}
+On a product tensor the matrix of these entries is an outer
+product, by multiplying the factors in the two groups. Thus on a
+sum of $r$ products its matrix rank is at most $r$. For $r<|J|$
+the determinant, a polynomial in the array entries, vanishes on
+the whole rank set and consequently on its Zariski closure.
+On $U$ it is the product of nonzero diagonal entries.
+\end{proof}
+
+\begin{corollary}\label{cor:cross}
+For any cut with $m$ crossing edges, every array with the support
+of the $s$th power of $T_G$ has border rank at least $2^{sm}$.
+The coefficients can belong to any field, independently of the
+field of $T_G$.
+\end{corollary}
+\begin{proof}
+Let $J$ assign one $s$-bit string per crossing edge. Use the
+assignment $x$ on its first shore and $y$ on the other. Fix
+strings on all noncrossing edges to zero. Each vertex reads one
+assignment only, and all equality tests hold exactly when $x=y$.
+Apply Lemma~\ref{lem:diagonal}.
+\end{proof}
+
+\begin{proposition}\label{prop:squeeze}
+For either output in Theorem~\ref{thm:seven} with common cut and
+distance value $B$, let $\mathcal R(s,r)$ be any test such that
+\begin{enumerate}
+\item rank at most $r$ over $F$ of the $s$th power implies
+$\mathcal R(s,r)$, and
+\item $\mathcal R(s,r)$ implies existence over $\overline F$
+of a tensor with the same support as this power and border rank
+at most $r$.
+\end{enumerate}
+For $b_s=\min\{r:\mathcal R(s,r)\}$ one has
+\[
+            \inf_{s\ge1}\frac{\log_2 b_s}{s}
+       =    \lim_{s\to\infty}\frac{\log_2 b_s}{s}=B .
+\]
+\end{proposition}
+\begin{proof}
+The maximum cut and Corollary~\ref{cor:cross} give $b_s\ge2^{sB}$.
+Ordinary rank supplies a finite upper bound. By the graph price
+formula and realization in \cite[Proposition~2.2 and \S2.1]{P1}
+its normalized logarithm has infimum at most $\kappa(G)=B$.
+Indeed there are at least two vertices. A maximizing spectral
+point gives a table of wire distances in a $\cat$ space, with
+\eqref{eq:mass}, and the log value is the sum over edges.
+The ordinary normalized logarithms converge to that infimum
+by \cite[Lemma~2.1]{P1}. Squeeze between these two bounds.
+\end{proof}
+
+All four costs meet the hypotheses. Extending scalars preserves
+the support and any given decomposition, and exact rank bounds
+imply the corresponding border bounds. No multiplication rule
+for the general test is needed. Three distinct neighbors give
+$2^3=8$ local assignments. This completes the proof of
+Theorem~\ref{thm:seven}.
+
+\section{How accurate must an estimate be?}\label{sec:gap}
+
+\begin{lemma}\label{lem:dense}
+For a loopless cubic network $H$ on $n$ vertices, $\cut(H)\ge n$.
+\end{lemma}
+\begin{proof}
+At a maximum cut, flipping a vertex with $k$ crossing incident
+ports gains $3-2k$. Thus each vertex has at least two crossing
+ports. Sum and divide by two.
+\end{proof}
+
+\begin{proposition}\label{prop:gap}
+Let $\lambda=152/151-1/10000$ and $L>0$. Promise $M\le L$ or
+$M\ge\lambda L$. Given an estimate $a$ of any of the seven values
+$B=cn+M$ with $|a-B|\le\eps B$, the following tests accept exactly
+the high case on this promise.
+\[
+\begin{array}{ccl}
+ c &\eps &\text{test}\\ \hline
+ 30 & 1/10000 & 10000(a-30n)>10031L\\
+ c_g & 1/(1000(c_g+1)) & 1000(a-c_g n)>1001L .
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:dense} gives $B\le(c+1)M$, so subtraction leaves a
+relative error of at most $31/10000$ or $1/1000$ in $M$.
+The low case therefore fails the strict test, while the high
+case passes since
+\[
+  0<1/10000<1/302,\qquad
+       \lambda>10031/9969>1001/999.
+\]
+Both tolerances are positive.
+\end{proof}
+
+The input here is the graph. Its order grows and the local
+dimension stays fixed. This calculation transfers a gap when
+one is given on the source. The identity and the calculation
+require no hardness premise.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{P1} \href{https://github.com/roymend/math/blob/main/tensor-geometry/papers/01-spectral-prices.pdf}{\emph{Spectral prices for wires, stars and shared labels}}, Tensor Geometry and Classical Complexity, paper I, 2026.
+
+\bibitem{Zhou} H. Zhou, \href{https://arxiv.org/abs/2611.38525v3}{\emph{Asymptotic spectral geometry and the complexity of tensors}}, arXiv:2611.38525v3, 2026.
+
+\bibitem{Tomar} T. S. Tomar, \href{https://hexagonmath.org/pdf/2612.00226v5}{\emph{Euclidean prices for tensors and graphs}}, Hexagon 2612.00226v5, 2026.
+
+\bibitem{Euc} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, November 24, 2026 edition.
+
+\bibitem{ZMass} H. Zhou, \href{https://arxiv.org/abs/2610.34273v3}{\emph{Asymptotic rank of weighted graph tensors via completely positive bounds}}, arXiv:2610.34273v3, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

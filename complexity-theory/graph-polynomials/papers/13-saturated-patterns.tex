@@ -1,0 +1,607 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Deleting rows and columns in full-size subgraph polynomials},pdfsubject={Tensor geometry and classical complexity, XIII}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-13}{XIII}}\quad\textcolor{slate}{Full-size subgraph polynomials}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-13}{XIII}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Deleting rows and columns in\\[2pt]full-size subgraph polynomials\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{A Boolean pattern uses every row and column of a
+rectangular host. We sum its monomial over both permutation groups.
+How much interaction between the two coordinates is necessary for
+hardness? With boundedly many row types, bounded counting width
+is equivalent to making the pattern depend on one coordinate by
+deleting a bounded number of rows and columns. For comparable
+dimensions this also characterizes polynomial symmetric orbit size
+and polynomial rigid symmetric circuit size. A power lower bound on
+the number of deletions excludes even polynomial border circuit
+size in characteristic zero. Four counts on the original rectangle
+make it possible to extract a weighted clique without extra space.}
+
+\section{One-coordinate remainders}\label{sec:intro}
+For $M\in\{0,1\}^{n\times m}$ consider
+\[
+ \mathcal O_M(X)=\sum_{\pi\in S_n,\,\rho\in S_m}
+                    \prod_{M_{ij}=1} X_{\pi(i),\rho(j)} .
+\]
+All permutations count, including those of isolated rows and
+columns. Thus $\mathcal O_M$ is homogeneous of degree $e$, the
+number of ones. Put $N=n+m$. A \emph{row type} is an entire row
+vector, counted once regardless of multiplicity. Define the
+\emph{deletion number} $\delta(M)$ to be the minimum of $|U|+|V|$
+over row and column sets whose removal leaves a matrix depending
+only on the row, or only on the column. Empty remainders qualify.
+
+This convention includes zero padding of ordinary simple patterns.
+For a pattern with $l$ rows and $r$ columns the orbit sum after
+padding is $(n-l)!(m-r)!$ times its sum over injections
+\cite[\S6.2]{P12}. For example a block of complete rows and a
+block of empty rows give deletion number zero even when both the
+matching and the minimum vertex cover grow. This is the phenomenon
+in \cite{P11}. For the broader problem of recognizing easy
+subgraph families see \cite[\S7]{Dawar} and \cite[p.~14]{DPS}.
+
+Consider any family of $c\mathcal O_M$ indexed by a set with
+dimensions $n,m$ and scalar $c$ allowed to vary. All bounds
+are uniform over the index set. Counting width at most $d$ means
+invariance on pairs of rational matrices agreeing on counting
+sentences with $d$ variable symbols, unary row and column predicates,
+equality and one entry relation per rational number. For the
+symmetric tests we use $S_n\times S_m$ and the definitions of
+\cite[\S1]{P10}. In particular global orbit bounds are polynomial
+in $N$. Rigid circuits have a unique lift of each input permutation
+and total size counts gates and wires. Dimensions are comparable
+if for some $p,H\in\N$,
+\[
+               \min(n,m)\ge H\ \Longrightarrow\
+                             N\le\min(n,m)^p.
+\]
+
+\begin{theorem}\label{thm:logical}
+Assume characteristic zero, $c\ne0$ and at most $D$ row types for
+a fixed $D$. Bounded counting width is equivalent to bounded
+deletion number. On comparable dimensions each is also equivalent
+to polynomial global gate orbit size in symmetric circuits, and to
+polynomial total size in rigid symmetric circuits.
+\end{theorem}
+
+\begin{theorem}\label{thm:arithmetic}
+Over any infinite field bounded deletion number suffices for
+polynomial size in formulas, algebraic branching programs and
+circuits. In characteristic zero, with $c\ne0$ and at most $D$
+row types for fixed $D$, suppose
+\begin{equation}\label{eq:large}
+  \exists p\in\N\quad\forall H\in\N\quad
+  \exists\text{ an index and } g\in\N\quad
+     H\le g,\quad H\le N\le g^p,\quad g<\delta(M).
+\end{equation}
+Then polynomial size is impossible in all three models, even in
+degree-$e$ border complexity.
+\end{theorem}
+
+Border complexity takes the Zariski closure over the algebraic
+closure after projection to degree $e$, as in \cite[\S2]{P5}.
+Condition \eqref{eq:large} expresses power growth on a subsequence,
+allowing arbitrary intervening patterns. The theorem leaves open
+the arithmetic classification when the deletion numbers are
+unbounded and subpolynomial. Counting comparisons for a nonzero
+scalar in any characteristic-zero field reduce to rational
+comparisons by cancellation and injectivity of the rational
+embedding.
+
+\section{Computations with pinned images}\label{sec:pinned}
+
+\subsection{Factoring each branch}
+Suppose $U,V$ witness $\delta(M)\le t$ and the remainder depends
+only on the row. Transposition handles the other case. Fix injections
+$x:U\hookrightarrow[n]$, $y:V\hookrightarrow[m]$. Write $X_0,Y_0$
+for the respective complements of their images in the host. Record
+for each $i\notin U$ its type
+\[
+    (S_i,b_i)=\big(\{j\in V:M_{ij}=1\},\
+                            \ind_{\forall j\notin V,\ M_{ij}=1}\big),
+\]
+and for $j\notin V$ its type $T_j=\{i\in U:M_{ij}=1\}$.
+For a proposed image $a$ of a remaining row and $b$ of a
+remaining column use the weights
+\begin{align*}
+ W_{a,(S,h)}&=\ind_{a\in X_0}
+          \prod_{j\in S}X_{a,y(j)}
+          \begin{cases}\prod_{v\in Y_0}X_{av} & h=1,\\ 1& h=0,\end{cases}\\
+ Z_{b,T}&=\ind_{b\in Y_0}\prod_{i\in T}X_{x(i),b}.
+\end{align*}
+The contribution at fixed $x,y$ is
+\begin{equation}\label{eq:branch}
+ \left(\prod_{\substack{i\in U,j\in V\\M_{ij}=1}}X_{x(i),y(j)}\right)
+ \left(\sum_{a}\prod_{i\notin U} W_{a(i),(S_i,b_i)}\right)
+ \left(\sum_{b}\prod_{j\notin V} Z_{b(j),T_j}\right)
+\end{equation}
+with sums over injections of the remaining objects into their
+whole host side. The indicators kill collisions with pins. Every
+surviving map on columns covers $Y_0$ exactly, so full rows
+supply the displayed product independently of column order. This
+accounts for every entry once. Summing over $x,y$ gives the claim,
+also over commutative semirings.
+
+\begin{proposition}\label{prop:prices}
+For $\delta(M)\le t$ the counting width is at most $t+2$ over
+the rationals. Over an infinite field the size in each ordinary
+arithmetic model in Theorem~\ref{thm:arithmetic} is bounded by
+the last line below, for any scaling.
+\begin{align*}
+ T(N,r,s)&=(N+1)^{r+1}\big(N((r+1)(s+2)+1)+2\big),\\
+ A&=t(2t+1)+T(N,2^{t+1},2t+2N+1)+T(N,2^t,2t)+2,\\
+ S(t,N)&=2+3\big((N+1)^t\big((N+1)^t(A+1)+1\big)+1\big).
+\end{align*}
+\end{proposition}
+\begin{proof}
+On counting-equivalent inputs pair the choices of $x$ and then
+$y$ by the extension of injective choices in \cite[Lemma~5.4]{P12}.
+This uses at most $t$ symbols. The center product agrees by atomic
+tests. A further symbol gives a row bijection respecting the row
+pins and all entries against column pins. With each row so paired,
+the last symbol gives a column bijection respecting the pins and
+the entries of that row. In particular it preserves the product
+over $Y_0$. Thus the row bijection transports all row weights
+and hence the row injection sum. One spare symbol also gives a
+column bijection transporting the column weights. The two sums
+are independent. Use \eqref{eq:branch} and sum over paired pins.
+
+For arithmetic use type interpolation \cite[Lemma~5.2]{P12} on
+each injection sum. The cost for at most $r$ types of weight cost
+at most $s$ is $T(N,r,s)$, by the count in
+\cite[Proposition~5.3]{P12}. There are at most $2^{t+1}$ row and
+$2^t$ column types here, with weight costs bounded by $2t+2N+1$
+and $2t$. The center costs at most $t(2t+1)$. Multiply the three
+factors, sum over the at most $(N+1)^t$ choices on each side and
+scale. The common compilation bound of \cite[Lemma~2.1]{P5}
+gives $S(t,N)$.
+\end{proof}
+
+\begin{proposition}[Rigid circuits]\label{prop:symmetric}
+Fix a choice of $U,V$ at each index, transposing as needed.
+Suppose the numbers of distinct remaining types in the two
+placement sums are bounded, and the numbers of choices of $x$
+and of $y$ are polynomial in $N$. Over any infinite field there
+are rigid symmetric circuits of polynomial total size. This
+applies in particular for bounded $\delta(M)$.
+\end{proposition}
+\begin{proof}
+Use the same grid and interpolation coefficients for every branch
+on the given rectangle. They depend only on the histogram of
+objects and the host size. Each local weight is a product with
+at most $N$ factors from each of two sides and tests for membership
+in the fixed images. Under a host permutation these tests and
+products become the corresponding ones for the permuted images.
+The products over positions in interpolation are unordered. So
+are the sums over choices of images. Thus the entire expression
+as an unordered tree with multiplicities is invariant. The number
+of grid points is polynomial by boundedness of the type counts.
+The tree has polynomial size even before sharing since local
+products and the center cost polynomial size and the number of
+branches is polynomial. Share equal subexpressions as in
+\cite[\S4]{P10}. A lift is forced at inputs and then by the
+operations and multisets of children. For a tree of size $E$
+there are at most $E$ gates and $E^2$ wires, giving the claim.
+For bounded deletions the type and branch bounds follow from
+the preceding proof.
+\end{proof}
+
+\section{Reserving positions in a Boolean matrix}\label{sec:layout}
+
+Define the integer mixed difference by
+\[
+     \Delta_M(a,b;c,d)=M_{bd}-M_{bc}-M_{ad}+M_{ac}.
+\]
+\begin{lemma}\label{lem:thin}
+The inequality $\delta(M)\le t$ holds exactly when deletion of
+at most $t$ rows and columns in total makes all surviving mixed
+differences zero.
+\end{lemma}
+\begin{proof}
+Dependence on either coordinate gives zero. Conversely, if any
+remaining row has distinct entries at $c,d$, the difference between
+these columns is $1$ or $-1$ and is the same on every remaining
+row. This fixes both columns, since entries are Boolean. Every
+other column differs from column $c$ by a constant, so it too is
+constant. If there is no such row, the matrix depends only on
+the row.
+\end{proof}
+
+For $k\ge0$, $q\ge1$ put
+\[
+         L=k(q+1)+1,\qquad R(B,k,q)=2B^2L.
+\]
+
+\begin{lemma}[Choice of positions]\label{lem:slots}
+Suppose both numbers of types are at most $B$ and
+$\delta(M)>R(B,k,q)$. On each side one can choose a cutoff $h$
+and two distinct types, called base and alternative, satisfying
+the following properties.
+\begin{enumerate}
+\item A type is abundant if its multiplicity is at least $h$.
+Every abundant type has at least $h+L$ copies. Both chosen types
+are abundant. An abundant type agreeing wherever they agree is
+one of them.
+\item The two rows and two columns in base, alternative order
+have mixed difference $\Delta\ne0$.
+\item For each color $i\in[k]$ there are distinct positions for
+a base reference and for $q$ active letters. The positions are
+disjoint across colors. In each color the same one seed letter
+has alternative type and the others have base type. Every type
+has an exterior representative, where exterior means outside the
+active letters. Every abundant type has at least $h$ exterior copies.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Among the $B+1$ intervals $[jL,(j+1)L)$, $0\le j\le B$, one
+misses all multiplicities on a given side. Use $h=jL$ there.
+All types below the cutoff occupy at most $Bh\le B^2L$ positions.
+After ignoring these positions on both sides, a nonzero mixed
+difference remains by Lemma~\ref{lem:thin}.
+
+Keep the two columns and choose abundant rows $a,b$ at minimum
+Hamming distance on the full column set subject to a nonzero
+difference. If an abundant third type agrees wherever these agree,
+both comparisons with it are strictly shorter, since at a disagreement
+it matches one of the two bits. By additivity of differences at
+least one comparison would still work. This proves isolation.
+Now minimize the column distance for these rows. The first isolation
+property remains true because it refers to the full row vectors.
+We have the desired two pairs. Each chosen type has room for
+$k(q+1)$ positions with at least $h+1$ copies left. Allocate the
+positions as specified. All unchosen types stay entirely outside.
+\end{proof}
+
+\section{Extracting the interaction}\label{sec:filter}
+
+Use the configuration of Lemma~\ref{lem:slots}, or any configuration
+satisfying its conclusions with $k\ge1$. Denote the positions on
+the two sides by $r_{iu},s_{jv}$ with $u,v\in[q]$ active and
+$\ast$ the reference. Sum over permuted patterns
+$P_{xy}=M_{\pi(x),\rho(y)}$, keeping multiplicity. This convention
+uses inverses of the permutations defining $\mathcal O_M$ and
+therefore gives the same sum.
+
+\subsection{Decoding the exterior}\label{sec:masks}
+Freeze the exterior rectangle. Freeze also an active row against an
+exterior column wherever both chosen row types agree at that column.
+Use the transposed rule at an exterior row against an active column.
+Form two masks of cells, the frozen ones of $M$ and the frozen
+zeros of $M$. Matching the number of ones in each mask forces
+entrywise agreement everywhere frozen. Choose an exterior column
+where the chosen row types differ and an exterior row where the
+chosen column types differ. These probes exist by exterior
+representation of every type. Make two further masks, the first
+probe against all active rows and the second against all active
+columns. Require the four counts for $P$ to match those for $M$.
+
+\begin{lemma}\label{lem:decode}
+In any such $P$ we may read each active position as one of its
+two chosen types, with exactly $k$ alternative readings on each
+side. Keep exterior positions as they were. Every entry of $P$
+is the entry of $M$ on the resulting pair of readings.
+\end{lemma}
+\begin{proof}
+First consider rows. For two exterior rows $x,y$, equality of
+the full rows of $M$ at $\pi(x),\pi(y)$ implies equality of
+the original rows at $x,y$ on exterior columns, by the frozen
+rectangle. Those columns include every type, so this implies
+equality everywhere. Choose one exterior representative per row
+type. The map taking its type to the type of its image is injective
+and hence bijective. It works for every exterior representative.
+Indeed its image type coincides with that of some chosen
+representative's image, so the two original types agree.
+
+An abundant type has at least $h$ exterior representatives.
+Their distinct images have a common type which is therefore
+abundant. A permutation of a finite type set carrying abundant
+types to abundant types also reflects abundance. All rare positions
+are exterior and map to rare positions, exhausting them. Thus
+every active position has abundant image type. It has the same
+image type as an exterior representative of some abundant original
+type. Read this original type at the active position. Its entries
+on exterior columns are precisely the observed entries of $P$.
+Agreement on the frozen cells, and representation of all column
+types there in the exterior, imply agreement wherever the two
+chosen row types agree. Isolation leaves only those two. The probe
+distinguishes them, and its count forces the number of alternatives
+to equal the original $k$, whether the alternative gives zero or one.
+
+Apply the same argument to columns. To evaluate any cell replace
+each active coordinate by an exterior representative with the
+same image type. This preserves its entry in $P$ and takes it to
+the frozen rectangle, proving the assertion.
+\end{proof}
+
+\subsection{Four signed corners}
+
+Let $T_{iu,jv}$ be a table of polynomials of degree at most two.
+For each pair of colors $(i,j)$ form a matrix $H^{ij}$ by summing
+the following four contributions for every $u,v$.
+\[
+\begin{array}{c|rr}
+ &s_{jv}&s_{j\ast}\\ \hline
+ r_{iu}    & T_{iu,jv} &-T_{iu,jv}\\
+ r_{i\ast} &-T_{iu,jv} & T_{iu,jv}
+\end{array}
+\]
+In particular a reference cell collects all terms incident with
+that reference. The supports for different ordered color pairs
+are disjoint.
+
+\begin{proposition}[Extraction at fixed size]\label{prop:array}
+Over an infinite field, at most $2^{k^2}(nm+1)^5$ substitutions
+of degree at most two into $\mathcal O_M$, followed by a linear
+combination, give
+\begin{equation}\label{eq:array}
+     \Delta^{k^2}\sum_{\alpha,\beta\in[q]^k}
+             m_{\alpha,\beta}\prod_{i,j\in[k]}T_{i\alpha_i,j\beta_j}.
+\end{equation}
+The multiplicities $m_{\alpha,\beta}$ are positive integers,
+interpreted in the field. The sampling coefficients can be chosen
+independently of the table.
+\end{proposition}
+\begin{proof}
+For $W\subseteq[k]^2$ put $1+z\sum_{(i,j)\notin W}H^{ij}_{xy}$
+at cell $(x,y)$. Multiply each cell by one additional parameter
+for every mask containing it. In a permuted monomial, the power
+of each parameter is exactly the number of ones in that mask.
+Take the four coefficients for the prescribed counts. Also extract
+$[z^{k^2}]$ and sum with sign $(-1)^{|W|}$. Each parameter has
+degree at most $nm$. Independent interpolation proves the sample
+bound and leaves degree at most two in each substituted entry.
+
+For a surviving $P$, the color sieve of \cite[Lemma~2.2]{P12}
+selects exactly one perturbation per color pair. Its contribution
+therefore factors over those pairs. The factor for $(i,j)$ is
+\[
+ \sum_{x,y} P_{xy} H^{ij}_{xy}
+    =\sum_{u,v}\Delta_P(r_{i\ast},r_{iu};s_{j\ast},s_{jv})T_{iu,jv}.
+\]
+By Lemma~\ref{lem:decode}, both references read as base. The
+difference is zero unless both active positions read as alternative,
+when it is $\Delta$. Missing an alternative in any color makes
+the product vanish. Since the total number on each side is $k$,
+a contributing configuration has one alternative per color.
+Record their letters as $\alpha,\beta$. This yields
+\eqref{eq:array}, with $m_{\alpha,\beta}$ counting the relevant
+permutation pairs. Every word pair occurs by moving the seed
+independently within each color on each side. Such movements
+preserve all four counts. The factor $\Delta^{k^2}$ has the same
+sign for every contribution over the integers.
+\end{proof}
+
+\section{Two applications of the extraction}\label{sec:obstructions}
+Assume $M$ has at most $D$ row types. Each column is determined
+by its entries at one representative per row type. Thus
+$B=\max(D,2^D)$ bounds both numbers of types.
+
+\begin{proposition}\label{prop:forced}
+Counting width at most $d$ for a nonzero rational scaling of
+$\mathcal O_M$ forces $\delta(M)\le R(B,d+2,2^{d+2})$.
+\end{proposition}
+\begin{proof}
+Otherwise put $k=d+2$, use $q=2^k$ letters identified with
+$\F_2^k$, and apply Lemma~\ref{lem:slots}. For a charge vector
+$\gamma\in\F_2^k$ take $T_{iu,jv}$ to indicate the tests
+\[
+   \begin{cases}
+     u=v,\quad\sum_{\ell\ne i}u_\ell=\gamma_i & i=j,\\
+     u_j=v_i & i\ne j .
+   \end{cases}
+\]
+At zero charge the zero words give a positive multiplicity. For a
+single unit charge no tuple survives. Indeed the diagonal pairs
+identify the two lists, and the off-diagonal tests require a
+symmetric matrix of bits, whose off-diagonal sum vanishes in
+$\F_2$. Thus \eqref{eq:array} separates the two charges over $\Q$.
+
+For each fixed choice of $W$ and interpolation parameters we show
+the two sampled matrices are counting equivalent. Use
+\cite[Lemma~3.1]{P12}, shading active and reference positions by
+their colors and all other positions by a default color. For a
+bit matrix $C$ translate each active letter of color $i$ by
+$C_i$, the $i$th row, fixing all exterior positions. The
+permutation at a position depends only on the row for its shade.
+If $\sum_{\ell\ne i}C_{i\ell}=\gamma_i$ for all $i$, the diagonal
+tests are carried to those of charge $\gamma$. For shades $i,j$
+with $C_{ij}=C_{ji}$ the off-diagonal tests agree as well.
+At a reference the translation reindexes the summed letters
+bijectively, so the signed contributions still agree. The masks
+are preserved, since frozen entries involving an active position
+are the same throughout that active side and both probes use the
+whole active set. Disabled color pairs remain disabled. This is
+exactly the entry comparison required by the translation test.
+Counting width at most $d$ therefore forces equal values at all
+paired samples. Cancel the scaling and apply their common linear
+combination, contradicting separation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:logical}]
+Use Propositions~\ref{prop:prices} and \ref{prop:forced} and
+cancel the scaling as in \S\ref{sec:intro}. On comparable
+dimensions polynomial global orbit size implies bounded counting
+width by \cite[Theorem~1.2]{P10}. Proposition~\ref{prop:symmetric}
+gives the rigid total size implication from bounded deletions.
+Total size bounds orbit size.
+\end{proof}
+
+\begin{proposition}[Finite arithmetic obstruction]\label{prop:lower}
+Over a fixed characteristic-zero field, for every $D,p,a,b\in\N$
+there exists $g_0$ such that whenever
+\[
+     g\ge g_0,\qquad N\le g^p,\qquad \delta(M)>g
+\]
+and $M$ has at most $D$ row types, the degree-$e$ border circuit
+cost of $c\mathcal O_M$ exceeds $aN^b$ for every $c\ne0$.
+\end{proposition}
+\begin{proof}
+Given a configuration as above, put a distinct variable
+$Y_{ij,u,v}$ at $T_{iu,jv}$ for $i<j$, put $\ind_{u=v}$ for
+$i=j$ and one for $i>j$. Divide the sampling coefficients by
+$c$. Proposition~\ref{prop:array} now extracts from $c\mathcal O_M$
+the colored clique of \cite[Theorem~1.1]{P6} with weights
+$\Delta^{k^2}m_{\alpha,\alpha}$. Each is nonzero in characteristic
+zero.
+
+We detail the order of parameter choices. Suppose $x\ge nm$,
+$z$ bounds source border size and
+$q\ge\max(k^2,\binom{k}{2},2^{k^2})$. In the notation
+$U,B$ of \cite[Lemma~4.1]{P12}, writing $B_0$ for that cost
+function to distinguish it from the type bound, put
+\begin{align*}
+ z'&=2+3B_0(x,U(z,x)),\\
+ E(x,q,z)&=2+3q(x+1)^5\big((x+1)(B_0(q^3,U(z',x))+1)+2\big).
+\end{align*}
+Since $e\le nm$, simultaneous truncation through degree $e$ costs
+at most $z'$. There are at most $q(x+1)^5$ substitutions and
+at most $q^3$ target variables, so \cite[Proposition~2.2]{P5}
+bounds the target border size in degree $\binom{k}{2}$ by $E$.
+
+Fix an integer $b_0$ such that
+$E((q^{3p})^2,q,a(q^{3p})^b)\le q^{b_0}$ for all sufficiently
+large $q$. Now choose $k=4(b_0+1)^2$. Choose a power of two $q$
+with $q^2\le g\le q^3$, possible for all large $g$ by rounding
+$\sqrt g$ down to a dyadic integer. It can meet all the fixed
+thresholds, including $q\ge R(B,k,1)$. Hence
+\[
+ R(B,k,q)\le qR(B,k,1)\le q^2\le g,\qquad N\le q^{3p}.
+\]
+Lemma~\ref{lem:slots} supplies the configuration. A size bound
+$aN^b$ would give the full-support clique at cost at most $q^{b_0}$,
+contradicting \cite[Theorem~1.1]{P6} for large $q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arithmetic}]
+Proposition~\ref{prop:prices} gives the upper bounds. Polynomial
+exact or border size in any of the three models gives a polynomial
+degree-$e$ border circuit bound by \cite[Lemma~2.1]{P5}, since
+$nm\le N^2$. For large $N$ it is at most $aN^b$ for suitable
+integers $a,b$. Apply \eqref{eq:large} beyond this threshold
+and the one in Proposition~\ref{prop:lower}.
+\end{proof}
+
+\newpage
+\section{A block on noncomparable dimensions}\label{sec:block}
+Here the difference between a bound on the number of pinned
+positions and a bound on their possible images matters.
+
+\begin{proposition}\label{prop:block}
+Set $s=\min(n,m)$ and let $t$ be the largest integer with
+$2t\le s$ and $s^t\le N+1$. Take the $t\times t$ upper left
+block of ones, with zeros elsewhere. Its deletion number is $t$.
+On every noncomparable schedule its permutation sums in
+characteristic zero have polynomial rigid symmetric total size
+and polynomial global orbit size, unbounded counting width and
+no homomorphism presentations of bounded treewidth, pathwidth
+or treedepth. This includes the schedule of all pairs over $\Q$.
+\end{proposition}
+\begin{proof}
+The choice $t=0$ is always available. Delete the first $t$ rows
+to obtain zeros. Fewer than $t$ deletions leave a position inside
+and one outside the block on each side, giving a nonzero mixed
+difference. To construct the circuit, pin the $t$ block positions
+on the smaller side only. Their image assignments number at most
+$s^t$, and the remaining types on each side number at most two.
+Apply Proposition~\ref{prop:symmetric}.
+
+For every integer $a\ge1$ failure of comparability yields an index
+with $s\ge2a$ and $N>s^a$. Hence $t\ge a$ there. The original
+matrix has at most two row types. Theorem~\ref{thm:logical} now
+excludes bounded counting width. Every presentation by linear
+combinations of homomorphism polynomials with one of the indicated
+widths bounded would imply bounded counting width by
+\cite[Proposition~2.2]{P10}. The unrestricted schedule includes,
+for example, $(n,m)=(x,x^{a+1})$ for arbitrarily large $x$ and $a$.
+\end{proof}
+
+The homomorphism example in \cite[\S5]{P10} already separates
+the tests on Boolean inputs. The interpolation in the present
+permutation-sum example uses rational inputs.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{P12} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/12-injective-polynomials.pdf}{\emph{Matching number and injective polynomials with unused positions}}, Tensor Geometry and Classical Complexity, paper XII, 2026.
+
+\bibitem{P11} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/11-subgraph-counterexample.pdf}{\emph{A two-variable counterexample to the logical vertex cover conjecture}}, Tensor Geometry and Classical Complexity, paper XI, 2026.
+
+\bibitem{Dawar} A. Dawar, B. Pago and T. Seppelt, \href{https://arxiv.org/pdf/2502.06740v4}{\emph{Symmetric algebraic circuits and homomorphism polynomials}}, arXiv:2502.06740v4, 2026.
+
+\bibitem{DPS} P. Dwivedi, B. Pago and T. Seppelt, \href{https://doi.org/10.1145/3798129.3800779}{\emph{Lower bounds in algebraic complexity via symmetry and homomorphism polynomials}}, STOC 2026, 631--640. Numbering from the \href{https://arxiv.org/pdf/2601.09343v1}{full version, arXiv:2601.09343v1}.
+
+\bibitem{P10} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/10-rectangular-symmetry.pdf}{\emph{When gate orbits characterize treewidth on rectangular matrices}}, Tensor Geometry and Classical Complexity, paper X, 2026.
+
+\bibitem{P5} \href{https://github.com/roymend/math/blob/main/complexity-theory/algebraic-complexity/papers/05-weighted-state-sums.pdf}{\emph{Weighted state sums and coefficient limits in three arithmetic models}}, Tensor Geometry and Classical Complexity, paper V, 2026.
+
+\bibitem{P6} \href{https://github.com/roymend/math/blob/main/complexity-theory/algebraic-complexity/papers/06-clique-polynomials.pdf}{\emph{Arithmetic lower bounds for clique polynomials with missing terms}}, Tensor Geometry and Classical Complexity, paper VI, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

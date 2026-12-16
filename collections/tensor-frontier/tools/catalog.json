@@ -1,0 +1,1768 @@
+{
+  "title": "Tensor Geometry and Classical Complexity",
+  "date": "December 2026",
+  "parts": [
+    "Tensor geometry",
+    "Arithmetic complexity and symmetry",
+    "Cubic graphs and approximation"
+  ],
+  "papers": [
+    {
+      "id": 1,
+      "roman": "I",
+      "slug": "01-spectral-prices",
+      "title": "Spectral prices for wires, stars and shared labels",
+      "part": 1,
+      "summary": "How do distances bound tensor rank? A star extension and a lemma on copying one label give exact prices for weighted products of pairwise equality tests.",
+      "detail": "Start here for the spectral inputs used in all three parts. The flat existence theorems enter when we need to choose the positions ourselves.",
+      "groups": [
+        {
+          "label": "lem:limit",
+          "explanation": "Submultiplicativity and both limits for nonzero coefficient arrays with grouped tensor powers.",
+          "entries": [
+            "ArrayTensor.power_add_rank",
+            "ArrayTensor.tendsto_log_rank",
+            "ArrayTensor.tendsto_rank_root"
+          ]
+        },
+        {
+          "label": "thm:graph",
+          "explanation": "The complete-graph upper bound supplies the grouped inequality. At a maximizing spectral point, the graph exponent equals the sum over unordered edges.",
+          "entries": [
+            "GraphPrice.clique_bound",
+            "GraphPrice.graph_max"
+          ]
+        },
+        {
+          "label": "eq:mass",
+          "explanation": "The homogeneous inequality holds for every nonnegative vector, including a vector of zero total mass.",
+          "entries": [
+            "GraphPrice.actual_mass"
+          ]
+        },
+        {
+          "label": "eq:lowerstar",
+          "explanation": "An auxiliary old site affects the normalization and the distances, but contributes no spoke. The new realization can depend on the configuration.",
+          "entries": [
+            "Format.cheap_star"
+          ]
+        },
+        {
+          "label": "lem:extend",
+          "explanation": "All old log values are preserved. The upper bound on the new generator follows from bounds for every tensor power.",
+          "entries": [
+            "Format.extension"
+          ]
+        },
+        {
+          "label": "prop:increment",
+          "explanation": "Controlled copying and direct-sum endpoints are proved for infinite fields in every characteristic.",
+          "entries": [
+            "State.copy_law"
+          ]
+        },
+        {
+          "label": "thm:slice",
+          "explanation": "Each letter must give a nonzero slice. The minimum in the paper is equivalent to using any common lower bound on the slice prices.",
+          "entries": [
+            "State.shared_lower"
+          ]
+        },
+        {
+          "label": "cor:full",
+          "explanation": "The public existence theorems supply homogeneous flats. Apply the copying result over the algebraic closure. The cost is the sum of log alphabet sizes over both ends of every pair.",
+          "entries": [
+            "State.all_flats",
+            "State.euclidean_of_flats",
+            "State.flats",
+            "State.full_price"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "roman": "II",
+      "slug": "02-odd-cycle-complements",
+      "title": "A polygon inequality and the rank of odd cycle complements",
+      "part": 1,
+      "summary": "A distance inequality for odd lists gives the exact exponent of the complement of every odd cycle of length at least five, over every field.",
+      "detail": "Both parts of Tomar’s Conjecture 10.3 follow. The five small cases come with integer certificates.",
+      "groups": [
+        {
+          "label": "eq:prob",
+          "explanation": "The distinguished vertex receives the smaller weight. A candidate need only certify the inequality.",
+          "entries": [
+            "OddGraph.candidate_value",
+            "OddGraph.certificate"
+          ]
+        },
+        {
+          "label": "thm:rank",
+          "explanation": "The geometric value, exponent for every field and alphabet size at least two, and the normalized logarithmic limit for actual ranks. The proof covers every odd n ≥ 5.",
+          "entries": [
+            "OddGraph.conjecture_10_3",
+            "OddGraph.conjecture_10_3_kappa",
+            "OddGraph.conjecture_10_3_rank",
+            "OddGraph.limit"
+          ]
+        },
+        {
+          "label": "sec:blocks",
+          "explanation": "The fixed-power three-block restriction gives sides N^(m+1), N, N with N=d^(s(m−1)).",
+          "entries": [
+            "OddGraph.lower"
+          ]
+        },
+        {
+          "label": "sec:mass",
+          "explanation": "The compact simplex gives attainment. Homogeneous mass ratios have exactly the same range.",
+          "entries": [
+            "OddGraph.maximum",
+            "OddGraph.metric_maximum",
+            "OddGraph.values_eq"
+          ]
+        },
+        {
+          "label": "thm:select",
+          "explanation": "Periodic lists, repeated points and Euclidean specialization. The ordered energy in the proof equals twice the unordered pair sum.",
+          "entries": [
+            "OddGraph.planar_max",
+            "OddGraph.point_selection",
+            "Polygon.conjecture_10_3_metric",
+            "Polygon.max_m",
+            "Polygon.selection_all",
+            "inner_cat_zero"
+          ]
+        },
+        {
+          "label": "sec:apply",
+          "explanation": "Realization of the maximizing point gives a table with mass bound one. The geometric relaxation also admits a constant list convention.",
+          "entries": [
+            "OddGraph.realization",
+            "OddGraph.spectral_upper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "roman": "III",
+      "slug": "03-expander-prices",
+      "title": "A cone obstruction to the semidefinite bound for graph prices",
+      "part": 1,
+      "summary": "Cones over graph complements yield an expander family on which the CAT(0) relaxation beats the cut SDP by a fixed fraction of the edges.",
+      "detail": "The construction tests the geometric relaxation. Whether these distances can be realized by spectral points is a separate question.",
+      "groups": [
+        {
+          "label": "sec:cone",
+          "explanation": "Angle addition including antipodes gives squared-distance comparison by a planar resultant.",
+          "entries": [
+            "Angles.Cone.cat"
+          ]
+        },
+        {
+          "label": "lem:table",
+          "explanation": "Only the two-distance realization on unit rays is asserted.",
+          "entries": [
+            "Angles.realize"
+          ]
+        },
+        {
+          "label": "lem:sine",
+          "explanation": "Short routes on the equilateral link, including joints and the cap.",
+          "entries": [
+            "Angles.short_span"
+          ]
+        },
+        {
+          "label": "lem:cmp",
+          "explanation": "Derive the metric and comparison on every subsegment.",
+          "entries": [
+            "ComparisonSpace.cat0"
+          ]
+        },
+        {
+          "label": "thm:gap",
+          "explanation": "Connected regular family, explicit first instance and all constants in the uniform obstruction.",
+          "entries": [
+            "Expanders.Curve.family",
+            "Expanders.bounds",
+            "Expanders.counterexample",
+            "Expanders.gap",
+            "Expanders.no_constant"
+          ]
+        },
+        {
+          "label": "lem:walk",
+          "explanation": "Field hypotheses and all fibers give the looped walk identity.",
+          "entries": [
+            "Expanders.Curve.fibers",
+            "Expanders.Curve.walk"
+          ]
+        },
+        {
+          "label": "prop:triangle",
+          "explanation": "The triangle-free quadratic inequality and the resulting geometric lower bound.",
+          "entries": [
+            "Expanders.clique_quadratic",
+            "Expanders.cone_lower"
+          ]
+        },
+        {
+          "label": "prop:sdp",
+          "explanation": "Coordinatewise estimate in every positive finite dimension.",
+          "entries": [
+            "Expanders.expansion.sdp_bound"
+          ]
+        },
+        {
+          "label": "lem:spectrum",
+          "explanation": "Independent roles of a nonzero constant term and a positive square root.",
+          "entries": [
+            "Expanders.walkIdentity.connected",
+            "Expanders.walkIdentity.expand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "roman": "IV",
+      "slug": "04-odd-order-tensors",
+      "title": "The excess in odd-order asymptotic tensor rank",
+      "part": 1,
+      "summary": "At order 2m + 1 the excess over m is of order 1/m, uniformly over fields. A local projection estimate gives the upper bound.",
+      "detail": "This answers the growth question in Zhou’s Problem 8.3. Determining the leading constant remains open in this analysis.",
+      "groups": [
+        {
+          "label": "lem:four",
+          "explanation": "The four prescribed distances force the median lower bound in the extension.",
+          "entries": [
+            "Format.median_lower"
+          ]
+        },
+        {
+          "label": "sec:lower",
+          "explanation": "Plane hypothesis supporting the triangle bound and the imported all-field instance.",
+          "entries": [
+            "Format.triangle_lower",
+            "Wire.growth_of_plane",
+            "Wire.lower_every_field",
+            "Wire.plane"
+          ]
+        },
+        {
+          "label": "prop:sites",
+          "explanation": "Simultaneous star, mass and shared-bit tests for one maximizing point.",
+          "entries": [
+            "GraphPrice.actual_tests",
+            "GraphPrice.exponent_star"
+          ]
+        },
+        {
+          "label": "lem:side",
+          "explanation": "Rescale at the projection, then contract into one flat sector for each orientation.",
+          "entries": [
+            "Sector.foot"
+          ]
+        },
+        {
+          "label": "thm:main",
+          "explanation": "The uniform upper and lower estimates imply the order statement including its field quantifiers.",
+          "entries": [
+            "Wire.odd_growth",
+            "Wire.problem_8_3",
+            "Wire.theta"
+          ]
+        },
+        {
+          "label": "sec:median",
+          "explanation": "Explicit field-independent choice of parameters gives the scaled upper estimate.",
+          "entries": [
+            "Wire.uniform_upper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "roman": "V",
+      "slug": "05-weighted-state-sums",
+      "title": "Weighted state sums and coefficient limits in three arithmetic models",
+      "part": 2,
+      "summary": "Three graph families force large border cost even with arbitrary nonzero weights.",
+      "detail": "",
+      "groups": [
+        {
+          "label": "lem:build",
+          "explanation": "Construction rules and ABP accumulator. The circuit comparison includes variable-count overhead.",
+          "entries": [
+            "Build.asModel",
+            "Model.border.circuit",
+            "Model.realize"
+          ]
+        },
+        {
+          "label": "prop:transfer",
+          "explanation": "Closure transport with the exact component, substitution and simulation costs.",
+          "entries": [
+            "Model.assemble",
+            "Model.border.homogeneous",
+            "Model.through.transfer"
+          ]
+        },
+        {
+          "label": "thm:witness",
+          "explanation": "All coefficients of full equality support. The fixed split grid, binary tree and path have subcubic arity.",
+          "entries": [
+            "State.witnesses"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "roman": "VI",
+      "slug": "06-clique-polynomials",
+      "title": "Arithmetic lower bounds for clique polynomials with missing terms",
+      "part": 2,
+      "summary": "Robust clique estimates and two proofs that arithmetic VFPT differs from VW[1].",
+      "detail": "",
+      "groups": [
+        {
+          "label": "prop:fixed",
+          "explanation": "The graph transfer uses the exact degree cost, a dyadic choice of alphabet, and arbitrary full weights for all three models.",
+          "entries": [
+            "Clique.Lower.exact",
+            "Clique.lower_of_graph",
+            "Clique.slopes",
+            "Results.clique_lower"
+          ]
+        },
+        {
+          "label": "sec:verifier",
+          "explanation": "The verifier counts each subset once. Depth five, weft one and the node count also give the degree subfamily.",
+          "entries": [
+            "Clique.by_degree",
+            "Clique.family_value",
+            "Clique.member",
+            "Clique.member_deg",
+            "Clique.verifier_tree"
+          ]
+        },
+        {
+          "label": "thm:classes",
+          "explanation": "The projection route rules out all function times polynomial bounds. Exact clique witnesses both proper containments.",
+          "entries": [
+            "Clique.no_border_FPT",
+            "Clique.not_mem",
+            "Clique.strict",
+            "Clique.strict_deg",
+            "Results.clique_not_VFPT",
+            "Results.vfpt_lt_vw1",
+            "Results.vfptdeg_lt_vwdeg1"
+          ]
+        },
+        {
+          "label": "sec:fixed",
+          "explanation": "Compatible choices give a bijection with assignments, including the induced coefficient for each assignment.",
+          "entries": [
+            "Clique.projection_eq"
+          ]
+        },
+        {
+          "label": "sec:classes",
+          "explanation": "Degree of a weight sum and the one-variable test work for every weft bound.",
+          "entries": [
+            "Param.Test.weight_bound",
+            "Param.inclusion",
+            "Param.inclusion_deg"
+          ]
+        },
+        {
+          "label": "sec:rainbow",
+          "explanation": "Coloring and unique ordered tuples retain at least the inverse kth power of k of the support.",
+          "entries": [
+            "Rainbow.color",
+            "Rainbow.projection_eq"
+          ]
+        },
+        {
+          "label": "cor:rate",
+          "explanation": "All-support exact and degree border consequences. Even graph rate and explicit parameter 4(b+1)².",
+          "entries": [
+            "Rainbow.even_rate",
+            "Rainbow.explicit",
+            "Rainbow.ordinary",
+            "Rainbow.ordinary_exact",
+            "Rainbow.rate",
+            "Rainbow.uniform_exact",
+            "Results.explicit_clique",
+            "Results.ordinary_clique"
+          ]
+        },
+        {
+          "label": "thm:uncolored",
+          "explanation": "Arbitrary constant support loss. Graph projection with vertex variables uses the higher homogeneous degree.",
+          "entries": [
+            "Rainbow.forget_eq",
+            "Rainbow.uncolored",
+            "Rainbow.vertex_edge",
+            "Results.uncolored",
+            "Results.vertex_edge"
+          ]
+        },
+        {
+          "label": "cor:rate",
+          "explanation": "Second separation using the explicit clique parameter from the triangle argument.",
+          "entries": [
+            "Rainbow.not_fixed_parameter",
+            "Rainbow.separation",
+            "Rainbow.slopes",
+            "Results.separation_by_triangles"
+          ]
+        },
+        {
+          "label": "lem:project",
+          "explanation": "Preserve the linear circuit size dependence when setting inputs to constants.",
+          "entries": [
+            "Rainbow.transfer"
+          ]
+        },
+        {
+          "label": "thm:colored",
+          "explanation": "Uniform colored degree border and exact bounds for fixed k, r, positive h and nonnegative b strictly below the rate.",
+          "entries": [
+            "Results.robust_clique",
+            "Robust.Lower.exact",
+            "Robust.full_support",
+            "Robust.robust"
+          ]
+        },
+        {
+          "label": "prop:fixedbox",
+          "explanation": "Either a product of coefficient coordinates detects too many inputs or signed slot weights enforce the three loads. Includes repeated wires and loops.",
+          "entries": [
+            "Robust.Inputs.border_bound",
+            "Robust.Placement.balance",
+            "Robust.Placement.bundle_price",
+            "Robust.Placement.demands",
+            "Robust.fixed_bundle"
+          ]
+        },
+        {
+          "label": "lem:stop",
+          "explanation": "Circuit decomposition on arbitrary slot arrays, then a linear map of the degree vector.",
+          "entries": [
+            "Robust.Tables.closure"
+          ]
+        },
+        {
+          "label": "lem:tags",
+          "explanation": "A common infinite-field tag specialization avoids cancellation in every required fiber.",
+          "entries": [
+            "Robust.WireTest.full"
+          ]
+        },
+        {
+          "label": "prop:load",
+          "explanation": "Extend the price formula to distinct unit antipodes, then use one actual selected summand and all three load tests.",
+          "entries": [
+            "Robust.antipodal",
+            "Robust.total_price"
+          ]
+        },
+        {
+          "label": "lem:box",
+          "explanation": "Retaining one fiber class and covering it simultaneously costs at most three base-Q digits per coordinate.",
+          "entries": [
+            "Robust.boxes"
+          ]
+        },
+        {
+          "label": "sec:read",
+          "explanation": "Reindex the box digits by the two ends of each ordered-pair copy.",
+          "entries": [
+            "Robust.decode"
+          ]
+        },
+        {
+          "label": "lem:triangle",
+          "explanation": "The weighted variance lower bound yields a test of perimeter at most its square root.",
+          "entries": [
+            "Robust.three_load",
+            "Robust.variance_lower"
+          ]
+        },
+        {
+          "label": "sec:uniform",
+          "explanation": "A common multiplier and a maximum over finitely many length lists remove support dependence.",
+          "entries": [
+            "Robust.uniform"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "roman": "VII",
+      "slug": "07-graph-width",
+      "title": "Short graph witnesses for arithmetic width",
+      "part": 2,
+      "summary": "Large width forces a short occurrence of a fixed graph that can test that width.",
+      "detail": "",
+      "groups": [
+        {
+          "label": "lem:rich",
+          "explanation": "A bounded set of connected exterior regions links in every ordered pair if the treewidth threshold fails.",
+          "entries": [
+            "Hom.Mesh.of_width"
+          ]
+        },
+        {
+          "label": "lem:parity",
+          "explanation": "Summing incidence labels in an additive monoid of exponent two leaves exactly the active hubs.",
+          "entries": [
+            "Hom.Net.Flow.flag_sum"
+          ]
+        },
+        {
+          "label": "eq:shadow",
+          "explanation": "The parity identity for a cut gives a labeled outer boundary vertex.",
+          "entries": [
+            "Hom.Net.Flow.shadow"
+          ]
+        },
+        {
+          "label": "lem:plan",
+          "explanation": "Conversion of elimination plans to bags, including the linear case, and the converse used in dynamic programming.",
+          "entries": [
+            "Hom.Pattern.Plan.width"
+          ]
+        },
+        {
+          "label": "thm:obstruct",
+          "explanation": "The three shadow obstructions use balanced cuts, cutwidth and clear path intervals.",
+          "entries": [
+            "Hom.Shadow.grid",
+            "Hom.Shadow.interval",
+            "Hom.Shadow.tree",
+            "Hom.obstruction"
+          ]
+        },
+        {
+          "label": "prop:forest",
+          "explanation": "Rooted forest exclusion with at most w+2 vertices and its application to disjoint complete binary trees.",
+          "entries": [
+            "Hom.Sweep.excluded",
+            "Hom.forest_theorem"
+          ]
+        },
+        {
+          "label": "thm:short",
+          "explanation": "Three times the requested number of copies, subdivision at subcubic junctions and the two-sided occurrence count.",
+          "entries": [
+            "Hom.exclusion",
+            "Hom.short_of_width"
+          ]
+        },
+        {
+          "label": "prop:grid",
+          "explanation": "Repeated row choices, contiguous column groups and the alternative from simultaneous routing.",
+          "entries": [
+            "Hom.grid_of_crossing",
+            "Hom.grid_theorem"
+          ]
+        },
+        {
+          "label": "prop:dp",
+          "explanation": "Boundary tables evaluate the sum at the stated construction and compiled sizes.",
+          "entries": [
+            "Hom.width_upper"
+          ]
+        },
+        {
+          "label": "lem:critical",
+          "explanation": "The ordered subsequence uses at most 2h columns per choice.",
+          "entries": [
+            "Route.Critical.sequence"
+          ]
+        },
+        {
+          "label": "lem:rows",
+          "explanation": "The auxiliary row graph supplies a long path or n vertices at one level.",
+          "entries": [
+            "Route.Transversal.choose_rows"
+          ]
+        },
+        {
+          "label": "lem:menger",
+          "explanation": "Induction on the vertex set with tight separators and deletion.",
+          "entries": [
+            "Route.menger"
+          ]
+        },
+        {
+          "label": "lem:route",
+          "explanation": "Simultaneous routing with the recursive reserve under absence of an ordered crossing.",
+          "entries": [
+            "Route.reroute"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "roman": "VIII",
+      "slug": "08-homomorphism-width",
+      "title": "Width and cancellation in homomorphism polynomials",
+      "part": 2,
+      "summary": "Three width classifications cover single patterns and specified reduced sums.",
+      "detail": "",
+      "groups": [
+        {
+          "label": "thm:width",
+          "explanation": "Ordinary and two border classifications, including the field-specific intermediate forms and specializations to individual models.",
+          "entries": [
+            "Hom.Signed.classification",
+            "Hom.Signed.classification_of_flats",
+            "Hom.Signed.classification_slack",
+            "Hom.Signed.component_classification",
+            "Hom.Signed.no_VP",
+            "Hom.Signed.pathwidth",
+            "Hom.Signed.positive_classification",
+            "Hom.Signed.treedepth",
+            "Hom.Signed.treewidth",
+            "Hom.Signed.unbounded_treewidth",
+            "Results.no_VP",
+            "Results.signed",
+            "Results.signed_components",
+            "Results.signed_slack"
+          ]
+        },
+        {
+          "label": "thm:long",
+          "explanation": "Necessary width under extended list budgets, and exclusion of any bounded-width re-expression. Section 5 gives the integer version with an eventual choice of regime.",
+          "entries": [
+            "Hom.Signed.any_representation",
+            "Hom.Signed.necessity",
+            "Hom.Signed.positive_lower",
+            "Hom.Signed.representation",
+            "Hom.Signed.representation_positive",
+            "Hom.Signed.representation_slack",
+            "Hom.Signed.subexponential_lower",
+            "Hom.Signed.unlimited_lower",
+            "Results.longer_lists",
+            "Results.unlimited_lists"
+          ]
+        },
+        {
+          "label": "cor:one",
+          "explanation": "Single patterns need only an edge bound in the arithmetic classification. Representation has no such bound.",
+          "entries": [
+            "Hom.Single.classification",
+            "Hom.Single.representation",
+            "Results.single"
+          ]
+        },
+        {
+          "label": "sec:degree",
+          "explanation": "Actual homogeneous degrees, including the coefficient condition for positive host order, and equivalence of the border conventions.",
+          "entries": [
+            "Hom.NoCancellation.degree",
+            "Hom.Signed.components",
+            "Hom.actual_degree"
+          ]
+        },
+        {
+          "label": "sec:setting",
+          "explanation": "Additive functional criterion for positive integral combinations.",
+          "entries": [
+            "Hom.NoCancellation.of_functional"
+          ]
+        },
+        {
+          "label": "ex:star",
+          "explanation": "The star example distinguishes the stated Omega condition from unboundedness.",
+          "entries": [
+            "Hom.Outlook.literal"
+          ]
+        },
+        {
+          "label": "prop:extract",
+          "explanation": "The same live histogram gives full-support substitutions and detects an eligible term in every presentation.",
+          "entries": [
+            "Hom.Kit.detects",
+            "Hom.Kit.extraction"
+          ]
+        },
+        {
+          "label": "lem:distinct",
+          "explanation": "A coordinatewise maximal eligible pattern gives a noncancelling tag.",
+          "entries": [
+            "Hom.Kit.distinct_live"
+          ]
+        },
+        {
+          "label": "lem:narrow",
+          "explanation": "Grouping by pattern turns auxiliary tags into a small matrix test.",
+          "entries": [
+            "Hom.Kit.narrow_live"
+          ]
+        },
+        {
+          "label": "lem:pos",
+          "explanation": "The coefficient criterion and the one-name palette of Section 5 give recovery.",
+          "entries": [
+            "Hom.recover_positive"
+          ]
+        },
+        {
+          "label": "prop:small",
+          "explanation": "Row vector profiles allow the small side to vary across terms.",
+          "entries": [
+            "Hom.small_side_support"
+          ]
+        },
+        {
+          "label": "prop:high",
+          "explanation": "Finite differences remove unrestricted terms of smaller degree.",
+          "entries": [
+            "Moments.high_nonzero"
+          ]
+        },
+        {
+          "label": "lem:sparse",
+          "explanation": "Prescribed zero set and the quadratic cost in the logarithm of sparsity.",
+          "entries": [
+            "Moments.sparse"
+          ]
+        },
+        {
+          "label": "lem:zeros",
+          "explanation": "Exactly the prescribed positive moments vanish in a rich algebraically closed extension.",
+          "entries": [
+            "Moments.zero_pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "roman": "IX",
+      "slug": "09-symmetric-circuits",
+      "title": "Gate orbits, rigid circuits and width on square matrices",
+      "part": 2,
+      "summary": "Small gate orbits characterize bounded-width presentations in three models.",
+      "detail": "",
+      "groups": [
+        {
+          "label": "thm:tests",
+          "explanation": "Five tests for each model, extended symmetric-only bounds, and comparisons of ordinary and symmetric size.",
+          "entries": [
+            "Hom.Signed.Conditions",
+            "Hom.Signed.Tests",
+            "Hom.Signed.recognition",
+            "Hom.Signed.rigid",
+            "Hom.Signed.rigid_ordinary",
+            "Hom.Signed.rigid_positive",
+            "Hom.Signed.rigid_slack",
+            "Hom.Signed.symmetric",
+            "Hom.Signed.symmetric_ordinary",
+            "Hom.Signed.symmetric_positive",
+            "Hom.Signed.symmetric_slack",
+            "Results.recognition",
+            "Results.rigid_symmetry",
+            "Results.symmetry"
+          ]
+        },
+        {
+          "label": "cor:single",
+          "explanation": "Single-pattern orbit tests need no volume restriction and agree with arithmetic size under polynomial edge count.",
+          "entries": [
+            "Hom.Single.rigid",
+            "Hom.Single.symmetric",
+            "Hom.Single.symmetry",
+            "Results.single_orbits",
+            "Results.single_symmetry"
+          ]
+        },
+        {
+          "label": "lem:orbits",
+          "explanation": "Doubling followed by moving a minimum support gives the bound for distinguishable objects.",
+          "entries": [
+            "Hom.Sym.Action.support_bound"
+          ]
+        },
+        {
+          "label": "lem:data",
+          "explanation": "Pairs of gate multisets and traces determined by one gate have bounded support.",
+          "entries": [
+            "Hom.Sym.DAG.Trace.bound",
+            "Hom.Sym.DAG.data_small"
+          ]
+        },
+        {
+          "label": "prop:expand",
+          "explanation": "The total expression budget is twice 2b+2. A full-name fallback covers the finitely many small indices.",
+          "entries": [
+            "Hom.Sym.DAG.expanded"
+          ]
+        },
+        {
+          "label": "prop:rigid",
+          "explanation": "The zero markers force unique lifts. They preserve the gate type, rootedness and the internal orbit budget.",
+          "entries": [
+            "Hom.Sym.DAG.unique",
+            "Hom.Sym.Marked.kind",
+            "Hom.Sym.Marked.rigid",
+            "Hom.Sym.Marked.rooted",
+            "Hom.Sym.Marked.small",
+            "Hom.Sym.rigid_upper"
+          ]
+        },
+        {
+          "label": "prop:graph",
+          "explanation": "The fragment invariant also handles expressions with free names.",
+          "entries": [
+            "Hom.Sym.Expr.graphs"
+          ]
+        },
+        {
+          "label": "prop:program",
+          "explanation": "Tables from plans have faithful addresses, use all earlier outputs, and yield the stated orbit bound.",
+          "entries": [
+            "Hom.Sym.Provides.addressed",
+            "Hom.Sym.context_table",
+            "Hom.Sym.pattern_upper",
+            "Hom.Sym.presentation_upper"
+          ]
+        },
+        {
+          "label": "lem:avg",
+          "explanation": "Stabilizer averaging drops one free name at a time.",
+          "entries": [
+            "Hom.Sym.Scoped.average"
+          ]
+        },
+        {
+          "label": "thm:present",
+          "explanation": "The presentation characterization includes rigid and chosen lifts, for arbitrary square polynomial families.",
+          "entries": [
+            "Hom.Sym.Symmetric.representable",
+            "Hom.Sym.characterization",
+            "Hom.Sym.rigid_characterization",
+            "Hom.Sym.rigid_iff"
+          ]
+        },
+        {
+          "label": "lem:newton",
+          "explanation": "Newton identities imply the product criterion for arbitrary commutative algebras.",
+          "entries": [
+            "Hom.Sym.product_of_powers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "roman": "X",
+      "slug": "10-rectangular-symmetry",
+      "title": "When gate orbits characterize treewidth on rectangular matrices",
+      "part": 2,
+      "summary": "The aspect ratio determines when a single polynomial orbit bound suffices.",
+      "detail": "",
+      "groups": [
+        {
+          "label": "lem:game",
+          "explanation": "The sufficient game condition gives invariance of all counting sentences.",
+          "entries": [
+            "Counting.BijectiveGame.indist"
+          ]
+        },
+        {
+          "label": "prop:logical",
+          "explanation": "Plan evaluation on squares preserves all three width bounds. Zero-block padding preserves the values and counting equivalence.",
+          "entries": [
+            "Hom.Pattern.Logic.eval_width",
+            "Hom.Rectangular.Representable.width",
+            "Hom.Rectangular.Square.hom",
+            "Hom.Rectangular.Square.preserve"
+          ]
+        },
+        {
+          "label": "thm:single",
+          "explanation": "One complete bipartite pattern rules out even Boolean agreement for any bounded-width presentation. This includes all pairs over the rationals.",
+          "entries": [
+            "Hom.Rectangular.OnePattern.all_pairs",
+            "Hom.Rectangular.OnePattern.necessary",
+            "Hom.Rectangular.OnePattern.single"
+          ]
+        },
+        {
+          "label": "prop:cheap",
+          "explanation": "The four-level tree compiles to a rigid circuit within the explicit gates and wires bound.",
+          "entries": [
+            "Hom.Rectangular.OnePattern.cheap",
+            "Hom.Rectangular.OnePattern.upper"
+          ]
+        },
+        {
+          "label": "thm:global",
+          "explanation": "Global schedule criteria on simple and rational inputs and for presentations. The single-pattern obstruction proves each converse. Paper XIII also gives the injective route.",
+          "entries": [
+            "Hom.Rectangular.OnePattern.criterion",
+            "Hom.Rectangular.criterion",
+            "Hom.Rectangular.orbit_iff",
+            "Hom.Rectangular.presentation_criterion"
+          ]
+        },
+        {
+          "label": "prop:boards",
+          "explanation": "The deleted color pairs distinguish homomorphism counts while the counting game is preserved.",
+          "entries": [
+            "Hom.Rectangular.OnePattern.lower"
+          ]
+        },
+        {
+          "label": "sec:upper",
+          "explanation": "One rigid circuit gives simultaneous full, row and column image bounds from a presentation.",
+          "entries": [
+            "Hom.Rectangular.Representable.circuits",
+            "Hom.Rectangular.Restriction.upper"
+          ]
+        },
+        {
+          "label": "sec:restrict",
+          "explanation": "Restrictions, dummy-name deletion and rectangular averages recover a presentation with one width bound.",
+          "entries": [
+            "Hom.Rectangular.Separate.span",
+            "Hom.Rectangular.SmallOrbits.span"
+          ]
+        },
+        {
+          "label": "sec:direct",
+          "explanation": "The direct proof compares multiplicities of child values under extensions of paired supports.",
+          "entries": [
+            "Hom.Rectangular.SmallOrbits.width"
+          ]
+        },
+        {
+          "label": "thm:sep",
+          "explanation": "The separate characterization includes rigidity for arbitrary schedules.",
+          "entries": [
+            "Hom.Rectangular.separate_iff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "roman": "XI",
+      "slug": "11-subgraph-counterexample",
+      "title": "A two-variable counterexample to the logical vertex cover conjecture",
+      "part": 2,
+      "summary": "Half the rows and all the columns refute a conjecture of Dawar, Pago and Seppelt.",
+      "detail": "",
+      "groups": [
+        {
+          "label": "sec:cost",
+          "explanation": "Input and internal wire counts and the bound including all gates and wires.",
+          "entries": [
+            "Counting.Interp.quadratic",
+            "Counting.Interp.wire_count"
+          ]
+        },
+        {
+          "label": "sec:circuit",
+          "explanation": "Distinct triples force rigidity. The interpolation construction has one input for each used label, with the constant circuit for empty dimensions.",
+          "entries": [
+            "Counting.Interp.rigid",
+            "Counting.Network.orbit_size",
+            "Counting.Network.rigid_of_distinct",
+            "Counting.symmetric_half"
+          ]
+        },
+        {
+          "label": "thm:counter",
+          "explanation": "Simultaneous satisfaction of conditions 2, 3 and 4 with unbounded logical vertex cover in the specified version of Conjecture 7.7.",
+          "entries": [
+            "Counting.all_three",
+            "Counting.counterexample",
+            "Counting.not_conjecture_7_7"
+          ]
+        },
+        {
+          "label": "sec:question",
+          "explanation": "Permutation-pair sum, normalization, rational evaluation and the empty case.",
+          "entries": [
+            "Counting.eval_formal",
+            "Counting.formal_empty"
+          ]
+        },
+        {
+          "label": "sec:formula",
+          "explanation": "Binary formula bound after repeating each product in each sample.",
+          "entries": [
+            "Counting.formula_half"
+          ]
+        },
+        {
+          "label": "sec:normalize",
+          "explanation": "Fibers of the selection map have common automorphism multiplicity when there is at least one column. Interpolation uses n+1 points.",
+          "entries": [
+            "Counting.interpolate_half",
+            "Counting.multiplicity",
+            "Counting.normal_half"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "roman": "XII",
+      "slug": "12-injective-polynomials",
+      "title": "Matching number and injective polynomials with unused positions",
+      "part": 2,
+      "summary": "With enough unused positions, matching number controls the complexity tests.",
+      "detail": "",
+      "groups": [
+        {
+          "label": "lem:couple",
+          "explanation": "Pair extensions by injections using one-symbol replies of the indicated sort.",
+          "entries": [
+            "Counting.Play.Replies.injections"
+          ]
+        },
+        {
+          "label": "sec:merge",
+          "explanation": "Ordered collision sieve, product of two quotient sums and the width bound for each descending cover.",
+          "entries": [
+            "Hom.Inj.Cover.Pins.width",
+            "Hom.Inj.Merge.expansion",
+            "Hom.Inj.Merge.sieve"
+          ]
+        },
+        {
+          "label": "lem:branches",
+          "explanation": "Maximal matching endpoints supply pins. The branch formula groups the two injections in a commutative semiring.",
+          "entries": [
+            "Hom.Inj.Cover.branches",
+            "Hom.Inj.Cover.pins"
+          ]
+        },
+        {
+          "label": "lem:type",
+          "explanation": "Interpolation includes an unused-position type and the common fiber multiplicity.",
+          "entries": [
+            "Hom.Inj.Cover.place_grid"
+          ]
+        },
+        {
+          "label": "prop:upper",
+          "explanation": "Formula construction over infinite fields converted to the three models with explicit costs.",
+          "entries": [
+            "Hom.Inj.Cover.upper"
+          ]
+        },
+        {
+          "label": "sec:countupper",
+          "explanation": "A fresh variable in addition to the pinned cover suffices.",
+          "entries": [
+            "Hom.Inj.Cover.width"
+          ]
+        },
+        {
+          "label": "thm:class",
+          "explanation": "Arithmetic classification under a power gap and counting classification under growing room. The full version supplies spectral flats.",
+          "entries": [
+            "Hom.Inj.Family.classification",
+            "Hom.Inj.Family.logic",
+            "Results.subgraph_classification"
+          ]
+        },
+        {
+          "label": "lem:game",
+          "explanation": "Abstract shade test and permutations on the copied rational boards.",
+          "entries": [
+            "Hom.Inj.Parity.parity_game",
+            "Hom.Inj.Parity.twin"
+          ]
+        },
+        {
+          "label": "sec:parity",
+          "explanation": "A positive mass contribution at zero charge contrasts with the empty support at a unit charge.",
+          "entries": [
+            "Hom.Inj.Parity.separates",
+            "Hom.Inj.counting_lower"
+          ]
+        },
+        {
+          "label": "sec:clones",
+          "explanation": "Capacity fibers count independent injections. The two grid functionals give the sign and magnitude of each leading term.",
+          "entries": [
+            "Hom.Inj.clone_transfer",
+            "Hom.Inj.count_lifts",
+            "Hom.Inj.pool_leading",
+            "Hom.Inj.selectors"
+          ]
+        },
+        {
+          "label": "lem:color",
+          "explanation": "Alternation and one scalar coefficient isolate one occurrence per color.",
+          "entries": [
+            "Hom.Inj.color_select"
+          ]
+        },
+        {
+          "label": "lem:cost",
+          "explanation": "The diagonal table projects the selected array to a weighted clique. The coefficient transfer gives the displayed polynomial overhead.",
+          "entries": [
+            "Hom.Inj.extract",
+            "Hom.Inj.matching_project"
+          ]
+        },
+        {
+          "label": "prop:select",
+          "explanation": "Quadratic projection and positive integral mass from any matching of k squared edges.",
+          "entries": [
+            "Hom.Inj.filter_project",
+            "Hom.Inj.mass_pos"
+          ]
+        },
+        {
+          "label": "thm:square",
+          "explanation": "Counting width from a square presentation after scalar cancellation, the matching condition, and both symmetry variants.",
+          "entries": [
+            "Hom.Inj.logic_of_presentation",
+            "Hom.Inj.square_orbits"
+          ]
+        },
+        {
+          "label": "thm:finite",
+          "explanation": "The finite circuit obstruction includes a degree cap for parallel edges. The simple case doubles the exponent to absorb the degree.",
+          "entries": [
+            "Hom.Inj.lower",
+            "Hom.Inj.simple_lower",
+            "Results.subgraph_lower"
+          ]
+        },
+        {
+          "label": "sec:padding",
+          "explanation": "The full permutation sum multiplies each injection by the two extension counts. Apply the independent deletion upper bound in paper XIII.",
+          "entries": [
+            "Hom.Rectangular.Padding.matching",
+            "Hom.Rectangular.Padding.normalize"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "roman": "XIII",
+      "slug": "13-saturated-patterns",
+      "title": "Deleting rows and columns in full-size subgraph polynomials",
+      "part": 2,
+      "summary": "With boundedly many row types, deletions detect bounded counting width.",
+      "detail": "",
+      "groups": [
+        {
+          "label": "thm:arithmetic",
+          "explanation": "Polynomial upper bounds for bounded deletions and lower bounds under the two simultaneous growth thresholds. The full version supplies spectral flats.",
+          "entries": [
+            "Hom.Inj.Saturated.Series.Deletions.exact",
+            "Hom.Inj.Saturated.Series.hard",
+            "Results.deletion_hardness"
+          ]
+        },
+        {
+          "label": "thm:logical",
+          "explanation": "Use rational evaluation and scalar cancellation. Comparability enters only in passing from orbit size to counting width.",
+          "entries": [
+            "Hom.Inj.Saturated.Series.logic",
+            "Hom.Rectangular.classification"
+          ]
+        },
+        {
+          "label": "prop:array",
+          "explanation": "Four mask counts and signed corner sums give the array. Section 5 uses the diagonal table and inverse scaling to obtain the exact weighted clique.",
+          "entries": [
+            "Hom.Inj.Saturated.clique_projection"
+          ]
+        },
+        {
+          "label": "prop:forced",
+          "explanation": "Colors d+2 with binary vectors as letters give the finite counting obstruction.",
+          "entries": [
+            "Hom.Inj.Saturated.counting_forces_deletion"
+          ]
+        },
+        {
+          "label": "lem:slots",
+          "explanation": "An empty multiplicity interval, isolation by Hamming distance and the reserve for references give the finite threshold.",
+          "entries": [
+            "Hom.Inj.Saturated.layout_or_thin"
+          ]
+        },
+        {
+          "label": "prop:lower",
+          "explanation": "The area bounds both degree and variables. The color count is fixed only after absorbing the costs into an exponent.",
+          "entries": [
+            "Hom.Inj.Saturated.lower",
+            "Results.deletion_lower"
+          ]
+        },
+        {
+          "label": "lem:thin",
+          "explanation": "The zero mixed differences are equivalent to dependence on one coordinate in each surviving rectangle.",
+          "entries": [
+            "Hom.Inj.Saturated.thin_iff"
+          ]
+        },
+        {
+          "label": "prop:prices",
+          "explanation": "Branch factorization followed by the two extra names for a full row, or type interpolation and compilation.",
+          "entries": [
+            "Hom.Inj.Saturated.thin_logic",
+            "Hom.Inj.Saturated.upper"
+          ]
+        },
+        {
+          "label": "prop:block",
+          "explanation": "The square block has deletion number equal to its side. On a noncomparable schedule the test excludes all three presentation widths.",
+          "entries": [
+            "Hom.Rectangular.Biclique.counterexample",
+            "Hom.Rectangular.Biclique.deletion",
+            "Hom.Rectangular.Biclique.obstruction",
+            "Hom.Rectangular.unrestricted"
+          ]
+        },
+        {
+          "label": "prop:symmetric",
+          "explanation": "One interpolation expression for all placements gives rigid total size with no aspect hypothesis.",
+          "entries": [
+            "Hom.Rectangular.thin_symmetric"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "roman": "XIV",
+      "slug": "14-cubic-graph-tensors",
+      "title": "Cubic graph tensors with seven equal objectives",
+      "part": 3,
+      "summary": "A simple cubic graph on 21n vertices has maximum cut, two geometric optima and four tensor exponents equal to 30n plus the original cut optimum.",
+      "detail": "The tensor results allow arbitrary changes of nonzero coefficients at each power and work over every field. The graph identities are unconditional.",
+      "groups": [
+        {
+          "label": "lem:branch",
+          "explanation": "Combine the apex and middle estimates with coefficients one sixth and one ninth. Ordinary edges are a special case of the route inequalities.",
+          "entries": [
+            "Cubic.Girth.Branch.budget",
+            "Cubic.Valid.half_budget"
+          ]
+        },
+        {
+          "label": "prop:girth",
+          "explanation": "A set with two internal directions meets a piece with at most one exceptional vertex. This bounds the extended girth.",
+          "entries": [
+            "Cubic.Girth.Large.egirth",
+            "Cubic.Girth.Plug.Rising.spread",
+            "Cubic.Girth.high"
+          ]
+        },
+        {
+          "label": "lem:matching",
+          "explanation": "Distances from the first endpoint cancel in the sum over the two matchings. Adding the final edge gives the route.",
+          "entries": [
+            "Cubic.Girth.Plug.route",
+            "Cubic.Girth.Plug.via_matching"
+          ]
+        },
+        {
+          "label": "sec:words",
+          "explanation": "The distinguished preimage of the empty word distinguishes the three neighbors and supplies increasing heights.",
+          "entries": [
+            "Cubic.Girth.Words.rising",
+            "Cubic.Girth.Words.simple"
+          ]
+        },
+        {
+          "label": "sec:plug",
+          "explanation": "The summed branch bounds give the Ptolemy upper bound. Lifts of cuts attain the same value in all three objectives.",
+          "entries": [
+            "Cubic.Girth.cat_eq",
+            "Cubic.Girth.cut_eq",
+            "Cubic.Girth.lifted",
+            "Cubic.Girth.ptolemy_eq",
+            "Cubic.Girth.upper"
+          ]
+        },
+        {
+          "label": "thm:seven",
+          "explanation": "Thirty disjoint pieces per block give the stated order. The external matching is the only query to the source.",
+          "entries": [
+            "Cubic.Girth.construction",
+            "Cubic.Girth.one_query"
+          ]
+        },
+        {
+          "label": "prop:squeeze",
+          "explanation": "Every cost between exact rank and arbitrary support-preserving border rank over the algebraic closure has the same infimum and limit, in both constructions.",
+          "entries": [
+            "Cubic.Girth.dimension",
+            "Cubic.Girth.exact_value",
+            "Cubic.Girth.exponents",
+            "Cubic.Girth.within",
+            "Cubic.Network.dimension",
+            "Cubic.Network.limit_of_within",
+            "Cubic.Network.limits",
+            "Cubic.Network.rank_eq",
+            "Cubic.Network.rank_exponents"
+          ]
+        },
+        {
+          "label": "prop:gap",
+          "explanation": "Use the two explicit strict comparisons for the ratio 152/151 minus 1/10000. The second tolerance depends on the fixed girth.",
+          "entries": [
+            "Cubic.Girth.estimate",
+            "Cubic.Girth.gap",
+            "Cubic.Girth.positive",
+            "Cubic.Network.gap",
+            "Cubic.Network.relative",
+            "Cubic.gap_constants"
+          ]
+        },
+        {
+          "label": "eq:equal",
+          "explanation": "Sum the terminal errors, then attain the upper bound with the lifted source cut.",
+          "entries": [
+            "Cubic.Network.cat_eq",
+            "Cubic.Network.cut_eq",
+            "Cubic.Network.ptolemy_eq"
+          ]
+        },
+        {
+          "label": "lem:dense",
+          "explanation": "A single-vertex flip in the cubic multigraph forces at least two crossing ports at each vertex.",
+          "entries": [
+            "Cubic.Network.dense"
+          ]
+        },
+        {
+          "label": "sec:local",
+          "explanation": "Two bipartite branches and an external matching give a simple triangle-free cubic graph by a local port rule.",
+          "entries": [
+            "Cubic.Network.simple",
+            "Cubic.Network.three",
+            "Cubic.Network.triangle_free",
+            "Cubic.local_reduction"
+          ]
+        },
+        {
+          "label": "lem:diagonal",
+          "explanation": "A two-sided indexing gives a factored matrix on products and a polynomial determinant test for the closure.",
+          "entries": [
+            "Cubic.TwoSides.bound"
+          ]
+        },
+        {
+          "label": "lem:diameter",
+          "explanation": "Four equal masses allow repeated labels. Use Ptolemy and the diameter inequality to round a point.",
+          "entries": [
+            "Cubic.Valid.four",
+            "Cubic.Valid.rounding"
+          ]
+        },
+        {
+          "label": "cor:cross",
+          "explanation": "The diagonal test has one binary string per crossing edge and survives changing coefficients and fields.",
+          "entries": [
+            "Cubic.crossing_rank"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "roman": "XV",
+      "slug": "15-gap-reductions",
+      "title": "Transferring cut gaps to succinct graph tensor problems",
+      "part": 3,
+      "summary": "Local changes of the graph encoding transfer cut gaps to seven separate estimation problems, also under a fixed lower bound on girth.",
+      "detail": "Read this for the distinction between a hardness premise and its consequences, and for the word model used in the last two papers.",
+      "groups": [
+        {
+          "label": "lem:copies",
+          "explanation": "Copies multiply the cut and offset before replacement. Division tolerates the larger error proportional to the source order.",
+          "entries": [
+            "Cubic.Hardness.Additive.amplify",
+            "Cubic.Hardness.Additive.copies_amount",
+            "Cubic.Hardness.Additive.room",
+            "Cubic.Hardness.Additive.scale_exists",
+            "Cubic.Network.copies_cut",
+            "Cubic.Network.copies_value"
+          ]
+        },
+        {
+          "label": "sec:additive",
+          "explanation": "Fix the copy number after the tolerance. Copy and layer are in the same block. The fixed additive promise has disjoint answers and a rational comparison.",
+          "entries": [
+            "Cubic.Hardness.Additive.any_additive_error",
+            "Cubic.Hardness.Additive.girth_reduction",
+            "Cubic.Hardness.Additive.rational_comparison",
+            "Cubic.Hardness.Additive.table_inj",
+            "Cubic.Hardness.Additive.transfer",
+            "Cubic.Hardness.Additive.transform",
+            "Cubic.Hardness.Additive.triangle_reduction",
+            "Cubic.Hardness.Additive.unique_answer"
+          ]
+        },
+        {
+          "label": "lem:pipe",
+          "explanation": "Simulation by parked left-stack cells with a reversed output buffer. The second time bound is required only on promised words.",
+          "entries": [
+            "Cubic.Hardness.Machine.eval_pipe",
+            "Cubic.Hardness.NPHard.post"
+          ]
+        },
+        {
+          "label": "lem:letters",
+          "explanation": "Rename emissions without changing the run or budget, retaining every successful random tape.",
+          "entries": [
+            "Cubic.Hardness.Machine.eval_rename",
+            "Cubic.Hardness.Machine.run_rename",
+            "Cubic.Hardness.NPHard.map",
+            "Cubic.Hardness.Poly.rename",
+            "Cubic.Hardness.RandomHard.map"
+          ]
+        },
+        {
+          "label": "prop:degree",
+          "explanation": "Double the input before the replacement. Bound the result by the degree sum times the offset factor. Both comparisons use the same rational interior thresholds.",
+          "entries": [
+            "Cubic.Hardness.Paired.bounded",
+            "Cubic.Hardness.Paired.deterministic",
+            "Cubic.Hardness.Paired.girth_hardness",
+            "Cubic.Hardness.Paired.integral_overhead",
+            "Cubic.Hardness.Paired.rational_error",
+            "Cubic.Hardness.Paired.rational_test",
+            "Cubic.Hardness.Paired.reduction",
+            "Cubic.Hardness.Paired.separate",
+            "Cubic.Hardness.Paired.triangle_hardness",
+            "Cubic.Hardness.Paired.unique"
+          ]
+        },
+        {
+          "label": "lem:double",
+          "explanation": "Used ports determine the degree bounds. The doubled maximum cut is attained by complementary layers. Table injectivity and translation are local.",
+          "entries": [
+            "Cubic.Hardness.Paired.packed_inj",
+            "Cubic.Hardness.Paired.source_inj",
+            "Cubic.Hardness.Paired.source_unique",
+            "Cubic.Hardness.Paired.translate",
+            "Cubic.Subcubic.cut_formula",
+            "Cubic.Subcubic.regularization",
+            "Cubic.Subcubic.total_lower",
+            "Cubic.Subcubic.total_upper"
+          ]
+        },
+        {
+          "label": "lem:block",
+          "explanation": "The diagonal bit distinguishes local edges. Otherwise the scheme consults one source relation and applies a fixed pin.",
+          "entries": [
+            "Cubic.Hardness.Scheme.translate",
+            "Cubic.Hardness.large_word",
+            "Cubic.Hardness.small_word"
+          ]
+        },
+        {
+          "label": "sec:ratios",
+          "explanation": "Cubic source and target promises are disjoint. The numerical source has distinct deterministic and randomized implications, and any fixed gap gives a positive tolerance.",
+          "entries": [
+            "Cubic.Hardness.any_constant_gap",
+            "Cubic.Hardness.fixed_disjoint",
+            "Cubic.Hardness.general_girth_map",
+            "Cubic.Hardness.general_triangle_map",
+            "Cubic.Hardness.girth_hard",
+            "Cubic.Hardness.girth_map",
+            "Cubic.Hardness.girth_random",
+            "Cubic.Hardness.girth_unique",
+            "Cubic.Hardness.preserved",
+            "Cubic.Hardness.small_step",
+            "Cubic.Hardness.source_disjoint",
+            "Cubic.Hardness.target_disjoint",
+            "Cubic.Hardness.triangle_hard",
+            "Cubic.Hardness.triangle_map",
+            "Cubic.Hardness.triangle_random",
+            "Cubic.Hardness.triangle_unique"
+          ]
+        },
+        {
+          "label": "lem:decode",
+          "explanation": "Separate tags recover the unary count and the two positive numeral fields. Table entries recover all mates.",
+          "entries": [
+            "Cubic.Hardness.block_inj",
+            "Cubic.Hardness.count_size",
+            "Cubic.Hardness.low_pos",
+            "Cubic.Hardness.matching",
+            "Cubic.Hardness.matrix_inj",
+            "Cubic.Hardness.recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "roman": "XVI",
+      "slug": "16-parity-and-cuts",
+      "title": "From four-bit parity to sharp cut values on cubic networks",
+      "part": 3,
+      "summary": "After regularization the cut value is an affine function of the parity optimum. Twelve checkers per contact suffice for the wheel construction.",
+      "detail": "The proof counts bad matchings on a wheel and rounds every assignment on a local network of forty vertices.",
+      "groups": [
+        {
+          "label": "lem:rim",
+          "explanation": "For every spaced single cycle a marked crossing record fixes the coloring and a checker preimage. Bound the union of bad matchings.",
+          "entries": [
+            "Cubic.Parity.Amp.Rim.matching"
+          ]
+        },
+        {
+          "label": "prop:wheel",
+          "explanation": "Twelve checkers per contact give alternating shores for every slot set of size at least 100. For 4r slots this needs r at least 25.",
+          "entries": [
+            "Cubic.Parity.Amp.amplifier",
+            "Cubic.Parity.twelve"
+          ]
+        },
+        {
+          "label": "eq:ratio",
+          "explanation": "Two shifts, paired factorial terms and the geometric series control the union bound.",
+          "entries": [
+            "Cubic.Parity.Amp.ratio"
+          ]
+        },
+        {
+          "label": "prop:compile",
+          "explanation": "The repeated occurrence exchange and the exact endpoint relation are fixed substitutions. Repeat counts divisible by the factorial can exceed any cutoff.",
+          "entries": [
+            "Cubic.Parity.Bounded.compile",
+            "Cubic.Parity.Bounded.regularize",
+            "Cubic.Parity.Form.translated"
+          ]
+        },
+        {
+          "label": "lem:regular",
+          "explanation": "Sum over repetition labels and use the constant assignment to attain the upper bound.",
+          "entries": [
+            "Cubic.Parity.Bounded.lower",
+            "Cubic.Parity.Bounded.sound",
+            "Cubic.Parity.Bounded.sum_scores"
+          ]
+        },
+        {
+          "label": "thm:parity",
+          "explanation": "Use two distinct header multipliers to obtain the same strict threshold. A fixed size cutoff absorbs additive allowances on the image.",
+          "entries": [
+            "Cubic.Parity.Bounded.numerical",
+            "Cubic.Parity.long_compare",
+            "Cubic.Parity.short_compare",
+            "Cubic.Parity.strengthen"
+          ]
+        },
+        {
+          "label": "sec:six",
+          "explanation": "The direct cubic ratio needs the separate six-checker existence premise and arbitrarily large hard regular instances.",
+          "entries": [
+            "Cubic.Parity.Bounded.six_checker",
+            "Cubic.Parity.cubic",
+            "Cubic.Parity.deterministic",
+            "Cubic.Parity.direct"
+          ]
+        },
+        {
+          "label": "thm:cut",
+          "explanation": "Count the wheel and test points. Rounding bounds the cut above and consistent wheel assignments attain the value.",
+          "entries": [
+            "Cubic.Parity.Form.card_points",
+            "Cubic.Parity.Form.maximum"
+          ]
+        },
+        {
+          "label": "lem:rounding",
+          "explanation": "The shore adjustment complements every internal crossing and pays for the changed external pins.",
+          "entries": [
+            "Cubic.Parity.Wheel.rounding"
+          ]
+        },
+        {
+          "label": "prop:sized",
+          "explanation": "The sized and size-restricted intermediate promises use order 144 times the equation count.",
+          "entries": [
+            "Cubic.Parity.large_hard",
+            "Cubic.Parity.sized_hard"
+          ]
+        },
+        {
+          "label": "lem:gate",
+          "explanation": "Four cyclic words of each length and the sixteen signed cross edges give the exact upper bound and an attaining coloring.",
+          "entries": [
+            "Cubic.Parity.test_maximum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "roman": "XVII",
+      "slug": "17-projection-games",
+      "title": "From bounded-degree projection games to cubic graph tensors",
+      "part": 3,
+      "summary": "Under the stated bounded-degree Label Cover premise, four queries give hardness at relative error 1/10,000 for triangle-free cubic graph inputs.",
+      "detail": "The source uses an edge list with binary vertex names. A deterministic conversion supplies the intermediate table and the bounded parity instance.",
+      "groups": [
+        {
+          "label": "lem:sweep",
+          "explanation": "Stack implementation of alternating passes with a header. Counting the final halt gives the two quadratic row computations.",
+          "entries": [
+            "Cubic.Hardness.Rows.Rule.quadratic",
+            "Cubic.Hardness.Sweeper.eval"
+          ]
+        },
+        {
+          "label": "lem:expand",
+          "explanation": "Scale the predecessor numeral with finite carry. A nonempty list of tags repeats each row in linear time, giving all expanded instances.",
+          "entries": [
+            "Cubic.Hardness.Tabulate.linear",
+            "Cubic.Hardness.Tabulate.product",
+            "Cubic.Parity.Projection.Game.expand_time",
+            "Cubic.Parity.Projection.padding",
+            "Cubic.Parity.Projection.precompute"
+          ]
+        },
+        {
+          "label": "thm:main",
+          "explanation": "The same seven separate decisions follow from any of three stated source representations. The relative, joint and constant additive versions use the same targets.",
+          "entries": [
+            "Cubic.Parity.Projection.BoundedCover.accuracy",
+            "Cubic.Parity.Projection.BoundedCover.additive",
+            "Cubic.Parity.Projection.BoundedCover.numerical",
+            "Cubic.Parity.Projection.EdgeList.Source.accuracy",
+            "Cubic.Parity.Projection.EdgeList.Source.additive",
+            "Cubic.Parity.Projection.EdgeList.Source.numerical",
+            "Cubic.Parity.Projection.accuracy",
+            "Cubic.Parity.Projection.additive",
+            "Cubic.Parity.Projection.numerical"
+          ]
+        },
+        {
+          "label": "sec:raw",
+          "explanation": "Port ranks count earlier matching records, yielding a bijection on each side, with equivalent labeling promises.",
+          "entries": [
+            "Cubic.Parity.Projection.EdgeList.Ports.bijective",
+            "Cubic.Parity.Projection.EdgeList.correct"
+          ]
+        },
+        {
+          "label": "sec:intro",
+          "explanation": "Definitions of the edge-list promise and the external source hypothesis. These entries are definitions, with hardness an explicit premise.",
+          "entries": [
+            "Cubic.Parity.Projection.EdgeList.Source",
+            "Cubic.Parity.Projection.EdgeList.problem"
+          ]
+        },
+        {
+          "label": "prop:table",
+          "explanation": "Two bounded-time machines annotate and read the views. Their deterministic output and the unpadded uniqueness proof give disjointness.",
+          "entries": [
+            "Cubic.Parity.Projection.EdgeList.Source.bounded",
+            "Cubic.Parity.Projection.EdgeList.annotation_time",
+            "Cubic.Parity.Projection.EdgeList.correct_view",
+            "Cubic.Parity.Projection.EdgeList.disjoint",
+            "Cubic.Parity.Projection.EdgeList.table_time"
+          ]
+        },
+        {
+          "label": "lem:alphabet",
+          "explanation": "Inclusions and retractions lift perfect labelings and preserve low-case soundness when padding.",
+          "entries": [
+            "Cubic.Parity.Projection.EdgeList.fixed_hard"
+          ]
+        },
+        {
+          "label": "prop:game",
+          "explanation": "Sum the single-edge bounds, using one labeling and the numerical soundness fraction.",
+          "entries": [
+            "Cubic.Parity.Projection.Game.completeness",
+            "Cubic.Parity.Projection.Game.soundness"
+          ]
+        },
+        {
+          "label": "lem:unique",
+          "explanation": "Filter by headers, recover views, and transfer endpoint labels along incidence classes to exclude conflicting answers.",
+          "entries": [
+            "Cubic.Parity.Projection.Game.incompatible",
+            "Cubic.Parity.Projection.Game.recover_view",
+            "Cubic.Parity.Projection.cover_unique"
+          ]
+        },
+        {
+          "label": "sec:incidence",
+          "explanation": "Enumeration with multiplicities turns the acceptance sum into an exact equation count for each assignment.",
+          "entries": [
+            "Cubic.Parity.Projection.Game.perfect_fraction",
+            "Cubic.Parity.Projection.Game.small_fraction"
+          ]
+        },
+        {
+          "label": "prop:translate",
+          "explanation": "The three local indices produce all fields of the padded parity word. The bit occurrence bound precedes the choice of padding.",
+          "entries": [
+            "Cubic.Parity.Projection.Game.translate",
+            "Cubic.Parity.Projection.parity",
+            "Cubic.Parity.Projection.reduce"
+          ]
+        },
+        {
+          "label": "lem:bias",
+          "explanation": "Walsh expansion on the fourth query with the parity of every projection fiber and independent noise gives the bias.",
+          "entries": [
+            "Cubic.Parity.Projection.bias"
+          ]
+        },
+        {
+          "label": "eq:parseval",
+          "explanation": "The character kernel gives pointwise sign inversion and sum of squared coefficients equal to one.",
+          "entries": [
+            "Cubic.Parity.Projection.inversion",
+            "Cubic.Parity.Projection.parseval"
+          ]
+        },
+        {
+          "label": "lem:pure",
+          "explanation": "Maximize against destination weights at each source, then against the chosen sources at each destination.",
+          "entries": [
+            "Cubic.Parity.Projection.pure_labels"
+          ]
+        },
+        {
+          "label": "lem:edge",
+          "explanation": "An odd mask projects to a nonempty mask and pays for its bias by the independent match weight.",
+          "entries": [
+            "Cubic.Parity.Projection.query_bound"
+          ]
+        },
+        {
+          "label": "lem:yes",
+          "explanation": "Coordinate tables cancel all bits except the noise bit and the leading one.",
+          "entries": [
+            "Cubic.Parity.Projection.query_complete"
+          ]
+        }
+      ]
+    }
+  ]
+}

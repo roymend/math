@@ -1,0 +1,719 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Arithmetic lower bounds for clique polynomials with missing terms},pdfsubject={Tensor geometry and classical complexity, VI}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-6}{VI}}\quad\textcolor{slate}{Clique polynomials}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\VF}{\mathsf{VFPT}}
+\newcommand{\VW}{\mathsf{VW}}
+\newcommand{\Cq}{\mathcal C}
+\newcommand{\Per}{\operatorname{per}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-6}{VI}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Arithmetic lower bounds for clique\\[2pt]polynomials with missing terms\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{Fix $2\le r\le k$. In the colored $r$-uniform
+clique polynomial on $k$ classes of size $q$, keep any $q^h$ or
+more terms and give them arbitrary nonzero coefficients. Over every
+field the degree-component border circuit cost eventually exceeds
+$q^b$ for every $0\le b<h/\sqrt{8\lceil k/r\rceil}$. We obtain the same
+exponent for uncolored cliques, allowing a constant loss in support
+size. At full support the graph bound for even $k$ is $\sqrt{k}/2$
+in the exponent. We give two derivations of the separation of
+$\mathsf{VFPT}$ from $\mathsf{VW}[1]$. One needs only fixed graph
+witnesses. The quantitative proof uses a signed decomposition into
+three groups, a Euclidean variance estimate and a counting argument
+on projections of the support.}
+
+\section{Which clique polynomials?}\label{sec:results}
+
+A colored assignment $x\in[q]^k$ chooses one vertex in each of $k$
+classes. For each $r$-set $I\subseteq[k]$ introduce a separate table
+of variables $X_{I,y}$ indexed by $y:I\to[q]$. We consider
+\[
+        P_{k,r,q}(w)=\sum_{x\in[q]^k}w_x
+              \prod_{I\in\binom{[k]}r}X_{I,x|_I}.
+\]
+Every coordinate belongs to a table, so different assignments yield
+different monomials. For the uncolored polynomial the vertices are
+$[n]$, the variables are indexed by its $r$-subsets and we put
+\[
+        U_{k,r,n}(w)=\sum_{S\in\binom{[n]}k}w_S
+                         \prod_{I\in\binom Sr} X_I .
+\]
+For graphs we also use the family with vertex variables
+\[
+        \Cq_{n,k}(w)=\sum_{S\in\binom{[n]}k}w_S
+              \prod_{i\in S}Z_i\prod_{i<j,\ i,j\in S}X_{ij}.
+\]
+This uses just the upper triangular entries. We may have all $n^2$
+entries available as inputs. Write $\Cq_{n,k}$ for all weights one.
+
+All statements concern formal polynomials over a fixed field $F$,
+in arbitrary characteristic. A circuit has binary operations
+$+,-,\times$, unrestricted reuse and field constants. Its size counts
+operations. A degree-$d$ border budget $s$ means that over
+$K=\overline F$ the degree-$d$ coefficient vector is in the Zariski
+closure of the corresponding vectors of size-$s$ circuits, of any
+degree. We always test the displayed homogeneous degree,
+$\binom kr$ for $P,U$ and $d_k=k+\binom k2$ for $\Cq$.
+See \cite{Models,P5} for this convention and for the analogous
+formula and algebraic branching program (ABP) budgets. An exact
+computation gives the same border budget.
+
+\begin{theorem}[Colored cliques]\label{thm:colored}
+Fix integers $2\le r\le k$ and real $h>0$ and $b$ with
+\[
+                  0\le b< h/\sqrt{8D},\qquad D=\lceil k/r\rceil .
+\]
+For every sufficiently large $q$, simultaneously for all $w$ with
+$|\supp w|\ge q^h$, the border circuit cost of $P_{k,r,q}(w)$
+is greater than $q^b$.
+\end{theorem}
+
+\begin{theorem}[Uncolored cliques]\label{thm:uncolored}
+Under the same conditions, fix a positive integer $A$. For every
+sufficiently large $n$, every weight array with
+$n^h\le A|\supp w|$ gives $U_{k,r,n}(w)$ of border circuit cost
+greater than $n^b$. For $r=2$ this also holds for $\Cq_{n,k}(w)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:rate}
+For full support take $h=k$. The same strict bounds apply to exact
+cost, in particular to the ordinary all-ones polynomials.
+For $r=2$ and even $k$ the threshold for $b$ is $\sqrt{k}/2$.
+For any nonnegative integers $a,b$, put $k=4(b+1)^2$. Eventually
+every fully supported $\Cq_{n,k}(w)$ has border circuit cost
+greater than $a n^b$.
+\end{corollary}
+
+These are fixed-parameter, large-alphabet estimates. For example
+at $k=100$, $r=2$ the last threshold on the full-support exponent
+is $5$, so one can take $4.99$. There is no uniform claim about
+the onset as $k$ grows. Compare the colored coefficient convention
+and the bounds in \cite[Definitions~2.35--2.36 and Theorem~7.12]{Zhou}.
+Our lower bound grows with $k$ at fixed $r$ even after a fixed
+fractional loss in the exponent of the support size. It leaves open
+the sublinear-exponent question in \cite[Problem~8.4]{Zhou}.
+We draw no lower bound for Boolean clique detection.
+
+\begin{theorem}[Parameterized consequences]\label{thm:classes}
+Over every field, with the parameter conventions of
+Section~\ref{sec:classes},
+\[
+             \VF\subsetneq\VW[1],\qquad
+             \VF_{\rm deg}\subsetneq\VW_{\rm deg}[1].
+\]
+The ordinary family $\Cq_{n,k}$ witnesses both. Even allowing
+degree-component border approximation, for every proposed budget
+$f(k)p(n)$ with $p$ polynomially bounded and every one of circuits,
+ABPs and formulas there is a fixed $k$ at which the budget fails
+for all sufficiently large $n$.
+\end{theorem}
+
+The qualitative circuit separation can already be deduced from
+earlier graph polynomial bounds \cite{Paths} and the clique verifier
+of \cite{BE}. It is relevant to the hypothesis in
+\cite[Corollary~3.6]{DPS}. We give this route first to isolate
+exactly what the new quantitative argument adds.
+
+\section{A short route to the separation}\label{sec:classes}
+
+We follow Bl\"aser and Engels \cite[Definitions~4.1, 4.7, 4.11,
+4.14 and 4.15]{BE}. A family $f_{n,k}$ uses variables depending on
+$n$, polynomially many in $n$, and has degree polynomially bounded
+in $n+k$. A fixed-parameter bound means $a(k)p(n)$ for some function
+$a$ and polynomially bounded $p$. The bound places no computability
+requirement on $a$. The class $\VF$ requires this bound on circuit
+size. The degree subfamily of any class considered
+here consists of those $f$ for which $f_{n,k}$ is the component of
+degree $t(k)$ of a single family $g_n$ of polynomially bounded degree.
+
+For $\VW[t]$, take a polynomial-size constant-depth verifier expression
+$V_n(X,Y)$ of polynomial degree on polynomially many inputs. Its weft
+is at most $t$, meaning that at most $t$ unbounded fan-in sum or product
+gates occur on any path. Binary gates are free of weft charge.
+Take its weight-$j$ sum over all Boolean choices of $Y$ with exactly
+$j$ ones. Allow fixed-parameter substitutions into this sum. More
+precisely, the verifier's size index is $r(n)s(k)$ with $r$ polynomially
+bounded, $j$ may depend on $n,k$ with $j\le l(k)$, and all substituted
+polynomials have fixed-parameter bounds on both degree and circuit
+size. We count nodes in a verifier tree. Unfolding a circuit of
+depth $d$ and maximum fan-in $u$ gives at most $(u+2)^{d+1}$ nodes,
+preserving polynomial size at constant depth under a polynomial wire
+bound. Our two witnesses are already trees. The weight sum itself
+has polynomial degree in the verifier
+index, since specializing bits does not increase degree and a sum
+has degree at most the maximum of its terms. For any $t$ the
+one-variable verifier with no bits, at weight zero, allows the
+substitution of an entire $\VF$ computation. This proves the inclusion,
+also after restriction to the degree subfamilies.
+
+\subsection{The verifier}\label{sec:verifier}
+
+With a bit $Y_i$ for each vertex take
+\[
+   \prod_{i=1}^n(1-Y_i+Z_iY_i)\ \cdot\
+   \prod_{i<j}(1-Y_iY_j+X_{ij}Y_iY_j).
+\]
+The vertex expressions use depth two and seven nodes each, the pair
+expressions depth three and eleven nodes. With the two large products
+and a final binary product this gives weft one, depth at most five
+and at most $7n+11n^2+3$ nodes. At a Boolean input supported on $S$
+the result is exactly its vertex-and-edge monomial. Taking the
+weight-$k$ sum counts each subset once, including in small
+characteristic. This is the clique construction of \cite[\S4]{BE}.
+Moreover $\sum_{j=0}^n\Cq_{n,j}$ has polynomial degree and its
+degree-$d_k$ component is $\Cq_{n,k}$, since the $d_j$ increase
+strictly. This also covers $k>n$.
+
+\subsection{Projection of fixed graphs}\label{sec:fixed}
+
+For a fixed loopless graph $G$ with $k$ vertices, display each local
+variable $X_{v,z}$ of the state sum of \cite{P5} as a distinct host
+vertex. Send a host vertex variable to the corresponding local variable
+and all unused vertex variables to zero. Send a host edge variable
+to one exactly when its ends represent different graph vertices
+and their local assignments agree on every shared edge. Send it to
+zero otherwise.
+
+Every surviving $k$-subset contains one local assignment per vertex.
+Agreement glues them uniquely to a labeling $\alpha:E(G)\to[q]$.
+Conversely such a labeling supplies a surviving set $S_\alpha$.
+Thus the projected polynomial is
+\[
+        \sum_\alpha w_{S_\alpha}\prod_v X_{v,\alpha|_{E(v)}} .
+\]
+This is valid for arbitrary weights. For full support the resulting
+state sum is fully supported in the sense of \cite{P5}.
+
+To transfer a border bound through a projection that may set variables
+to constants, first extract degree $d_k$ from every approximant over
+$K$. For any of the three models this costs at most
+\[
+          U(s,d_k)=(s+2)(2s+3)+2(d_k+1)^2s
+\]
+by \cite{Models}. Replacing inputs by variables or constants requires
+no extra size. The resulting degree-$k$ coefficients are linear in
+the old degree-$d_k$ vector, so the same implication holds on closures.
+
+\begin{proposition}\label{prop:fixed}
+Fix a model and nonnegative integers $a,b$. Suppose the graph
+has maximum degree at most $a$ and its fully supported state sums
+eventually have degree-$k$ border cost greater than
+$q^{(a+2)(2b+1)}$ in that model. Then every fully supported
+$\Cq_{n,k}(w)$ has border cost greater than $n^b$ for all large $n$.
+\end{proposition}
+\begin{proof}
+For each large $n$ choose the largest power of two $q$ with
+$q^{a+1}\le n$. Then $n<(2q)^{a+1}\le q^{a+2}$ eventually.
+At most $kq^a\le n$ host vertices are needed. A budget $n^b$
+would give cost at most $U(n^b,d_k)\le n^{2b+1}\le q^{(a+2)(2b+1)}$,
+a contradiction.
+\end{proof}
+
+\begin{proof}[First proof of Theorem~\ref{thm:classes}]
+Apply Theorem~1.1 of \cite{P5} with exponent $5(2b+1)$, then
+Proposition~\ref{prop:fixed} with $a=3$. Given $f(k)p(n)$ take
+$b$ strictly greater than the degree of a polynomial bound for $p$.
+After fixing the resulting $k$, the factor $f(k)$ is a constant
+and the budget is eventually at most $n^b$. Use full weights one.
+Together with the verifier this proves both strict containments.
+For the circuit separation alone it suffices to use the ordinary
+square grid from \cite[Theorem~4.1]{Paths}. Take $a=4$ and the
+corresponding exponent $6(2b+1)$. The same projection with weights
+one uses only the unweighted lower bound.
+\end{proof}
+
+\section{Obtaining many independent letters}\label{sec:box}
+
+We now turn to the quantitative proof. The main difficulty is that
+a large support can miss many assignments in every obvious product
+of subsets. We will first turn the support into independent letters
+by mapping it onto a product. We will then enforce pairwise equality
+of these letters with the clique variables. A circuit decomposition
+will give three groups of slots, and one placement of the letters
+must work for every possible grouping.
+
+We start with a set $A\subseteq[q]^k$,
+later the support of $w$. We want to read several independently
+specifiable letters at each coordinate. It suffices for a product
+of alphabets to be an \emph{image} of $A$ under coordinatewise
+maps. We never require a Cartesian product inside $A$.
+
+\begin{lemma}\label{lem:box}
+Let $A$ be nonempty and $L,Q$ integers with $L\ge0$,
+$L+2\le Q$, $q\le Q^{L+1}$ and $Q^{(k+1)(L+1)}<2^Q$.
+There are integers $0\le a_i\le L+1$ and maps from $[q]$ to
+$[Q^{a_i}]$ whose product maps $A$ onto the whole box, with
+\[
+                 |A|\le Q^{\sum_i a_i+3k}.
+\]
+\end{lemma}
+\begin{proof}
+The empty list of coordinates is immediate. Otherwise group words by
+the suffix $y$ left after removing the first coordinate. Let $S_y$
+be the fiber of possible first letters. Group nonempty fibers by
+$j=\lfloor\log_Q|S_y|\rfloor$. A group of maximum total size retains
+at least $|A|/Q$ words since there are at most $L+2$ groups.
+Let $Y$ be its suffix set and put $a_1=\max(0,j-1)$. We have
+\[
+ |A|\le |Y|Q^{a_1+3},\qquad
+ |S_y|\ge Q\cdot Q^{a_1}\quad(y\in Y,\ a_1>0).
+\]
+For $a_1=0$ take the constant map. Otherwise let $T=Q^{a_1}$ and
+choose a uniformly random map from the first alphabet to $[T]$.
+For each $y\in Y$ and specified output the fraction of maps missing
+that output on $S_y$ is at most
+$(1-1/T)^{QT}\le 2^{-Q}$. This follows from
+$2(T-1)^T\le T^T$ by the binomial theorem.
+Since $|Y|T<2^Q$, some map hits all the targets simultaneously.
+Apply the induction hypothesis to $Y$. For any requested suffix
+output choose its witness in $Y$, then use the first-coordinate
+map on that fiber. The size losses add in the exponent as claimed.
+\end{proof}
+
+\subsection{Reading wires from the box}\label{sec:read}
+
+Set $B=\sum_i a_i>0$. Call the $a_i$ distinguishable places at
+coordinate $i$ its atoms. For every ordered pair of atoms, including
+a repeated atom, make $c\ge1$ distinct wires. The first end of a
+wire belongs to the first atom, the second to the second atom. A
+loop has two ends. Thus each atom owns $W=2cB$ ends. With $Q=t^W$,
+$t\ge2$, the alphabet $[Q^{a_i}]$ identifies with the assignments
+of letters in $[t]$ to all ends owned at $i$. By Lemma~\ref{lem:box}
+there are functions $r_j:[q]\to[t]$ for the ends $j$, each reading
+only the letter at its coordinate $v(j)$, such that
+\[
+     x\ \longmapsto\ (r_j(x_{v(j)}))_j
+\]
+maps the support onto the entire product. The following argument
+only requires this surjectivity.
+
+Call the $r$-sets the \emph{slots}, and let $\mathcal H$ denote their
+set. Assign each end $j$ to an owner slot $o(j)$ containing $v(j)$.
+For an external tuple $y$ of end letters, substitute for each variable
+of slot $I$ a scalar function of the $y_j$ owned there, multiplied by
+a marker $Z_I$. For a polynomial $p$ let $T_S(p)$ be the coefficient
+of exactly $\prod_{I\in S}Z_I$ after substitution, regarded as an
+array on $y$. It depends only on letters owned by $S$.
+$T_{\mathcal H}$ is a linear map on the degree-$|\mathcal H|$
+coefficient vector, since every variable acquires one marker.
+
+\begin{lemma}\label{lem:tags}
+The scalar functions can be chosen over $K$ so that
+$T_{\mathcal H}(P_{k,r,q}(w))$ is nonzero exactly on tuples whose
+letters agree at the two ends of each wire.
+\end{lemma}
+\begin{proof}
+Initially attach an independent indeterminate to each variable
+$X_{I,z}$. Use this tag as its scalar if the following tests pass,
+and zero otherwise.
+\begin{enumerate}
+\item For each $j$ owned by $I$, require $r_j(z_{v(j)})=y_j$.
+\item For each wire whose two source coordinates belong to $I$,
+require equality of the two read letters computed from $z$.
+\end{enumerate}
+The second test needs no external letters. Every pair of source
+coordinates occurs together in some slot, since $2\le r\le k$.
+Thus all tests pass for a word $x$ precisely when its readout equals
+$y$ and the wire equalities hold. On each consistent $y$ there is a
+surviving word by surjectivity. Its tag monomial has a nonzero
+coefficient because distinct words are distinguished by the full
+set of slot restrictions. The product of these nonzero polynomials
+over all consistent $y$ is nonzero. As $K$ is infinite it has a
+nonzero evaluation, which gives one choice of tags for every $y$.
+\end{proof}
+
+\section{Stopping at a product}\label{sec:stop}
+
+Assign each slot a real weight $\lambda_I\le1/2$, of total one.
+Individual weights can be negative. Write $\lambda(S)$ for their sum
+on $S$. A split consists of disjoint $U,V\subseteq\mathcal H$ such that
+\[
+  \lambda(U),\lambda(V)\le1/2,\qquad \lambda(U\cup V)>1/2.
+\]
+Its three groups are $U,V$ and the complement of their union.
+Each group has weight in $[0,1/2]$ since the three weights sum to
+one and all are at most $1/2$.
+
+\begin{lemma}\label{lem:stop}
+If $p$ has degree-$|\mathcal H|$ border circuit budget $s$, then
+$T_{\mathcal H}(p)$ belongs to the closure of sums with one term
+for each split. Each term has rank at most $s$ when the end indices
+are grouped according to the three groups of that split.
+\end{lemma}
+\begin{proof}
+For an actual circuit record the two input polynomials $(g_i,h_i)$ of
+every multiplication. At each gate $f$, for every $S$ with
+$\lambda(S)>1/2$, maintain an expression for $T_S(f)$ as a sum of
+terms
+\[
+       T_U(g_i)\ T_V(h_i)\ A_{i,U,V},
+\]
+where $(U,V)$ is a split with $U\cup V\subseteq S$ and the last
+factor sees only the indices of $S\setminus(U\cup V)$. For fixed
+$i,U,V$ such last factors can be added. Scalars and input variables
+have no nonzero component on a set heavier than $1/2$.
+The invariant is linear at addition and subtraction. For products use
+\[
+        T_S(gh)=\sum_{R\subseteq S} T_R(g)T_{S\setminus R}(h).
+\]
+If either child set is heavier than $1/2$, apply the invariant on
+one such child and incorporate the other factor in $A$. Otherwise
+use this multiplication itself, with last factor one. No monotonicity
+of weight under inclusion was used. At the output and $S=\mathcal H$
+each split uses at most $s$ products of three functions. The linear
+coefficient map preserves the asserted closure by composition of
+polynomial equations.
+\end{proof}
+
+\section{A triangle test for the three groups}\label{sec:force}
+
+Use base-two logarithms. For a triple of vectors $y$ let
+$\Per(y)=\sum_{i<j}\|y_i-y_j\|$. We give the elementary three-vector
+estimate before invoking spectral theory.
+
+\begin{lemma}\label{lem:triangle}
+Let $f_0+f_1+f_2=0$ in a real Euclidean space. Suppose $m_i\le1/2$
+and $\sum_i m_i=1$. Suppose also that for $L>0$,
+$\|f_i\|^2\ge L^2m_i(1-m_i)$. If for every $R\ge0$ and $y$ with
+$\|y_i\|\le R$ and $\Per(y)\le R$ we have
+$\sum_i\ip{f_i}{y_i}\le RM$, then $M\ge L/4$.
+\end{lemma}
+\begin{proof}
+Put $(p,q,r)=(m_0,m_1,m_2)$, $x=f_2$, $y=-f_1$, and set
+\[
+  a=(1-q)/2,\qquad b=(1-r)/2,\qquad c=(1-p)/2.
+\]
+These are nonnegative weights of sum one on $x,y,0$. Their variance is
+\begin{align*}
+ V&=ab\|x-y\|^2+ac\|x\|^2+bc\|y\|^2\\
+  &\ge (L^2/4)(1-p)(1-q)(1-r)\ge L^2/16 .
+\end{align*}
+Here $x-y=-f_0$. The last inequality follows by expanding the
+product of $1+(1-2m_i)$, since the numbers $1-2m_i$ are nonnegative
+and sum to one.
+
+With $\mu=ax+by$, put $u=a(x-\mu)$, $v=b(y-\mu)$.
+Then $u+v=c\mu$. The identity
+$V=a\|x-\mu\|^2+b\|y-\mu\|^2+c\|\mu\|^2$ and Cauchy--Schwarz give
+$\|u\|+\|v\|+\|u+v\|\le\sqrt V$. Test with the triple $(0,-v,u)$
+and $R=\sqrt V$. Its pairing is $\ip{x}{u}+\ip{y}{v}=V$.
+Thus $M\ge\sqrt V\ge L/4$.
+\end{proof}
+
+\begin{proposition}\label{prop:load}
+Give the wire ends distinct unit positions $x_i$ in Euclidean space,
+opposite on every wire. For a split let $G_j$ be the set of ends
+owned by group $j$ and $m_j$ its slot weight. Suppose every split
+satisfies
+\begin{equation}\label{eq:demands}
+             \Big\|\sum_{i\in G_j}x_i\Big\|^2
+                    \ge L^2m_j(1-m_j)\qquad (j=0,1,2),
+\end{equation}
+where $L>0$. If $T_{\mathcal H}(p)$ has full equality support on the
+wires with end alphabet $[t]$, $t\ge2$, and $p$ has the budget of
+Lemma~\ref{lem:stop}, then $s\ge1$ and
+\begin{equation}\label{eq:spectral}
+            (L/2)\log t\le\log s+C\sqrt{\log t}.
+\end{equation}
+The constant depends only on the fixed placement, splitting system
+and spectral flat.
+\end{proposition}
+\begin{proof}
+Take a homogeneous spectral flat over $K$ in the given dimension
+\cite{Euc,Flats}. Put $z=\log t$. By the slice bound of
+\cite[Theorem~4.2]{P1}, the price at the given positions is exactly
+$Nz$, where $N$ is the number of ends. Indeed every wire adds at
+least $2z$ on slicing, since its ends are at distance two and every
+letter leaves full support on the other wires. This works for
+arbitrary distinct antipodal pairs, including nonorthogonal ones.
+Moving all ends to the origin gives the matching upper bound.
+
+Use summand selection \cite{Force} on the closure of
+Lemma~\ref{lem:stop}. For precision, let $J$ be the number of splits
+and $\delta$ the binary diagonal price on all the positions. The
+theorem with error parameter one gives an actual nonzero summand $Y$
+in an allowed decomposition, with its own split and vectors $g_i$ such
+that for every placement $u$,
+\[
+   \sum_i\ip{g_i}{u_i}\le\text{price}(Y;u),\quad
+   \sum_i\|g_i-zx_i\|\le
+        E:=\sqrt{2Nz(1+\delta\log J)} .
+\]
+Nonvanishing excludes an empty split family or rank budget zero.
+The allowed decomposition need not itself sum to our target.
+
+Place all ends of group $j$ at $y_j$. The grouped rank bound $s$
+gives a restriction of the $s$-term diagonal, whose price here is
+at most $\Per(y)(\log s)/2$ by the triangle diagonal bound
+\cite{Euc,Patch}. Thus for $\|y_j\|\le R$, $\Per(y)\le R$,
+\[
+       \sum_j\Big\langle z\sum_{i\in G_j}x_i,y_j\Big\rangle
+                      \le R\big((\log s)/2+E\big).
+\]
+The three grouped vectors sum to zero. Apply Lemma~\ref{lem:triangle}
+using $Lz$ in place of $L$ and \eqref{eq:demands}. This gives
+\eqref{eq:spectral} with $C=2\sqrt{2N(1+\delta\log J)}$.
+\end{proof}
+
+\section{Placing all the wires at once}\label{sec:placement}
+
+Return to $B$ atoms and $c$ wires per ordered pair. Partition the
+$k$ coordinates into $D=\lceil k/r\rceil$ consecutive blocks, the
+last possibly short. Choose a distinct slot of size $r$ containing
+each block. For the last block use the final $r$ coordinates if needed.
+Assign each end to the designated slot of its coordinate's block.
+Write $B_u$ for the atom count of block $u$, $p_u=B_u/B$.
+
+\begin{proposition}\label{prop:fixedbox}
+Let $0<\gamma<1/\sqrt{8D}$. For fixed $k,r,(a_i),c$ with $B>0$,
+suppose the support maps onto the box at $Q=t^W$, $W=2cB$.
+If $P_{k,r,q}(w)$ has border circuit budget $s$, then
+\begin{equation}\label{eq:boxcost}
+        \gamma BW\log t\le\log(2s+1)+C\sqrt{\log t}
+\end{equation}
+with a constant independent of $q,t,w,s$.
+\end{proposition}
+
+\begin{proof}
+\step{One large block}
+A size-$s$ circuit involves at most $2s+1$ input variables, counting
+the two possible direct input reads at each gate and the output.
+The same bound holds for variables occurring in nonzero degree-$d$
+terms at a border point. Otherwise choose more than $2s+1$ distinct
+variables, and for each choose a nonzero coefficient witnessing it.
+The product of the chosen coefficient coordinates vanishes on all
+programs and hence on their closure, a contradiction.
+
+If $B_u>B/4$, at least $t^{WB_u}$ entries of its designated slot
+appear in nonzero monomials. Indeed all patterns of readouts on its
+ends occur, and distinct patterns require different entries. Thus
+$t^{WB_u}\le2s+1$. For $D\ge2$ we have $\gamma<1/4$, and for $D=1$
+the single block has all atoms and $\gamma<1$. This proves the claim
+in either case.
+
+\step{No large block}
+Give the designated slots weights
+\[
+                 \lambda_u=2p_u-1/D
+\]
+and the rest weight zero. The total is one. We have $\lambda_u\le1/2$
+and $\lambda_u\le Dp_u^2$ by $(Dp_u-1)^2\ge0$. The second inequality
+will pay for the squared length of the grouped vector. Negative slot
+weights are the reason for the signed form of Lemma~\ref{lem:stop}.
+
+Set $\eta=2\gamma\sqrt D$, so $2\eta^2<1$. Use mutually orthogonal
+unit axes $e_u$ for the blocks and $e_\omega$ for individual wires.
+For a wire $\omega$ from block $u$ to block $v$ put its first end at
+\[
+ x_{\omega,0}=\eta(e_u-e_v)+
+ \begin{cases}
+     e_\omega & u=v,\\
+     \sqrt{1-2\eta^2}\,e_\omega & u\ne v ,
+ \end{cases}
+ \qquad x_{\omega,1}=-x_{\omega,0}.
+\]
+Each position is a unit vector and the wire coordinate makes all
+positions distinct, even for repeated wires.
+
+For one group of a split let $d_u$ be one or zero according as its
+designated slot is in the group or outside. Put $M=\sum B_ud_u$ and
+$m=\sum\lambda_u d_u$. In the sum of the group's end positions,
+the component on axis $e_u$ equals
+\[
+                    2c\eta B_u(Bd_u-M).
+\]
+Indeed the first ends supply $c\eta(B_u B d_u-B_u M)$ by summing
+over all pairs. Swapping the two atoms gives the same contribution
+from the second ends. The squared norm therefore dominates
+\begin{align*}
+ (2c\eta)^2\sum_u B_u^2(Bd_u-M)^2
+ &\ge (2c\eta)^2\frac{B^2}{D}\sum_u\lambda_u(Bd_u-M)^2\\
+ &\ge \left(\frac{2c\eta B^2}{\sqrt D}\right)^2 m(1-m).
+\end{align*}
+The last sum is exactly $B^2m(1-m)+(M-Bm)^2$, even with signed
+weights. Thus \eqref{eq:demands} holds with $L=2c\eta B^2/\sqrt D$.
+Use Lemma~\ref{lem:tags} and Proposition~\ref{prop:load}. Since
+$L/2=\gamma BW$, the claim follows.
+\end{proof}
+
+\section{Uniformity in the support}\label{sec:uniform}
+
+\begin{proof}[Proof of Theorem~\ref{thm:colored}]
+Choose $\gamma$ with $b/h<\gamma<1/\sqrt{8D}$, then choose a positive
+integer $L$ so that
+\[
+                   (\gamma h-b)L-3\gamma k>0.
+\]
+Fix $W=2\big(k(L+1)\big)!$. For every possible list of lengths
+$0\le a_i\le L+1$ with $B>0$ we can take $c=W/(2B)$ integral.
+There are finitely many lists. Take the maximum of zero and their
+constants in \eqref{eq:boxcost}. For $B=0$ that inequality is automatic.
+
+For each large $q$ take $t$ the largest integer with $t^{WL}\le q$.
+Then $t$ tends to infinity, and for $Q=t^W$,
+\[
+ Q^L\le q<(t+1)^{WL}\le Q^{L+1}
+\]
+eventually. We also have $Q\ge L+2$ and $Q^{(k+1)(L+1)}<2^Q$.
+Extend coefficients from $F$ to $K$, which preserves the support.
+Apply Lemma~\ref{lem:box} and Proposition~\ref{prop:fixedbox}.
+If $s\le q^b$ then
+\[
+ h\log q\le(B+3k)W\log t,\qquad
+ \gamma BW\log t\le b\log q+2+C\sqrt{\log t}.
+\]
+Eliminating $B$ and using $\log q\ge LW\log t$ gives
+\[
+        ((\gamma h-b)L-3\gamma k)\,W\log t
+                        \le 2+C\sqrt{\log t}.
+\]
+This fails for large $t$. All thresholds preceded the choice of weights.
+\end{proof}
+
+\section{Removing colors and vertex variables}\label{sec:rainbow}
+
+\begin{lemma}\label{lem:project}
+Let a homogeneous polynomial of degree $d$ have degree-$d$ border
+circuit budget $s$. Under a projection of variables to variables
+or field constants its image has border circuit budget
+$2(d+1)^2s$ in every specified degree.
+\end{lemma}
+\begin{proof}
+Apply the homogeneous component construction for circuits
+\cite{Models} before projection. Computing all components through
+$d$ at each gate takes at most $2(d+1)^2$ operations per gate.
+Project and read the target degree. This map on coefficient vectors
+of the original degree is linear, so the equation test passes the
+claim to the closure. The linear dependence on $s$ is needed here.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uncolored}]
+Color the $n$ host vertices with $k$ named colors. Any given $k$-set
+receives all colors in at least a $k^{-k}$ fraction of colorings,
+by prescribing one particular bijection on that set. Double counting
+therefore gives a coloring retaining at least $|\supp w|/k^k$
+supported sets with all colors.
+
+Project an $r$-set variable to zero if its colors repeat. Otherwise
+send it to the colored variable in the slot of these colors, with
+entry the vertices in color order. An unretained $k$-set with a
+repeated color contains a repeated-color $r$-set, since $2\le r\le k$.
+Each retained set has one and only one color-ordered tuple. Thus the
+image is a colored polynomial with alphabet $[n]$, whose support
+has size at least $n^h/(Ak^k)$. There is no multiplicity from
+permutations of the colors.
+
+Choose $h'<h$ and $b'>b$ with $b'<h'/\sqrt{8D}$. Eventually the
+support is at least $n^{h'}$, while a budget $n^b$ would give a
+budget at most $n^{b'}$ by Lemma~\ref{lem:project}. This contradicts
+Theorem~\ref{thm:colored}. For $\Cq_{n,k}(w)$ set every $Z_i$ to
+one to get $U_{k,2,n}(w)$. Apply the lemma once more, absorbing the
+fixed multiplier by choosing an intermediate exponent.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Corollary~\ref{cor:rate} and the second circuit separation]
+When $n\ge2k$, $n^k\le2^k k!\binom nk$, so Theorem~\ref{thm:uncolored}
+applies with $h=k$ at full support. For even $k$,
+$k/\sqrt{8\lceil k/2\rceil}=\sqrt{k}/2$. At $k=4(b+1)^2$ this
+equals $b+1$, so the choice $b+1/2$ in the theorem absorbs any fixed
+factor $a$. For a proposed fixed-parameter bound select an integer
+$b$ bounding its polynomial exponent, fix this $k$, and absorb the
+remaining constant. Together with Section~\ref{sec:verifier} and
+the inclusion proof in Section~\ref{sec:classes}, this proves both
+class separations directly from the quantitative circuit bound.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Models} OpenAI, \emph{Arithmetic models and homogeneous components}, Lean revision \texttt{231fff3d84}. See the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/Models.lean}{models}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/DegreeBorder.lean}{degree border}, and component bounds for \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/FormulaHomogeneous.lean\#L63}{formulas}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/ABPHomogeneousComponent.lean\#L15}{branching programs} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Computability/BorderVNP/ModelHomogenize.lean\#L98}{circuits}.
+
+\bibitem{P5} \href{https://github.com/roymend/math/blob/main/complexity-theory/algebraic-complexity/papers/05-weighted-state-sums.pdf}{\emph{Weighted state sums and coefficient limits in three arithmetic models}}, Tensor Geometry and Classical Complexity, paper V, 2026.
+
+\bibitem{Zhou} H. Zhou, \href{https://arxiv.org/abs/2611.38525v3}{\emph{Asymptotic spectral geometry and the complexity of tensors}}, arXiv:2611.38525v3, 2026.
+
+\bibitem{Paths} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf}{\emph{Paths, trees and grids separate Valiant's hierarchy}}, November 24, 2026 edition.
+
+\bibitem{BE} M. Bl\"aser and C. Engels, \href{https://arxiv.org/abs/1907.12287v2}{\emph{Parameterized Valiant's classes}}, arXiv:1907.12287v2. See \S4 for the parameter, substitutions and weft.
+
+\bibitem{DPS} P. Dwivedi, B. Pago and T. Seppelt, \href{https://doi.org/10.1145/3798129.3800779}{\emph{Lower bounds in algebraic complexity via symmetry and homomorphism polynomials}}, STOC 2026, 631--640. Numbering from the \href{https://arxiv.org/pdf/2601.09343v1}{full version, arXiv:2601.09343v1}.
+
+\bibitem{Euc} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, November 24, 2026 edition.
+
+\bibitem{Flats} OpenAI, \emph{Spectral flats}, Lean development at revision \texttt{231fff3d84}. See \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/PrimeFlats.lean\#L15}{prime fields}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/PaperBounds.lean\#L14}{the transfer to all dimensions} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/Homogenization.lean\#L86}{homogenization}.
+
+\bibitem{P1} \href{https://github.com/roymend/math/blob/main/tensor-geometry/papers/01-spectral-prices.pdf}{\emph{Spectral prices for wires, stars and shared labels}}, Tensor Geometry and Classical Complexity, paper I, 2026.
+
+\bibitem{Force} OpenAI, \emph{Summand selection in a homogeneous spectral flat}, Lean revision \texttt{231fff3d84}. See \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/OneSummandForces.lean\#L16}{selection}, the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/ForcedRankSums.lean\#L18}{two-block estimate} and the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/PathForces.lean\#L46}{partition estimate}.
+
+\bibitem{Patch} OpenAI, \emph{Spectral sectors and flat prices}, Lean revision \texttt{231fff3d84}. See the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/SectorTriangleMetric.lean\#L16}{sector metric}, the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean\#L100}{flat diagonal law} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/TriangleWidth.lean\#L51}{triangle width}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Spectral prices for wires, stars and shared labels},pdfsubject={Tensor geometry and classical complexity, I}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-1}{I}}\quad\textcolor{slate}{Spectral prices for tensors}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\logp}{\ell}
+\newcommand{\DD}{\Delta}
+\newcommand{\Km}{\mathcal C}
+\newcommand{\bF}{\overline F}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-1}{I}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Spectral prices for wires, stars\\[2pt] and shared labels\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{A spectral point prices a shared bit by the distance between
+its two holders. We develop three ways of using this rule. Grouping complete
+graphs gives a quadratic constraint on the distances. Extending a point by
+one party produces a star with bounded total length, even if an auxiliary
+site has to be preserved. Finally, if two coordinates of a tensor agree on
+its support, their contribution to price can be removed one slice at a time.
+In particular a tensor on independently varying pairs of antipodal legs
+attains its full transport bound for arbitrary nonzero coefficients. We give
+the proofs in a common normalization and identify the spectral results
+they use.}
+
+\section{What can be inferred from a price?}\label{sec:intro}
+
+An equality test on a pair of $q$-letter coordinates is a matrix of rank
+$q$. Several such tests on disjoint pairs give a tensor product. Now
+multiply every surviving entry by a nonzero scalar, allowing a different
+scalar for each \emph{joint} assignment. The product description can
+disappear. Does the old calculation still say anything about the new
+tensor?
+
+Here is one precise answer. Put the two legs of pair $e$ at opposite
+unit vectors $u_e,-u_e$ on its own axis. In an appropriate Euclidean
+spectral price system over an infinite field, the price is exactly
+\[
+                        2\sum_e\log_2 q .
+\]
+The equality is uniform in the coefficients. The proof works by sharing
+one more copy of a letter and then passing from an ordinary array to a
+direct sum. This observation will allow arithmetic lower bounds to survive
+arbitrary reweighting.
+
+The same framework can be used in the opposite direction. To \emph{upper}
+bound rank, take a point that maximizes the value of the tensor and derive
+constraints that its distances must satisfy. A graph tensor gives a sum
+of distances. A general tensor admits a bound by the length of a star.
+Conversely one can find a cheap star for prescribed spectral distances if
+one is willing to realize them in another space. Keeping track of this
+last change of space matters for lower bounds.
+
+This paper collects the common arguments. Strassen's spectrum \cite{Str},
+the price theory of \cite{Euc} and the results cited below supply the
+existence and extension machinery. The mass bound is due to Zhou
+\cite[Lemma~5.1]{ZMass}. The star comparison is closely related to
+\cite[Theorem~3.23 and Proposition~3.27]{Zhou}. We include the details
+needed for the versions with a distinguished extra site and with
+assignment-dependent coefficients. We distinguish a price on a tensor
+from an optimization over abstract metrics throughout.
+
+\section{Normalizations}\label{sec:norm}
+
+Let $F$ be any field. A party $i$ in a nonempty finite set $I$ has a nonempty
+finite alphabet $X_i$. A tensor $T$ is an array on $\prod_i X_i$.
+Its rank $R_F(T)$ is the least number of products of one function per
+party whose sum is $T$. In $T^{\boxtimes s}$ we place all $s$ copies of
+each party together. For $T\ne0$ and an integer $d\ge2$ write
+\[
+ \rho_d(T)=\inf_{s\ge1}\frac{\log_d R_F(T^{\boxtimes s})}{s},
+ \qquad \arank_F(T)=d^{\rho_d(T)} .
+\]
+Unless a base is indicated, $\log$ denotes $\log_2$.
+
+\begin{lemma}\label{lem:limit}
+For $I\ne\varnothing$, the displayed infimum equals the limit of the same
+sequence. In particular the $s$th roots of the ranks converge to
+$\arank_F(T)$, independently of $d$.
+\end{lemma}
+\begin{proof}
+A sum over all input tuples of products of point indicators gives a
+finite decomposition, with its scalar placed at one party. A nonzero
+entry repeated $s$ times witnesses nonvanishing. Split a word of length
+$s+t$ into two consecutive blocks. Multiplying a term of a decomposition
+for the first block by a term for the second is still a product over
+parties. Hence $R_{s+t}\le R_sR_t$, where $R_j=R_F(T^{\boxtimes j})$.
+Subadditivity of the logarithms gives the limit. Exponentiation gives
+the second assertion.
+\end{proof}
+
+\subsection{Spectral inputs}
+
+A restriction applies a linear map independently at each party.
+Identify mutually restricting arrays. Multiplication of the resulting
+classes is $\boxtimes$, and addition is the direct sum, with a common
+block label at every party. For $|I|\ge2$, a normalized spectral point
+$\phi$ is a nonnegative real semiring homomorphism monotone under
+restriction, normalized to take the full $r$-term diagonal to $r$.
+Every nonzero tensor restricts to the unit, so
+$\logp_\phi(T)=\log\phi(T)$ is finite and nonnegative on nonzero tensors.
+We put $\logp_\phi(0)=0$ in suprema over contractions, where a zero
+contraction can simply be ignored.
+
+We use the following results in the indicated forms. The rank and metric
+statements are also available as formal theorems \cite{Logic}.
+
+\begin{enumerate}
+\item \emph{Duality.} For $|I|\ge2$ and $T\ne0$,
+$\arank_F(T)=\max_\phi\phi(T)$. Indeed an $r$-term decomposition is a
+restriction of the $r$-term diagonal, in both descriptions of rank.
+Taking powers agrees with multiplication of classes. These identifications
+allow the rank maximum to be applied to Lemma~\ref{lem:limit}.
+\item \emph{Placement.} A price system on a metric space $X$ assigns
+$\pr(T;x)$ to an array with party positions $x_i\in X$. Write $\Delta(U)$
+for the price of a binary diagonal on a finite nonempty set of sites $U$.
+It is zero on a singleton and $\Delta(\{x,y\})=d_X(x,y)$. A $q$-term
+diagonal on $U$ has price $\Delta(U)\log q$. Coincident parties are
+grouped by taking the tensor product of their legs. For a finite list of
+sites the prices of \emph{all} arrays grouped there are given by one
+scaled log point $c\logp_\phi$ or all vanish. The scale is the price of
+the full binary diagonal. With distinct sites and at least two parties
+this scale is positive.
+\item \emph{Realization.} Each point on $I$ can be realized with scale one
+by sites $p_i$ in a price space. Thus for a map $f:J\to I$ and an array
+$U$ on $J$,
+\begin{equation}\label{eq:realize}
+             \pr(U;p\circ f)=\logp_\phi(\operatorname{group}_f U).
+\end{equation}
+This includes all coincidences and unused sites. There is a complete
+$\cat$ extension preserving the prices. We use the convention that every
+pair admits a unit-speed segment $\gamma$ on the corresponding distance
+interval, and, for $0\le t\le1$ and any two parameters $u,v$ in it,
+\begin{align}
+ d_X(z,\gamma((1-t)u+tv))^2
+ &\le (1-t)d_X(z,\gamma(u))^2+t d_X(z,\gamma(v))^2 \notag\\
+ &\qquad -t(1-t)(u-v)^2 . \label{eq:cn}
+\end{align}
+The estimates using this inequality alone require no completeness.
+\item \emph{Transport.} A collapsed configuration has price zero, and
+\begin{equation}\label{eq:transport}
+ |\pr(T;x)-\pr(T;y)|\le
+       \sum_{i\in I} d_X(x_i,y_i)\log |X_i|.
+\end{equation}
+This depends only on the dimensions of the legs that move.
+\end{enumerate}
+
+Statements 2--4 use the spectral price construction of \cite{Euc}.
+For an ordinary sum of tensors one cannot substitute additivity of
+$\phi$ for direct sums. When that distinction is important below we give
+the relevant comparison explicitly.
+
+\subsection{Wires and the mass constraint}\label{sec:wires}
+
+Write $W_{ij}(q)$ for the equality matrix of order $q$ with its two legs
+placed at $i,j$ and all unused legs one-dimensional. For a point $\phi$
+put $D_{ij}=\logp_\phi(W_{ij}(2))$. This is the distance table of the
+sites in \eqref{eq:realize}. It is a pseudometric on the list of names.
+In particular a wire with both ends at one party has price zero.
+
+For a simple graph $G$ on $I$, the graph tensor $T_G(d)$ has one local
+coordinate in $[d]=\{1,\ldots,d\}$ for every incident edge at a vertex.
+Its entry is one if the two letters on every edge agree, and zero
+otherwise. The local alphabet at an isolated vertex is a singleton.
+
+\begin{proposition}[Graph prices]\label{thm:graph}
+For $|I|\ge2$ and $d\ge2$,
+\[
+       \rho_d(T_G(d))=\max_{\phi}\sum_{ij\in E(G)}D_{ij}.
+\]
+Each table occurring here satisfies, for arbitrary $w_i\ge0$,
+\begin{equation}\label{eq:mass}
+           2\sum_{i,j} w_iw_jD_{ij}\le \left(\sum_iw_i\right)^2.
+\end{equation}
+In particular the exponent in base $d$ is independent of $d$.
+\end{proposition}
+\begin{proof}
+There is one factor $W_{ij}(d)$ per unordered edge. The product simply
+reorders the local coordinates and has a nonzero entry. Its log value
+is the sum of the wire prices, each $D_{ij}\log d$. Apply duality and
+divide by $\log d$.
+
+For $N\ge2$ use the complete graph bound
+$\log\arank_F(T_{K_N}(2))\le N^2/4$ in \cite{Lem}. The convention in
+that bound agrees with ours, since $s$ copies of each wire are a wire
+on $2^s$ letters by a basis permutation. For any list $f(1),\ldots,f(N)$
+of party names, group the complete graph by $f$. Every product term over
+the old parties remains a product term over the new ones. This holds at
+every power, so the grouped tensor has log value at most $N^2/4$. Its
+price is $\sum_{a<b}D_{f(a)f(b)}$. Taking the multiplicities of the
+list to be the $w_i$ proves \eqref{eq:mass} for integer weights. For
+total mass zero or one the claim is immediate. Clear denominators and
+take limits to obtain real weights. This grouping proof uses the same
+identifications as the weighted graph argument of \cite{Wang}.
+\end{proof}
+
+For a distance table $D$ on the vertices put
+\[
+ C(D)=2\max_{p_i\ge0,\ \sum p_i=1}\sum_{i,j} p_i p_jD_{ij},
+ \qquad
+ \kappa(G)=\sup_{D\ne0}\frac{\sum_{ij\in E(G)}D_{ij}}{C(D)}
+\]
+where the supremum ranges over lists in $\cat$ spaces, as in
+\cite{Tomar}. Compactness gives the maximum over $p$. Half of the mass
+at either end of a pair shows $C(D)\ge D_{ij}$. Thus the ratio is
+well-defined and at most $|E(G)|$. Proposition~\ref{thm:graph} gives
+$\rho_d(T_G(d))\le\kappa(G)$, with the zero table contributing nothing.
+Equality on a family requires a matching lower bound. No realization
+theorem for arbitrary tables satisfying \eqref{eq:mass} is being used.
+
+\section{Two star bounds}\label{sec:stars}
+
+For $n\ge2$ define, following \cite[Definition~3.26]{Zhou},
+\[
+   \sigma_n(F)=
+     \sup\{\rho_d(T): d\ge2,\ T\ne0,\ |I|=n,\ |X_i|\le d\}.
+\]
+This lies in $[0,n]$ by the expansion over all entries. The two
+quantifiers in the next statement run in different directions.
+
+\begin{theorem}[Stars]\label{thm:stars}
+\leavevmode
+\begin{enumerate}
+\item For each array in the supremum there is a spectral placement
+$p_1,\ldots,p_n$ of scale one in a $\cat$ space such that
+\begin{equation}\label{eq:upperstar}
+                    \rho_d(T)\le\sum_{i=1}^n d_X(p_i,z)
+                    \quad\text{for every }z\in X .
+\end{equation}
+Its wire table satisfies \eqref{eq:mass}, and a binary diagonal at
+any three of the listed sites has price at most one.
+\item Suppose $p_1,\ldots,p_n,p_*$ are positions in a spectral price
+space with some pair at positive distance. Set
+$c=\Delta(\{p_1,\ldots,p_n,p_*\})$. There is a $\cat$ space $Y$
+with points $q_1,\ldots,q_n,q_*$ having exactly the same mutual
+distances and with a point $z$ such that
+\begin{equation}\label{eq:lowerstar}
+                   \sum_{i=1}^n d_Y(q_i,z)\le c\,\sigma_n(F).
+\end{equation}
+The extra site participates in $c$ and in the distances to be
+preserved. There is no spoke to $q_*$ in the sum.
+\end{enumerate}
+\end{theorem}
+
+For the first part take a maximizing point for $T$ and use realization.
+Moving all sites to $z$ in \eqref{eq:transport} bounds
+$\rho_d(T)\log d$ by $(\log d)\sum_i d_X(p_i,z)$.
+The mass bound holds for every point. A three-party binary diagonal
+grouped into the original list is a restriction of the full binary
+diagonal, by copying and erasing local letters. Its price is at most
+one. In particular, the same sites pass all these tests simultaneously.
+
+The second part uses the cost of adding one party. We state the
+extension step explicitly. For a point $\phi$ on a set of at least two old
+parties and a tensor $A$ with one new party, put
+\[
+  \Km_\phi(A)=\sup_{\xi}\logp_\phi(A\mathbin{\lrcorner}\xi),
+\]
+where $\xi$ ranges over linear functionals on the new leg. Write $\iota U$
+for $U$ with a trivial new leg. Let $D_2$ denote a full binary diagonal
+on all parties including the new one.
+
+\begin{lemma}[A one-sided extension]\label{lem:extend}
+Suppose $A\ne0$, $L\ge0$, and
+$\Km_\phi(A^{\boxtimes s})\le sL$ for every $s\ge0$. There is a normalized
+point $\psi$ on the enlarged set with
+\[
+ \logp_\psi(\iota U)=\logp_\phi(U)\quad(U\ne0),
+ \qquad \logp_\psi(A)\le L .
+\]
+\end{lemma}
+\begin{proof}
+We apply the contraction comparison principle
+\cite{Ext}. In the form needed here one has a multiplicative family
+of nonzero tensors indexed by a commutative monoid, a nonnegative
+additive target on the monoid, and a submonoid where equality is
+required. A monotone cost must lie below the target and coincide with it
+on the submonoid. For a nonzero ordinary sum of $r$ tensors the cost
+must be bounded above by the largest cost of a summand plus $\log r$.
+Finally the submonoid must include an element of target one whose log
+value is one at every point. Under these hypotheses a single log point
+satisfies all the inequalities and equalities.
+
+For $\Km_\phi$, monotonicity follows by pulling a linear functional
+back across the map on the new leg. Contracting an ordinary sum gives
+an ordinary sum of contractions. This sum is a restriction of their
+direct sum, so its $\phi$-value is at most $r$ times the largest value.
+If summands vanish they may be discarded. This proves the required
+cost comparison, also after taking the supremum. The two exact rules
+for contraction are
+\[
+ \Km_\phi(\iota U\boxtimes V)=\logp_\phi(U)+\Km_\phi(V),\qquad
+ \Km_\phi(D_2^{\boxtimes k}\boxtimes V)=k+\Km_\phi(V)
+\]
+for nonzero factors. The first follows by factoring out $U$. For the
+second, the new leg permits one functional for each of $2^k$ blocks.
+Their direct sum has value at most $2^k$ times the supremal value, and
+using the same nearly optimal functional in every block attains this
+bound in the limit. Nonzero tensors admit a nonzero contraction, so the
+zero convention causes no exception.
+
+Use triples $(U,s,k)$ with $U$ a nonzero old class, multiplying $U$'s
+and adding exponents. The tensor and the target are respectively
+\[
+      \iota U\boxtimes A^{\boxtimes s}\boxtimes D_2^{\boxtimes k},
+       \qquad \logp_\phi(U)+sL+k.
+\]
+The exact rules and the hypothesis give the comparison, with equality
+when $s=0$. The element $(1,0,1)$ supplies normalization. The principle
+gives a point as claimed by taking $(U,0,0)$ and $(1,1,0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stars}, part 2]
+The given positions, grouped as an old list of size $n+1$, have
+a common price representation $c\logp_\phi$. Indeed a positive wire
+rules out the all-zero case, and the binary diagonal identifies the
+scale. Join a new party to each of $1,\ldots,n$ by one binary wire and
+let $A$ be the product. In $A^{\boxtimes s}$ each of these $n$ old
+legs has dimension $2^s$, while the distinguished old leg has dimension
+one. Every contraction is therefore an $n$-party array of local
+dimension $2^s$ with one dummy leg. Adding a one-dimensional leg
+preserves rank at each power. One may insert the constant factor
+one, or absorb the extra scalar into an old factor. Thus for $s\ge1$
+duality bounds the log value by $s\sigma_n(F)$. At $s=0$ the cost
+is zero.
+
+Apply Lemma~\ref{lem:extend} with $L=\sigma_n(F)$ and realize the new
+point at scale $c$. The old wires have their prescribed lengths.
+The price of $A$ in the new space is the left side of
+\eqref{eq:lowerstar}, and is at most $cL$.
+\end{proof}
+
+The extra mark allows one to keep the midpoint of a segment when
+changing spaces. One may then use \eqref{eq:cn} on the new list,
+without needing an isometric embedding of the original ambient space.
+This is useful even when the original positions were in a plane.
+
+\section{Sharing a letter at one more site}\label{sec:copy}
+
+In this section $K$ is an infinite field, in arbitrary characteristic.
+Fix distinct sites $x_i$, with $|I|\ge2$, in a spectral price space.
+Abbreviate $\pr(T;x)$ to $P(T)$ and $\Delta(\{x_i:i\in S\})$ to
+$\Delta(S)$. A letter $h$ in a $q$-element alphabet, $q\ge1$, is
+\emph{available} at all parties of $S$ if, on the support of $T$, it
+is a function of the local coordinate separately at each of them.
+Appending $h$ to the leg at $z$ means requiring that the new entry at
+that leg contain the correct $h$, leaving the old coefficient unchanged.
+Call the resulting tensor $T'$.
+
+\begin{proposition}[Increment for a shared letter]\label{prop:increment}
+For a nonzero $T$, a nonempty $S$ where $h$ is available, and $z\notin S$,
+\begin{equation}\label{eq:increment}
+       P(T')\le P(T)+\big(\Delta(S\cup\{z\})-\Delta(S)\big)\log q .
+\end{equation}
+\end{proposition}
+
+This is the common-letter argument of \cite[Proposition~5.2]{Euc}
+in a form that keeps the coefficients throughout. We give the
+degeneration to specify why one may iterate it when the remaining
+letters have arbitrary correlations.
+
+\begin{proof}
+Write $S=\{i_0,\ldots,i_k\}$, and $D_U(a)$ for an $a$-term diagonal
+on the parties of $U$. We first show that
+\begin{equation}\label{eq:closure}
+ T'\boxtimes D_S(q)\ \in\
+ \overline{\operatorname{Restr}\big(T\boxtimes D_{S\cup\{z\}}(w)\big)},
+ \qquad w=2(k+1)(q-1)+1,
+\end{equation}
+with affine Zariski closure in the output coordinates. For clarity,
+use letters $0,\ldots,q-1$. At the anchor $i_0$ write the new letter
+as $a$, at $i_j$ as $v_j$ for $1\le j\le k$, and at $z$ as $g$.
+The target coefficient, conditional on an old nonzero entry, is that
+entry times
+\[
+                 \ind[g=h]\prod_{j=1}^k\ind[v_j=a].
+\]
+Use first the single integer equation
+\[
+                  g=h+\sum_{j=1}^k v_j-ka .
+\]
+Its indicator is the constant coefficient of the Laurent monomial
+$t^{g-h-\sum v_j+ka}$. The exponent lies between
+$-(k+1)(q-1)$ and $(k+1)(q-1)$. Interpolation at $w$ distinct nonzero
+field elements recovers the constant coefficient as a linear combination
+of evaluations. Each evaluation is a product of local factors since $h$
+is available at the anchor. A shared index of size $w$ selects the
+evaluation, and the linear-combination coefficient can be placed at the
+anchor. Old coordinates are retained. Thus the intermediate array is
+a restriction of the right-hand resource in \eqref{eq:closure}.
+
+Next scale locally by powers of a nonzero parameter with total exponent
+\[
+       g^2-h^2+2hka-2h\sum_jv_j=(g-h)^2
+\]
+on the surviving entries. The terms $hv_j$ are local because $h$ is
+available at $i_j$. Although a local exponent may be negative, every
+output coordinate is polynomial in the parameter. Specialization to zero
+keeps $g=h$ and $\sum v_j=ka$. A second such scaling has total exponent
+$\sum_jv_j^2-ka^2=\sum_j(v_j-a)^2$ on this support and keeps exactly
+$v_j=a$ for all $j$. These are integer exponents, so no division by $k$
+or characteristic assumption has entered. Each specialization is in the
+closure since a polynomial identity holding on all nonzero parameters
+also holds at zero. The closure is stable under further local maps.
+This is the two-stage specialization in \cite{Copy}. It proves
+\eqref{eq:closure}, including when some old coefficients vanish.
+
+Use monotonicity under restriction closure over infinite fields
+\cite{Euc,Copy} and the product rule. We obtain
+\[
+           P(T')+\Delta(S)\log q
+              \le P(T)+\Delta(S\cup\{z\})\log w .
+\]
+Apply this inequality to $m$ copies, regarding the word of $m$ letters
+as a single letter in an alphabet of size $q^m$. Appending that word
+is equivalent to taking $m$ copies of $T'$. Since
+$2(k+1)(q^m-1)+1\le 2(k+1)q^m$, division by $m$ and passage to the
+limit give \eqref{eq:increment}.
+\end{proof}
+
+\begin{theorem}[Slice bound]\label{thm:slice}
+Suppose the parties have $q$ letters each, $a\ne b$ and
+$T(y)\ne0$ implies $y_a=y_b$. Let $T_j$ keep the entries with
+$y_a=j$, setting all others to zero. If every $T_j$ is nonzero, then
+\begin{equation}\label{eq:shared}
+             P(T)\ \ge\ d_X(x_a,x_b)\log q+\min_j P(T_j).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Starting with $S=\{a,b\}$, append the common letter to every other leg
+one at a time. Redundant copies at $a,b$ can be inserted and deleted by
+local maps. The last tensor is equivalent to the direct sum of the
+$T_j$ since every party now sees the block. The increments telescope to
+\[
+       P\left(\bigoplus_jT_j\right)
+       \le P(T)+\big(\Delta(I)-d_X(x_a,x_b)\big)\log q.
+\]
+On the other hand the price is $\Delta(I)\logp_\phi$ for a common
+point. The sum of the $q$ positive values $\phi(T_j)$ is at least
+$q\min_j\phi(T_j)$. Taking logarithms cancels the $\Delta(I)\log q$
+term and proves the claim.
+\end{proof}
+
+\section{Saturating the transport bound}\label{sec:saturation}
+
+Keep $K$ infinite and $q\ge1$. Let $E$ be finite and nonempty.
+In a Euclidean space of dimension $|E|$
+let $(u_e)_{e\in E}$ be the coordinate unit vectors. Place the two
+parties of pair $e$ at $u_e$ and $-u_e$. Consider
+\[
+  T(y)=
+  \begin{cases}
+    c((y_{e,+})_{e\in E}) & y_{e,+}=y_{e,-}\ \text{for every }e,\\
+    0 & \text{otherwise},
+  \end{cases}
+  \qquad c:[q]^E\longrightarrow K^\times .
+\]
+
+\begin{corollary}[Full price for arbitrary nonzero weights]\label{cor:full}
+In a homogeneous Euclidean spectral flat over $K$ at these positions,
+$P(T)=2|E|\log q$.
+\end{corollary}
+\begin{proof}
+The upper bound is transport to the origin. Fixing the two letters of
+one pair to any common value still leaves every assignment on the other
+pairs represented by a nonzero entry. Apply Theorem~\ref{thm:slice}
+successively, at each stage to every surviving slice. Each step gains
+$2\log q$. At the last step the remaining nonzero tensor has nonnegative
+price.
+\end{proof}
+
+A homogeneous flat here is a price system on the Euclidean space for
+which a common dilation of the sites scales the price by the same factor.
+Existence over every field uses the spectral-flat theorem and its
+homogenization \cite{Euc,Flats}. The copying proof used an infinite
+field. In applications to border complexity over $F$ we take
+$K=\overline F$ at the outset. Nonzero coefficients remain nonzero under
+that embedding.
+
+For example, two pairs already allow a weight matrix $c_{ij}$ of
+arbitrary rank with no zero entries. A calculation with two independent
+equality matrices would treat factorable $c_{ij}$ only. Here fixing $i$
+leaves a nonvanishing row, which is exactly what the second use of the
+slice bound needs. This is the step that permits correlated weights in
+the circuit applications.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Str} V. Strassen, \href{https://doi.org/10.1515/crll.1988.384.102}{The asymptotic spectrum of tensors}, \emph{J. Reine Angew. Math.} \textbf{384} (1988), 102--152.
+
+\bibitem{Euc} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, November 24, 2026 edition.
+
+\bibitem{ZMass} H. Zhou, \href{https://arxiv.org/abs/2610.34273v3}{\emph{Asymptotic rank of weighted graph tensors via completely positive bounds}}, arXiv:2610.34273v3, 2026.
+
+\bibitem{Zhou} H. Zhou, \href{https://arxiv.org/abs/2611.38525v3}{\emph{Asymptotic spectral geometry and the complexity of tensors}}, arXiv:2611.38525v3, 2026.
+
+\bibitem{Logic} OpenAI, \emph{Spectral books}, Lean development accompanying \cite{Euc}, revision \texttt{231fff3d84}. See the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/StrassenRank.lean\#L87}{rank maximum}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/FinitePriceSpace.lean\#L60}{finite realization}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/Theorem.lean\#L69}{complete extension} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean\#L98}{diagonal law on charts}.
+
+\bibitem{Lem} ZIB-IOL, \emph{Lemmata}, \href{https://github.com/ZIB-IOL/lemmata/blob/a2dd430f283febd755a6ee6932d0b0fdabfb330c/lean/Lemmata/TensorRank/Main.lean\#L46}{\texttt{TensorRank.completeGraphBounds}}, upper bound, revision \texttt{a2dd430f28}.
+
+\bibitem{Wang} Z. Wang, Y. Cao, H. Li and X.-S. Gao, \href{https://arxiv.org/abs/2611.37796}{\emph{Three-block bounds for the asymptotic rank of weighted graph tensors}}, arXiv:2611.37796, 2026. See also the \href{https://github.com/MechMath/tensor-rank/tree/021c79dad1d3eed98fb30111c1b64e96103529db/OddCycleTarget}{accompanying formalization}.
+
+\bibitem{Tomar} T. S. Tomar, \href{https://hexagonmath.org/pdf/2612.00226v5}{\emph{Euclidean prices for tensors and graphs}}, Hexagon 2612.00226v5, 2026.
+
+\bibitem{Ext} OpenAI, \emph{Spectral interpolation}, Lean results accompanying \cite{Euc}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/SpectralExtension.lean\#L57}{extension from contraction bounds}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/ContractionPrice.lean\#L119}{contraction of ordinary sums} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/IntervalWireBounds.lean}{interval wire estimates}.
+
+\bibitem{Copy} OpenAI, \emph{Diagonal restriction}, Lean results accompanying \cite{Euc}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/DiagonalRestriction.lean\#L47}{common-label degeneration}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/CopyLabelOneShot.lean\#L33}{monotonicity under restriction closure} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/CopyLabelLimit.lean}{the passage to powers}.
+
+\bibitem{Flats} OpenAI, \emph{Spectral flats}, Lean development at revision \texttt{231fff3d84}. See \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/PrimeFlats.lean\#L15}{prime fields}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/PaperBounds.lean\#L14}{the transfer to all dimensions} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/Homogenization.lean\#L86}{homogenization}.
+\end{thebibliography}
+\endgroup
+\end{document}

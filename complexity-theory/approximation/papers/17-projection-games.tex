@@ -1,0 +1,627 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={From bounded-degree projection games to cubic graph tensors},pdfsubject={Tensor geometry and classical complexity, XVII}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-17}{XVII}}\quad\textcolor{slate}{Projection games and graph tensor approximation}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\bits}{\{0,1\}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-17}{XVII}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries From bounded-degree projection\\[1pt]games to cubic graph tensors\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{We give a deterministic reduction from bounded-degree
+Label Cover to estimating each of seven parameters on graph inputs
+of growing order. For simple triangle-free cubic graphs the allowed
+relative error is $10^{-4}$, including for the logarithm of
+asymptotic rank of the binary graph tensor over any field. The
+starting assumption is ordinary Label Cover hardness with perfect
+completeness and soundness $1/250000$. We describe all changes of
+representation starting from binary endpoint names and a list of
+projections. A four-query Fourier calculation and an occurrence
+bijection produce the bounded parity gap needed by the cut
+construction.}
+
+\section{The source and conclusion}\label{sec:intro}
+
+A projection game has a finite nonempty list of edges from
+sources to destinations and finite nonempty label sets $X,Y$.
+Edge $e=(u,v)$ carries a function $\pi_e:X\to Y$. An assignment
+chooses $j_u\in X$ for each source and $i_v\in Y$ for each
+destination. Edge $e$ is satisfied when $\pi_e(j_u)=i_v$.
+Each edge has weight one.
+
+\step{External assumption}
+For some fixed integers $D,k$ the following promise problem
+is deterministically $\NP$-hard in the word convention below.
+Each vertex has degree at most $D$ and $1\le|X|,|Y|\le k+1$.
+In the high case one labeling satisfies every edge. In the low
+case every labeling satisfies at most $1/250000$ of the edges.
+We use the bounded Label Cover theorem of Cohen-Addad, Karthik
+and Lee \cite[Definition~A.7 and Theorem~A.8, p.~48 of the full version]{LC}
+with $\eps=1/250000$. Only the first assertion of that theorem is
+used. The additional weak-satisfaction statement and the Johnson
+Coverage Hypothesis have no role here.
+
+\step{Word convention}
+Write $s>0$ for the number of edges. A header contains $s$ count
+symbols, the binary digits of $s-1$ least significant first
+(with zero represented by an empty list), and a delimiter.
+For each edge write one letter giving the two label sizes and
+the projection table, followed by $w$ pairs of bits, destination
+name first and source name second. All names have the same
+length $w$ within an instance. The two sides are distinct even
+when the bit strings agree. Each label set is an initial segment
+of the fixed universe and the same pair of sizes is used throughout
+an instance. Thus the alphabet is finite, although $s,w$ can grow.
+No degrees or incidence numbers are supplied.
+
+The input convention and the usual identification of polynomial
+time with the two-stack model in \cite[\S2]{P15} are part of the
+external interpretation. One can remove isolated vertices, number
+the others on each side and pad the two lists of numbers with
+leading zeros to a common bit length. A labeling on nonisolated
+vertices extends arbitrarily. The header and each bounded-size
+projection record can be written in polynomial time. In the
+reverse direction the list describes the ordinary game directly.
+Our reduction below starts with hardness of the stated list
+problem. It relies on no external hardness of a specially
+prepared table, parity list or cut problem.
+
+\newpage
+\begin{theorem}\label{thm:main}
+Under this assumption, for every field $F$ each of the following
+quantities on simple triangle-free cubic graph inputs has an
+$\NP$-hard approximation promise at relative error $\tau=10^{-4}$.
+\begin{enumerate}
+\item Maximum cut and the two normalized distance optima for
+$\cat$ spaces and Ptolemaic pseudometrics.
+\item The base-two exponents of ordinary rank, support rank,
+border rank and border-support rank of the binary graph tensor
+over $F$.
+\end{enumerate}
+For a fixed positive integer $g$ we can instead require girth
+at least $g$ and take $\tau=1/(1000(c_g+1))$, with $c_g$ as
+in \cite[Theorem~1.1]{P14}. For each test the radius can be
+enlarged to $\max\{\tau P,\delta(v)\}$, for true value $P$ and
+output order $v$, whenever for every $\eps>0$ we have
+$\delta(v)\le\eps v$ eventually. In particular every fixed
+additive allowance is permitted.
+\end{theorem}
+
+The tensor has one dimension-eight index per graph vertex.
+Its entry is one for compatible edge bits and zero otherwise.
+Each exponent uses normalized logarithms of powers grouping
+corresponding legs. The full definitions are in \cite[\S1]{P14}.
+Thus the ordinary exponent is $\log_2\widetilde R_F$, and
+the relative guarantee is on this logarithm. The comparison
+for each separate objective must be correct for every estimate
+in its interval, as in \cite[\S1]{P15}. The target is the
+same fixed graph table and threshold problem as in
+\cite[Theorem~1.1]{P16}. This addresses approximation on one
+class of succinct inputs in \cite[Problem~8.6]{Zhou}.
+
+We first build the intermediate tables explicitly. Readers
+interested in the numerical gap can go directly to
+\S\ref{sec:bias}. The reason for tracing the finite alphabets
+is that the repeated equations in a parity reduction can be
+enormous even when their number is a constant multiple of $s$.
+
+\section{Incidences without vertex names}\label{sec:raw}
+
+\begin{lemma}\label{lem:alphabet}
+There is a fixed letter map taking both label sets to a common
+set of size $k+1$ while preserving the two promises and degrees.
+\end{lemma}
+\begin{proof}
+Use inclusion $\iota_Z$ of each original set $Z$ and the
+retraction $p_Z$ sending an out-of-range element to the largest
+original element. Map a projection to
+$\iota_Y\circ\pi_e\circ p_X$. A perfect labeling lifts under
+inclusion. Applying $p_X,p_Y$ to any padded labeling preserves
+every satisfied edge. This proves the low case as well.
+Only the projection letter changes.
+\end{proof}
+
+For the intermediate constructions allow general fixed $X,Y$.
+On each side retain the distinct names that occur. Give the
+incidence at an endpoint the port number equal to the count
+of earlier records at that endpoint, starting at zero. This
+maps the edge set bijectively to the disjoint union, over
+vertices, of their incident slots. Indeed the numbers at a given
+vertex increase strictly in order, are below its degree, and
+the total number of slots is $s$. Any numbering of the appearing
+names now gives a finite game with vertices of positive degree
+on each side. Assignments transport in both directions, extending
+to absent names when necessary.
+
+For an ordered edge pair $(e,f)$ define its \emph{view} to
+consist of the bit $[e=f]$, both projections, and one mark for
+each of the destination and source sides, in that order. A mark
+is empty if endpoints differ. Otherwise it gives the common
+degree and the two port numbers in order. The unpadded table
+has the same count and binary header, then one row per edge of
+these views in edge order, with an end letter per row.
+All records have constant alphabet size since the degree is bounded.
+
+\begin{lemma}\label{lem:unique}
+The unpadded table determines the views and the two answers
+are disjoint even if different names were used to construct it.
+\end{lemma}
+\begin{proof}
+Recover $s$ from the header and read each pair by its position.
+The diagonal gives each projection. On each side, nonempty
+marks give the partition of edges by endpoints. In another
+game yielding this table assign each vertex the label of the
+old endpoint at the edge using its port zero. The partition
+shows that every edge sees the same label as before. A perfect
+assignment therefore transfers and contradicts the low bound
+when $s>0$.
+\end{proof}
+
+\subsection{Two machines for the table}\label{sec:scans}
+
+\begin{lemma}[Repeated row comparisons]\label{lem:sweep}
+Consider an input of length $L=h+s(w+1)$ with $h$ header letters
+and $s$ records, each a finite label and $w$ bit pairs.
+The following operation is implementable in at most $5(L+1)^2$
+steps of the word machine of \cite[\S2]{P15}. For each selected
+record, compare its two strings to those of every record. Use the
+two equality flags and a flag for earlier records to accumulate
+a fixed finite summary in reverse record order. In forward order
+emit a fixed word per record from its label, the selected label,
+the summary, the equality flags and a selected-record flag.
+One can also copy the selected record's digits by a fixed letter
+rule, emit a fixed terminator and translate the header letterwise.
+\end{lemma}
+\begin{proof}
+Store on each label a processed flag and two equality flags
+initially true for equality, and on each digit a seen flag.
+The selected label is the first unprocessed one. In a forward
+pass remember its label and the last still unseen digit of that
+record. In the backward pass compare this digit with the first
+unseen digit encountered in each record, marking the latter seen
+and retaining the two comparison bits until the record's label.
+There conjoin them with the saved flags. After $j$ pairs of
+passes every record has marked its last $j$ digits, and its flags
+test agreement on exactly that suffix. This induction uses the
+common length $w$ and works also for $w=0$.
+
+A further forward pass detects exhaustion of the selected digits.
+In reverse, gather the summary and reset digit flags. In forward
+order emit the indicated output, reset equality flags and mark
+the selected label processed. Return to the beginning. The
+processed labels form precisely the completed prefix. A final
+scan detects that all labels have been processed. This costs
+$1+s(4+2w)$ passes, including that last one. Every piece of control
+data is from a fixed finite set.
+
+To realize a sweep, move each updated cell to the opposite stack
+and exchange the roles of the stacks at the end. For a body of
+length $l$ and $j$ sweeps the time is $j(l+1)+1+h$, counting a
+turn or halt after each scan and the initial header transition.
+This follows by induction on the scans since the next stack
+starts in reversed order. Here $l=s(w+1)$ and
+$j\le4(L+1)$. Substitution gives the asserted bound.
+\end{proof}
+
+\begin{proposition}\label{prop:table}
+The list premise implies deterministic hardness of the unpadded
+table problem for some fixed $D,k$ with common alphabet of size
+$k+1$. The list promise itself has disjoint answers.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:alphabet}. For the first machine in
+Lemma~\ref{lem:sweep} use, on each side, a pair of counters for
+all matching endpoints and earlier matching endpoints. Saturate
+each at $D$. This preserves the true counts under the degree
+bound. Emit only the selected record, annotating it with both
+degrees and ports and copying its identifiers. Repeat for all
+records. The length is unchanged.
+
+The second machine repeats the comparisons with a trivial
+summary and emits one view per pair followed by a row terminator.
+The marks use the annotations exactly when the endpoints agree.
+Equality of the source name and source port detects equality of
+edges by the slot bijection. The two scans of the header use
+the corresponding constant relabelings. Hence the output is
+precisely the table described above. Apply
+\cite[Lemmas~2.1--2.2]{P15} to the finite substitution and the
+two machines. A common list word for both answers would have
+the same deterministic output on both, contradicting
+Lemma~\ref{lem:unique}.
+\end{proof}
+
+\section{Expanding the table}\label{sec:padding}
+Fix positive integers $a,b,c$ and $u\in\Q_{>0}$. Expand each
+edge into local addresses in $[a]\times[b]\times[c]$, in fixed
+product order. Write the unary size $sabc$ followed by two tagged
+binary fields representing $us$ in the convention of
+\cite[\S3]{P15}. Each field represents one plus the integer given
+by its digits, and the rational is their ratio. The body is
+a square table indexed on each side by edge and address. Each
+cell contains both addresses, equality of the expanded indices,
+and the original view.
+
+\begin{lemma}\label{lem:expand}
+There is a two-stack machine producing this word from the
+unpadded table in at most $(2abc+2)(L+1)$ steps for input
+length $L$. In particular the same fixed bounds $D,k$ give
+hardness for every such choice of constants under the unpadded
+hardness premise.
+\end{lemma}
+\begin{proof}
+Let $u=(h+1)/(d+1)$ for nonnegative integers $h,d$.
+Repeat each count symbol $abc$ times. To scale the numerator start
+with carry $h$. At a bit $b_0$ with carry $z$, split
+\[
+                 z+(h+1)b_0=b_1+2z',\qquad b_1\in\{0,1\}.
+\]
+Emit $b_1$ and continue with $z'\le h$. At the delimiter append
+the bits of the final carry and emit the fixed denominator digits
+of $d$. By induction on the remaining digits, an initial carry
+$z$ and ordinary binary input value $r$ give ordinary value
+$z+(h+1)r$. For $r=s-1$ this is $(h+1)s-1$ as needed.
+
+For each original row, visit its cells in order once for each
+row address. A visit emits for a cell one letter for each column
+address in order. The expanded equality bit is the conjunction
+of edge equality in the view with address equality. Return across
+the row to restore it for the next address, discarding it on the
+last return. More generally this works for any nonempty fixed
+list of tags and a fixed output word per tag and cell. Each
+visit and return cost twice the row length including its terminator,
+using the terminator to change phase and the opposite stack
+for the return. The header uses one step per symbol and a final
+inspection suffices after all rows. This gives the displayed
+linear bound. By \cite[Lemma~2.2]{P15} the reduction suffices
+on promised words.
+\end{proof}
+
+Call hardness of this family of expanded promises, with common
+$D,k$, the \emph{expanded premise}. The expansion applies for
+any fixed finite label sets. We now show why certain choices of
+addresses permit a final letter substitution to the parity problem.
+
+\section{A four-query test}\label{sec:bias}
+
+Give each destination a Boolean table $A$ addressed by
+$f\in\bits^Y$ and each source a Boolean table $B$ addressed
+by $z\in\bits^X$. Use the following version of the four-query
+test of H{\aa}stad \cite[Theorem~5.6, test $L^\eps_{2,-1}(u)$]{Hastad}.
+For an edge with projection $\pi$ draw independent uniform
+$f,f'\in\bits^Y$, $z\in\bits^X$ and
+$w\in\{0,\ldots,999\}^X$. Set $\mu_j=[w_j=0]$ and
+\begin{equation}\label{eq:last}
+           z'=\mathbf1\oplus(f\circ\pi)\oplus(f'\circ\pi)
+                                     \oplus z\oplus\mu .
+\end{equation}
+The answers $A(f),A(f'),B(z),B(z')$ must have odd parity.
+The table variables are independent Boolean entries, with the
+same entry used at repeated queries.
+
+\begin{lemma}\label{lem:yes}
+If the endpoint labels are $j$ and $\pi(j)$, their coordinate
+tables $B(z)=z_j$, $A(f)=f_{\pi(j)}$ have acceptance probability
+$999/1000$.
+\end{lemma}
+\begin{proof}
+The parity reduces to $1\oplus\mu_j$. The chosen coordinate
+of $w$ is uniform on a thousand values.
+\end{proof}
+
+\subsection{Bias for arbitrary answers}
+For a Boolean table $A$ write $A^\pm(x)=(-1)^{A(x)}$. For a
+set $t$ of coordinates use
+\[
+    \chi_t(x)=\prod_{j\in t}(-1)^{x_j},\qquad
+    \widehat A(t)=\Ex_x A^\pm(x)\chi_t(x).
+\]
+All averages are finite and uniform except for explicitly given
+weights. On $a$ coordinates
+$\sum_t\chi_t(x)\chi_t(y)=2^a[x=y]$ by multiplying the two-term
+sums coordinatewise. Averaging the kernel against $A^\pm$
+gives inversion and then, by multiplying by $A^\pm$ and averaging,
+Parseval,
+\begin{equation}\label{eq:parseval}
+       A^\pm(x)=\sum_t\widehat A(t)\chi_t(x),
+                     \qquad\sum_t\widehat A(t)^2=1 .
+\end{equation}
+
+Let $\pi_2t$ be the labels in $Y$ having an odd number of
+preimages in $t\subseteq X$. Gathering signs by fibers gives
+$\chi_t(f\circ\pi)=\chi_{\pi_2t}(f)$.
+
+\begin{lemma}\label{lem:bias}
+For edge acceptance $p_e$, with $\rho=499/500$, one has
+\begin{equation}\label{eq:bias}
+    1-2p_e=\sum_{t\subseteq X}\widehat B(t)^2
+         \widehat A(\pi_2t)^2(-1)^{|t|}\rho^{|t|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The left side is the average product of the four signs.
+Expand $B^\pm(z')$ using \eqref{eq:parseval}. By
+\eqref{eq:last}, its character factors as
+\[
+ (-1)^{|t|}\chi_{\pi_2t}(f)\chi_{\pi_2t}(f')
+                      \chi_t(z)\chi_t(\mu).
+\]
+The three averages with the other answers give two coefficients
+of $A$ and one more of $B$. Each selected noise coordinate has
+expected sign $1-2/1000=\rho$, independently. This yields
+\eqref{eq:bias}.
+\end{proof}
+
+\subsection{Reading a labeling from the bias}
+
+At each source choose mask $t$ with weight $\widehat B(t)^2$
+and spread its weight uniformly over its members. Give no weight
+from the empty mask. At each destination choose mask $h$ with
+weight $\widehat A(h)^2$ and send it to a fixed member of $h$,
+using a default label for the empty mask. By \eqref{eq:parseval}
+we obtain nonnegative weights $\beta_u$ and $\alpha_v$ of mass
+at most one. Each depends only on its own table. For edge $e=(u,v)$
+write
+\[
+             q_e=\sum_{j\in X}\beta_u(j)\alpha_v(\pi_e(j)).
+\]
+
+\begin{lemma}\label{lem:edge}
+These choices give $2p_e\le1+500q_e$ for each edge.
+\end{lemma}
+\begin{proof}
+In the negative of \eqref{eq:bias} only odd $t$ contribute
+positively. For such a $t$, $\pi_2t$ is nonempty because its
+cardinality has the same parity. The destination label chosen
+from $\pi_2t$ has a preimage in $t$. The corresponding match
+weight from these two masks is at least
+\[
+             \frac{\widehat B(t)^2\widehat A(\pi_2t)^2}{|t|}.
+\]
+Different source masks contribute separately to the nonnegative
+sum $q_e$. For $l\ge1$, $l\rho^l$ is at most the sum of the
+first $l$ terms of the geometric series starting at one, hence
+at most $500$. Multiplying the weight bound by $500$ covers the
+positive contribution, as claimed.
+\end{proof}
+
+\begin{lemma}\label{lem:pure}
+For nonnegative endpoint weights of mass at most one there is
+a labeling satisfying at least $\sum_e q_e$ edges.
+\end{lemma}
+\begin{proof}
+For each source maximize $\sum_{e=(u,v)}\alpha_v(\pi_e(j))$
+over $j$. Its maximum is at least the weighted sum with
+$\beta_u$, also when the total weight is less than one because
+the summands are nonnegative. Now fix these source labels and
+at each destination choose the label receiving the most projected
+source labels, counted with edge multiplicity. Again the maximum
+bounds the weighted sum, this time with $\alpha_v$. Add over
+destinations.
+\end{proof}
+
+\begin{proposition}\label{prop:game}
+A perfect game has tables with $\sum_e p_e=999s/1000$.
+In the low case every pair of table systems has
+$\sum_e p_e\le501s/1000$.
+\end{proposition}
+\begin{proof}
+Use coordinate tables throughout the perfect game.
+In the low case Lemma~\ref{lem:pure} yields
+$\sum_e q_e\le s/250000$. Sum Lemma~\ref{lem:edge} and use
+$(1+500/250000)/2=501/1000$.
+\end{proof}
+
+\section{From probabilities to bounded incidence}\label{sec:incidence}
+List all
+\[
+                     C=2^{2|Y|+|X|}\,1000^{|X|}
+\]
+coin tuples per edge in a fixed order. Make a parity equation
+for each tuple, keeping multiplicities. There are $sC$ equations.
+Use a variable for each table entry on each side at each vertex.
+For any assignment the number satisfied is exactly $C\sum_e p_e$.
+Thus Proposition~\ref{prop:game} gives the required fractions even
+when two positions in one test coincide.
+
+\begin{lemma}\label{lem:occ}
+The occurrence count of any variable is at most
+\[
+                 B=D\left(\frac{2C}{2^{|Y|}}+
+                                  \frac{2C}{2^{|X|}}\right).
+\]
+Given a view of two edges, the two coin tuples and query
+positions, a fixed function determines whether the variables
+are equal and, when equal, supplies their degree and both
+occurrence numbers.
+\end{lemma}
+\begin{proof}
+For a query at a destination record its address $f$ or $f'$
+and a tag consisting of the bit indicating which query, the
+other address, $z$ and $w$. For a source query record $z$ or
+$z'$ and a tag consisting of which query, $f,f'$ and $w$.
+These are bijective descriptions of a tuple with a distinguished
+position. At the fourth query \eqref{eq:last} undoes itself when
+$f,f',w$ are fixed. Thus for each incident edge every destination
+address occurs $2C/2^{|Y|}$ times, and every source address
+$2C/2^{|X|}$ times. The sum of their two uniform degree bounds
+gives $B$.
+
+Two variables agree just when they are on the same side,
+their endpoint mark is present and their addresses agree.
+For an endpoint of degree $d_0$ and a tag set of size $l$
+the variable degree is $d_0 l$. Give the pair of incident
+port and tag a number via a fixed enumeration of
+$[d_0]\times[l]$. The port bijection and the preceding tuple
+bijection use every such number exactly once. All of these
+data are available from the one view and local addresses,
+including both projections for computing fourth queries.
+\end{proof}
+
+\begin{proposition}\label{prop:translate}
+The expanded premise implies the parity premise of
+\cite[\S1]{P16} with a single bound $B$ for all padding choices.
+\end{proposition}
+\begin{proof}
+Use the fixed common alphabets and degree bound of that premise.
+Fix any repetition parameter $r>0$, checker parameter $\ell$
+and positive rational header multiplier $c_0$ of \cite[\S5]{P16}.
+For one original equation position, the list of local points
+has size
+\[
+          b_0=40r+8r(1+\ell)=(48+8\ell)r .
+\]
+The first part consists of $r$ test blocks and the second of
+a wheel's contacts and checkers. Use in Lemma~\ref{lem:expand}
+the address sizes $(C,4,b_0)$ and multiplier $4rCc_0$.
+Indeed each base position is an edge, coin tuple and input
+position. The order is exactly $sC\cdot4b_0$, and the header
+represents $c_0(4rsC)$ as required for the regularization.
+
+For each expanded cell keep its diagonal bit. When both local
+points lie on wheels, equality of the clone indices is equality
+of the two edge, tuple and position triples. This uses the edge
+equality bit in the view. For two test points additionally
+compare their local repetition indices. For a test point and
+a wheel point, form the repetition label from the local test
+index in $[r]$ and the test side's input position among four.
+Compare each of the four original inputs of the indicated test
+with the input named by the wheel side, using
+Lemma~\ref{lem:occ}. This gives all four marks in the bounded
+word. If the wheel comes first reverse the view, including
+swapping the two incidence numbers in each present mark.
+Every case uses a single input letter. Copy the header unchanged.
+Thus the full output word is the required one, and
+\cite[Lemma~2.1]{P15} transfers hardness. The bound in
+Lemma~\ref{lem:occ} was fixed before $r,\ell,c_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Starting from the edge list, use Proposition~\ref{prop:table}
+for the unpadded table and Lemma~\ref{lem:expand} for its expansion.
+By Proposition~\ref{prop:translate} this supplies the exact premise
+of \cite[Theorem~1.1]{P16}. Apply that theorem with the chosen
+field, objective and girth bound. The answers remain disjoint
+for the larger radius since the true value is in both intervals.
+Any constant $\delta$ meets the eventual bound. One may also
+start the implication at either intermediate hardness premise.
+\end{proof}
+
+\newpage
+\section{Parameter summary}\label{sec:summary}
+The following counts explain the dependence on the number $s$
+of projection edges. The constants $C$ and $B$ are as in
+\S\ref{sec:incidence}. Choose $r$ divisible by $B!$ with
+$r\ge25$, increasing it as needed for the fixed additive
+allowance. Use twelve checkers per contact. The cut identity
+of \cite[Theorem~4.2]{P16} then gives the following sequence.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Stage & Count or value\\
+\midrule
+Original parity tests & $sC$\\
+Regularized parity tests & $m=4rsC$\\
+Intermediate cubic vertices & $N=144m$\\
+Intermediate maximum cut & $M=210m+2K$\\
+Triangle-free vertices and value & $21N,\quad30N+M$\\
+Girth-$g$ bound, vertices and value & $(21+60s_g)N,\quad c_gN+M$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $K$ counts simultaneously satisfiable regularized tests
+at the optimum. The constant $s_g$ is the number of permutations
+of the ternary word ball of radius $g$, and $c_g=30(3s_g+1)$.
+For the two target promises take $c_0=2115000/10031$ and
+$c_0=211500/1001$, respectively. The target comparisons both
+reduce on these instances to comparing the offset-corrected
+estimate with $211.5m$.
+
+All matching and address tables in this proof can be fixed before
+the instance varies. The constants make this an asymptotic
+reduction. The external input is the bounded projection-game
+gap and its ordinary computational convention. In particular no
+hardness assumption about maximum cut at a numerical ratio enters
+this chain.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{LC} V. Cohen-Addad, Karthik C. S. and E. Lee, \href{https://doi.org/10.1137/1.9781611977073.63}{Johnson coverage hypothesis: inapproximability of $k$-means and $k$-median in $\ell_p$-metrics}, SODA 2022. We use the \href{https://arxiv.org/pdf/2111.10912v1\#page=48}{full version, arXiv:2111.10912v1, p.~48}, Definition A.7 and the first assertion of Theorem A.8.
+
+\bibitem{P15} \href{https://github.com/roymend/math/blob/main/complexity-theory/approximation/papers/15-gap-reductions.pdf}{\emph{Transferring cut gaps to succinct graph tensor problems}}, Tensor Geometry and Classical Complexity, paper XV, 2026.
+
+\bibitem{P14} \href{https://github.com/roymend/math/blob/main/complexity-theory/approximation/papers/14-cubic-graph-tensors.pdf}{\emph{Cubic graph tensors with seven equal objectives}}, Tensor Geometry and Classical Complexity, paper XIV, 2026.
+
+\bibitem{P16} \href{https://github.com/roymend/math/blob/main/complexity-theory/approximation/papers/16-parity-and-cuts.pdf}{\emph{From four-bit parity to sharp cut values on cubic networks}}, Tensor Geometry and Classical Complexity, paper XVI, 2026.
+
+\bibitem{Zhou} H. Zhou, \href{https://arxiv.org/abs/2611.38525v3}{\emph{Asymptotic spectral geometry and the complexity of tensors}}, arXiv:2611.38525v3, 2026.
+
+\bibitem{Hastad} J. H{\aa}stad, \href{https://www.cs.umd.edu/~gasarch/TOPICS/pcp/hastadopt.pdf}{Some optimal inapproximability results}, \emph{J. ACM} \textbf{48} (2001), 798--859.
+\end{thebibliography}
+\endgroup
+\end{document}

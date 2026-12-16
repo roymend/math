@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf -text
+*.tex text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.sha256 text eol=lf

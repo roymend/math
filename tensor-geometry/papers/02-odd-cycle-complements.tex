@@ -1,0 +1,827 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A polygon inequality and the rank of odd cycle complements},pdfsubject={Tensor geometry and classical complexity, II}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-2}{II}}\quad\textcolor{slate}{Odd cycle complements}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\pat}[1]{\texttt{#1}}
+\newcommand{\pointat}[2]{\put(#1,#2){\makebox(0,0){$\bullet$}}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-2}{II}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries A polygon inequality and the rank\\[2pt]of odd cycle complements\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{For an ordered list of $2m+1$ points in a $\cat$ space,
+the sum of the unordered pair distances plus $m-1$ times the smallest
+row sum is at most $m^2$ times the cyclic perimeter. We prove this by a
+discrete path inequality, a crossing argument at a diameter and averages
+of five-point inequalities. Five small orders use integer identities
+printed in the appendix. It follows that the normalized asymptotic rank
+exponent of the complement of the $n$-cycle, for odd $n\ge5$, is
+$(n-3)(n+2)^2/(4(n+1))$ over every field. The same value is attained by
+the geometric relaxation. These results prove both parts of Tomar's
+Conjecture~10.3.}
+
+\section{An odd list and a distinguished point}\label{sec:problem}
+
+Given an odd polygon, distinguish one of its vertices and add a
+surcharge for every distance from that vertex. How small can one
+make the resulting sum, in units of the perimeter? Here the polygon
+is just a cyclic list. Its sides can cross, and different labels can
+represent the same point.
+
+Write $xy=d(x,y)$, $n=2m+1$ and $p_{i+n}=p_i$. Set
+\[
+ S=\sum_i p_i p_{i+1},\quad
+ D=\sum_{i<j}p_i p_j,\quad
+ R_i=\sum_jp_i p_j,\quad L=\max_{i,j}p_i p_j ,
+\]
+where the unrestricted indices run from $0$ to $n-1$. We use the
+squared-distance definition of $\cat$ comparison in
+Section~\ref{sec:path}. No compactness assumption on the space is needed.
+
+\begin{theorem}[Selection]\label{thm:select}
+If $m\ge2$ and the points are in a $\cat$ space, then
+\begin{equation}\label{eq:sel}
+                  D+(m-1)\min_i R_i\le m^2 S .
+\end{equation}
+\end{theorem}
+
+For $m$ copies of one end of a unit interval followed by $m+1$ copies of
+the other, $(D,\min_iR_i,S)=(m(m+1),m,2)$. Thus the constant is sharp.
+In particular, the theorem applies to every planar list. Since
+$D-S$ is the distance sum on the edges of $\overline{C_n}$,
+\eqref{eq:sel} is the selection condition $\mathrm{MAX}(m)$ of
+\cite[Proposition~10.4]{Tomar}, with no convexity or cyclic-order
+condition on the positions in the plane.
+
+Let $T_G(d)$ denote the array that tests equality of the two copies of
+a $d$-letter symbol on each edge of $G$. One party holds the incident
+letters at each vertex. Write $\rho_d$ for the logarithm to base $d$ of
+asymptotic tensor rank. For a distance table $M=(p_i p_j)$ put
+\[
+ C(M)=\max_{\lambda\ge0,\ \sum_i\lambda_i=1}
+                    2\sum_{i,j}\lambda_i\lambda_jM_{ij}.
+\]
+The relaxation $\kappa(G)$ is the supremum over nonzero distance tables
+of lists in $\cat$ spaces of the sum on the edges divided by $C(M)$.
+
+\begin{theorem}[Odd cycle complements]\label{thm:rank}
+Over every field $F$, for every integer $d\ge2$ and odd $n=2m+1\ge5$,
+\[
+ \rho_d(T_{\overline{C_n}}(d))=\kappa(\overline{C_n})=
+ \Lambda_m:=\frac{(m-1)(2m+3)^2}{4(m+1)}
+           =\frac{(n-3)(n+2)^2}{4(n+1)}.
+\]
+For every list as in Theorem~\ref{thm:select},
+$D-S\le\Lambda_m C(M)$. The inequality even holds if the maximum is
+replaced by the value at a suitable one of $n$ specified probability
+vectors.
+\end{theorem}
+
+Tomar \cite[Theorems~8.6 and 8.12, Proposition~8.10 and \S10.2]{Tomar}
+gave the grouping bound, the candidate probabilities and the metric
+bound through $n=15$. The missing direction for general $n$ is the
+upper bound. We first explain why one vertex suffices, and then prove
+the selection theorem. The argument uses comparison directly in the
+ambient space. It does not require the additional proposed split
+condition of \cite[Conjecture~10.6]{Tomar}.
+
+\section{From selection to the tensor formula}\label{sec:apply}
+
+\subsection{The candidate masses}\label{sec:mass}
+
+For each $k$ give the labels integer weights $w_i=m+1-\ind[i=k]$ and
+normalize by $\sum_i w_i=m(2m+3)$. In particular
+\[
+  \lambda^{(k)}_k=\frac1{2m+3},\qquad
+  \lambda^{(k)}_i=\frac{m+1}{m(2m+3)}\quad(i\ne k).
+\]
+Direct expansion, using the zero diagonal, gives
+\begin{equation}\label{eq:prob}
+ \Lambda_m\, 2\sum_{i,j}\lambda^{(k)}_i\lambda^{(k)}_jM_{ij}-(D-S)
+       =\frac{m^2 S-D-(m-1)R_k}{m^2}.
+\end{equation}
+A vertex of least row sum therefore works. This vector need not maximize
+the quadratic expression. The maximum exists by continuity on the
+simplex. Normalizing an arbitrary nonzero nonnegative weight vector
+gives the same set of values as division by its squared total mass.
+
+By the spectral graph formula and mass bound
+\cite[Proposition~2.2]{P1}, a maximizing spectral point gives a list
+with $D-S=\rho_d(T_{\overline{C_n}}(d))$ and $C(M)\le1$. Here one
+uses the metric realization and extension in \cite{Euc} and the
+quadratic constraint of \cite[Lemma~5.1]{ZMass}. If this list is
+constant the exponent is zero. Otherwise its ratio is at least the
+exponent. Consequently
+\[
+       \rho_d(T_{\overline{C_n}}(d))\le \kappa(\overline{C_n})
+       \le\Lambda_m
+\]
+as soon as Theorem~\ref{thm:select} holds.
+
+\subsection{Three blocks give the lower bound}\label{sec:blocks}
+
+Group the parties into consecutive blocks of sizes $m,1,m$ around the
+cycle. Between the two large blocks only one of the $m^2$ possible
+edges is absent in the complement. The singleton has $m-1$ edges to
+each large block. At power $s\ge1$ fix all letters on internal edges to
+one chosen symbol, and bundle the crossing words by their pair of
+blocks. Within a block every assignment of its incident bundles is a
+legal local input. A triple of block inputs survives precisely if they
+agree on each of the three shared bundles. The resulting tensor is the
+matrix multiplication tensor of side lengths
+\[
+          N^{m+1},\ N,\ N,\qquad N=d^{s(m-1)} ,
+\]
+since $m^2-1=(m+1)(m-1)$. This is the three-block restriction of
+\cite{Tomar,Wang}. Each original product term yields one product term
+on the blocks. Thus a rank-$r$ decomposition at this power gives rank
+at most $r$ for this rectangle.
+
+The all-field rectangular formula and its finite-size implication
+\cite{Rect} give
+\[
+              \log_N r\ge \omega_F(m+1,1,1)
+                        =\frac{(2m+3)^2}{4(m+1)}.
+\]
+In the first inequality, powering a decomposition supplies the same
+aspect ratio at bases $N^t$ and padding controls intervening sizes.
+Multiplication by $m-1$ gives $\log_d(r)/s\ge\Lambda_m$.
+Taking the infimum gives the reverse bound, and the same value is the
+limit of the normalized logarithms by \cite[Lemma~2.1]{P1}. The
+maximizing spectral configuration above then attains the geometric
+value as well, since $\Lambda_m>0$. This proves Theorem~\ref{thm:rank}
+subject to selection.
+
+\section{A discrete path inequality}\label{sec:path}
+
+We use a segment between any two points $u,v$ such that every pair of
+points on it, still denoted $u,v$, satisfies
+\begin{equation}\label{eq:cn}
+  d(z,\gamma(t))^2\le (1-t)(zu)^2+t(zv)^2-t(1-t)(uv)^2
+               \qquad(0\le t\le1)
+\end{equation}
+for all $z$, with $\gamma(t)$ the fraction-$t$ point of the subsegment.
+This is the $\cat$ comparison inequality. In a real inner product space
+one has equality on a straight segment by expanding the square.
+Distance to a fixed point is convex along the segment, since
+$uv\ge|zu-zv|$. For a list $A$, let $D_A$ count unordered distances
+with multiplicities and let $R_A(y)=\sum_{a\in A}ya$.
+
+\begin{lemma}[Path with an endpoint charge]\label{lem:path}
+Take a chain $y_0=c,y_1,\ldots,y_m=d$ and put $Y=(y_1,\ldots,y_m)$.
+If $f$ is convex along segments, $m$-Lipschitz, and $f(c)\le f(d)$, then
+\[
+ mR_Y(c)+\sum_{i=1}^m(f(y_i)-f(d))+D_Y
+        \le m^2\sum_{i=0}^{m-1}y_i y_{i+1}.
+\]
+\end{lemma}
+\begin{proof}
+After $k$ steps, complete the list of samples to length $m$ by repeating
+$y_k$ a further $m-k$ times. Call this list $Y_k$. Charge every completed
+sample its distance from $c$ with weight $m$ and include all pair
+distances. For the $f$ term charge only the first $k$ samples and use the
+larger endpoint value $H(u)=\max(f(c),f(u))$ as reference. Thus
+\[
+ \Phi_k=mR_{Y_k}(c)+D_{Y_k}+\sum_{i=1}^k(f(y_i)-H(y_k)).
+\]
+At $k=0$ this is zero, and at $k=m$ it is the desired left side.
+
+On a step $u=y_k$ to $v=y_{k+1}$ put $l=uv$ and $r=(cv-cu)_+$.
+There is $w\ge0$ with $w^2+r^2\le l^2$ and
+$H(u)-H(v)\le mw$. If $cv\le cu$ take $w=l$. Otherwise take $z$ at
+fraction $t=cu/cv$ on $[c,v]$. By \eqref{eq:cn},
+$(uz)^2\le t(l^2-r^2)$. Also $f(z)\le H(v)$, so $w=uz$ works.
+
+Moving the $m-k$ repeated samples changes the distance terms by at
+most $m(m-k)r+k(m-k)l$. The new $f$ term is nonpositive. The old
+terms increase by at most $kmw$. Cauchy--Schwarz gives
+\[
+ \Phi_{k+1}-\Phi_k\le
+      \left(m\sqrt{(m-k)^2+k^2}+k(m-k)\right)l\le m^2 l .
+\]
+Indeed the difference of $(m^2-k(m-k))^2$ and
+$m^2((m-k)^2+k^2)$ is $k^2(m-k)^2$. For $0<k<m$ this even saves
+$l/8$, since $2k(m-k)\ge m$ and the sum of the two square roots is at
+most $2m^2$. Summing the step inequalities proves the claim.
+\end{proof}
+
+\subsection{A pivot chooses a vertex}\label{sec:pivot}
+
+A split is a pair $c,d$ whose boundary paths have $m+1$ and $m$
+steps, respectively. Call the list of $m$ interior vertices on the
+first path $A$. A \emph{pivot} is a label $x$ of $A$ with
+$cd\le\min(cx,dx)$.
+
+\begin{lemma}\label{lem:pivot}
+If a split has a pivot, the endpoint with smaller $R_A$ satisfies
+\eqref{eq:sel} in place of the minimum.
+\end{lemma}
+\begin{proof}
+Let $s$ be the length of the first path. Cut $A$ into a prefix $U$
+ending at $x$ and a suffix $V$. On the chain from $c$ to $x$, take
+$U$ and $|V|$ further copies of $x$. Use Lemma~\ref{lem:path} with
+$f(y)=m\,dy$. On the chain from $d$ to $x$ take the reversed $V$ and
+$|U|$ copies of $x$, now using $f(y)=m\,cy$. The pivot condition gives
+the two endpoint tests. In both inequalities the two linear
+distance charges on a sample $y$ total $m(cy+dy)$ before the
+endpoint subtraction. The $|U|+|V|=m$ additional copies of $x$
+therefore cancel the two endpoint subtractions $m^2(dx+cx)$.
+The pair sums include $D_U+D_V$ and the additional terms
+\[
+  |V|\sum_{u\in U}ux+|U|\sum_{v\in V}xv
+      =\sum_{u\in U,v\in V}(ux+xv)\ge\sum_{u\in U,v\in V}uv .
+\]
+The two chains together have length $s$. Thus
+\[
+                  m(R_A(c)+R_A(d))+D_A\le m^2s .
+\]
+Name the endpoints so $R_A(c)\le R_A(d)$. The $m$ samples on the second
+chain, starting after $c$ and including $d$, form a list $B$. Use
+$f=R_A$ there. The result is
+\[
+ m R_B(c)+\sum_{a\in A,\,b\in B}ab-mR_A(d)+D_B\le m^2(S-s).
+\]
+Adding gives $D+(m-1)R_c\le m^2S$, with $R_c$ the full row at $c$.
+\end{proof}
+
+Suppose selection fails. Every split then has positive endpoint
+distance, since a zero distance would give a pivot. Thus for every $j$
+and $0\le t\le m+1$,
+\begin{equation}\label{eq:strict}
+ \min(p_jp_{j+t},p_{j+m+1}p_{j+t})<p_jp_{j+m+1}.
+\end{equation}
+Apply this first with start $j$ and step $m$, then with start $j+m$
+and step one. Each of the two distances from $p_j$ to the opposite
+side must exceed the length of that side.
+\begin{equation}\label{eq:opp}
+              p_{j+m}p_{j+m+1}<\min(p_jp_{j+m},p_jp_{j+m+1}).
+\end{equation}
+Indeed, if that side were at least the shorter distance, the inequality
+with the shorter distance on its right would be impossible.
+
+\section{When the perimeter is close to twice the diameter}\label{sec:thin}
+
+Assume $L>0$ and $S\le11L/5$. Normalize $L=1$ and rotate so that
+$A=p_0$, $B=p_r$ realize the diameter, $0<r<n$. For a point $W$ of
+the list put
+\[
+  x_W=\tfrac12\big(1+(AW)^2-(BW)^2\big),\qquad
+  h_W=\sqrt{(AW)^2-x_W^2}.
+\]
+These are the coordinates in a Euclidean comparison triangle on base
+$AB$. The diameter and triangle bounds give $0\le x_W\le1$ and
+$h_W\ge0$. Thus $(AW)^2=x_W^2+h_W^2$ and
+$(BW)^2=(1-x_W)^2+h_W^2$. These coordinates describe one triangle at
+a time.
+
+\begin{lemma}[Comparison coordinates]\label{lem:chart}
+For two labels $U,V$,
+\[
+     |x_U-x_V|\le UV\le
+     \sqrt{(x_U-x_V)^2+(h_U+h_V)^2}.
+\]
+\end{lemma}
+\begin{proof}
+Applying \eqref{eq:cn} twice and using nonnegativity of the resulting
+squared distance gives, for $0\le s,t\le1$,
+\begin{align}
+ s(1-s)(ac)^2+t(1-t)(bd)^2
+ &\le (1-s)(1-t)(ab)^2+s(1-t)(cb)^2\notag\\
+ &\quad +(1-s)t(ad)^2+st(cd)^2. \label{eq:quad}
+\end{align}
+The midpoint case, after relabelling, bounds
+\[
+      K(A,B;U,V)=(AV)^2+(BU)^2-(AU)^2-(BV)^2
+        \le (AB)^2+(UV)^2 .
+\]
+The left side telescopes under subdivision of either ordered pair.
+Split $AB$ into $a$ equal steps and $UV$ into $b$ equal steps and sum
+over the $ab$ pairs of steps. We get
+$K\le (b/a)(AB)^2+(a/b)(UV)^2$. Taking positive rational $b/a$
+arbitrarily close to $UV/AB$ gives $K\le2(AB)(UV)$, including the
+limit at zero. Interchange $U,V$ for the other sign. This proves the
+first bound.
+
+For the other bound, draw the two comparison triangles on opposite
+sides of the base. The line segment joining their tips hits the base
+at a point with parameter in $[0,1]$. If the heights sum to zero use
+$x_U$. Distances in the original space from either tip to the point
+with that parameter on $[A,B]$ are no larger than in the drawing,
+by \eqref{eq:cn}. Add them.
+\end{proof}
+
+\subsection{A crossing without monotonicity}
+
+Let $f_j=x_{p_j}$. Then $f_0=f_n=0$, $f_r=1$. On the integer interval
+\[
+       \max(0,r-m-1)\le j\le\min(r,m)
+\]
+the difference $f_j-f_{j+m+1}$ starts nonpositive and ends nonnegative.
+The interval contains a step. Thus for some $i<r\le i+m+1$ with
+$i+m+2\le n$,
+\[
+       f_i\le f_{i+m+1},\qquad f_{i+m+2}\le f_{i+1}.
+\]
+If $f_{i+1}\le f_{i+m+1}$, use the first row below. Otherwise use the
+second row.
+\[
+\begin{array}{c|ccc}
+ & T&U&V\\ \hline
+ 1&p_{i+1}&p_{i+m+2}&p_{i+m+1}\\
+ 2&p_{i+m+1}&p_i&p_{i+1}
+\end{array}
+\]
+In either case $T$ is on one path from $A$ to $B$ and $U,V$ are
+consecutive on the other in that order. The comparison coordinates
+satisfy $x_U\le x_T\le x_V$. We use letters for labels even when some
+positions coincide.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(316,91)
+\color{slate}
+\qbezier(22,45)(88,91)(154,73)
+\qbezier(154,73)(215,86)(294,45)
+\qbezier(22,45)(65,16)(103,22)
+\qbezier(103,22)(155,9)(204,21)
+\qbezier(204,21)(249,14)(294,45)
+\color{jade}
+\put(22,45){\rule{272pt}{.48pt}}
+\pointat{22}{45}\pointat{294}{45}\pointat{154}{73}\pointat{103}{22}\pointat{204}{21}
+\color{ink}
+\put(11,45){\makebox(0,0){$A$}}\put(305,45){\makebox(0,0){$B$}}
+\put(154,84){\makebox(0,0){$T$}}\put(103,10){\makebox(0,0){$U$}}\put(204,9){\makebox(0,0){$V$}}
+\put(158,52){\makebox(0,0){\small diameter}}
+\end{picture}
+
+{\small\color{slate}The order on the two paths. Heights and angles in the sketch carry no metric information.}
+\end{center}
+
+Suppose again that selection fails. Write
+\[
+ \begin{gathered}
+ (x,h)=(x_T,h_T),\quad(p,a)=(x_U,h_U),\quad(q,b)=(x_V,h_V),\\
+ i'=TU,\qquad j'=TV,\qquad k=UV .
+ \end{gathered}
+\]
+The two paths and \eqref{eq:strict}--\eqref{eq:opp} give
+\begin{align}
+ AT+BT+AU+k+BV&\le2.2,\qquad q-p\le k, \label{eq:per}\\
+ \min(BT,BU)&<i',\qquad \min(AT,AV)<j',\qquad
+ k<\min(i',j'). \label{eq:tri}
+\end{align}
+For instance in the first row the split from $i+1$ to $i+m+2$
+contains $r$ on its path of $m+1$ steps. The split from $i+m+1$ to
+$i+1$ contains $n$. In the second row use the splits starting at $i$
+and $i+m+1$. In both rows $UV$ is opposite $T$.
+
+\subsection{Why this crossing is impossible}\label{sec:obstruction}
+
+All decimals below are exact rationals. Reversing the base and swapping
+$U,V$ if necessary, assume $p\le x\le1/2$ and $x\le q$.
+Write $l=AT+BT$. By the triangle inequality in the comparison drawing,
+$l\ge\sqrt{1+4h^2}$. The same estimate holds at $U,V$.
+Since $l+AU+BU\le2.2$, the two reaches $l,AU+BU$ are each at least
+one, so their squared sum is at most $1+1.2^2$. Also their sum is at
+least $\sqrt{4+4(h+a)^2}$. Hence
+\begin{equation}\label{eq:heights}
+ h^2+a^2\le .11,\quad (h+a)^2\le .21,\qquad
+ h^2+b^2\le .11,\quad (h+b)^2\le .21 .
+\end{equation}
+Adding the vectors $(1,2h),(p,a),(1-q,b)$ gives
+\[
+ (2-(q-p))^2+(2h+a+b)^2\le(2.2-(q-p))^2,
+\]
+using \eqref{eq:per}. Moreover $l\le1.2$ and
+$4h^2\le(l-1)(l+1)\le2.2(l-1)$. Since $BV\ge1-q$, these yield
+\begin{equation}\label{eq:extra}
+ (2h+a+b)^2\le .84-.4(q-p),\qquad
+ AU-p\le E:=.2-\tfrac{20}{11}h^2 .
+\end{equation}
+
+The first minimum in \eqref{eq:tri} forces $BT<i'$.
+Indeed $BU<i'$ would imply
+$(1-p)^2-(x-p)^2<(h+a)^2-a^2\le.21$ by Lemma~\ref{lem:chart},
+whereas the left side is at least $(1-x)^2\ge1/4$.
+The second minimum gives $x<j'$ and by \eqref{eq:per} we also have
+$q-p<j'$. Squaring and using Lemma~\ref{lem:chart} gives
+\begin{equation}\label{eq:twoneed}
+   (1-p)(1+p-2x)<a^2+2ha,\qquad
+   x^2-p^2<(h+b)^2.
+\end{equation}
+For the second inequality subtract $(q-x)^2$ from
+$\max(x,q-p)^2$. The result is at least $x^2-p^2$ by splitting at
+$q-x=p$.
+
+We give the numerical details because the perimeter threshold will also
+be used for the short lists. The first right side in
+\eqref{eq:twoneed} is at most
+$\frac{1+\sqrt5}{2}(a^2+h^2)<.178$, by the largest eigenvalue of the
+quadratic form. Thus $p(1-p)<.178$ and $p<.232$. Put
+$J=(1-p)(1+p-2x)$. The following bounds result from
+$x^2\le C+p^2$.
+\[
+\begin{array}{c|c|c|c}
+ \text{range of }p&C&\text{upper bound on }x&\text{strict lower bound on }J\\\hline
+ [0,.14]&.21&.4583+.15p&.078+.55p\\
+ {[.14,.232]}&.21&.42675+.375p&.156\\
+ {[.14,.232]}&.196&.4103+.386p&.178
+\end{array}
+\]
+In each row the square of the proposed line minus $C+p^2$ is
+concave. So is the difference between $J$ evaluated at that line and
+the last column. Checking the two endpoints suffices in each case.
+
+If $p\le.14$, then $E\ge0$, $0\le h\le.34$ and
+$a^2\le E(E+2p)$ by \eqref{eq:extra}. In particular
+$a\le13E/12+2p/3$, by squaring and using $(5E/12-2p/3)^2\ge0$.
+Consequently
+\[
+   a^2+2ha\le E(E+2p)+2h(13E/12+2p/3)\le .078+.55p .
+\]
+Here is a rational check of the last step. Subtract the middle expression
+from
+\[
+       T_0=\tfrac8{33}hp-\tfrac{89}{14520}h+
+                    \tfrac{53}{110}p+\tfrac{943}{12100}.
+\]
+The result factors as
+\[
+ (h-.15)^2\left(-\tfrac{400}{121}h^2+\tfrac{1070}{363}h+
+                       \tfrac{40}{11}p+\tfrac{204}{121}\right)\ge0 .
+\]
+The bound $T_0\le.078+.55p$ follows at the four corners of the
+rectangle, hence everywhere by bilinearity. The first row of the table
+now contradicts \eqref{eq:twoneed}.
+
+If $p>.14$, the second row gives $J>.156$. The third forces
+$x^2>.196+p^2$. Thus $x-p>.26$ (square $p+.26$), and
+$h+b>.442$. This implies $h>.14$, since otherwise
+$h^2+(.442-h)^2\ge .14^2+.302^2>.11$. Also
+$(h+a)^2> .156+.14^2$, so $h+a>.418$. Hence
+\[
+   (2h+a+b)^2>.86^2,\qquad
+   (2h+a+b)^2\le .84-.4(q-p)<.84-.4\cdot .26 .
+\]
+These bounds are inconsistent. This proves selection whenever
+$S\le 11L/5$, including the trivial case $L=0$.
+
+\section{Five chords at a time}\label{sec:gaps}
+
+We are left with $11L\le5S$. There is a useful way to spend the
+difference between $S$ and $2L$. For $0\le k\le m$ put
+\[
+ c_k=\sum_i p_i p_{i+k},\qquad g_k=kS-c_k,\qquad
+ G=\sum_{k=0}^m g_k=\tfrac12 m(m+1)S-D.
+\]
+All gaps $g_k$ are nonnegative, by following $k$ successive sides.
+Every unordered pair occurs exactly once for $1\le k\le m$.
+Using $\min_i R_i\le2D/n$, selection follows as soon as
+\begin{equation}\label{eq:enough}
+              2(4m-1)G\ge m(m-1)S .
+\end{equation}
+
+\begin{lemma}[Five gaps]\label{lem:five}
+If $u,v,w,x,y$ are nonnegative integers at most $m$ summing to $2n$,
+then
+\[
+                g_u+g_v+g_w+g_x+g_y\ge n(S-2L).
+\]
+\end{lemma}
+\begin{proof}
+We first recall Ptolemy's inequality
+\[
+                  (ac)(bd)\le(ab)(cd)+(ad)(cb).
+\]
+To derive it from \eqref{eq:quad}, let $X=ab$, $Y=cb$, $Z=cd$ and
+$W=ad$. If any side is zero the assertion follows by identification.
+Otherwise use
+$s=XW/(XW+YZ)$, $t=XY/(XY+WZ)$. The arithmetic--geometric mean
+bound on the left and division by $2\sqrt{s(1-s)t(1-t)}$ give the
+claim.
+
+For a pentagon in the list, possibly with repetitions, let $s_i$ be its
+sides and $q_i$ the distances from position $i$ to position $i+2$
+modulo five. Write $P=\sum_i s_i$ and $t_i=s_i+s_{i+1}-q_i\ge0$.
+Use $q_iq_{i+1}\le s_i s_{i+2}+s_{i+1}q_{i+3}$. Expand the left and
+discard $t_it_{i+1}\ge0$ to get
+\[
+ s_{i+1}(P-2q_{i+3})\le (s_{i+1}+s_{i+2})t_i+
+       (s_i+s_{i+1})t_{i+1}+s_{i+1}t_{i+3}.
+\]
+In the sum each $t_i$ has coefficient $P$. Thus
+$P(P-2L)\le P\sum_i t_i$, giving $\sum_i q_i\le P+2L$, also when $P=0$.
+
+Take successive step counts
+\[
+        n-v-x,\quad n-w-y,\quad n-x-u,\quad n-y-v,\quad n-u-w .
+\]
+These sum to $n$, are positive, and their cyclic adjacent sums are
+$u,v,w,x,y$ in order. Use the resulting pentagon from each starting
+label. Its perimeter is at most $S$, so the sum of all the diagonals
+is at most $n(S+2L)$. Subtract this from $2nS$.
+\end{proof}
+
+Since $S-2L\ge S/11$, every row of the following table gives a
+lower bound $nS/11$ on the corresponding sum of gaps. The last column
+gives the multiplicity with which to use the row.
+\[
+\begin{array}{c|ccccc|c}
+ m &u&v&w&x&y&\text{multiplicity}\\ \hline
+ 7&7&7&6&5&5&2\\
+ 7&7&6&6&6&5&1\\ \hline
+ 8\ \text{through}\ 11&m&m&m-1&m-2&5&1\\
+ 8\ \text{through}\ 11&m&m-1&m-1&m-2&6&1\\ \hline
+ \ge12&m&m-1&m-2&m-3&8&1
+\end{array}
+\]
+For $m=7$ the combination is $5(g_5+g_6+g_7)$, giving
+$G\ge 9S/11$. In the middle range no gap occurs more than three
+times, even when $m-2=6$, so $G\ge2nS/33$.
+For $m\ge12$ the five entries are distinct, giving $G\ge nS/11$.
+These imply \eqref{eq:enough}. In the last two ranges the numerical
+checks reduce respectively to $33m(m-1)\le4(4m-1)(2m+1)$ and
+$11m(m-1)\le2(4m-1)(2m+1)$. This completes the analytic proof for
+$n\ge15$.
+
+\section{Five finite cases}\label{sec:finite}
+
+Suppose that $n\in\{5,7,9,11,13\}$, $11L\le5S$, and selection fails.
+Use $d_{ij}=p_i p_j$, still with subscripts modulo $n$. Each of the
+following linear expressions is nonnegative.
+\begin{align*}
+ E_{ij}&=d_{ij},&
+ T_{ijk}&=d_{ij}+d_{ik}-d_{jk},\\
+ D_{ij}&=5S-11d_{ij},&
+ R'_i&=D+(m-1)R_i-m^2S,\\
+ L_i&=d_{i,i+m}-d_{i+m,i+m+1},&
+ H_i&=d_{i,i+m+1}-d_{i+m,i+m+1}.
+\end{align*}
+The last line is \eqref{eq:opp}. Products of any two expressions
+are nonnegative. Two further quadratic expressions are nonnegative by
+Ptolemy and the midpoint case of \eqref{eq:quad}.
+\begin{align*}
+ P_{ijkl}&=d_{ij}d_{kl}+d_{il}d_{kj}-d_{ik}d_{jl},\\
+ M_{ijkl}&=d_{ij}^2+d_{kj}^2+d_{il}^2+d_{kl}^2-d_{ik}^2-d_{jl}^2.
+\end{align*}
+
+Let $[A]$ denote the sum of $A$ over all $n$ cyclic translations of its
+indices. Write $A^*$ for simultaneous reflection $i\mapsto-i$ of its
+distance variables. The appendix supplies positive integers $w_A$
+for which
+\begin{equation}\label{eq:finiteidentity}
+       [d_{01}^2]+\sum_A w_A\big([A]+[A^*]\big)
+                  =-\sum_o b_o[d_{ij}d_{kl}]_o,\qquad b_o>0.
+\end{equation}
+The subscript $o$ specifies an orbit of a pair of unordered edges.
+There is no need to supply a second set of numbers $b_o$ since they
+are the negatives of the collected coefficients on the left.
+Every term on the left is nonnegative, and $[d_{01}^2]>0$ since a
+constant list satisfies selection. The right side is nonpositive.
+This contradiction finishes Theorem~\ref{thm:select} and therefore
+Theorem~\ref{thm:rank}.
+
+\subsection{How to verify the identities}\label{sec:check}
+
+For a monomial $d_{ij}d_{kl}$, use either factor first and either
+orientation of the first edge. Translate its starting vertex to zero.
+For the resulting $d_{0a}d_{bc}$ sort $b,c$ and use the least number
+$n^2a+nb+c$ over the four choices. Each choice preserves the cyclic
+sum. In particular one must \emph{not} divide by the orbit size.
+Use ordinary integer arithmetic as follows.
+\begin{quote}\small
+Initialize all counters to zero. Add one at the key for $(01,01)$.
+For each printed term and its reflection, expand the product or the
+four-point expression. For each signed monomial add its coefficient
+times the printed weight at the key of the monomial. The check is that
+no counter is positive.
+\end{quote}
+The table records the number of printed terms, the number of nonzero
+counters, their total absolute value and the range of $b_o$.
+\[
+\begin{array}{r|rr|r|rr}
+ n &\text{terms}&\text{keys}&\sum b_o&\min b_o&\max b_o\\\hline
+5&9&11&17999991&999996&2000006\\
+7&24&33&48001347&999774&2000868\\
+9&50&74&99999883&999985&2000010\\
+11&90&140&180000379&999971&2000092\\
+13&147&237&293999341&999967&2000028\\
+\end{array}
+\]
+For instance \pat{D01T342} stands for
+$(5S-11d_{01})(d_{34}+d_{32}-d_{42})$. Reflection changes it to
+\pat{D04T213} at order five. Reflection interchanges $L_i$ with
+$H_{-i}$. The formal check adds the positive padding $b_o$ to each
+corresponding counter and evaluates the result at powers of $2^{64}$
+indexed by the keys. It checks that the sum of the absolute values of
+all uncollected integer coefficients, including the padding, is
+strictly less than $2^{64}$. A zero evaluation therefore forces the
+constant coefficient to vanish by reduction modulo $2^{64}$. Divide
+by $2^{64}$ and repeat to recover the whole identity. This procedure
+uses no numerical tolerance.
+
+\clearpage
+\appendix
+\section{Integer weights for the finite identities}\label{app:weights}
+
+Read each code with its decimal weight, once as written and once
+reflected. The letters \pat{A}, \pat{B}, \pat{C} in index positions are
+the digits $10,11,12$. Use \pat{R} for $R'$. Concatenation of two
+linear codes means multiplication. A code beginning with \pat{P} or
+\pat{M} names a single quadratic expression. Section~\ref{sec:check}
+gives the full verification rule.
+
+\noindent\textbf{\color{ink}Order 5}\par\nobreak
+{\fontsize{9.7}{10.3}\selectfont
+\begin{verbatim}
+D01T342      600407  R0H1        3667028  T014T014   10298236
+E02R1      12825237  R0T120     11054545  P0123     104211940
+D02L3         74627  L0H1       59351967  M0123       5681411
+\end{verbatim}
+}
+
+\noindent\textbf{\color{ink}Order 7}\par\nobreak
+{\fontsize{9.7}{10.3}\selectfont
+\begin{verbatim}
+E02T120   205201423  D03D25      8689779  L0T346    801440487  T015T504 1729427837
+D02D14     32110594  D03R4     131031644  T012T342 1491333144  T015T605 1632492422
+D02R3      66252305  D03T564   251470694  T014T120 1223283492  T016T342  328104025
+D03L0     123100783  R0R0      129274019  T015T126  514435391  P0123     292174811
+D03T016   212200671  R0T120    772035605  T015T342 1438448192  P0124    6276555781
+D03T120   127355746  R0T352    178845741  T015T352  408230590  P0135     974913266
+\end{verbatim}
+}
+
+\noindent\textbf{\color{ink}Order 9}\par\nobreak
+{\fontsize{9.7}{10.3}\selectfont
+\begin{verbatim}
+E01R0     938352188  D04T120   388370643  L0T685     22595062  T017T130   72399219
+E01D37    157927762  D04T140    19945516  T016T038 1304030322  T017T705  190291312
+E01T451   591416833  D04T231   106703315  T016T238  434175065  T018T027  114139244
+E01L5     301605387  D04T240    57734558  T016T251  236130262  T027T138  433801347
+E01D72       545455  D04T564   632935317  T016T342   92535524  T027T462  299803571
+E02T453  2625625212  D04T573    39436486  T016T351  178076022  P0123    1295699412
+E03T453   989303835  D04T674    42999225  T016T362 2213823139  P0124     484926661
+E03T675   497993187  D04T675   125910108  T016T452  671931609  P0125    3061978996
+D04L0      58007285  R0T018     18663637  T016T463 3953654807  P0134     505678146
+D04H0     226730150  R0T127    217400673  T016T564 1556970869  P0135    1608029081
+D04T017   217184881  R0T231     99952836  T016T685  582325220  P0137    1594577650
+D04T018   665640975  R0T342     36170753  T016T706  218400673
+D04T128    82253893  R0T453     36504086  T017T138 1015996816
+\end{verbatim}
+}
+
+\noindent\textbf{\color{ink}Order 11}\par\nobreak
+{\fontsize{9.7}{10.3}\selectfont
+\begin{verbatim}
+E01R0     257249528  E03T01A  1026210003  D05T230     3025453  T018T807  204046842
+E01T039   961175144  E03T120   543064794  D05T240    40223207  T019T572 1082262448
+E01T251   290399720  E03T130   233535336  D05T674    33198487  T01AT029  149613822
+E01D38     83945802  E03T453   367506447  D05T675    56798275  T01AT583  312171366
+E01D48     53123413  E03T463   616980531  D05T684    10896793  T028T472  427101928
+E01T453   975902667  E03D59     20281043  D05T685   129207242  T028T573   17586998
+E01T461   390605465  E03T564   973443157  D05T897    13375338  T028T583  595959157
+E01T463   285828236  E03T675   851561948  D05T8A6    10554017  T028T806   28488494
+E01T561   438601230  E03T685     8869020  R0T128      1679428  T029T240  156254162
+E01T562    74563182  E03T786  1373639060  R0T239      9885392  T029T351  333660606
+E01T563   593189659  E04R2       4597699  T017T04A   68388918  P0123    1508839066
+E01L6     136947830  D04T01A    14925911  T017T261  172603917  P0124     517437288
+E01T675   141357872  D04T02A    13200991  T017T453  153797152  P0125    1101683484
+D01T019    19575388  D04T130    32554995  T017T472   97648733  P0126     149447099
+E02T01A    69241188  D05L0      57395577  T017T473  109582974  P0134      30346171
+E02R1     154264729  D05H0     115562190  T017T562  205928954  P0135     294400663
+E02T120   311518891  D05T017     2011785  T017T806   22129639  P0136    2811673978
+E02T342  1049139710  D05T02A   185956021  T017T807   17162518  P0137     343053715
+E02D48     25973280  D05T12A    78535712  T017TA39   39900423  P0145     244089589
+E02T453  1590396825  D05T120   207373723  T018T03A   20021374  P0148     533882149
+E02T564  1561340003  D05T130     8371448  T018T139   29346171  P0246     325465300
+E02T675   689265556  D05T140    17657510  T018T140  120278372
+E03T019     1000000  D05T150    58356015  T018T251    7869020
+\end{verbatim}
+}
+
+\clearpage
+\noindent\textbf{\color{ink}Order 13}\par\nobreak
+{\fontsize{9.7}{10.3}\selectfont
+\begin{verbatim}
+E01R0     130548890  E03T563   424066902  D06H0      96243424  T02AT14C    7004031
+E01D39     94915751  E03T564   893642012  D06T02C    64540666  T02AT694   22887424
+E01T351  1145050624  E03T674   486628824  D06T12C    67289091  T03AT693  423066902
+E01T361    36224851  E03T675   374844929  D06T120   129945123  P0123     598012578
+E01T371   161798366  E03T685    48665173  D06T13C   101451228  P0124    1442759675
+E01D4A     54595714  E03T796   880029913  D06T150     5611515  P0125     265987104
+E01T463   420457313  E03T897  1092796754  D06T160    32783859  P0126    1628080816
+E01T482   390750398  D03T02B     3980810  D06T231    59571393  P0127     114991704
+E01T483   206732536  E04T01C  1704260049  D06T240    34842140  P0134       1000000
+E01T571  1076743531  E04T120   494311788  D06T250    24889836  P0135      44788905
+E01T574   533402602  E04T130    48274574  D06T260    35186084  P0136     130582268
+E01T674   585968297  E04T231   504734564  D06T360      186737  P0137    1452015392
+E01T683   124623173  E04T564   140053698  D06T786    56513480  P0138       1888064
+E01T685   551511363  E04T574     1000000  D06T796    84688862  P013B       1662422
+E01L7      36168471  E04T584   471839757  D06T7A6     9570095  P0145      70224943
+D01T01B    26200374  E04D6B      2100130  D06T7B6     7252891  P0146     279566589
+D01T795     9031141  E04T675   330207859  D06T897     6982979  P0147    1117851574
+E02T01C   798526483  E04T685   696201424  D06T8A6    74098116  P0148       1888064
+E02R1     164103929  E04T786  1011964441  T018T271    4999275  P0149     239036805
+E02T342   352907741  E04T796    18545193  T018T361   44107669  P014A       1662422
+E02T362   186266096  E04T897  1329429023  T018T382   59731149  P0156      60282635
+E02D49     27150362  E04T8A7     5776128  T018T473   29553877  P0157      15545816
+E02T452   188803811  E05R2       6666453  T018T582   89551902  P0158      15220971
+E02T453   905892415  E05T230    55331626  T018T682   13546908  P0159      14332906
+E02D5A     45201071  E05T231    36302574  T018T683   81230509  P0167       1888064
+E02T563   111348830  E05T786   267717408  T018TA08    7666453  P0168       1888064
+E02T564   792441567  E05T8A7   277776223  T019T594    7166453  P0246       1000000
+E02T674   439346284  D05T01A     9444073  T019T8C7   69224943  P0247     484983355
+E02T675   894861179  D05T01C    12333741  T019T908   45949729  P0248       1888064
+E02T785   441759174  D05T02B    39756198  T019TA07     324845  P0257     123894146
+E02T786   331095923  D05T02C     7537918  T019TA09   46949729  P0258      48553237
+E02DB4      4912017  D05T120     7396742  T01AT371    2888064  P0259      48553237
+D02T02B    15009448  D05T13C    33668300  T01AT593   15332906  P025A      47665173
+D02T13C    26396006  D05T140     2783347  T01AT693   31008044  P0268       1888064
+E03T120   286418953  D05T684    10983554  T01AT8B7     662422  P0269       1888064
+E03T130     1000000  E06R0        444032  T01CT03A  270747769  P0369       1888064
+E03T453   520682044  D06L0      68489789  T029T593  463673303
+\end{verbatim}
+}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Tomar} T. S. Tomar, \href{https://hexagonmath.org/pdf/2612.00226v5}{\emph{Euclidean prices for tensors and graphs}}, Hexagon 2612.00226v5, 2026.
+
+\bibitem{P1} \href{https://github.com/roymend/math/blob/main/tensor-geometry/papers/01-spectral-prices.pdf}{\emph{Spectral prices for wires, stars and shared labels}}, Tensor Geometry and Classical Complexity, paper I, 2026.
+
+\bibitem{Euc} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, November 24, 2026 edition.
+
+\bibitem{ZMass} H. Zhou, \href{https://arxiv.org/abs/2610.34273v3}{\emph{Asymptotic rank of weighted graph tensors via completely positive bounds}}, arXiv:2610.34273v3, 2026.
+
+\bibitem{Wang} Z. Wang, Y. Cao, H. Li and X.-S. Gao, \href{https://arxiv.org/abs/2611.37796}{\emph{Three-block bounds for the asymptotic rank of weighted graph tensors}}, arXiv:2611.37796, 2026. See also the \href{https://github.com/MechMath/tensor-rank/tree/021c79dad1d3eed98fb30111c1b64e96103529db/OddCycleTarget}{accompanying formalization}.
+
+\bibitem{Rect} OpenAI, \emph{Rectangular matrix multiplication}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/MatrixExponent/FieldFormula.lean\#L18}{all-field exponent formula} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/MatrixExponent/FieldExtension.lean}{the finite-rank transfer}, Lean revision \texttt{231fff3d84}.
+\end{thebibliography}
+\endgroup
+\end{document}

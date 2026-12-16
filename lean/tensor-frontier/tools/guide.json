@@ -1,0 +1,233 @@
+[
+  {
+    "name": "OddGraph.conjecture_10_3",
+    "title": "Odd-cycle complements",
+    "context": "Tomar · Conjecture 10.3",
+    "summary": "For odd n ≥ 5 the rank exponent of the complement of the n-cycle is (n − 3)(n + 2)² / (4(n + 1)). The same constant bounds a distance sum for every configuration of n points in a CAT(0) space.",
+    "scope": "Every field and every integer edge alphabet d ≥ 2 are allowed. The comparison only uses the metric. The rank proof uses the spectral geometry of tensors.",
+    "related": [
+      "OddGraph.planar_max",
+      "OddGraph.metric_maximum",
+      "OddGraph.conjecture_10_3_rank",
+      "OddGraph.conjecture_10_3_kappa"
+    ]
+  },
+  {
+    "name": "Expanders.no_constant",
+    "title": "An expander counterexample",
+    "context": "Tomar · §10.2",
+    "summary": "There are connected, triangle-free regular graphs for which the CAT(0) optimum exceeds the Max-Cut semidefinite optimum by more than a five-hundredth of the number of edges. The nontrivial eigenvalue bound divided by the degree can be arbitrarily small.",
+    "scope": "The example rules out the proposed geometric estimates. Whether the configuration comes from a spectral point is a separate question.",
+    "related": [
+      "Expanders.counterexample",
+      "Expanders.gap",
+      "Expanders.cone_lower"
+    ]
+  },
+  {
+    "name": "Wire.odd_growth",
+    "title": "Worst-case odd-order rank",
+    "context": "Zhou · Problem 8.3",
+    "summary": "Subtract m from the worst rank exponent of an order 2m + 1 tensor. Multiplying the excess by m gives a quantity eventually between 1/8 and 5/16 + ε for every ε > 0.",
+    "scope": "The same threshold works for every field. The best leading constant and the exact order-three exponent remain open here.",
+    "related": [
+      "Wire.theta",
+      "Wire.problem_8_3",
+      "Wire.lower_every_field",
+      "Wire.plane"
+    ]
+  },
+  {
+    "name": "Results.vfpt_lt_vw1",
+    "title": "A separation of arithmetic classes",
+    "context": "Bläser and Engels · parameterized complexity",
+    "summary": "Over every field, VFPT is a proper subclass of VW[1]. A single exponent in the input size cannot suffice to compute all the clique polynomials, even with an arbitrary factor depending on the parameter.",
+    "scope": "The objects are formal polynomials computed by arithmetic circuits. This leaves the Boolean clique problem and the Boolean FPT versus W[1] question open.",
+    "related": [
+      "Results.vfptdeg_lt_vwdeg1",
+      "Results.explicit_clique",
+      "Results.separation_by_triangles",
+      "State.all_flats"
+    ]
+  },
+  {
+    "name": "Results.explicit_clique",
+    "title": "An explicit clique size",
+    "context": "Clique polynomials · ordinary graphs",
+    "summary": "To rule out circuits of size a nᵇ with fixed natural a and b, take k = 4(b + 1)². All sufficiently large n work for every nonzero weighting of the k-subsets.",
+    "scope": "The polynomial has both vertex and edge variables. The theorem rules out even the specified degree-component border circuits over any field.",
+    "related": [
+      "Results.uncolored",
+      "Results.robust_clique",
+      "Results.vfpt_lt_vw1"
+    ]
+  },
+  {
+    "name": "Results.robust_clique",
+    "title": "Clique bounds with varying weights",
+    "context": "Clique polynomials · hypergraphs",
+    "summary": "For fixed k ≥ r ≥ 2 and support of size at least qʰ, the colored clique bound rules out exponents b below h / √(8⌈k/r⌉). The coefficients may vary with q.",
+    "scope": "The bound concerns arithmetic complexity and the formal border model. The asymptotic dependence of the optimal exponent on k is a separate question.",
+    "related": [
+      "Results.uncolored",
+      "Results.explicit_clique",
+      "Results.clique_lower"
+    ]
+  },
+  {
+    "name": "Counting.all_three",
+    "title": "A single family refutes three implications",
+    "context": "Dawar, Pago and Seppelt · Conjecture 7.7",
+    "summary": "The same family satisfies items 2, 3 and 4 but fails item 1. It has counting width at most two and small symmetric circuits, yet its logical vertex cover is unbounded.",
+    "scope": "The full-order pattern includes isolated rows. Injections at full order are permutations, a point that matters when comparing this example with the matching criterion.",
+    "related": [
+      "Hom.Inj.Family.logic",
+      "Hom.Inj.Saturated.Series.logic",
+      "Hom.Rectangular.OnePattern.all_pairs"
+    ]
+  },
+  {
+    "name": "Hom.Rectangular.OnePattern.all_pairs",
+    "title": "One biclique per rectangle",
+    "context": "Symmetric circuits · aspect ratios",
+    "summary": "On unrestricted rectangular hosts, one biclique homomorphism polynomial at each size has small rigid circuits and small gate orbits with unbounded counting width even for binary inputs.",
+    "scope": "The example concerns a single global polynomial bound in the sum of the dimensions. It uses very different row and column counts.",
+    "related": [
+      "Hom.Rectangular.OnePattern.criterion",
+      "Hom.Rectangular.presentation_criterion",
+      "Hom.Rectangular.separate_iff"
+    ]
+  },
+  {
+    "name": "Hom.Rectangular.separate_iff",
+    "title": "Counting the two orbits separately",
+    "context": "Symmetric circuits · corrected criterion",
+    "summary": "For every rectangular schedule over a field of characteristic zero, separate polynomial bounds on row and column orbits recover the bounded-treewidth representation criterion.",
+    "scope": "The global orbit criterion holds for all families exactly on comparable schedules. There the sum of the dimensions is bounded by a fixed power of the smaller one whenever both are sufficiently large.",
+    "related": [
+      "Hom.Rectangular.presentation_criterion",
+      "Hom.Rectangular.criterion",
+      "Hom.Rectangular.OnePattern.all_pairs"
+    ]
+  },
+  {
+    "name": "Hom.Inj.Family.logic",
+    "title": "Matching and counting width",
+    "context": "Subgraph polynomials · unused positions",
+    "summary": "When the numbers of unused rows and columns both tend to infinity, bounded matching number characterizes bounded counting width on rational inputs.",
+    "scope": "The simple patterns fit the host and have no isolated vertices. Nonzero rational normalizations are allowed.",
+    "related": [
+      "Hom.Rectangular.Padding.matching",
+      "Hom.Inj.square_orbits",
+      "Results.subgraph_classification"
+    ]
+  },
+  {
+    "name": "Results.subgraph_classification",
+    "title": "Matching and arithmetic complexity",
+    "context": "Subgraph polynomials · arithmetic models",
+    "summary": "With enough unused positions, bounded matching number exactly characterizes polynomial size for circuits, branching programs and formulas, including their degree-component border versions.",
+    "scope": "In characteristic zero, require a nonzero normalization and at least a fixed positive power of the host size in unused positions on each side. This is stronger than the counting-width hypothesis.",
+    "related": [
+      "Results.subgraph_lower",
+      "Hom.Inj.Family.logic",
+      "Results.deletion_hardness"
+    ]
+  },
+  {
+    "name": "Hom.Inj.Saturated.Series.logic",
+    "title": "Deletion at full size",
+    "context": "Subgraph polynomials · no unused positions",
+    "summary": "For full-size Boolean patterns with boundedly many distinct rows, bounded counting width is equivalent to a uniform bound on how many rows and columns must be deleted to leave dependence on a single coordinate.",
+    "scope": "The values of the input matrix and the nonzero normalization are rational. The corresponding arithmetic lower bound requires a quantitative growth hypothesis.",
+    "related": [
+      "Hom.Rectangular.classification",
+      "Hom.Inj.Saturated.Series.Deletions.exact",
+      "Results.deletion_hardness"
+    ]
+  },
+  {
+    "name": "Results.single",
+    "title": "One pattern and three width tests",
+    "context": "Dwivedi, Pago and Seppelt · single patterns",
+    "summary": "For a homomorphism polynomial given by a single pattern at each size, treewidth controls arithmetic circuits, pathwidth controls branching programs and treedepth controls formulas. In each case bounded width is equivalent to polynomial size.",
+    "scope": "This statement assumes characteristic zero and polynomial degree. It includes the degree-component border model.",
+    "related": [
+      "Results.single_orbits",
+      "Results.single_symmetry",
+      "Results.recognition"
+    ]
+  },
+  {
+    "name": "Results.recognition",
+    "title": "Signed sums of homomorphisms",
+    "context": "Dwivedi, Pago and Seppelt · reduced sums",
+    "summary": "In each of three regimes, the largest relevant width of a nonzero pattern decides five versions of polynomial complexity, including ordinary and symmetric models. Negative coefficients are allowed under the size restrictions.",
+    "scope": "Assume characteristic zero, polynomial degree and polynomially many terms. Each pattern has at most n vertices in total on an n × n host, or both sides leave a fixed fraction free, or the coefficients have no nontrivial nonnegative integer relation. The general signed case remains open here.",
+    "related": [
+      "Results.no_VP",
+      "Results.signed_slack",
+      "Results.single",
+      "Hom.Outlook.literal"
+    ]
+  },
+  {
+    "name": "Cubic.Girth.exact_value",
+    "title": "Cut values and tensor exponents",
+    "context": "Zhou · Problem 8.6, structured instances",
+    "summary": "Replacing the edges of a cubic graph by suitable finite graphs gives a common value for the cut, the geometric optima and the rank exponents. A prescribed fixed girth is possible.",
+    "scope": "This is the identity behind the reduction. It needs no computational hardness assumption. The tensor order grows and the input is a graph description.",
+    "related": [
+      "Cubic.Parity.Projection.EdgeList.Source.numerical",
+      "Cubic.Parity.Projection.EdgeList.Source.accuracy"
+    ]
+  },
+  {
+    "name": "Cubic.Parity.Projection.EdgeList.Source.accuracy",
+    "title": "Hardness of approximation",
+    "context": "Zhou · Problem 8.6, structured instances",
+    "summary": "For each of seven objectives the reduction handles relative error 10⁻⁴ on triangle-free cubic graphs, or a positive girth-dependent tolerance at any fixed girth. It also allows the larger of the relative allowance and a prescribed sublinear additive error.",
+    "scope": "The external premise is bounded-degree Label Cover on an edge list in the specified word model. It has perfect completeness and soundness 1/250000. The input to the tensor problem is a succinct graph of growing order.",
+    "related": [
+      "Cubic.Parity.Projection.EdgeList.Source.bounded",
+      "Cubic.Parity.Projection.EdgeList.Source.numerical",
+      "Cubic.Parity.Projection.BoundedCover.accuracy",
+      "Cubic.Parity.Projection.query_bound",
+      "Cubic.Parity.Amp.amplifier",
+      "Cubic.Girth.exact_value"
+    ],
+    "citation": [
+      "Cohen-Addad, Karthik and Lee · Theorem A.8, p. 48",
+      "https://arxiv.org/pdf/2111.10912#page=48"
+    ]
+  },
+  {
+    "name": "Cubic.Parity.Projection.EdgeList.Source.bounded",
+    "title": "From edge lists to tables",
+    "context": "Label Cover · input convention",
+    "summary": "Each record gives a projection and two binary vertex names. Two quadratic-time machines count degrees, number the incidences and write the comparison table. The two label sets may have different sizes.",
+    "scope": "The implication starts with ordinary bounded-degree Label Cover in a two-stack word model. The change of format, alphabet padding and disjointness of the promises are checked with Mathlib alone.",
+    "related": [
+      "Cubic.Parity.Projection.EdgeList.Source",
+      "Cubic.Parity.Projection.EdgeList.problem",
+      "Cubic.Parity.Projection.EdgeList.disjoint",
+      "Cubic.Parity.Projection.EdgeList.annotation_time",
+      "Cubic.Parity.Projection.EdgeList.table_time",
+      "Cubic.Hardness.Rows.Rule.quadratic",
+      "Cubic.Parity.Projection.EdgeList.Source.accuracy"
+    ]
+  },
+  {
+    "name": "State.all_flats",
+    "title": "Spectral flats in every dimension",
+    "context": "Tensor geometry · arithmetic input",
+    "summary": "The full build provides the geometric hypothesis used by the shorter arithmetic proofs. It supplies a spectral Euclidean flat in every positive finite dimension over the algebraic closure of the field.",
+    "scope": "This construction uses upstream Lean results. Follow the proof references to identify which of those theorems the project invokes.",
+    "related": [
+      "State.flats",
+      "Wire.plane",
+      "Results.vfpt_lt_vw1",
+      "Results.recognition"
+    ]
+  }
+]

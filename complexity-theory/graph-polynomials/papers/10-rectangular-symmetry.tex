@@ -1,0 +1,586 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={When gate orbits characterize treewidth on rectangular matrices},pdfsubject={Tensor geometry and classical complexity, X}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-10}{X}}\quad\textcolor{slate}{Rectangular matrices}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-10}{X}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries When gate orbits characterize\\[2pt]treewidth on rectangular matrices\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{We determine when a polynomial bound on symmetric
+gate orbits characterizes presentations by homomorphism polynomials
+of bounded treewidth. A polynomial in the sum of the dimensions
+works for every family precisely when that sum is polynomial in
+the smaller dimension whenever the latter is sufficiently large.
+Separate bounds in the two dimensions always work. Outside the
+first regime, even one complete bipartite pattern per rectangle
+gives polynomial total size with unique symmetry extensions and
+unbounded counting width on zero-one matrices. Its value cannot
+agree on the Boolean cube with any bounded-width presentation.}
+
+\section{The role of the aspect ratio}\label{sec:main}
+
+An index set $I$ with two functions $n,m:I\to\N$ specifies a
+schedule of rectangular matrices, allowing repetitions and zero
+dimensions. At an index write $s=\min(n,m)$ and $N=n+m$. Call
+the schedule \emph{comparable} if
+\begin{equation}\label{eq:comparable}
+       \exists p,H\in\N\quad\forall i\in I,\qquad
+          s(i)\ge H\ \Longrightarrow\ N(i)\le s(i)^p.
+\end{equation}
+The schedules $m=n^{100}$ and $n\le 10$ both satisfy this.
+The schedule of all pairs fails it.
+
+Use a field $F$ of characteristic zero. At each index let $f_i$ be
+a formal polynomial in $X_{uv}$ for $u\in[n],v\in[m]$.
+A bounded-treewidth presentation gives at every index a finite
+$F$-linear combination of
+\[
+ \Hom_{P,n,m}(X)=\sum_{a:L\to[n],\ b:R\to[m]}
+                         \prod_{uv\in E(P)}X_{a(u),b(v)}
+\]
+with a single constant treewidth bound on all patterns in all
+combinations. As in \cite{P7}, sides are fixed, edges may repeat,
+isolates are omitted, and the empty pattern gives one. Isolated
+vertices can always be absorbed into coefficients by multiplying
+by their side's host size. There is no length, degree or volume
+restriction on a presentation.
+
+A circuit is a finite acyclic graph with one sink, input gates
+identified by label, and unbounded sums and products of multisets
+of children. The size counts gates and wires including multiplicities.
+Independently permuting rows and columns must extend to a permutation
+of gates fixing the output, transforming inputs accordingly and
+preserving operations and wiring. A rigid circuit has a unique such
+lift for each pair. In general choose one lift for each pair. Measure
+the number of different images of each gate under the chosen lifts.
+All bounds are uniform, allowing a fixed power of the indicated
+argument plus two.
+\begin{itemize}
+\item The \emph{global} test bounds each orbit by $(N+2)^b$.
+\item The \emph{separate} test on the same circuit bounds images
+under row permutations alone by $(n+2)^b$ and under column
+permutations alone by $(m+2)^b$.
+\end{itemize}
+Existence of circuits passing a test means one circuit at each index
+with a common exponent. Rigid total size will always mean a bound
+$(N+2)^b$ on gates plus wires in rigid symmetric circuits.
+
+For counting width view a rational matrix as a two-sorted structure.
+The domain is the disjoint union of row and column positions, with
+unary predicates for the sorts, equality, and a relation $E_q$
+for each rational $q$ holding on row-column pairs of value $q$.
+Write $X\equiv_d Y$ for agreement on all sentences with $d$
+variable symbols, Boolean operations and quantifiers asking for
+exactly $t$ choices of one variable. Variables can be reused.
+Threshold counting is equivalent by finite disjunction and negation.
+A polynomial family has bounded counting width if for some $d$,
+at each index $X\equiv_d Y$ implies $f_i(X)=f_i(Y)$ over $F$.
+We consider rational inputs and also just zero-one inputs. On the
+latter the entry relations reduce to adjacency and its complement
+on row-column pairs.
+
+\begin{theorem}[Separate bounds]\label{thm:sep}
+On every schedule, existence of a bounded-treewidth presentation
+is equivalent to the separate test, also if rigidity is required.
+For each fixed width $k$ a single rigid construction gives all
+three orbit bounds $(n+1)^b,(m+1)^b,(N+1)^b$ for some $b$ independent
+of the dimensions and the presentation.
+\end{theorem}
+
+\begin{theorem}[Global bounds]\label{thm:global}
+For a fixed schedule the following are equivalent.
+\begin{enumerate}
+\item The schedule satisfies \eqref{eq:comparable}.
+\item For every polynomial family, the global test is equivalent
+to a bounded-treewidth presentation.
+\item For every family, the global test implies bounded counting
+width on rational matrices.
+\item For every family, polynomial rigid total size implies bounded
+counting width on zero-one matrices.
+\end{enumerate}
+The equivalence remains valid with rigidity required in the global
+test, with zero-one matrices in the third assertion, or with
+rational matrices in the fourth.
+\end{theorem}
+
+\begin{theorem}[A single pattern]\label{thm:single}
+Let $k$ be the largest integer with
+\begin{equation}\label{eq:k}
+                     k2^k\le s,\qquad s^k\le N+1.
+\end{equation}
+Use $f_i=\Hom_{K_{k,k},n,m}$, including $K_{0,0}$.
+This family has polynomial rigid total size, even over arbitrary
+fields. On any noncomparable schedule, in characteristic zero it
+has unbounded counting width already on zero-one matrices. No
+family with a bounded-treewidth presentation agrees with it on all
+these matrices. The same exclusion holds for bounded pathwidth or
+treedepth. It fails the separate test and the patterns themselves
+have unbounded treewidth.
+\end{theorem}
+
+\step{Comparison with published statements}
+We compare with the version of Dawar, Pago and Seppelt
+\cite{Dawar} numbered arXiv:2502.06740v4. We take $n,m$ to vary
+independently with one polynomial in $n+m$. Over $\Q$ on all pairs,
+Theorem~\ref{thm:single} then contradicts the orbit-to-presentation
+implication of their Theorem~1.1 and the orbit-to-counting
+implication of Theorem~5.2(1). For their Theorem~6.1, conditions
+4 and 5 hold while 1, 2 and 3 fail. The issue with the support
+estimate in Lemma~2.4(1) is that an index polynomial in $n+m$
+can be larger than every fixed power of the smaller side. For
+instance, a subset of size $k\le s/2$ has orbit size at most
+$s^k$, yet fixing fewer than $k$ names permits swapping an unnamed
+member with an unnamed nonmember. The counterexample below addresses
+the value of the polynomial itself, so changing to a different
+presentation cannot resolve this issue. Theorem~\ref{thm:global}
+specifies the positive conclusion if polynomial comparability is
+imposed.
+
+\section{Counting with a bounded number of names}\label{sec:logic}
+
+We record both directions of a finite counting argument for later
+use. A partial assignment records values for some of the $d$ symbols.
+Two assignments on the same set of symbols have equal type if they
+agree on the truth of all formulas free only there.
+
+\begin{lemma}[Counting moves]\label{lem:game}
+Equal types allow any one variable to be reassigned using a
+sort-preserving bijection of the domains chosen before its new
+value. Each paired reassignment again gives equal types. Conversely,
+suppose a relation on partial assignments includes the empty pair,
+preserves atomic tests and for every related pair supplies
+bijections of each sort taking recorded values to their mates and
+preserving the relation under every one-variable update. Then
+$X\equiv_d Y$.
+\end{lemma}
+\begin{proof}
+For the first assertion discard the old value of the variable to be
+updated. Among the finitely many extensions on the two structures
+each type can be singled out by finitely many formulas. Choose one
+separating formula, negated if necessary, for each other realized
+type and take their conjunction. Count extensions satisfying that
+conjunction. The two numbers agree by the old type and thus one
+can match the extensions by type, respecting sorts. For the converse
+induct on formulas. Atomic comparisons hold by hypothesis, Boolean
+steps preserve agreement, and the bijection gives equality of the
+counts at a quantifier.
+\end{proof}
+
+\begin{proposition}\label{prop:logical}
+Every presentation of width at most $k$ for any of treewidth,
+pathwidth and treedepth is invariant on $\equiv_{k+1}$ classes.
+\end{proposition}
+\begin{proof}
+First consider a square. Use the plans of \cite[Lemma~2.1]{P7}
+to evaluate each pattern. Two assignments of the outside boundary
+$\partial U$ of the current vertex set $U$ represented by equal
+types give equal partial sums. At a split this follows by restricting
+the assignments and multiplying. At a removal of $x$ there is a
+free symbol. For treewidth and pathwidth the current boundary has
+size at most $k$. For treedepth the boundary size plus the remaining
+depth budget is at most $k+1$, and a removal uses one unit.
+Pair the choices of $x$ by Lemma~\ref{lem:game}. The smaller
+boundary lies in $\partial U\cup\{x\}$, and the added edge factors
+agree by the entry tests on this very set. This proves the claim
+by induction starting with the empty set's value one.
+
+For a rectangle, use a square with a copy of the original domain
+of $N$ positions on each axis. Place $X$ in the block from original
+rows to original columns and use zero elsewhere. Denote this matrix
+by $\widehat X$. Then
+\begin{equation}\label{eq:square}
+ \Hom_{P,N,N}(\widehat X)=\Hom_{P,n,m}(X),\qquad
+ X\equiv_d Y\ \Longrightarrow\ \widehat X\equiv_d\widehat Y .
+\end{equation}
+The first assertion follows because every vertex has an incident
+edge. For the second track for each assigned symbol the original
+point and a bit for its copy. With equal types of the original
+points and matching bits all square atomic tests agree. At a
+counting step use the first assertion of Lemma~\ref{lem:game}
+on the underlying domain and pair each copy separately. The two
+counts add to the square count. This proves preservation by induction
+and completes the reduction to squares.
+\end{proof}
+
+\section{Support on each side}\label{sec:lower}
+
+We prove the two positive implications from orbit bounds to
+presentations. For the separate bound, and also for the global
+bound on a comparable schedule, there are fixed $b$ and $H$ such
+that on each side of size $r\ge H$ the number of images under
+permutations of just that side is at most $r^b$. For the global
+case use \eqref{eq:comparable} when the smaller dimension is above
+its threshold. Otherwise the larger dimension $r$ has $N\le2r$.
+This argument makes no estimate on the images of the smaller side
+below threshold.
+
+Regard gate values as functions on rational tables with values in
+$F$. Relabeling a table acts on functions by substituting the
+permuted indices. The image of a gate under a lift determines the
+transported multiset of its children's functions. This follows
+inductively from the circuit computation and holds for independent
+choices of lifts. A support on one side is a set of indices whose
+pointwise stabilizer on that side fixes the object.
+
+\begin{lemma}\label{lem:support}
+Increasing $H$ if necessary, on each side of size $r$ every
+gate value has support of size at most
+\[
+                 L(r)=\begin{cases}
+                   2b+1 & r\ge H,\\
+                   r & r<H .
+                 \end{cases}
+\]
+At an internal gate the supports can be chosen for the entire
+multiset of child functions.
+\end{lemma}
+\begin{proof}
+Name the whole of a small side. On a large side, use the action of
+two copies of $S_r$ in \cite[Lemma~2.1]{P9} with the second copy
+acting trivially. An input needs at most one name on that side.
+Inductively if all children have supports of size at most $2b+1$,
+a changed multiplicity is witnessed by fixing an element and its
+preimage, using at most $2(2b+1)$ names as in
+\cite[Lemma~2.2]{P9}. The orbit of the multiset is bounded by
+the number of gate images. The support lemma therefore restores
+the bound at every gate for one fixed threshold, independent of
+circuit depth. The resulting support also works for the gate value.
+\end{proof}
+
+\subsection{A direct counting argument}\label{sec:direct}
+
+For clarity we give a route to counting invariance that avoids
+converting the circuit to a presentation. Put $l=L(n)$, $r=L(m)$
+and use $d\ge3(l+r)$. Call two images of a finite list of names
+\emph{paired} if they can be recorded by corresponding variables
+of equal type on the two matrices. We may retain just the variables
+recording the list. Here images are under a pair of permutations
+on each matrix.
+
+We use a finite matching observation. Suppose the images of a
+parent list of at most $l$ row and $r$ column names are prescribed
+and paired. For any second list with the same bounds, the
+permutations on the first matrix extending the prescribed images
+can be put in bijection with the corresponding extensions on the
+second matrix so that the images of the second list are paired.
+Indeed, extend the records one name at a time by
+Lemma~\ref{lem:game}. Keep the prescribed images and respect
+coincidences with earlier names. The bijection for the new position
+takes the already used points to their mates by equality tests, so
+it restricts to the unused points too. The matched injective partial
+assignments have equally many completions to permutations, given
+by factorials of unused side sizes. The variables available suffice
+for the retained records and both lists.
+
+Inductively each gate gives equal values when the images of its
+chosen support are paired. This is immediate for constants and
+entries. For an internal gate, fix the images of its support.
+For each child occurrence separately couple the extensions to pair
+the child's support as above. By induction, for each possible field
+value the number of appearances of that value, summed over children
+and over all extending permutations, is equal on the two sides.
+But the multiset of child values on each matrix is constant as
+the permutation ranges over these extensions, since the parent
+support fixes the multiset of functions. Divide the equal tallies
+by the common positive number of extensions in the integers. Thus
+both sums and products agree. Starting with empty records, pair
+the output support and use invariance of the output. This gives,
+in particular, the uniform bound $6(2b+1+H)$ on counting width.
+
+\subsection{Recovering a presentation}\label{sec:restrict}
+
+Use square expressions as in \cite[\S3]{P9}, of circuit kind with
+budget $2w$ where $w=2(2b+1+H)$. Work on the square in
+\eqref{eq:square}. Call a row name live if it comes from an
+original row, and a column name live if it comes from an original
+column. For any live set $S$ of size at most $2w$ let $\mathcal A_S$
+be the algebra of restrictions to $\widehat X$ of square expressions
+evaluated at their named positions with free names in $S$.
+Enlarging $S$ within the budget enlarges the algebra.
+
+\begin{lemma}\label{lem:rectavg}
+For live $S\subseteq T$, $|T|\le2w$, averaging any member of
+$\mathcal A_T$ over rectangular permutations fixing $S$ gives an
+element of $\mathcal A_S$.
+\end{lemma}
+\begin{proof}
+The rectangular permutations act by the same block-preserving
+permutation of the original domain on both copies. Forget one name
+$i\in T\setminus S$ using all live values of its sort outside the
+names in $T\setminus\{i\}$. The old value itself remains available.
+Ordinary binding in the square expression sums over the full
+axis. Subtract the used live terms by identifying names.
+
+Dummy choices must also be removed. If some free names are assigned
+dummy values, there is an expression without those names for the
+result on padded matrices. To see this, keep constants, distribute
+through sums and products, and replace multiplication by an entry
+involving a dummy name by zero. Under relabeling pull the erased
+set back along the map of names. Under a binding remove its index
+from the erased set in the body since it is being reassigned.
+This structural induction proves the assertion and never increases
+the binding budget. In particular all dummy choices of $i$ give
+one such expression. Subtract its multiple by their number.
+
+Normalize the remaining sum by its number of terms. This averages
+over swaps that fix $S$, preserving the desired final average, and
+removes $i$ from the free set. Repeat and use invariance of the
+result under the stabilizer of $S$.
+\end{proof}
+
+At each gate take the two supports of Lemma~\ref{lem:support}
+together as a live set $S$ of size at most $w$. Inductively each
+child has an expression at its own set. Adjoin $S$ and apply
+Lemma~\ref{lem:rectavg} to every power of its value. Summing these
+averages gives the corresponding power sum of the child values
+since their multiset is invariant. The first power gives addition,
+and \cite[Lemma~3.2]{P9} gives multiplication in $\mathcal A_S$.
+Constants and live entries supply the base case. Finally average
+the invariant output down to the empty set.
+
+The closed expression expands into a square presentation of
+treewidth at most $2w$ by \cite[Proposition~4.1]{P9}. Restrict
+each term using \eqref{eq:square}. Equality on rational matrices
+is formal equality over $F$, by univariate root counting one
+variable at a time on the infinite rational subfield. This proves
+the claimed direction in both theorems.
+
+\section{Restricting circuits from a square}\label{sec:upper}
+
+Here is an elementary compilation rule used twice below. Use a
+layered expression tree with one fixed depth for every input.
+Treat a subexpression as its remaining depth together with its
+label at depth zero or its operation and multiset of lower-level
+subexpressions. Share identical subexpressions of equal remaining
+depth. This gives one input per used label, preserves all wire
+multiplicities and has a unique sink. If every allowed input
+permutation preserves the root expression as an unordered tree
+with multiplicities, it acts by relabeling on this circuit. This
+lift is unique. Distance down from the root is preserved since every
+edge goes to the next level, then induction from inputs forces each
+image by operation and child multiset. This works also for nullary
+operations at positive remaining depth.
+
+\begin{proof}[Upper direction of Theorem~\ref{thm:sep}]
+Take the identical pattern list and coefficients on the $N$-square.
+Apply the addressed dynamic program of \cite[Proposition~5.1]{P9}
+with internal orbit bound $(N+1)^{k+1}$. The image of each gate
+is determined by the images of a bounded number of square names.
+Indeed, the array of optional names in its address has no more
+images than the gate and a changed position can be distinguished
+by one name. Apply \cite[Lemma~2.1]{P9} with exponent $2(k+1)$
+for large $N$, and keep all names for the bounded exceptions.
+The fixed color together with the array determines the gate.
+
+Unroll the output for a number of levels greater than its height,
+padding each direct input to the common depth by unary sums.
+Equivalently, at remaining depth $d+1$ replace each internal
+child by its expansion for $d$ levels, padding each direct input
+for $d$ levels. An internal gate at depth budget zero can be defined
+to give zero, a case never needed from this root. Replace every
+dummy variable by zero. Relabeling commutes with this recursion
+by induction on the remaining depth, regardless of the level chosen
+for a gate in the original graph. In particular the output tree is
+invariant, and \eqref{eq:square} gives its value. Apply the
+compilation rule.
+
+Every resulting gate comes from an original gate at a fixed
+depth budget or a padded input. Its image is determined by a
+bounded set of names as above, with at most two further names
+for an input. Under row permutations each square name has at most
+$n+1$ possible codes, counting one for a position fixed in the
+other block. Under column permutations the bound is $m+1$ and
+under arbitrary pairs it is $N+1$. Raising these bounds to a
+common constant gives the three promised estimates. This
+construction allows large total size.
+\end{proof}
+
+\section{The complete bipartite witness}\label{sec:witness}
+
+\begin{proposition}\label{prop:cheap}
+Over any field, for $k\le s$ and $s^k\le N+1$ the single pattern
+$K_{k,k}$ has a rigid symmetric circuit of size at most $E+E^2$,
+where $B(a,x)=(a+1)(x+1)$ and
+\[
+                  E=B(N+1,B(N,B(N,B(N,1)))) .
+\]
+\end{proposition}
+\begin{proof}
+For $n=s$ use
+\[
+ \Hom_{K_{k,k},n,m}=\sum_{x\in[n]^k}
+                   \left(\sum_{j=1}^m\prod_{i=1}^k X_{x_i,j}\right)^k.
+\]
+This follows by summing the $k$ independent column choices. If
+$m=s$ transpose the construction. The four levels of the tree
+have fan-ins at most $N,N,N,N+1$ from the inside out. The bound
+$B(a,x)$ dominates one plus the total number of nodes of at most
+$a$ subtrees of size at most $x$. The tree is invariant under
+input permutations of the prescribed kinds, including the
+permutation of the outer tuples. Compile as above. At most $E$
+gates remain, with at most $E$ child occurrences each. For $k=0$
+use the constant one.
+\end{proof}
+
+\begin{proposition}\label{prop:boards}
+If $k2^k\le s$ and $d+1<k$, the homomorphism count of $K_{k,k}$
+is not invariant on $\equiv_d$ classes of zero-one matrices.
+\end{proposition}
+\begin{proof}
+On each side reserve vertices $(i,a)$ for every $i\in[k]$ and
+$a\in\F_2^k$. Pad with isolates. For a charge $c\in\F_2^k$ join
+$(i,a)$ to $(j,b)$ exactly under the following tests.
+\[
+ \begin{cases}
+        a=b,\ \sum_{\ell\ne i}a_\ell=c_i & i=j,\\
+        a_j=b_i & i\ne j .
+ \end{cases}
+\]
+For each $W\subseteq[k]^2$ additionally delete every edge whose
+ordered color pair $(i,j)$ lies in $W$. Denote this board by
+$X_{c,W}$. Color is used in the construction and need not be a
+predicate of the input.
+
+\step{The counting comparison}
+For fixed $W$, compare charge zero with charge $c$. Translate
+the words of color $i$ on both sides by row $D_i$ of a bit matrix
+$D$. A related pair of assignments arises this way with
+\[
+ \sum_{j\ne i}D_{ij}=c_i\quad\text{for all }i,\qquad
+ D_{ij}=D_{ji}\quad\text{if both colors are visible}.
+\]
+Fix padded positions and use an arbitrary common default color
+for them and any unassigned variables. At most $d$ colors are
+visible. The empty assignment can be realized since each row
+has an off-diagonal position. The displayed conditions preserve
+the tests on all recorded pairs.
+
+Before an update keep visible rows fixed. For each other row set
+its entries against visible columns to the transposed entries of
+the fixed rows. Choose an off-diagonal invisible column to make
+the parity correct, setting other unspecified entries to zero.
+There are at least two invisible colors. The resulting translations
+give bijections before the new point is chosen. Any one new color
+now has the required symmetry against the old ones. Removing the
+old variable can only reduce the retained requirements. Thus
+Lemma~\ref{lem:game} gives $X_{0,W}\equiv_d X_{c,W}$.
+
+\newpage
+\step{The alternating sum}
+Compute in the integers
+\[
+ A_c=\sum_{W\subseteq[k]^2}(-1)^{|W|}
+                         \Hom_{K_{k,k},n,m}(X_{c,W}).
+\]
+An assignment contributes one if all its edges are present before
+deletion and it uses every ordered color pair. Otherwise its total
+contribution is zero by cancellation on an unused pair or because
+it fails adjacency. In a surviving assignment pick one image of
+each color on each side. The diagonal tests identify their words
+across sides. The off-diagonal tests make the resulting matrix of
+words symmetric off its diagonal. Thus $\sum_i c_i=0$ in $\F_2$.
+For the single odd charge $c=(1,0,\ldots,0)$ we get $A_c=0$.
+At charge zero the zero words give $A_0>0$. Some common deletion
+set must therefore leave unequal values, as claimed.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{thm:global} and \ref{thm:single}]
+The admissible set in \eqref{eq:k} contains zero and is bounded
+by $s$. On a noncomparable schedule its maximum is unbounded.
+For any fixed $a\ge1$ use failure of \eqref{eq:comparable} at
+$p=a$, $H=a2^a$ to find $s\ge a2^a$ with $N>s^a$.
+For example both dimensions grow along $n=a2^a$, $m=n^a$,
+$a\ge2$. Now Propositions~\ref{prop:cheap} and \ref{prop:boards}
+give polynomial total size and unbounded counting width. Distinct
+integer counts stay distinct over $F$. Proposition~\ref{prop:logical}
+rules out even agreement on the Boolean cube with any bounded-width
+presentation, and Theorem~\ref{thm:sep} rules out the separate
+test. The given patterns in particular have unbounded treewidth.
+
+This disproves all the universal implications on noncomparable
+schedules. On comparable schedules the positive directions follow
+from \S\ref{sec:lower}, the rigid construction of \S\ref{sec:upper}
+and Proposition~\ref{prop:logical}. A total size bound implies
+the same global orbit bound, and counting invariance on rational
+inputs implies it on zero-one inputs.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{P7} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/07-graph-width.pdf}{\emph{Short graph witnesses for arithmetic width}}, Tensor Geometry and Classical Complexity, paper VII, 2026.
+
+\bibitem{Dawar} A. Dawar, B. Pago and T. Seppelt, \href{https://arxiv.org/pdf/2502.06740v4}{\emph{Symmetric algebraic circuits and homomorphism polynomials}}, arXiv:2502.06740v4, 2026.
+
+\bibitem{P9} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/09-symmetric-circuits.pdf}{\emph{Gate orbits, rigid circuits and width on square matrices}}, Tensor Geometry and Classical Complexity, paper IX, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

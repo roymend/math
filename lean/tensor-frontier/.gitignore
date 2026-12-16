@@ -1,0 +1,10 @@
+.lake/
+OAI/
+Lemmata/
+FixedPointTheorems/
+__pycache__/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+*.log

@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Matching number and injective polynomials with unused positions},pdfsubject={Tensor geometry and classical complexity, XII}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-12}{XII}}\quad\textcolor{slate}{Matching number and injective polynomials}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Inj}{\operatorname{Inj}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-12}{XII}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Matching number and injective\\[2pt]polynomials with unused positions\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{We classify several measures of complexity of the
+injective polynomial of a simple bipartite pattern by its matching
+number. The amount of unused space in the host determines which
+measure we can handle. Arbitrarily slowly increasing room on both
+sides suffices for counting width. For ordinary and border arithmetic
+size we require the host size to be at most a fixed power of that
+room. We also give symmetric circuit criteria. The lower bounds
+use one selection identity. A matching of $k^2$ edges, even with
+additional edges between its endpoints, extracts a complete array
+of positive integral weights on two $k$-tuples.}
+
+\section{Host size and unused positions}\label{sec:intro}
+
+For a bipartite pattern $G=(L,R,E)$ with named sides, no isolated
+vertices and possibly repeated edge occurrences define
+\[
+ \Inj_{G,n,m}(X)=
+        \sum_{a:L\hookrightarrow[n],\ b:R\hookrightarrow[m]}
+                           \prod_{uv\in E} X_{a(u),b(v)} .
+\]
+Each arrow now means injection. Write $l=|L|$, $r=|R|$, $D=|E|$,
+and $\nu(G)$ for the maximum number of edges with pairwise disjoint
+endpoints. For a fitting pattern set
+\[
+                  N=n+m,\qquad g=\min(n-l,m-r).
+\]
+We allow arbitrary indexing, including different patterns at one
+host size. All bounds are uniform across the index set. Each
+polynomial may be multiplied by its own nonzero scalar $c$,
+for example the reciprocal of a side-preserving automorphism
+count in characteristic zero.
+
+\begin{theorem}[Simple patterns]\label{thm:class}
+Suppose every pattern fits and has no parallel edges. Work over
+a fixed characteristic-zero field. Each of the following assertions
+gives a criterion for $\nu(G)$ to be uniformly bounded.
+\begin{enumerate}
+\item If $g\to\infty$ as $N\to\infty$, bounded counting width on
+rational matrices is equivalent to bounded matching number.
+\item If in addition the schedule is comparable, the same holds
+for polynomial global orbit size of symmetric circuits and for
+polynomial total size of rigid symmetric circuits.
+\item If $N\le g^p$ for fixed $p\in\N$ and all sufficiently large
+$N$, the same holds separately for ordinary polynomial size and
+polynomial degree-$D$ border size, in each of the circuit, algebraic
+branching program and formula models.
+\end{enumerate}
+\end{theorem}
+
+Here growing room means that for every $a$ one threshold on $N$
+guarantees $g\ge a$. Comparability means that $N$ is at most a
+fixed power of $\min(n,m)$ whenever the latter is large. Counting
+width is invariance under equivalence in bounded-variable counting
+logic on the two sorts with rational entry predicates. The group
+of the symmetric circuits is $S_n\times S_m$, and unique lifts of
+input permutations specify rigidity. See \cite[\S1]{P10}.
+Ordinary sizes use binary arithmetic or affine-labeled branching
+programs. Degree-$D$ border size tests just the degree-$D$ coefficient
+vector against the Zariski closure over the algebraic closure of
+the field. The tested polynomial is homogeneous. See \cite[\S2]{P5}.
+
+\begin{theorem}[Square hosts]\label{thm:square}
+Over a fixed characteristic-zero field, take one pattern $G_n$
+per $n\times n$ host and scalars $c_n\ne0$. Allow repeated edges
+and assume $n-l,n-r$ both tend to infinity. Bounded matching number
+is equivalent to each of the following tests for $c_n\Inj_{G_n,n,n}$
+in each of the three lines of \cite[Theorem~1.1]{P9}.
+\begin{enumerate}
+\item Existence of a homomorphism presentation of bounded treewidth,
+pathwidth or treedepth, respectively.
+\item Polynomial orbit size in the corresponding symmetric circuit,
+skew circuit or formula model, with or without rigidity.
+\end{enumerate}
+\end{theorem}
+
+Dawar, Pago and Seppelt \cite[Theorem~7.8]{Dawar} study a
+sublinear regime for subgraph polynomials. See also the questions
+in \cite[p.~14]{DPS}. Our conditions measure the unused positions
+directly. The examples in \cite{P11} illustrate the importance of
+the distinction when an entire host side is used. Bounded matching
+number and bounded vertex cover size are equivalent because every
+cover meets each matching edge and the endpoints of any maximal
+matching form a cover.
+
+\begin{theorem}[Finite obstructions]\label{thm:finite}
+The following statements permit parallel edges over a fixed
+characteristic-zero field.
+\begin{enumerate}
+\item For $d+1<k$, if $\nu(G)\ge k^2$ and $g\ge k^3 2^k$,
+then counting width on rational inputs exceeds $d$.
+\item For every $p,a,b\in\N$ there are $K,g_0$ such that, if
+\[
+   g'\ge g_0,\quad l+g'\le n,\quad r+g'\le m,\quad
+   N,D\le (g')^p,\quad \nu(G)\ge K,
+\]
+then $c\Inj_{G,n,m}$ has degree-$D$ border circuit cost greater
+than $aN^b$ for every $c\ne0$. For simple patterns the bound on
+$D$ can be omitted with a change of thresholds.
+\end{enumerate}
+\end{theorem}
+
+\section{Selecting colors without requiring an induced matching}\label{sec:select}
+
+We work in characteristic zero throughout this calculation. Write
+$(z)_j=z(z-1)\cdots(z-j+1)$, including $(z)_0=1$.
+
+\subsection{Making copies and projecting multiplicities}\label{sec:clones}
+
+Let $T$ be a finite label set and add an inactive label $\bot$.
+A coarse assignment on a side with $a$ vertices is a function $f$
+to $T\cup\{\bot\}$. Give each label $j$ a capacity $u_j$ and
+replace it by $u_j$ distinct positions. If $b_j=|f^{-1}(j)|$,
+the number of injections inducing $f$ is
+\begin{equation}\label{eq:lifts}
+                        \prod_j(u_j)_{b_j}.
+\end{equation}
+Indeed choose an injection into each label's copy set independently,
+giving zero when a fiber is too large.
+
+Use capacity $u$ for $\bot$ and $v$ for every other label. Write
+$A(f)=a-b_\bot$, $\mathcal U(f)=\{j\in T:b_j>0\}$, and put
+\[
+           P_f(v)=\prod_{j\in T}(v)_{b_j},\qquad
+           \Phi_{s,k}(f)=\ind_{A(f)=s}[v^k]P_f(v).
+\]
+For $s\le a$ there are weights on the integer grid
+$0\le u\le a$, $0\le v\le s$ taking \eqref{eq:lifts} to
+$\Phi_{s,k}(f)$ for every $f$. First apply the linear functional
+on polynomials of degree at most $a$ that reads the coefficient
+of $(u)_{a-s}$ in the falling-factorial basis. Evaluation at
+$0,\ldots,a$ spans the dual by interpolation. Only assignments
+with $A(f)=s$ remain. Their $P_f$ have degree $s$, so ordinary
+coefficient extraction on $0,\ldots,s$ completes the claim.
+The order is important since a discarded assignment could have
+$v$-degree greater than $s$.
+
+If $|\mathcal U(f)|\ge k$, the coefficient is zero unless the
+cardinality equals $k$. In that case
+\begin{equation}\label{eq:factor}
+                [v^k]P_f(v)=(-1)^{A(f)-k}
+                       \prod_{j\in\mathcal U(f)}(b_j-1)! .
+\end{equation}
+This follows by taking the linear coefficient of every nonempty
+falling factorial.
+
+\begin{lemma}\label{lem:clones}
+Suppose $s\le\min(l,r)$ and $g\ge s|T|$. For a matrix $Z$ of
+polynomials of degree at most two indexed on both axes by
+$T\cup\{\bot\}$, the expression
+\[
+ \sum_{x:L\to T\cup\{\bot\}}\ \sum_{y:R\to T\cup\{\bot\}}
+        \Phi_{s,k}(x)\Phi_{s,k}(y)
+                      \prod_{uv\in E}Z_{x(u),y(v)}
+\]
+is a linear combination of at most
+$(l+1)(s+1)(r+1)(s+1)$ quadratic substitutions in
+$\Inj_{G,n,m}$.
+\end{lemma}
+\begin{proof}
+Use independent pairs $(u,v)$ on the two sides. Fill the copy
+blocks with the entries of $Z$, using zeros outside their union.
+A side needs at most $a+s|T|$ positions. Assignments using any
+spare positions vanish since there are no isolated vertices.
+Grouping by coarse assignments gives the two multiplicities in
+\eqref{eq:lifts}. Use the two grid functionals.
+\end{proof}
+
+\subsection{A product containing every ordered color pair}
+
+Take $s=k^2$, $T=[k]\times[q]$ with $k,q\ge1$ and write
+$Z^\ast$ for a table on the active labels. First we record the
+elementary sieve underlying this choice.
+
+\begin{lemma}\label{lem:color}
+Mark occurrences from a finite set $E$ by a color in $J$ or by
+no color, and give them weights $v_e$. For each $W\subseteq J$
+expand the product of $1+u v_e$ over marked occurrences whose colors
+are outside $W$. The alternating sum with signs $(-1)^{|W|}$,
+at coefficient $u^{|J|}$, is the sum of $\prod_{e\in S}v_e$
+over subsets $S$ selecting exactly one occurrence per color.
+\end{lemma}
+\begin{proof}
+The coefficient chooses $|J|$ occurrences. Each missing color
+permits cancellation by toggling its membership in $W$. Using all
+colors leaves no repetitions and only $W=\varnothing$ contributes.
+\end{proof}
+
+\begin{proposition}[Selection identity]\label{prop:select}
+Let $s\le\min(l,r)$ and $g\ge k^3q$. For any table $Z^\ast$
+of degree at most two, at most
+\begin{equation}\label{eq:number}
+        2^{k^2}(D+1)(l+1)(s+1)(r+1)(s+1)
+\end{equation}
+quadratic substitutions in $\Inj_{G,n,m}$ and a linear combination
+give
+\begin{equation}\label{eq:array}
+       \sum_{\alpha,\beta\in[q]^k} M_{\alpha,\beta}
+                  \prod_{i,j\in[k]}Z^\ast_{(i,\alpha_i),(j,\beta_j)} .
+\end{equation}
+The $M_{\alpha,\beta}$ are nonnegative integers independent of the
+table. If $\nu(G)\ge k^2$ they are all positive.
+\end{proposition}
+\begin{proof}
+For an active pair of labels with colors $i,j$, use the entry
+$1+u Z^\ast_{(i,a),(j,b)}$ when $(i,j)\notin W$. Use one in every
+other case within the copy blocks. Apply Lemma~\ref{lem:clones}
+and the sieve of Lemma~\ref{lem:color} with $J=[k]^2$,
+interpolating $[u^s]$ with $D+1$ samples. The degree in $u$ is
+at most $D$, and if $s>D$ this is the zero functional. This gives
+\eqref{eq:number}.
+
+For each surviving choice of occurrences, all $k$ colors occur on
+each side, hence at least $k$ labels on each side are occupied.
+Equation~\eqref{eq:factor} forces exactly $k$ occupied labels on
+each side and thus a unique letter for each color. Both exponents
+of $-1$ are $s-k$. Their signs cancel and the products of factorials
+give positive integral contributions. Grouping by the two tuples
+gives \eqref{eq:array}.
+
+For prescribed $\alpha,\beta$ choose $k^2$ disjoint edges, indexing
+them by the ordered color pairs. Assign the specified labels to their
+ends and make all remaining vertices inactive. Choose exactly these
+occurrences in the expansion. Extra occurrences can use the constant
+one in their factor. This gives a positive contribution to the
+specified coefficient.
+\end{proof}
+
+\section{The counting obstruction}\label{sec:parity}
+
+\begin{lemma}[Translation test]\label{lem:game}
+Let $d+1<k$, and shade every row and column position by a color
+in $[k]$. Fix charges $c_i\in\F_2$. For every $k$-by-$k$ bit
+matrix $B$ suppose there are permutations of the positions on
+each side, with the image of a position of shade $i$ determined
+by row $B_i$. Suppose $X,Y$ agree at corresponding positions of
+shades $i,j$ whenever
+\[
+             \sum_{h\ne a}B_{ah}=c_a\quad(\text{all }a),
+                     \qquad B_{ij}=B_{ji}.
+\]
+Then $X\equiv_d Y$ in counting logic.
+\end{lemma}
+\begin{proof}
+Relate partial assignments by permutations coming from a matrix
+with the prescribed row parities, symmetric between visible
+shades. Use a common default shade for unassigned symbols. At most
+$d$ shades are visible. Starting at the empty assignment is possible
+by correcting each row using another column. For the next move
+keep the visible rows. On each invisible row prescribe the entries
+against visible columns by symmetry. Use a different invisible
+column to correct the parity, possible since at least two colors
+remain invisible. The resulting permutations extend the old images
+and work for every single new position. Entry comparisons for
+recorded positions hold by the hypothesis, so the counting game
+of \cite[Lemma~2.1]{P10} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}, part 1]
+Use $q=2^k$ and letters in $\F_2^k$. In \eqref{eq:array} take
+as the entry of the active table the indicator of the following
+condition on $(i,a),(j,b)$.
+\[
+      i=j:\quad a=b,\quad\sum_{h\ne i}a_h=c_i,
+                \qquad
+      i\ne j:\quad a_j=b_i .
+\]
+For $c=0$ the all-zero words give a positive contribution. For a
+single unit charge the diagonal tests identify the two words of
+each color and the off-diagonal tests force symmetry, making
+the total off-diagonal sum even. This contradicts the charge.
+Thus \eqref{eq:array} distinguishes the two cases over $\Q$.
+
+All the sampling coefficients and dimensions in the selection
+identity can be chosen the same for the two charges. For each
+particular sample, shade active copies by their color. Permute the
+copies of $(i,a)$ by $a\mapsto a+B_i$, preserving copy number.
+Fix the inactive and spare positions, giving them a default shade.
+The test of Lemma~\ref{lem:game} holds since the row parities
+correct the diagonal charge, and equal reciprocal bits preserve
+each tested off-diagonal entry. This remains true for disabled
+pairs, padding and all the rational sample values of $u$. Each
+pair of sampled matrices is therefore indistinguishable. If
+$\Inj$ had counting width at most $d$, every sample and hence
+their common linear combination would agree. This contradicts
+the preceding separation. A nonzero scalar cannot remove that
+difference, also after embedding $\Q$ in $F$.
+\end{proof}
+
+\section{The arithmetic obstruction}\label{sec:hard}
+
+Set the table entry in \eqref{eq:array} equal to
+\[
+ Z^\ast_{(i,a),(j,b)}=
+       \begin{cases}
+             Y_{ij,a,b} & i<j,\\
+             \ind_{a=b} & i=j,\\
+             1 & i>j .
+       \end{cases}
+\]
+The result is the weighted colored clique
+\[
+       \sum_{\alpha\in[q]^k}M_{\alpha,\alpha}
+                              \prod_{i<j}Y_{ij,\alpha_i,\alpha_j}.
+\]
+Applying the same operations to $c\Inj$ multiplies each weight
+by $c$. Positivity and characteristic zero give full support
+whenever $\nu(G)\ge k^2$.
+
+\begin{lemma}[Cost of extraction]\label{lem:cost}
+Suppose $g\ge k^3q$, $\nu(G)\ge k^2$,
+$q\ge\max\{k^2,\binom{k}{2},2^{k^2}\}$ and $x\ge\max(N,D)$.
+If the degree-$D$ border circuit cost is at most $z$, the clique
+just displayed with weights scaled by $c$ has degree-$\binom{k}{2}$
+border circuit cost at most the following polynomial in $x,q,z$.
+\begin{align*}
+ U(z,x)&=(z+2)(2z+3)+2(x+1)^2 z,\\
+ B(r,s)&=s(8(r+1)^2+1)+4(r+1)^2,\\
+ z'&=2+3B(x^2,U(z,x)),\\
+ E(x,q,z)&=2+3q(x+1)^3(q+1)^2
+                   \big((x+1)(B(q^3,U(z',x))+1)+2\big).
+\end{align*}
+\end{lemma}
+\begin{proof}
+By homogeneity and \cite[Proposition~2.2]{P5} the first conversion
+gives a simultaneous bound $z'$ through the degree, since
+$nm\le x^2$. The number of substitutions in \eqref{eq:number}
+is at most $q(x+1)^3(q+1)^2$, and the target has
+$\binom{k}{2}q^2\le q^3$ variables. The substitution part of the
+same proposition now gives $E$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}, part 2]
+For fixed $p,a,b$ choose $B_0$ with
+\[
+              E(q^{3p},q,a(q^{3p})^b)\le q^{B_0}
+\]
+eventually. Only now set $k=4(B_0+1)^2$, $K=k^2$. For this $k$,
+\cite[Theorem~1.1]{P6} applied to graph cliques with support
+$q^k$ excludes degree-$\binom{k}{2}$ border circuit size $q^{B_0}$
+for all large $q$, since $\sqrt{k}/2=B_0+1$.
+
+Choose $q$ a power of two with $q^2\le g'\le q^3$, for example
+the largest dyadic integer at most $\sqrt{g'}$ for sufficiently
+large $g'$. As $g'$ grows we can assume $q\ge k^3$ and all fixed
+thresholds above. Thus $g'\ge k^3q$ and $N,D\le q^{3p}$. A bound
+$aN^b$ would give the forbidden clique by Lemma~\ref{lem:cost}.
+For a simple pattern $D\le nm\le N^2$, so using $2p$ in place of
+$p$ covers the asserted version.
+\end{proof}
+
+\section{Evaluation from a small vertex cover}\label{sec:cover}
+
+Suppose $\nu(G)<k$. Choose an inclusion-maximal matching. Its
+endpoints give a cover with parts $A\subseteq L$, $B\subseteq R$
+satisfying $|A|,|B|<k$, since any uncovered edge would extend
+the matching. In this section the pattern is simple.
+
+\begin{lemma}\label{lem:branches}
+Fix a cover $(A,B)$. For each pair of injections $x:A\hookrightarrow
+[n]$, $y:B\hookrightarrow[m]$ form the product of entries on edges
+from $A$ to $B$. Multiply it by two placement sums, one on each
+side. For the left side use
+\[
+ \sum_{z:L\setminus A\hookrightarrow[n]}
+           \prod_{u\in L\setminus A}W_{z(u),T_u},\quad
+ T_u=N_G(u)\subseteq B,\quad
+ W_{i,T}=\begin{cases}
+   0 & i\in x(A),\\
+   \prod_{j\in T}X_{i,y(j)} & i\notin x(A).
+ \end{cases}
+\]
+Use the transposed rule on the right. Summing the resulting products
+over $x,y$ gives $\Inj_{G,n,m}$ over any commutative semiring.
+\end{lemma}
+\begin{proof}
+Group injections by their restriction to the cover. The zeros in
+the displayed weights exclude clashes with those pinned images.
+There is no edge between the two remaining sides, so the two sums
+factor. Simplicity makes each neighborhood a sufficient record.
+\end{proof}
+
+\begin{lemma}[Type interpolation]\label{lem:type}
+Suppose objects have types in a finite set $\mathcal T$, and each
+host position $i$ in $U$ has weight $W_{i,T}$ for receiving type
+$T$. Write $h_T$ for the number of objects of that type. The sum
+of products of weights over all injective placements can be
+computed over an infinite field by a linear combination of at most
+$(|U|+1)^{|\mathcal T|+1}$ evaluations of
+\[
+            \prod_{i\in U}\Big(z_\bot+
+                           \sum_{T\in\mathcal T}W_{i,T}z_T\Big)
+\]
+at scalar vectors $z$. The weights may themselves be polynomials.
+\end{lemma}
+\begin{proof}
+If the objects do not fit the sum is zero. Otherwise mark each
+position by its type or by a blank when unused. For each marking
+with the required counts there are $\prod_T h_T!$ placements.
+Equivalently, composing with position permutations gives a bijection
+of the fibers of any two markings with the same histogram. Select
+the coefficient with exponents $h_T$ on the ordinary types and
+$|U|-\sum h_T$ on the blank and multiply by the common fiber size.
+Interpolation on a grid of $|U|+1$ distinct field elements in each
+coordinate extracts this coefficient.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+Over an infinite field, if $G$ is simple with $\nu(G)<k$, the
+ordinary size in each of the three models of $c\Inj_{G,n,m}$
+is at most
+\begin{align*}
+ T(N,r,s)&=(N+1)^{r+1}\big(N((r+1)(s+2)+1)+2\big),\\
+ A(k,N)&=k(2k+1)+2T(N,2^k,2k)+2,\\
+ S(k,N)&=2+3\big((N+1)^k\big((N+1)^k(A(k,N)+1)+1\big)+1\big)
+\end{align*}
+where the last line is the bound.
+\end{proposition}
+\begin{proof}
+Use the formula construction costs of \cite[Lemma~2.1]{P5}.
+For at most $r$ types with weight cost at most $s$, the local
+factor after specialization costs at most $(r+1)(s+2)$.
+Multiplying at most $N$ factors, scaling and adding each sample
+gives $T$. Here $r=2^k$ suffices by the neighborhood description,
+and a product of at most $k$ variables costs at most $2k$.
+The product of entries within the cover costs at most $k(2k+1)$.
+Combining the three factors yields $A$. Each cover part has at
+most $(N+1)^k$ possible injections. Sum first over one and then
+the other, scale by $c$, and compile the construction in the
+chosen model.
+\end{proof}
+
+\subsection{Counting width of a branch}\label{sec:countupper}
+
+\begin{lemma}\label{lem:couple}
+Given two partial assignments of equal $d$-variable counting type
+using $a$ symbols, choices of injections of a set of size $h$ into
+one sort can be paired by a bijection preserving equality of extended
+types if $a+h\le d$.
+\end{lemma}
+\begin{proof}
+Order the new elements. At each paired prefix use the bijection
+of the appropriate sort for one more symbol from
+\cite[Lemma~2.1]{P10}. Equality with a previous symbol is an atomic
+test, so the bijection carries the positions already used for the
+new injection to their mates. Restrict to the remaining positions.
+The resulting bijections of children give a bijection of all leaves
+in the trees of injective choices. This uses only the ability to
+answer every one-symbol extension by a type-preserving bijection
+of the specified sort.
+\end{proof}
+
+If $|A|+|B|<d$, apply Lemma~\ref{lem:couple} first to the row pins
+and then the column pins. At paired choices one spare symbol gives
+a row bijection preserving all entries against the pinned columns
+and the identities of the pinned rows. Likewise obtain a column
+bijection against the pinned rows. Each transports its placement
+sum by composition, and the center products agree by atomic tests.
+Lemma~\ref{lem:branches} proves counting width at most $d$, also
+after scaling. These comparisons over rational matrices are
+unchanged under a characteristic-zero field embedding and
+nonzero scaling.
+
+\section{Symmetry and the family conclusions}\label{sec:symmetry}
+
+\subsection{Collision quotients on a square}\label{sec:merge}
+
+For an arbitrary finite set $A$ and any weights $w$ of maps to a
+finite set $X$ in a commutative ring, use the identity
+\[
+ \sum_{f:A\hookrightarrow X}w(f)=
+      \sum_{D\subseteq\{(i,j)\in A^2:i\ne j\}}(-1)^{|D|}
+               \sum_{v:A/{\sim_D}\to X}w(v\circ\pi_D),
+\]
+where $\sim_D$ is the equivalence generated by the indicated
+equalities and $\pi_D$ is the quotient map. A map contributes the
+alternating sum over subsets of its ordered collisions, equal
+to one for injections and zero otherwise.
+
+Apply this formula independently to both sides of a pattern.
+The resulting homomorphism sum uses quotients of the two vertex
+sets, retaining all edge occurrences. Thus it is valid for parallel
+edges as well. Every cover descends to a cover of no greater size.
+A cover of size $a$ gives each of the three widths at most $a+1$.
+Remove the cover vertices first. The outside boundary stays
+inside the cover, and the independent remainder can be scanned
+one by one for treewidth and pathwidth, or split into singletons
+for treedepth. Apply \cite[Lemma~2.1]{P7}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:square}]
+Bounded matching number thus gives the three presentations. A
+width-$w$ presentation forces counting invariance with $w+1$
+variables by \cite[Proposition~2.2]{P10}. Evaluating on rational
+matrices and canceling the nonzero scalar recovers the unscaled
+rational injection sum. Part 1 of Theorem~\ref{thm:finite} with
+$k=w+3$ rules out a matching of size $k^2$ for every sufficiently
+large host. The finitely many small indices pose no problem.
+Use \cite[Theorem~1.1]{P9} to conclude both orbit statements.
+\end{proof}
+
+\subsection{Filling the rectangle}\label{sec:padding}
+
+For a simple $G$ embed its two sides into the host using fixed
+injections. Let $M$ be the Boolean matrix of that copy, with zeros
+elsewhere. Write $\mathcal O_M(X)$ for the sum of the product
+over its ones after all pairs of permutations of the host sides.
+Over any commutative semiring,
+\begin{equation}\label{eq:pad}
+            \mathcal O_M(X)=(n-l)!(m-r)!\ \Inj_{G,n,m}(X).
+\end{equation}
+Indeed every pair of injections is induced by the same number
+of extending permutations. There are $(n-l)!$ choices on the row
+complement and $(m-r)!$ on the column complement. Simplicity ensures
+there is one factor for each occupied cell.
+
+If $\nu(G)<k$, deleting the embedded cover uses at most $2k$
+positions and leaves only zeros. Apply the rigid circuit construction
+for patterns made dependent on one coordinate by bounded deletions
+in \cite{P13}. That construction uses only the deletion condition.
+It is proved independently of the lower bounds here. Multiplying
+its scalar by the inverse of the two factorials in \eqref{eq:pad}
+gives polynomial rigid total size for $c\Inj$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+The branch argument gives counting sufficiency. Conversely, given
+a counting width bound $d$, take $k=d+2$ and use growth of the
+gap to apply Theorem~\ref{thm:finite}. For all sufficiently large
+$N$ we have $\nu(G)<k^2$. On the remaining hosts $\nu(G)\le N$
+gives a uniform bound even for infinitely many indices of bounded
+size. On a comparable schedule, polynomial global orbit size gives
+bounded counting width by \cite[Theorem~1.2]{P10}. The rigid total
+size construction above closes the implications.
+
+For ordinary sizes use Proposition~\ref{prop:upper} and the fact
+that exact programs give border bounds. Conversely a polynomial
+border bound in any model gives a polynomial border circuit bound
+by \cite[Lemma~2.1]{P5}, since there are at most $N^2$ variables.
+Use part 2 of Theorem~\ref{thm:finite} with $g'=g$. The hypothesis
+$N\le g^p$ eventually ensures that the required gap threshold
+is reached whenever $N$ is sufficiently large. The same small-host
+argument completes the proof.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{P10} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/10-rectangular-symmetry.pdf}{\emph{When gate orbits characterize treewidth on rectangular matrices}}, Tensor Geometry and Classical Complexity, paper X, 2026.
+
+\bibitem{P5} \href{https://github.com/roymend/math/blob/main/complexity-theory/algebraic-complexity/papers/05-weighted-state-sums.pdf}{\emph{Weighted state sums and coefficient limits in three arithmetic models}}, Tensor Geometry and Classical Complexity, paper V, 2026.
+
+\bibitem{P9} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/09-symmetric-circuits.pdf}{\emph{Gate orbits, rigid circuits and width on square matrices}}, Tensor Geometry and Classical Complexity, paper IX, 2026.
+
+\bibitem{Dawar} A. Dawar, B. Pago and T. Seppelt, \href{https://arxiv.org/pdf/2502.06740v4}{\emph{Symmetric algebraic circuits and homomorphism polynomials}}, arXiv:2502.06740v4, 2026.
+
+\bibitem{DPS} P. Dwivedi, B. Pago and T. Seppelt, \href{https://doi.org/10.1145/3798129.3800779}{\emph{Lower bounds in algebraic complexity via symmetry and homomorphism polynomials}}, STOC 2026, 631--640. Numbering from the \href{https://arxiv.org/pdf/2601.09343v1}{full version, arXiv:2601.09343v1}.
+
+\bibitem{P11} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/11-subgraph-counterexample.pdf}{\emph{A two-variable counterexample to the logical vertex cover conjecture}}, Tensor Geometry and Classical Complexity, paper XI, 2026.
+
+\bibitem{P6} \href{https://github.com/roymend/math/blob/main/complexity-theory/algebraic-complexity/papers/06-clique-polynomials.pdf}{\emph{Arithmetic lower bounds for clique polynomials with missing terms}}, Tensor Geometry and Classical Complexity, paper VI, 2026.
+
+\bibitem{P7} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/07-graph-width.pdf}{\emph{Short graph witnesses for arithmetic width}}, Tensor Geometry and Classical Complexity, paper VII, 2026.
+
+\bibitem{P13} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/13-saturated-patterns.pdf}{\emph{Deleting rows and columns in full-size subgraph polynomials}}, Tensor Geometry and Classical Complexity, paper XIII, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

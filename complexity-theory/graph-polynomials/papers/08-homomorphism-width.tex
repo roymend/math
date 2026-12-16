@@ -1,0 +1,724 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Width and cancellation in homomorphism polynomials},pdfsubject={Tensor geometry and classical complexity, VIII}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-8}{VIII}}\quad\textcolor{slate}{Homomorphism polynomials}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-8}{VIII}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Width and cancellation in\\[2pt]homomorphism polynomials\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{We classify polynomial arithmetic complexity of
+reduced sums of bipartite homomorphism polynomials over any field
+of characteristic zero. With polynomial degree and polynomial list
+length, total volume at most the host order suffices. Two other
+conditions suffice separately, namely fixed fractional room on each
+side or coefficients without a nontrivial nonnegative integral
+relation. The widths are treewidth for circuits, pathwidth for
+branching programs and treedepth for formulas. The classification
+survives Zariski closure. We also rule out all alternative
+bounded-width presentations of the hard families. The proof combines
+parity on a fixed graph with isolation of a single vector of wire
+changes and an interpolation lemma for sparse polynomials in power sums.}
+
+\section{Which presentation controls the complexity?}\label{sec:setting}
+
+For a bipartite multigraph $P$ with named sides $L,R$ and edge
+occurrences $E$, write $l=|L|$, $r=|R|$ and $e(P)=|E|$. We allow
+the empty pattern and exclude isolated vertices. Over a field $F$
+of characteristic zero put
+\[
+ \Hom_{P,n}(X)=\sum_{a:L\to[n],\,b:R\to[n]}
+                  \prod_{uv\in E} X_{a(u),b(v)} .
+\]
+The two functions are unrestricted. At each $n$ let
+\[
+       f_n=\sum_{i\in I_n}c_i\Hom_{P_i,n},\qquad
+       h_n=|I_n|,\qquad d_n=\deg f_n .
+\]
+The list is finite and reduced. This means that each coefficient is
+nonzero and that distinct terms are nonisomorphic with the sides
+respected and edge multiplicities preserved. Use degree zero for the
+zero polynomial. There are no uniformity or monotonicity requirements.
+
+Choose one line of the following table throughout.
+\[
+\begin{array}{lll}
+\toprule
+\text{Model}&\text{Width}&\text{Witness graph}\\\midrule
+\text{Arithmetic circuit}&\tw&\text{Split grid}\\
+\text{Algebraic branching program}&\pw&\text{Complete binary tree}\\
+\text{Arithmetic formula}&\td&\text{Path}\\\bottomrule
+\end{array}
+\]
+Use treewidth and pathwidth with bag size minus one, and treedepth
+with a single vertex of depth one. See \cite[\S1]{P7} for conventions.
+For circuits and formulas count binary operations $+,-,\times$,
+allowing reuse in circuits. For branching programs count vertices
+and affine-labeled edges. Constants in $F$ are allowed. A simultaneous
+border bound through degree $d$ puts the coefficients of all degrees
+$0,\ldots,d$ in the Zariski closure over $\overline F$ of the
+corresponding vectors from programs of the given size over
+$\overline F$. A separate bound takes the closure for each homogeneous
+degree on its own, with one common size bound. Neither test constrains
+higher coefficients of the approximants. See \cite[\S2]{P5}.
+
+Use any one of the following hypotheses on the whole family.
+\begin{enumerate}
+\item[(V)] $l_i+r_i\le n$ for every term at order $n$.
+\item[(S)] For some fixed $\eta>0$,
+$\max(l_i,r_i)\le (1-\eta)n$ for every term.
+\item[(C)] At each $n$, if $a_i\in\N$ and some $a_i>0$ then
+$\sum_i a_i c_i\ne0$.
+\end{enumerate}
+Here $\N$ contains zero. For (C) it suffices to have at each $n$
+an additive map $F\to\R$ positive on the listed coefficients.
+Applying the map to a putative relation proves this criterion.
+Positive real parts over $\mathbb C$ suffice.
+
+\begin{theorem}[Arithmetic classification]\label{thm:width}
+Suppose $d_n$ and $h_n$ are polynomially bounded in $n$ and one of
+{\rm(V), (S), (C)} holds. The following are equivalent.
+\begin{enumerate}
+\item The widths of all the $P_i$ at all $n$ are bounded by a constant.
+\item The family has polynomial size in the chosen model.
+\item It has polynomial simultaneous border size through $d_n$.
+\item It has polynomial separate border size through $d_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Necessity and changes of presentation]\label{thm:long}
+Under {\rm(V)} allow $h_n\le\exp(n^{1/2-\delta})$ eventually, for
+any fixed $0<\delta<1/2$. Under {\rm(S)} or {\rm(C)} allow arbitrary
+finite $h_n$. Then the following hold.
+\begin{enumerate}
+\item With polynomial $d_n$, each of the three size bounds in
+Theorem~\ref{thm:width} implies bounded width.
+\item Without any degree bound, the polynomial family has some
+presentation as sums of uniformly bounded-width patterns if and
+only if the displayed presentation has bounded width. The competing
+lists may have arbitrary length, degree, volume and coefficients.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:one}
+For a single pattern per $n$ with polynomially many edge occurrences
+the three arithmetic tests are equivalent to bounded width, regardless
+of volume. The assertion about competing presentations holds for a
+single pattern even without the edge bound.
+\end{corollary}
+\begin{proof}
+A singleton with coefficient one satisfies (C) by characteristic
+zero. Its degree is at most the number of edge occurrences.
+\end{proof}
+
+\step{Relation to earlier questions}
+Dwivedi, Pago and Seppelt \cite[Corollary~3.6, Theorems~3.7--3.8
+and p.~14]{DPS} study symmetry, ordinary computation and width.
+Their theorem on ordinary circuit complexity of sums uses volume
+at most $n^{1-\epsilon}$, a monotonicity condition on maximum
+treewidth and a parameterized complexity hypothesis. Theorems
+\ref{thm:width} and \ref{thm:long} reach volume $n$ and allow
+arbitrarily sparse subsequences of large width. In particular
+unbounded maximum treewidth under (V) with polynomial degree and
+length precludes both VP and polynomial border circuit size.
+The threshold in (V) is literal. A bound of $Cn$ for arbitrary
+$C>1$ alone lies outside this assertion.
+
+\begin{example}\label{ex:star}
+The question on p.~14 of \cite{DPS} also admits a literal reading
+with $\Omega(1)$ in place of unbounded growth. A star with one left
+center and $n-1$ right leaves for $n\ge2$ has volume $n$ and
+treewidth exactly one. One bag per edge suffices, and an edge
+requires a bag of size two. Its polynomial is
+$\sum_i(\sum_j X_{ij})^{n-1}$. Use the empty pattern for $n<2$.
+Thus even the exact volume boundary admits positive constant
+treewidth and polynomial size.
+\end{example}
+
+\subsection{Degree and the easy implications}\label{sec:degree}
+
+If both sides of every term fit in $[n]$, each $e(P_i)\le d_n$.
+Fix $i$ and choose a term $j$ maximizing
+$l_j+r_j$ among the terms with $e(P_j)=e(P_i)$. An injective assignment on each side
+of the maximal term writes a monomial displaying all its vertices.
+Any term contributing to that monomial has to cover all displayed
+row and column names. Maximality makes both maps bijective onto
+these sets. Equality of the exponent matrices now gives an
+isomorphism. The coefficient is a positive integer times one
+nonzero $c_j$. Thus the degree $e(P_i)$ actually occurs.
+
+Under (C) the same degree bound holds for $n>0$ by mapping every
+vertex to name $1$ on its side. The coefficient of
+$X_{11}^{e(P_i)}$ is a nontrivial nonnegative integral combination
+of the listed coefficients. The single order $n=0$ can be handled
+separately. Now the dynamic programs of \cite[Proposition~2.2]{P7}
+give polynomial size for bounded width and polynomial list length.
+Exact programs give simultaneous border bounds by taking their
+own coefficients. The two border tests are equivalent at polynomial
+degree by \cite[Proposition~2.2]{P5}, with $n^2$ variables.
+
+\section{A common substitution for the whole list}\label{sec:extract}
+
+Fix a witness graph $G=(V,E_G)$ from the chosen line of the table.
+Write $S$ for its set of ports, two for each wire $e\in E_G$.
+Order the two ends of each wire, and choose one reference port per
+vertex. The maximum degree is three. Use the following marking
+of a pattern, as in \cite[\S1]{P7}.
+\begin{itemize}
+\item Each vertex is ordinary, a hub of type $u\in V$, or an interior
+vertex of a wire $e$. Each occurrence is inactive or active for one
+wire. Both ends of an active occurrence must be interiors of that
+wire or hubs of its endpoint types.
+\item Each port occurs at exactly one active hub incidence. At an
+interior vertex the active degree is even. At a hub the count for
+each port plus the count for the reference port is even.
+\end{itemize}
+A pattern admitting such a marking with at most $B$ active occurrences
+is \emph{eligible} at budget $B$. All ports of a given type $u$ lie
+at one active hub. Indeed they have the same parity at the hub of
+the reference incidence and occur once globally.
+
+\subsection{Positions, events and weights}\label{sec:event}
+
+Use a finite elementary abelian two-group $A$ of size $q$ as the
+alphabet. Fix integers $o,s,m$ for ordinary names, serial numbers
+and auxiliary names. A base color is one of
+\[
+   i\in[o],\qquad (u,z),\ z\in A^{E_G(u)},\qquad
+   (e,x,j),\ x\in A,\ j\in[s].
+\]
+These designate the three vertex roles. A matrix position on either
+axis consists of a base color, local sign bits and a name in $[m]$.
+For every nonordinary role give one bit to each possible local parity
+test, with irrelevant bits unused. Use no bits for an ordinary role.
+If the common number of tests is $K$, then
+\begin{equation}\label{eq:positions}
+             m\big(o+2^K(|V|q^3+|E_G|qs)\big)
+\end{equation}
+positions suffice on each axis. Assume this upper bound is at most
+$n$. Identify positions with some names in $[n]$ and pad unused
+entries by zero. Every vertex occurs in a factor, so padding introduces
+no contributions.
+
+An \emph{event} consists of a term, an assignment of base colors to
+its vertices and an activity choice on every occurrence satisfying
+the marking rules. An active occurrence on $e$ reads the two values
+displayed for $e$ at its ends, using the incident coordinate at a
+hub. Record $(e,x+y)$ if these are $x,y$. Record a separate symbol
+$\bot$ for an inactive occurrence. All changes in $A$ are allowed.
+Write $v$ for the histogram of records, $k$ for the active count,
+and $b_e$ for the value at the first hub on wire $e$. The other hub
+has value
+\begin{equation}\label{eq:change}
+                b_e+\Delta_e(v),\qquad
+      \Delta_e(v)=\sum_{x\in A}v_{e,x}x .
+\end{equation}
+In the sum of the changes the interior values occur an even number
+of times. This proves the identity even if the active subgraph has
+extra components or branches \cite[Lemma~3.1]{P7}.
+
+Give a formal variable $t_{\gamma,\gamma'}$ to each ordered pair
+of base colors decorated by auxiliary names, omitting the bits.
+For an event $a$ of pattern $P_i$ let $M(a)$ be the number of
+local bit assignments and put
+\[
+ C_{k,v,b}(t)=
+ \sum_{a\text{ with }(k,v,b)} c_{i(a)}M(a)
+        \sum_{y:V(P_{i(a)})\to[m]}
+               \prod_{uv\in E(P_{i(a)})}
+               t_{(x_u,y_u),(x_v,y_v)} .
+\]
+Here $x$ is the base coloring and the left endpoint is written first.
+Say $v$ is live at $k$ if some $C_{k,v,b}$ is nonzero as a polynomial.
+
+\begin{lemma}\label{lem:shift}
+For a live $v$, all $C_{k,v,b}$ are nonzero and there is one
+specialization of the tags in $F$ making them all nonzero.
+\end{lemma}
+\begin{proof}
+Translate every displayed coordinate of wire $e$ by the same $g_e\in A$.
+This permutes colors and tags, preserves the entire histogram and
+the bit multiplicity, and sends $b$ to $b+g$. These translations
+are transitive. The product of the resulting nonzero polynomials
+has a nonzero evaluation over the infinite field $F$.
+\end{proof}
+
+\subsection{Extracting one histogram at polynomial cost}
+
+\begin{proposition}\label{prop:extract}
+Suppose the palette fits by \eqref{eq:positions}, some histogram
+is live, and every term has at most $d$ occurrences. For a constant
+$T$ depending only on $G$, a linear combination of at most
+$(2T+1)(d+1)^4$ substitutions of degree at most two in $f_n$
+equals
+\[
+           \sum_{b\in A^{E_G}} W_b
+                       \prod_{u\in V}Y_{u,b|_{E_G(u)}} ,
+             \qquad W_b\in F^\times .
+\]
+Moreover every expression of $f_n$ as a finite sum of scalar
+multiples of homomorphism polynomials contains a nonzero term
+eligible for $G$ at some budget.
+\end{proposition}
+\begin{proof}
+Fix an active count $k$ with a live histogram and choose a live $w$
+at that count maximizing $\sum_j w_j^2$. The coordinates include
+$\bot$. For every other live $v$ at this $k$,
+\[
+             2w\cdot v=\|w\|^2+\|v\|^2-\|w-v\|^2<2\|w\|^2 .
+\]
+All scores $w\cdot v$ are at most $d^2$. Choose the common tag
+specialization for $w$ from Lemma~\ref{lem:shift}.
+
+\step{A marker for all ports at once}
+Number the $a=|S|$ ports from $0$ and set
+\[
+ D_j=(a+1)^j,\quad H=1+(a+1)\sum_jD_j,\quad
+ \lambda_j=H+D_j,\quad T=\sum_j\lambda_j .
+\]
+If $m_j\ge0$ are integral and $\sum_jm_j\lambda_j=T$, then each
+$m_j=1$. Indeed $(a+1)H>T$, so $\sum_jm_j\le a$ and the low part
+$\sum_jm_jD_j$ is below $H$. Compare base-$(a+1)$ digits. This
+marker works even before bounding individual port counts.
+
+\step{Local entries}
+For each pair of positions sum over inactivity and the wires
+allowed at both ends. For one such choice multiply the following
+factors.
+\begin{enumerate}
+\item Use the specialized tag of the pair, once even for inactivity.
+\item At each end multiply by $(-1)^{z\cdot \tau}$, where $z$ is
+the local bit vector and $\tau$ lists this incidence's contributions
+to local parity tests. Inactivity contributes zero.
+\item At a hub of type $u$ incident actively via its reference port,
+write one $Y$ variable. Its index tuple is the displayed tuple at
+that hub with $\Delta_e(w)$ added to every second-end coordinate
+$e$. All other incidences write $1$.
+\item Multiply by a power of a scalar parameter $\xi$. For record
+$j$, activity indicator $a'$ and sum $M'$ of the port weights
+at the active hub ends, take exponent
+\[
+              w_j+(d^2+1)\big(a'+(d+1)M'\big).
+\]
+\end{enumerate}
+These entries are quadratic in the table variables. Expanding $f_n$
+chooses positions at vertices and activities at occurrences.
+Summing local bits uses $\sum_{z=0,1}(-1)^{zt}=2\ind_{2\mid t}$,
+so the survivors acquire exactly the multiplicity $M(a)$.
+The total exponent has the form
+\[
+              w\cdot v+(d^2+1)\big(k'+(d+1)M\big),
+\]
+where $k'\le d$ and $M\le 2dT$. Select the exponent with fields
+$(w\cdot w,k,T)$. The radix bounds and the marker enforce all
+event rules and the desired score.
+
+\step{Why the order of summation matters}
+Every surviving event emits one variable per hub type. By
+\eqref{eq:change} its product is determined by $v,b,w$ alone.
+Before specialization its scalar coefficient after grouping is
+$C_{k,v,b}$. Consequently every nonlive $v$ disappears, even if
+its score tied that of $w$. The unique live maximizer leaves
+precisely the desired monomials, since adding $\Delta_e(w)$ twice
+is zero. The specialized $C_{k,w,b}$ give the $W_b$.
+All exponents are strictly below
+\[
+                 (d^2+1)(d+1)(2dT+1)\le(2T+1)(d+1)^4 .
+\]
+Univariate interpolation at that many distinct scalars realizes
+the coefficient as a linear combination.
+
+Given any second expression for $f_n$, increase $d$ first to bound
+both lists. The same procedure on the first expression still gives
+a nonzero answer, as every assignment has its own monomial. The
+second expression has the same value under each substitution.
+Its expansion must therefore have a surviving event of nonzero
+coefficient. This last use of interpolation incurs no size constraint.
+\end{proof}
+
+\section{Three ways to keep a coefficient}\label{sec:live}
+
+\begin{lemma}[Distinct colors]\label{lem:distinct}
+Let a pattern be maximal in the coordinatewise order of $(l,r)$
+among those eligible at budget $B$. If $o\ge\max(l,r)$, $qs\ge2B$
+and $m\ge1$, there is a live histogram at some $k\le B$.
+\end{lemma}
+\begin{proof}
+Take one marking. Give all untouched vertices ordinary colors
+injectively on each side. The active hubs of different types are
+already distinguished. Among the at most $2B$ touched vertices,
+interiors can be given distinct pairs of alphabet value and serial
+number. Use any hub tuples, for instance zero, and one common
+auxiliary name. This base coloring is injective on each side and
+defines an event.
+
+Its tag product displays the pattern with all multiplicities. Any
+event with this product in the same group $(k,v,b)$ comes from
+an eligible pattern with both side sizes at least as large. By
+maximality the two sizes agree and the labeled incidence matrices
+give an isomorphism. Reducedness forces the same list index. The
+tag monomial thus has coefficient a positive integer times the
+selected $c_i$.
+\end{proof}
+
+\begin{lemma}[A small auxiliary matrix]\label{lem:narrow}
+Suppose there is an eligible term at budget $B$, $o,s\ge1$,
+and all eligible terms at that budget have $\min(l,r)\le b$.
+If for some integer $t\ge0$
+\begin{equation}\label{eq:small}
+    h_nm^b\le2^t,\qquad (t+1)(2t+1)+b+1\le m ,
+\end{equation}
+there is a live histogram at some $k\le B$.
+\end{lemma}
+\begin{proof}
+An eligible marking lifts to an event even with repeated colors,
+by setting displayed values to zero. Fix its group $(k,v,b')$.
+Identify every tag with the entry $X_{y,y'}$ of an $m\times m$
+matrix given by its two auxiliary names. Then
+\[
+                C_{k,v,b'}\ \longmapsto\
+                 \sum_i N_i c_i\Hom_{P_i,m}(X)
+\]
+where $N_i$ is the sum of the positive bit multiplicities over
+events of index $i$ in the group. Some $N_i>0$, and all nonzero
+summands come from eligible terms. Apply
+Proposition~\ref{prop:small} below.
+\end{proof}
+
+\begin{lemma}[Coefficient criterion]\label{lem:pos}
+In case {\rm(C)}, one ordinary name, one serial number and one
+auxiliary name suffice for liveness whenever a term is eligible.
+\end{lemma}
+\begin{proof}
+Use the same group and set every tag to one. Each homomorphism
+polynomial on the one-by-one all-ones matrix equals one. The
+resulting sum $\sum_i N_i c_i$ is nonzero by (C).
+\end{proof}
+
+\section{Sparse polynomials in power sums}\label{sec:moments}
+
+Here we prove the separation principle needed in Lemma~\ref{lem:narrow}.
+For context on the geometry of the power sum map see \cite{Power}.
+The bounds below depend on the number of monomials and tolerate
+arbitrarily large orders and degrees.
+
+Work over an algebraically closed extension $L$ of $F$ containing
+algebraically independent tuples over $F$ of every finite length,
+such as the algebraic closure of the rational function field in
+countably many indeterminates. Put $p_a(x)=\sum_i x_i^a$. For fixed
+distinct positive orders $(a_j)_{j\in J}$ with $J$ finite, call a
+vector $u$ reachable with $r$ entries if $u_j=p_{a_j}(x)$ for some
+$x\in L^r$. We may pad by zeros. Concatenation adds vectors, and
+scaling the entries by $z$ scales coordinate $j$ by $z^{a_j}$.
+
+\begin{lemma}[Exact zero sets]\label{lem:zeros}
+For any set $D$ of $c$ distinct positive integers there are $2c+1$
+entries whose vanishing positive power sums have orders exactly $D$.
+\end{lemma}
+\begin{proof}
+First, $r$ power sums of distinct positive orders in $r$ independent
+indeterminates are algebraically independent. Their Jacobian at
+$x_i=2^i$, $0\le i<r$, has columns
+$a_j(2^{a_j-1})^i$. Its determinant is nonzero by Vandermonde
+and characteristic zero. Indeed a nonzero polynomial relation of
+minimal degree would by the chain rule give a vector of evaluated
+partial derivatives in the kernel over the rational function field.
+All would vanish, contrary to minimality since a nonconstant
+polynomial has a nonzero partial derivative.
+
+Take $c+1$ algebraically independent entries $x$ over $F$. The $D$
+power sums together with any one further order are independent.
+Choose $c$ more entries $y$ with $p_a(y)=-p_a(x)$ for $a\in D$.
+To justify the choice, identify the subfield generated by the $D$
+power sums in $c$ indeterminates with that generated by the target
+values, which are independent. The ambient rational function field
+in the $c$ indeterminates is algebraic over that subfield by
+transcendence degree. Extend the embedding into $L$ and use the
+images of the indeterminates. Any further cancellation would put
+$c+1$ algebraically independent values into $F(y)$, an impossibility.
+\end{proof}
+
+\begin{lemma}[Sparse evaluation]\label{lem:sparse}
+Let $P\in L[U_j:j\in J]$ be nonzero with at most $2^t$ monomials,
+and let $D\subseteq J$ be $c$ coordinates absent from $P$. There
+is a reachable $u$ with
+\[
+       C(t,c)=(t+1)(2(c+t)+1)
+\]
+entries such that $u_j=0$ exactly on $D$ and $P(u)\ne0$.
+\end{lemma}
+\begin{proof}
+Choose a block $v$ with $2c+1$ entries vanishing exactly on $D$
+among the indicated coordinates by Lemma~\ref{lem:zeros}. This
+proves the one-monomial case. Induct on $t$. In the other case
+divide out the common monomial factor, obtaining $Q$ in which
+each variable is missing in at least one monomial. That factor
+will be nonzero at any point with the required zero pattern.
+Choose a variable $U_b$ occurring in $Q$ of least order $a_b$.
+
+Both the monomials containing $U_b$ and those omitting it form
+nonempty classes. If at most $2^{t-1}$ contain it, apply induction
+to $\partial_b Q$ with the same $D$. Its terms remain distinct
+and nonzero by characteristic zero. At the returned point $u$,
+\[
+     [z^{a_b}]\,Q\big((u_j+v_jz^{a_j})_j\big)
+                     =v_b(\partial_b Q)(u)\ne0 .
+\]
+Indeed only one occurrence with the least order can supply this
+power. Otherwise at most $2^{t-1}$ terms omit $U_b$. Apply induction
+to $Q|_{U_b=0}$ with zero set $D\cup\{b\}$. At that $u$ the same
+polynomial in $z$ has nonzero constant term.
+
+In both cases choose $z$ avoiding the roots of this polynomial
+and of all coordinate polynomials outside $D$, each nonzero since
+$v_j\ne0$ there. The point is reachable by adding the scaled block
+to $u$. The cost fits since
+$C(t-1,c+1)+2c+1\le C(t,c)$.
+\end{proof}
+
+\begin{proposition}[Sparse high part]\label{prop:high}
+Let $P$ be nonzero with at most $2^t$ distinct monomials, each
+of ordinary total degree at least $k$. For any sum $Q$ of monomials
+of total degree below $k$, the polynomial $P+Q$ has a nonzero
+evaluation on power sums of $m$ entries if
+$m\ge C(t,0)+k$.
+\end{proposition}
+\begin{proof}
+Write $\rho(z)=(z^{a_j})_j$ and
+$\delta_z P(u)=P(u+\rho(z))-P(u)$. We claim that for some $u$
+reachable with $C(t,0)$ entries some $k$-fold difference of $P$
+is nonzero at $u$. For $k=0$ this is Lemma~\ref{lem:sparse}.
+For $k>0$, choose the least order $a_b$ occurring. Then
+$[z^{a_b}]\delta_z P=\partial_bP$. This derivative has the
+same sparsity bound, is nonzero, and has minimum degree at least
+$k-1$. Apply induction to it. Taking the other $k-1$ differences
+commutes with extracting this coefficient, so some value of $z$
+works.
+
+Every $k$-fold difference kills $Q$, since a difference lowers
+ordinary degree. If $P+Q$ vanished on all such power sums, the
+difference at $u$ would also vanish. Each term in its expansion
+adds at most $k$ entries to $u$.
+\end{proof}
+
+\begin{proposition}[One small side]\label{prop:small}
+Take at most $h$ pairwise nonisomorphic patterns with coefficients
+in $F$, at least one nonzero. Suppose each nonzero term has
+$\min(l,r)\le b$, with the small side allowed to vary. If
+$hm^b\le2^t$ and $C(t,0)+b+1\le m$, the combination of their
+homomorphism polynomials is nonzero on some $m\times m$ matrix
+over $F$.
+\end{proposition}
+\begin{proof}
+Drop zero coefficients. If some left side exceeds $b$, set
+$k=b+1$. If only a right side exceeds $b$, transpose all patterns
+and use this same choice. Otherwise take $k=0$. Thus a nonempty
+set of terms has $l\ge k$, and each such term has $r\le b$.
+Call these terms high.
+
+Let $D$ bound all edge counts and use columns $j=0,\ldots,m-1$.
+Specialize the matrix to
+\[
+                 X_{ij}=x_i^{(D+1)^j}.
+\]
+For a fixed map of the right side to columns, each left vertex
+has a vector $\nu$ of incident counts by column. It is nonzero
+and determines the distinct positive order
+$a(\nu)=\sum_j\nu_j(D+1)^j$ by radix uniqueness. Summing the row
+assigned to this vertex gives $p_{a(\nu)}(x)$. Thus each column
+assignment contributes a monomial in formal moments of ordinary
+degree $l$, encoded by its multiset of row vectors.
+
+The high part has at most $hm^b$ terms before collection. To see
+that it survives collection, take a high pattern of largest $r$
+and assign its columns injectively. Every named column occurs in
+the multiset of row vectors, so another high assignment with this
+profile must use at least as many right vertices. By maximality
+it is also injective with the same image. Match the vertices by
+column names and by equal row vectors. This is an isomorphism,
+so only the same list index contributes and its positive integral
+multiplicity survives. Proposition~\ref{prop:high} now gives a
+nonzero value over $L$. The original polynomial over $F$ is
+therefore nonzero and has a nonzero evaluation over the infinite
+field $F$.
+\end{proof}
+
+\section{Fitting the palettes and finishing the proofs}\label{sec:finish}
+
+Use $A=\F_2^p$, $q=2^p$, and fix
+$C_G=1+(|V|+2|E_G|)2^K$. With $s=1+\lfloor 2B/q\rfloor$
+we have $qs\ge2B$ and \eqref{eq:positions} is at most
+\begin{equation}\label{eq:room}
+                       m\big(o+C_G(q^3+B)\big).
+\end{equation}
+With $s=1$ use the same estimate with $B=0$, independently of
+the number of active occurrences.
+
+\step{List length and alphabet}
+For (V) choose an integer $L\ge1$ such that eventually
+\begin{equation}\label{eq:short}
+             h_n\le2^u,\qquad u^{2L}\le n^{L-1}
+                 \quad\text{for some integer }u\ge0.
+\end{equation}
+Indeed with $r=1/2-\delta$ take $L>1/(1-2r)$ and
+$u=\lceil n^r/\log 2\rceil$. This also covers polynomial lists.
+Put $H=16L$, $J=2H+8$. Use the same $J$ with $L=1$ in case (S),
+where no list bound is used. In case (C) use $J=4$. For large $n$
+choose $p=\lfloor(\log_2 n)/J\rfloor$, so
+\begin{equation}\label{eq:dyadic}
+                         q^J\le n\le q^{J+1}.
+\end{equation}
+Indeed $n<(2q)^J$ and eventually $q\ge2^J$.
+In (V) we get $h_n\le2^{q^{H-1}}$ since
+$(2H+9)(L-1)\le 2L(H-1)$.
+
+\step{Usable occurrences}
+For (S) choose $a\ge1$ integral with $1/a\le\eta$. In (V) take
+$a=1$. The short witness theorem \cite[Theorem~1.1]{P7} gives a
+constant width threshold above which a term is eligible with
+\[
+                        2aC_G B\le\min(l,r).
+\]
+For (C) we just need eligibility, so use the theorem with factor
+one. In each case $G$ is fixed before this threshold is taken.
+Assume that some term exceeds the threshold and that $q$ is
+sufficiently large in terms of the fixed constants.
+
+\begin{itemize}
+\item In (S), choose a maximal eligible term at this budget. Use
+$m=1$ and $o$ its larger side. Since $2aC_G B\le n$ and
+$2aC_G q^3\le n$, the remaining $n/a$ positions suffice by
+\eqref{eq:room}. Lemma~\ref{lem:distinct} applies.
+\item In (V), if $B\ge q^3$, the smaller side of the initial term
+is at least $C_G(q^3+B)$. Extend it to a maximal eligible term
+dominating it on both sides. Its larger side plus that cost fits
+by (V), so use the same distinct coloring. If $B<q^3$ and any
+eligible term at this budget has smaller side greater than $q^5$,
+start from that term instead. Again $C_G(q^3+B)\le q^5$.
+\item In the remaining case of (V) use Lemma~\ref{lem:narrow}
+with $o=s=1$, $b=q^5$, $t=q^H$ and $m=q^{2H+4}$. Then
+\[
+  \log_2(h_nm^b)\le q^{H-1}+(2H+4)q^5\log_2 q\le q^H,
+  \qquad C(t,0)+b+1\le m .
+\]
+We are in the nonempty case, so the logarithm exists. The palette
+uses at most $m(1+C_Gq^3)\le q^{2H+8}\le n$ positions.
+\item In (C), take $o=s=m=1$. At most $1+C_Gq^3\le n$ positions
+suffice for Lemma~\ref{lem:pos}.
+\end{itemize}
+
+These estimates also prove the version with fixed positive integers
+$a,L$ in which each term fits on both sides at every order, and at
+each sufficiently large order either the whole list has margin
+$n/a$ on both sides, or $a=1$ and the whole list satisfies (V) and
+\eqref{eq:short}. In this version use $J=32L+8$ throughout.
+
+\newpage
+\begin{proof}[Proof of Theorems~\ref{thm:width} and \ref{thm:long}]
+Suppose there is a polynomial simultaneous border bound $s_n$
+and the degree is polynomial. By \S\ref{sec:degree}, $d_n$ bounds
+every term's degree for positive $n$. First fix a polynomial budget
+for transferring the proposed bound. Indeed Proposition~\ref{prop:extract}
+uses at most $(2T+1)(d_n+1)^4$ substitutions in at most $|V|q^3$
+output variables. For $n\ge\max(T,|V|,1)$ replace $T,|V|,q$
+in these bounds by $n$. By \cite[Proposition~2.2]{P5} the resulting
+degree-$|V|$ border size is at most $n^b$ eventually for a fixed
+$b$ independent of the witness.
+
+Now choose the graph of \cite[Theorem~1.1]{P5} for exponent
+$(J+1)b$. Apply the palette argument with that graph. At any
+sufficiently large $n$ a term above the resulting width threshold
+would produce a full-support weighted state sum of border size at
+most $n^b\le q^{(J+1)b}$. This contradicts the choice of graph.
+The finitely many earlier lists have a finite width bound too.
+Together with \S\ref{sec:degree} this proves the arithmetic assertions.
+
+Finally suppose a competing presentation has width at most $k$.
+Use the obstruction graph of \cite[Theorem~1.2]{P7} for this $k$
+in the same palette argument. A term above threshold would force
+an eligible term in the competing presentation by the last part
+of Proposition~\ref{prop:extract}, contradicting the obstruction.
+This argument does not use spectral lower bounds. The reverse
+direction uses the original list itself.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{P7} \href{https://github.com/roymend/math/blob/main/complexity-theory/graph-polynomials/papers/07-graph-width.pdf}{\emph{Short graph witnesses for arithmetic width}}, Tensor Geometry and Classical Complexity, paper VII, 2026.
+
+\bibitem{P5} \href{https://github.com/roymend/math/blob/main/complexity-theory/algebraic-complexity/papers/05-weighted-state-sums.pdf}{\emph{Weighted state sums and coefficient limits in three arithmetic models}}, Tensor Geometry and Classical Complexity, paper V, 2026.
+
+\bibitem{DPS} P. Dwivedi, B. Pago and T. Seppelt, \href{https://doi.org/10.1145/3798129.3800779}{\emph{Lower bounds in algebraic complexity via symmetry and homomorphism polynomials}}, STOC 2026, 631--640. Numbering from the \href{https://arxiv.org/pdf/2601.09343v1}{full version, arXiv:2601.09343v1}.
+
+\bibitem{Power} H. Melánová, B. Sturmfels and R. Winter, \href{https://doi.org/10.1080/10586458.2022.2061650}{\emph{Recovery from power sums}}, Experimental Mathematics 33 (2024), 225--234. See also \href{https://arxiv.org/abs/2106.13981}{arXiv:2106.13981}.
+\end{thebibliography}
+\endgroup
+\end{document}

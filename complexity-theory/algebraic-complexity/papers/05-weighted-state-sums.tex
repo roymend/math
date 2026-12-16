@@ -1,0 +1,458 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Weighted state sums and coefficient limits in three arithmetic models},pdfsubject={Tensor geometry and classical complexity, V}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-5}{V}}\quad\textcolor{slate}{Weighted state sums}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\Bor}{\mathcal B}
+\newcommand{\Win}{\mathcal W}
+\newcommand{\tc}{\mathcal T}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-5}{V}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Weighted state sums and coefficient\\[2pt]limits in three arithmetic models\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{Consider the polynomial obtained by labeling the edges
+of a fixed graph, multiplying one table variable per vertex and summing
+over all labelings. We allow a separate nonzero coefficient for every
+global labeling. Split grids, complete binary trees and paths still
+give arbitrarily large fixed exponents against circuits, branching
+programs and formulas, respectively. Only the coefficients with one
+variable per vertex have to match. The conclusion holds in the
+Zariski border model over every field. We also give cost bounds for
+moving between separate and simultaneous approximation of homogeneous
+components and for transferring such bounds through sums of quadratic
+substitutions.}
+
+\section{Products of local tables}\label{sec:problem}
+
+Let $G$ be a fixed finite loopless undirected graph, with individual
+edge names and two distinguished ends on each edge. Give every edge
+a letter from $[q]=\{1,\ldots,q\}$. At a vertex $v$ introduce one
+variable $X_{v,b}$ for every function $b:E(v)\to[q]$ on the incident
+edges. For a field $F$ define
+\[
+ Z_G(w)=\sum_{\alpha:E\to[q]}w_\alpha
+               \prod_{v\in V}X_{v,\alpha|_{E(v)}} ,
+ \qquad w_\alpha\in F^\times .
+\]
+For example a path has two end vectors and matrices at the internal
+vertices. With all coefficients one this computes a matrix product
+between two vectors. Arbitrary global weights can couple choices at
+opposite ends of the path.
+
+The relevant part of a polynomial $p$ in these same variables is its
+\emph{table of coefficients} obtained as follows. Independently assign
+a letter to each incident end of each edge, read the resulting variable
+at every vertex, and take the coefficient of their product. We say
+the table has \emph{full equality support} if this coefficient is
+nonzero exactly when the two ends agree on every edge. Every $Z_G(w)$
+has this property. The selected product determines the entire assignment,
+so that coincident products cannot cancel.
+
+\begin{theorem}\label{thm:witness}
+Fix a field $F$. For each integer $k\ge0$ and each model below
+there is a fixed graph of the stated sort with the following property.
+For all sufficiently large $q$, every polynomial
+with full equality support has degree-$|V|$ border cost greater than
+$q^k$ in that model.
+\[
+\begin{array}{ll}
+\toprule
+\text{Arithmetic model}&\text{Graph}\\\midrule
+\text{Circuit}&\text{Split square grid of side }3(k+3)^2\\
+\text{Algebraic branching program}&
+       \text{Complete binary tree of height }2(k+2)^2+1\\
+\text{Formula}&\text{A sufficiently long fixed path}\\
+\bottomrule
+\end{array}
+\]
+All vertices have between one and three incident edges. The threshold
+for $q$ can depend on $F$ and the graph, and is uniform in the
+coefficients.
+\end{theorem}
+
+The unweighted paths, trees and grids method is due to
+\cite{Paths}. Our additional step is to replace the full-price
+calculation for a product of equality constraints by a full-price
+calculation for an arbitrary tensor with their support. The distinction
+is important in coefficient reductions. One can often arrange for each
+valid choice to have a nonzero coefficient without arranging for these
+coefficients to be equal. Splitting the grid also keeps all arities
+at most three.
+
+\section{What a border bound measures}\label{sec:models}
+
+We consider formal polynomials in a finite set of variables with
+arbitrary field constants. All algorithms here are nonuniform and
+division-free. We use the following sizes \cite{Models}.
+
+\begin{itemize}
+\item A formula is a binary expression tree using $+,-,\times$,
+with variables and scalars as leaves. Its size is its number of
+internal nodes. A circuit can reuse earlier results and is charged
+once per binary operation.
+\item An algebraic branching program (ABP) is a directed acyclic
+graph in topological order with source value one. Every other vertex
+computes the sum of predecessor values multiplied by affine linear
+edge labels. Parallel edges are counted separately. The output is
+one designated value and the size counts vertices plus edges.
+\end{itemize}
+
+Write $K=\overline F$ and extend coefficients to $K$. For a model
+$\mathcal M$ write $\Bor_d(s)$ for the set of polynomials $p$ whose
+vector of degree-$d$ coefficients belongs to the Zariski closure over
+$K$ of the vectors obtained from size at most $s$ programs over $K$.
+Thus every polynomial equation in those coordinates true on the
+programs is true on $p$. Write $\Win_D(s)$ for the analogous condition
+on the single vector of all coefficients of degrees $0$ through $D$.
+There is no degree restriction on approximants. Exact computation
+over $F$ gives both conditions after extension of scalars.
+
+\step{Transport of coefficient vectors}
+If $v\in\overline S$ and $L$ is a polynomial map then
+$L(v)\in\overline{L(S)}$, by composition of equations. Also
+$\overline S+\overline T\subseteq\overline{S+T}$ for sets in an
+affine vector space. Fix one summand at a time and apply the equation
+test twice. The latter observation lets us assemble approximations
+chosen independently. No common deformation parameter is needed.
+
+\subsection{Simulating elementary operations}\label{sec:build}
+
+We record explicit bounds because a polynomial overhead in the number
+of variables is harmless for some reductions and harmful for others.
+Use a construction in which $0$ and $1$ are available at zero charge.
+Addition, subtraction and multiplication by a variable or scalar
+each cost one unit. General multiplication is allowed in formulas and
+circuits. A computed value may be named and reused in ABPs and circuits.
+When combining two subcomputations their charges add, with one extra
+unit for the displayed operation. Naming itself has no surcharge.
+Raw variables and arbitrary constants can be made by multiplying $1$.
+
+\begin{lemma}\label{lem:build}
+A construction starting with no supplied values and costing $s$ units
+can be realized in the indicated model at size at most $2+3s$.
+A formula construction can be used in all three construction systems
+at the same charge. If a size-$s$ program is evaluated under arbitrary
+quadratic substitutions into $r$ variables, the result has a construction
+in its model of charge at most
+\[
+                  B(r,s)=s\big(8(r+1)^2+1\big)+4(r+1)^2 .
+\]
+Consequently any $\Bor_d(s)$ bound in $r$ variables implies a circuit
+bound $\Bor_d(2+3B(r,s))$.
+\end{lemma}
+\begin{proof}
+For the first assertion compile each step in order. In an ABP take
+the source and an empty incoming list for zero. A new vertex and
+at most two labeled edges implement each further step. In a circuit
+retain the values already named. In a formula expand the tree directly.
+To use a formula in an ABP, inductively compute its product with
+an already available value $z$. At a sum or difference, feed $z$
+to both branches. At a product $fg$, first form $gz$, name that result
+and use it in the construction for $f$. The base case needs only
+a scalar or variable multiplier. Start with $z=1$.
+
+A quadratic in $r$ variables is a sum of at most $(r+1)^2$ terms
+$aX_i X_j$ with $X_0=1$. Making a term and adding it costs at most
+four units. At a formula or circuit gate allow two such replacements
+and one operation. A lone input can use the final $4(r+1)^2$ allowance.
+For an ABP, an entire substituted edge label is quadratic. Starting
+from the stored predecessor value, form and add the same terms on
+that value. Unused vertices require only zero. This gives the
+displayed common bound. Use identity substitution and the fact that
+a circuit construction permits all operations to obtain the last
+assertion, first for programs and then for closures.
+\end{proof}
+
+\subsection{Homogeneous components and substitutions}\label{sec:transfer}
+
+For the next statement put
+\[
+ U(s,D)=(s+2)(2s+3)+2(D+1)^2s,\qquad B_*=B(r,U(s,D)).
+\]
+The variable count $r$ refers to the output variables, including
+any unused ones.
+
+\begin{proposition}\label{prop:transfer}
+The following assertions hold in each of the three models.
+\begin{enumerate}
+\item If $p$ is homogeneous of degree $d$ and belongs to $\Bor_d(s)$,
+then $p\in\Win_D(2+3B(r,U(s,d)))$ for every $D$.
+\item If $\deg p\le D$ and $p\in\Bor_d(s)$ separately for every
+$d\le D$, then
+\[
+                    p\in\Win_D\big(2+3(D+1)(B_*+1)\big).
+\]
+The converse with unchanged simultaneous budget follows by projection.
+\item Suppose $\deg p\le D$, $p\in\Win_D(s)$ and
+$g=\sum_{i=1}^N c_i\,p(Y_i)$, where each coordinate of $Y_i$ has
+degree at most two and all data are over $F$. Then, for every $d$,
+\[
+             g\in\Bor_d\big(2+3N((D+1)(B_*+1)+2)\big).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Over the infinite field $K$, the degree-$d$ component of a size-$s$
+program, $d\le D$, costs at most $U(s,D)$ by the homogeneous component
+bounds of \cite{Models}. For circuits the sharper bound is
+$2(d+1)^2s$. Store the components through $d$ at every gate and use
+convolution at products. This works even for high formal degree.
+A formula of cost $s$ has degree at most $s+1$ and an ABP has degree
+at most $s$. Interpolating the output on scalar multiples of the input
+uses at most $s+2$ and $s+1$ evaluations respectively. Dilating each
+variable leaf in a formula takes at most $s+1$ extra operations per
+copy. Dilating an affine label changes no ABP size. Combining the
+copies gives bounds $(s+2)(2s+3)$ and $(s+2)^2$.
+
+For part 1 embed each degree-$d$ coefficient vector into the output
+window by filling every other degree with zero, or use zero if $D<d$.
+Component extraction and Lemma~\ref{lem:build} realize the embedded
+vectors of the approximants. Apply transport. For part 2 perform this
+operation degree by degree and add the resulting constructions before
+compiling. The inclusion for sums of closures proves that the
+independent input conditions suffice.
+
+In part 3 first discard the degrees above $D$ of each approximant.
+The map from the window to the target coefficient at a monomial $M$
+is the linear form
+\[
+             (p_\alpha)\longmapsto
+             \sum_{|\alpha|\le D}p_\alpha
+                         \sum_i c_i[M]Y_i^\alpha .
+\]
+Its value on the target input is correct by $\deg p\le D$.
+Extract each component and substitute by Lemma~\ref{lem:build}.
+For each $i$ sum the $D+1$ constructions, multiply by $c_i$ and
+add to the output. The stated charge follows on compiling.
+Transport through the displayed coordinates proves the claim.
+\end{proof}
+
+Thus with polynomially many variables and polynomial degree, separate
+component bounds with one polynomial size bound are equivalent to
+simultaneous polynomial size. The truncation before substitution in
+part 3 is essential when the substitutions have constant terms.
+
+\section{Reading a tensor from a polynomial}\label{sec:read}
+
+For $d=|V|$ the table described in Section~\ref{sec:problem} is a
+coordinate projection on degree-$d$ coefficients, with entries viewed
+in $K$. Denote it by $T$. Its set of indices is $I=E\times\{0,1\}$.
+Each index is owned by the vertex at its end of the edge. A cut
+$U\subseteq V$ groups its owned indices on one side and all others on
+the other, turning $T$ into a matrix. A partition into $b$ nonempty
+blocks similarly groups it into a $b$-index tensor. In both cases the
+rank is ordinary tensor rank after this grouping.
+
+We use three coefficient decomposition theorems from \cite{Paths,Slots}.
+Here they are stated for arbitrary outputs, the form needed below.
+Each conclusion is membership in the Zariski closure of sums with one
+summand per indicated cut or partition. The rank bound is on that
+summand in its own grouping. Write $s$ for the degree-$d$ border budget.
+\begin{enumerate}
+\item For a circuit and $d\ge2$ use all cuts $d<3|U|\le2d$ and rank
+at most $(3s+1)(d+1)$.
+\item For an ABP use any family of nonempty sets that contains a
+prefix of every order of $V$. Use rank at most $s$.
+\item For a formula and $d\ge2$ take the surjections onto
+$b=1+\lfloor\log_2 d\rfloor$ named blocks. Use rank at most $(s+2)^{24}$.
+\end{enumerate}
+For context, the circuit result uses balanced products in the homogeneous
+gate expansion. The ABP result stops terms at the first eligible prefix
+of the order of the variables' slots on a path. The formula theorem
+uses a product expansion across many blocks. The public results apply
+to one coefficient per choice of a variable in every slot. Here each
+slot is a vertex. Reading its variable from the incident end letters
+just separates its local alphabet into coordinates on the same side
+of each cut. It preserves the factorization, and the coefficient map
+preserves closure. No assumption of a multilinear program is involved.
+
+\section{The lower bound from the positions of edge ends}\label{sec:price}
+
+Write $\log=\log_2$, $\ell=\log q$ with $q\ge2$. In a homogeneous
+spectral flat over $K$ of dimension $|E|$ place the two ends of $e$
+at opposite coordinate unit vectors, written $x_i$ for $i\in I$.
+These flats exist in all positive dimensions \cite{Euc,Flats}.
+Full equality support gives
+\begin{equation}\label{eq:price}
+                    \text{price}(T;x)=|I|\,\ell
+\end{equation}
+by the copying and slicing argument in \cite[Corollary~5.1]{P1}.
+Indeed each slice fixing both ends of one edge to a common letter
+has full equality support on the remaining pairs. This is the only
+point at which the actual coefficients could have affected the
+price calculation.
+
+We recall two consequences of summand selection in a homogeneous flat
+\cite{Force}. They concern a nonzero tensor priced as in \eqref{eq:price}.
+For $U\subseteq V$ define its load to be
+\[
+     L(U)=\Big\|\sum_{i\text{ owned by }U}\ell x_i\Big\|
+          =\sqrt{|\partial U|}\,\ell,
+\]
+where $\partial U$ comprises edges with exactly one end in $U$.
+The equality uses the cancellation of opposite vectors and orthogonality
+between edges.
+
+\step{Two blocks}
+Suppose the tensor is in the closure of sums on a fixed nonempty family
+of cuts $\mathcal C$ with rank at most $t$ on each cut. If all loads
+are at least $L$, then
+\begin{equation}\label{eq:load}
+       L\le\log(t+2)+C\sqrt{\ell}.
+\end{equation}
+In the two-block estimate of \cite{Force}, take the error parameter
+one. With $\delta$ the price of one binary diagonal at all the
+positions, one can use $C=\sqrt{2|I|(1+\delta\log|\mathcal C|)}$.
+This is independent of the alphabet size, the rank budget and all
+weights. In particular if each cut crosses at least $B$ edges
+and $k+1<\sqrt B$, then $t>q^k$ for large $q$. Otherwise divide
+\eqref{eq:load} by $\ell$ and let $q$ grow.
+
+\step{Many blocks}
+For the analogous closure on a family of $J$ surjections onto $b$
+blocks with rank bound $t\ge1$, some such partition $\rho$ satisfies
+\begin{equation}\label{eq:blocks}
+ \sum_{j=1}^b L(\rho^{-1}(j))
+       \le\sqrt{2\pi}\,\sqrt b\,\log t + C'\sqrt\ell .
+\end{equation}
+The partition estimate
+in \cite{Force} with error parameter one permits
+\[
+       C'=\sqrt{2|I|(1+\sqrt{2\pi}\sqrt{|I|}\log J)}.
+\]
+For a connected graph and $b\ge2$ every nontrivial block has a
+crossing edge, so the left side is at least $b\ell$.
+In both estimates the family is fixed before $q$ grows. The selection
+theorem is applied to the closure of sums itself. Pointwise
+factorizations need not persist at a boundary point.
+
+\section{Three graph families}\label{sec:families}
+
+\begin{proof}[Proof of Theorem~\ref{thm:witness}]
+Suppose the specified degree has cost $s\le q^k$.
+
+\step{Circuits}
+Take $B=(k+3)^2$ and $n=3B$. Split each vertex of the $n\times n$
+square grid into a pair $0,1$ joined by an edge. Direct each original
+row and column in increasing order of its varying coordinate. Each
+original edge now joins end $1$ at its tail to end $0$ at its head.
+Forget these orientations. Both degrees in each pair are at most
+three and at least one.
+
+Every cut with at least a third of the $2n^2$ vertices on each side
+crosses at least $n/3$ edges. Otherwise mark the row and column of
+the starting cell of each crossing edge, using its own cell for an
+internal pair edge. Fewer than $n/3$ rows and columns are marked.
+Every unmarked row is wholly on one side, and one unmarked column
+joins all of them on that side. The other side fits in fewer than a
+third of the rows, a contradiction. By Section~\ref{sec:read}, we may
+take $t=(3s+1)(2n^2+1)\le q^{k+1}$ for sufficiently large $q$.
+The two-block estimate gives $t>q^{k+1}$ since $k+2<\sqrt B$.
+
+\step{Branching programs}
+Let $B=(k+2)^2$. The complete binary tree of height $2B+1$ has
+cutwidth greater than $B$ \cite{Slots}. In every vertex order some
+prefix has more than $B$ edges leaving it. Take all such sets as
+the cut family. The ABP decomposition has $t=s$, contradicting
+\eqref{eq:load} since $k+1<\sqrt B$.
+
+\step{Formulas}
+Take a path on $d\ge2$ vertices and $b=1+\lfloor\log d\rfloor$.
+Apply \eqref{eq:blocks} with $t=(s+2)^{24}$. This implies
+\[
+       b\ell\le24\sqrt{2\pi}\sqrt b\,\log(s+2)
+                             +C'_d\sqrt\ell .
+\]
+Fix $d$ so large that $\sqrt b>24\sqrt{2\pi}(k+1)$.
+Divide by $\ell$ and take $q$ sufficiently large. The right side
+divided by $\ell$ is strictly below $b$, which proves the last case.
+\end{proof}
+
+The theorem lets a reduction discard every coefficient outside the
+selected table. Inside it, one must verify both that inconsistent
+choices have zero coefficient and that each consistent choice survives.
+The second check cannot be replaced by merely displaying one valid
+assignment.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Paths} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf}{\emph{Paths, trees and grids separate Valiant's hierarchy}}, November 24, 2026 edition.
+
+\bibitem{Models} OpenAI, \emph{Arithmetic models and homogeneous components}, Lean revision \texttt{231fff3d84}. See the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/Models.lean}{models}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/DegreeBorder.lean}{degree border}, and component bounds for \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/FormulaHomogeneous.lean\#L63}{formulas}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/ABPHomogeneousComponent.lean\#L15}{branching programs} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Computability/BorderVNP/ModelHomogenize.lean\#L98}{circuits}.
+
+\bibitem{Slots} OpenAI, \emph{Coefficient decompositions}, Lean revision \texttt{231fff3d84}. See the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/CircuitSlotBorder.lean\#L29}{balanced circuit decomposition}, the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/ABPFirstCutBorder.lean\#L68}{first cut for branching programs}, the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/FormulaWirePartitions.lean\#L17}{formula partition bound} and the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/BinaryTreeCutwidth.lean\#L94}{binary tree cutwidth bound}.
+
+\bibitem{Euc} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, November 24, 2026 edition.
+
+\bibitem{Flats} OpenAI, \emph{Spectral flats}, Lean development at revision \texttt{231fff3d84}. See \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/PrimeFlats.lean\#L15}{prime fields}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/PaperBounds.lean\#L14}{the transfer to all dimensions} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/Homogenization.lean\#L86}{homogenization}.
+
+\bibitem{P1} \href{https://github.com/roymend/math/blob/main/tensor-geometry/papers/01-spectral-prices.pdf}{\emph{Spectral prices for wires, stars and shared labels}}, Tensor Geometry and Classical Complexity, paper I, 2026.
+
+\bibitem{Force} OpenAI, \emph{Summand selection in a homogeneous spectral flat}, Lean revision \texttt{231fff3d84}. See \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/OneSummandForces.lean\#L16}{selection}, the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/ForcedRankSums.lean\#L18}{two-block estimate} and the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Hierarchy/PathForces.lean\#L46}{partition estimate}.
+\end{thebibliography}
+\endgroup
+\end{document}

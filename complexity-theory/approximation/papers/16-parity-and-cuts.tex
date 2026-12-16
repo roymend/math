@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={From four-bit parity to sharp cut values on cubic networks},pdfsubject={Tensor geometry and classical complexity, XVI}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-16}{XVI}}\quad\textcolor{slate}{Four-bit parity and cubic networks}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\cut}{\operatorname{mc}}
+\newcommand{\NP}{\mathrm{NP}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-16}{XVI}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries From four-bit parity to sharp cut\\[1pt]values on cubic networks\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{We convert bounded-occurrence four-bit odd parity
+into cubic maximum cut while preserving the optimum by an affine
+formula. Let $K$ be the maximum number of the $m$ regularized
+equations that hold simultaneously. The network has $144m$
+vertices and maximum cut $210m+2K$. We prove a matching lemma for bipartite wheels and
+an exact local calculation using six-cycles and squares. The size
+formula gives a deterministic transfer to seven separate graph
+and tensor approximation problems at relative error $10^{-4}$
+on simple triangle-free cubic graphs, starting from a specified
+parity gap. The argument also handles fixed girth and sublinear
+additive allowances.}
+
+\section{The reduction}\label{sec:overview}
+Each test asks whether
+\[
+                         x_0\oplus x_1\oplus x_2\oplus x_3=1.
+\]
+The four positions count as four occurrences even if some read
+the same variable. The list of $n$ tests is nonempty. Ignore
+unused variables. We use the following intermediate premise.
+
+\step{Parity premise}
+For some bound $B$, the following promise with at most $B$
+occurrences per variable is deterministically $\NP$-hard.
+In the high case some assignment satisfies at least $999n/1000$
+tests. In the low case every assignment satisfies at most
+$501n/1000$. We require this for every fixed padding
+$r\ge1$, $\ell\ge0$ integral and positive rational header
+multiplier $c$ as specified in \S\ref{sec:encoding}, with
+the same $B$ throughout. We use the word reductions of
+\cite[\S2]{P15}.
+
+The form of the test is related to H{\aa}stad's four-query test
+\cite[Theorem~5.6 and Lemmas~5.7--5.8]{Hastad}. The occurrence
+and encoding requirements are part of our premise. A derivation
+of this precise premise from bounded-degree Label Cover is given
+in the next paper. The finite cut calculations below need no
+hardness assumption.
+
+\begin{theorem}\label{thm:parity}
+Assume the parity premise. For each of the seven objectives of
+\cite[Theorem~1.1]{P14}, over any field, the following promises
+on simple cubic graphs are deterministically $\NP$-hard.
+\begin{enumerate}
+\item For triangle-free graphs use relative tolerance
+$\tau=1/10000$.
+\item At any fixed girth bound $g>0$ use relative tolerance
+$\tau=1/(1000(c_g+1))$ with $c_g$ as in \cite{P14}.
+\end{enumerate}
+In either case one may use the radius
+\begin{equation}\label{eq:joint}
+                \max\{\tau P,\delta(v)\}
+\end{equation}
+for true value $P$ on $v$ vertices, where for every $\eps>0$
+one has $\delta(v)\le\eps v$ for all sufficiently large $v$.
+This includes any fixed additive allowance. The strict comparisons
+and input shapes are those of \cite[\S3.1]{P15}.
+\end{theorem}
+
+An objective is one of maximum cut, the normalized $\cat$ or
+Ptolemy optimum, or the base-two exponent of ordinary, support,
+border or border-support rank of the binary graph tensor. Inputs
+are graph tables with a header, and the promised answer must
+agree with the comparison on every estimate in the stated interval.
+The seven problems are separate. The array order grows. The
+local dimension of each tensor is eight.
+
+\section{Equalizing the number of occurrences}\label{sec:regular}
+
+Let $B!\mid r$, $r>0$, put $d=4r$ and use the slot set
+$S=[r]\times\{0,1,2,3\}$. We use the same $d$ labels for
+repetitions of every test. For each $e\in[1,B]$ fix a bijection
+\[
+                    S\simeq[e]\times[\,d/e\,].
+\]
+A variable of degree $e$ has its occurrences numbered from
+one to $e$. Make $e$ clones indexed by these occurrences.
+Repeat every test $d$ times. At occurrence $i$ of this variable
+and repetition label corresponding to $(j,t)$, use clone $j$
+in slot corresponding to $(i,t)$.
+
+\begin{lemma}\label{lem:regular}
+Every clone is used exactly $d$ times. The new list has $4n$
+variables and $m=4rn$ tests. Its maximum satisfied count is $4r$
+times the original maximum.
+\end{lemma}
+\begin{proof}
+The rule exchanges $i$ and $j$ and leaves $t$ unchanged, a
+bijection on all occurrence and repetition pairs. At a fixed
+repetition all occurrences of an original variable read the
+same clone. Thus for any clone assignment the total score is
+the sum of the original scores of the $d$ induced assignments.
+Conversely giving all clones the original value realizes $d$
+copies of that score. This also handles coincidences within a test.
+\end{proof}
+
+In general a regular instance has a variable set $X$, tests
+indexed by $X\times[r]$, and a bijection between their four
+input positions and $X\times S$. Thus $m=|X|r$. In the instance
+above identify each clone by its original position. A test and
+repetition $(q,(j,i))$ is indexed by the position $(q,i)$ and
+$j\in[r]$.
+
+\section{A wheel for one variable}\label{sec:wheel}
+
+A wheel here has two \emph{contacts} per slot, indexed by bits
+$b=0,1$, and $2d\ell$ other vertices called checkers. It has a
+permutation of vertices with no fixed point giving directed
+successors, counted as one undirected edge per successor, and
+a matching of all checkers. All these edges cross a given
+bipartition. Contact $(s,b)$ has shore bit $1-b$. Contacts have
+one further port available. Parallel edges are allowed.
+We require every cut to have at least as many crossing edges
+as the smaller of its two contact counts. This is the expansion
+condition. The wheel approach and bipartite matching variant
+are due to Berman and Karpinski \cite[Definition~2 and Remark~1]{Wheels}.
+We prove the version we need with twelve checkers per contact.
+
+\begin{lemma}[Matching on a cycle]\label{lem:rim}
+Let $d\ge100$. On one cycle take $2d$ contacts and $24d$ checkers.
+Partition the checkers into two sets of size $12d$. Suppose for
+every subset of vertices containing $a$ contacts and $b$ checkers,
+with $s$ cycle edges leaving it, we have
+\begin{equation}\label{eq:spacing}
+                            b\ge12a-6s.
+\end{equation}
+There is a bijection between the checker sets whose matching,
+together with the cycle, satisfies the expansion condition.
+\end{lemma}
+\begin{proof}
+Choose a uniform bijection. Suppose a bad cut has $s$ cycle edges
+and $k$ matching edges crossing. Put $p=s+k$. Each side contains
+at least $p+1$ contacts, so $p<d$.
+
+\step{How much of either checker set occurs}
+The numbers of selected checkers in the two sets differ by at
+most $k$, since matched pairs agree except at the crossing edges.
+Thus each selected number is at least
+\[
+          \frac{12(p+1)-6s-k}{2}\ge3(p+2).
+\]
+Apply this also to the complementary side. In particular for
+the number $j$ selected in the second checker set,
+$\min(j,12d-j)\ge3(p+2)$.
+
+\step{Counting records}
+Record the color of one fixed vertex, the crossing cycle edges,
+and the domain endpoints of crossing matching edges. At most
+$2\binom{38d}{p}$ records are possible, using $26d$ cycle edges
+and $12d$ domain checkers. The initial color and cycle marks
+determine every vertex color. Thus the selected set of size $j$
+on the second shore is fixed. Its inverse image is also fixed,
+by toggling the selected domain checkers at the marked endpoints.
+If the sizes agree there are $j!(12d-j)!$ possible bijections,
+and otherwise none. The fraction per record capable of giving
+a bad cut is therefore at most
+\[
+          \binom{12d}{j}^{-1}\le\binom{12d}{3(p+2)}^{-1}
+\]
+by symmetry and monotonicity up to the midpoint. Apply the bound
+only to records admitting a bad cut.
+
+\step{The numerical estimate}
+For $q=p+2$ we claim
+\begin{equation}\label{eq:ratio}
+       \frac{2\binom{38d}{p}}{\binom{12d}{3q}}
+                  \le \frac1{512}\left(\frac{19}{20}\right)^p.
+\end{equation}
+Twice using $(38d-i)/(i+1)\ge32$ for $i\le d$ gives
+$1024\binom{38d}{p}\le\binom{38d}{q}$. Also
+\[
+ \binom{38d}{q}\le(114d/q)^q,\qquad
+ \binom{12d}{3q}\ge
+ \left(\frac{2(12d+1-3q)}{3q+1}\right)^{3q}\ge(5d/q)^{3q}.
+\]
+The first bound follows from $q^q/q!\le\exp(q)<3^q$.
+For the second, bound each falling factor below by the last
+and use $j!\le((j+1)/2)^j$, obtained by pairing factors in
+opposite orders. The last base comparison amounts to
+$(9d+2)q-6q^2-5d\ge0$, true by concavity and substitution
+of $q=2,d+1$ for $d\ge100$. Now $q\le1.01d$ gives
+$114q^2/(125d^2)\le19/20$. This proves \eqref{eq:ratio} with
+the stronger exponent $q$ in place of $p$. Summing the bounds
+over $p$ costs at most $20/512<1$. Some single matching has
+no bad cut.
+\end{proof}
+
+\begin{proposition}\label{prop:wheel}
+For every $d\ge100$ and every set of $d$ slots there is a
+bipartite wheel as above with $\ell=12$.
+\end{proposition}
+\begin{proof}
+Choose a cyclic order on slots. List the two contacts of each
+in order $0,1$, cyclically, placing twelve checkers between
+successive contacts. The alternating shores can be chosen to
+give the specified contact bits because successive contacts
+are thirteen edges apart. Each shore has $d$ contacts and
+$12d$ checkers. Charge the nearest six checkers in each
+direction to each contact. Each checker is charged once.
+For each selected contact, an unselected checker charged to it
+requires a crossing edge along the intervening segment.
+A cycle edge serves at most six charges since each half-segment
+belongs to just one contact. This proves \eqref{eq:spacing}.
+Use Lemma~\ref{lem:rim} on the checker shores.
+\end{proof}
+
+\begin{lemma}[Rounding a wheel]\label{lem:rounding}
+For every cut on such a wheel, for general $\ell$, there exists
+a bit $x$ such that replacing each vertex color by $x$ XOR its
+shore bit cuts every internal edge and changes at most as many
+contact colors as there were uncut internal edges.
+\end{lemma}
+\begin{proof}
+XOR the old colors with the shore bits. On each edge this
+interchanges crossing and agreement. Apply the expansion
+condition to the adjusted colors and take the majority
+contact bit $x$. Undo the shore adjustment after making all
+colors equal to $x$. Each changed contact affects only one
+external edge. Thus this replacement cannot decrease the
+whole cut once the external connections are made.
+\end{proof}
+
+\section{A forty-vertex test}\label{sec:test}
+
+Use four input six-cycles and four auxiliary squares, each
+numbered cyclically from position zero. Add one edge between
+each input $i$ and each square $j$. The following table specifies
+the positions on that cycle indexed by the opposite cycle in
+order $0,1,2,3$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Cycle & 0 & 1 & 2 & 3\\
+\midrule
+Input 0 or 1 & 1 & 5 & 2 & 4\\
+Input 2 or 3 & 2 & 1 & 5 & 4\\
+Square 0 & 1 & 3 & 0 & 2\\
+Square 1 & 0 & 2 & 1 & 3\\
+Square 2 & 1 & 0 & 2 & 3\\
+Square 3 & 0 & 1 & 3 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each input use its slot and join positions $0,3$ to contacts
+$0,1$ respectively. A rounded wheel for bit $x_i$ puts the colors
+$1-x_i,x_i$ on these contacts. Adjust the colors on each test
+cycle by XOR with the parity of the position. Thus both pins ask
+for the same adjusted input $x_i$. A cycle edge crosses exactly
+when adjacent adjusted colors agree.
+
+\begin{lemma}\label{lem:gate}
+For fixed contact colors as described, the maximum number of
+edges cut in a test, including the eight edges to contacts, is
+\[
+                58+2[\,x_0\oplus x_1\oplus x_2\oplus x_3=1\,].
+\]
+\end{lemma}
+\begin{proof}
+First take constant adjusted values $z_i$ on the inputs and
+$y_j$ on the squares. The crossing conditions on the sixteen
+added edges are $z_i\oplus y_j\oplus h_{ij}=1$. Taking the XOR
+of the two position parities in the table gives the four columns
+of $h$,
+\[
+                         0000,\quad1100,\quad1010,\quad0110 .
+\]
+If the input list $z$ is odd, each masked column is odd and the
+better square bit cuts three edges. If $z$ is even, exactly one
+masked column is constant, since the four masks represent all
+even words up to complementation. The other three are balanced.
+Thus the maximum for the sixteen edges is
+$R(z)=10+2[\,z\text{ is odd}\,]$. Taking $z=x$ gives a cut
+of size $40+8+R(x)$.
+
+Now let the adjusted values be arbitrary. For a cycle word $w$,
+let $D(w)$ count adjacent unequal pairs, including the closing
+pair. On a square some constant bit $b$ differs from $w$ in at most
+$D(w)$ positions. On a six-cycle with requested bit $x$ one
+can choose $b$ with
+\begin{equation}\label{eq:six}
+ \sum_{j\in\{1,2,4,5\}}[w_j\ne b]+2[b\ne x]
+                 \le D(w)+[w_0\ne x]+[w_3\ne x].
+\end{equation}
+Here is the full finite check in compact form. For every cyclic
+word of length four or six and, for length six, both $x$, compute
+the right side minus the smaller left side. On a square the
+left minimum is $\min(t,4-t)$ for $t$ ones. In \eqref{eq:six}
+it is $\min(t,6-t)$ for $t=w_1+w_2+w_4+w_5+2x$.
+The counts by difference are
+\[
+\begin{array}{c|rrrrrrr}
+ \text{difference}&0&1&2&3&4&5&6\\ \hline
+ \text{square}&6&8&2&0&0&0&0\\
+ \text{six-cycle with pin bit}&16&40&30&12&16&12&2 .
+\end{array}
+\]
+For instance the second row is obtained by running integers
+$0$ through $127$ with the first six low bits as $w_0,\ldots,w_5$
+and the last as $x$. These account for all cases.
+
+Replace all cycles by these constants, with new input bits $z$.
+Each changed endpoint on one of the sixteen edges can lose at
+most one crossing. Thus their old contribution is at most
+$R(z)$ plus the number of such changes. The inequalities above
+bound the changes plus $2\sum_i[z_i\ne x_i]$ by the losses from
+the $48$ cycle and pin edges. Since
+$R(z)\le R(x)+2\sum_i[z_i\ne x_i]$, the total is at most
+$48+R(x)$. The constant construction attains it.
+\end{proof}
+
+\begin{theorem}[Exact network value]\label{thm:cut}
+For any regular instance with $m=|X|r$ tests, maximum satisfied
+count $K$ and available wheel with parameter $\ell$, the
+construction gives a loopless cubic network with
+\begin{equation}\label{eq:totals}
+           N=(48+8\ell)m,\qquad M=\cut(H)=(66+12\ell)m+2K.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Each point has predecessor and successor ports and one remaining
+port. That port goes to a checker match, a test cross edge, or
+a pin. The slot bijection uses every pin exactly once at both
+ends. These are involutively paired ports at different vertices.
+
+Each wheel contributes $2d(1+\ell)$ vertices and $d(2+3\ell)$
+internal edges, counting the $d\ell$ matched pairs. There are
+$4m/d$ variables when $r>0$. Equivalently $|X|d=4m$, which
+also gives the zero case directly when applicable. Each test adds
+$40$ vertices. This gives $N$. By Lemma~\ref{lem:rounding}
+we may round every wheel, thereby fixing a variable assignment
+and cutting all wheel edges. Lemma~\ref{lem:gate} now bounds
+each test separately, and its maximizing choices can all be
+made at once. Adding $4(2+3\ell)m$ wheel edges and the
+$58m+2K$ test contribution proves \eqref{eq:totals}.
+\end{proof}
+
+\section{The finite words}\label{sec:encoding}
+Here we spell out the padding in the premise. This ensures that
+the subsequent maps really are maps on letters of fixed alphabets.
+
+\step{Bounded input}
+For fixed $r,\ell,c$ as in \S\ref{sec:overview}, set $m=4rn$
+and $N=(48+8\ell)m$. Use the header of \cite[\S3]{P15} with
+unary $N$ and positive rational $cm$ in the two binary fields.
+The remaining positions are an ordered $N\times N$ table.
+Each side of the table uses the same order. Take each of the
+$4n$ original positions in order, followed within it by an
+enumeration of a fixed local set consisting of $r$ copies of
+the forty test points and one wheel. The wheel positions are
+its contacts and $\ell$ checker labels per contact. This gives
+the specified $N$ even for parameters where no wheel has been
+chosen.
+
+A cell carries the diagonal flag and both local point labels.
+Between two test points record equality of test indices.
+Between two wheel points record equality of clone indices.
+For a test and a wheel, record their order, the repetition label
+of the test and four marks. Compare each original input position
+of that test with the original position indexing the wheel. A
+mark is empty when variables differ. Otherwise it gives the
+common degree $e$ and the two occurrence numbers $i,j$ at that
+variable. The degree can equivalently be stored as $e-1$ in a
+$B$-letter alphabet. Indices of growing size enter only through
+order and equality. In particular the bounded input contains no
+choice of a wheel matching or of a cut.
+
+\step{Regular word}
+For any regular instance use one such local set per variable.
+The header is as above with $m=|X|r$. Replace the repetition and
+marks in a mixed cell by the relation specifying, for each test
+input and pin bit, which slot and contact bit of the given wheel
+it uses. The two entries of the input pair may be in either order.
+
+\begin{proposition}\label{prop:compile}
+When $B!\mid r$, the bounded word maps by a letter substitution
+to the regular word of Lemma~\ref{lem:regular}. Given a fixed
+wheel, the regular word in turn maps by a letter substitution
+to the port table of the network of Theorem~\ref{thm:cut}.
+Both maps preserve the header.
+\end{proposition}
+\begin{proof}
+An empty mark gives no incidence. For $(e,i,j)$ decode the
+repetition as $(j',t)$ with the chosen bijection for $e$.
+The mixed relation holds exactly for $j'=j$, the slot encoded
+by $(i,t)$ and equal pin and contact bits. This is exactly the
+exchange of \S\ref{sec:regular}. Other entries are copied.
+For the second substitution, within each type of block use its
+equality bit and the fixed successor and predecessor tables
+to match port zero to port one and vice versa. On the remaining
+port use the fixed internal matching of checkers or of test
+cross-edge ends. Across types test the mixed relation for
+the two remaining ports at pins. This gives all mates. The
+enumeration of vertices merely renames a cut and preserves
+its value. Apply \cite[Lemma~2.1]{P15}.
+\end{proof}
+
+In particular the premise implies hardness of regular instances
+with any fixed $\ell,c$ as above for arbitrarily large fixed $r$.
+For any requested lower bound $A$ choose $r=B!(A+1)$.
+All labels in the substitutions and all matching data are finite
+constants once the parameters are chosen. Existence of a good
+matching suffices. It could also be found by checking all cuts
+for each matching of this fixed size before any instance is given.
+
+\section{The two thresholds}\label{sec:thresholds}
+
+\begin{proposition}\label{prop:sized}
+Under the parity premise, for every positive rational $c$ and
+every fixed lower bound on $N$ it is deterministically
+$\NP$-hard, on cubic networks of order $N=144m$ with header
+$cm$, $m>0$, to distinguish
+\[
+               M\le211.002m\qquad\text{from}\qquad M\ge211.998m.
+\]
+Here $m=N/144$ may be read as a real parameter. The image of
+the reduction has integral $m$.
+\end{proposition}
+\begin{proof}
+Choose the fixed repetition parameter $r$ at least $25$ and
+at least the requested size cutoff, divisible by $B!$.
+Then $d=4r\ge100$, so Proposition~\ref{prop:wheel} gives the
+wheel with $\ell=12$. By \eqref{eq:totals} one has
+$N=144m$ and $M=210m+2K$. The positive number of original
+tests gives $N\ge r$. Apply Lemma~\ref{lem:regular} and
+Proposition~\ref{prop:compile}, using the two fractions of the
+premise. The size restriction needs no extra field in the header.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parity}]
+Apply the replacement and letter substitution of
+\cite[Theorem~1.1]{P14} and \cite[Lemma~3.2]{P15}.
+We use the two comparisons of \cite[\S3.1]{P15} directly,
+keeping the exact order in Proposition~\ref{prop:sized}.
+
+\step{Triangle-free graphs}
+Take $c=2115000/10031$ in the header, so $L=cm$.
+The test $10000(a-30N)>10031L$ reads $a-30N>211.5m$.
+For $P=30N+M$, any estimate with $|a-P|\le P/10000$ gives
+\begin{align*}
+ \text{low:}\quad a-30N &\le (211.002+4531.002/10000)m
+                                       =211.4551002m,\\
+ \text{high:}\quad a-30N &\ge (211.998-4531.998/10000)m
+                                       =211.5448002m .
+\end{align*}
+This is why we retained $N=144m$ throughout.
+
+\step{Fixed girth}
+Take $c=211500/1001$. The test $1000(a-c_gN)>1001L$ now reads
+$a-c_gN>211.5m$. The error in $a-c_gN$ as an estimate of $M$
+is at most $M/1000$, since $N\le M$ by \cite[Lemma~6.1]{P14}.
+The low estimate is at most $211.213002m$ and the high estimate
+is at least $211.786002m$. The test separates these intervals.
+
+\step{The larger radius}
+Fix $\delta$ and the relevant $\tau>0$. Take $A$ so that
+$\delta(v)\le\tau v$ whenever $v\ge A$. In
+Proposition~\ref{prop:sized} impose $N\ge A$. There is at least
+one output vertex per input vertex, so $v\ge N$. On the image
+the selected value $P$ equals the output maximum cut, hence
+$P\ge v$. Thus $\delta(v)\le\tau P$, so \eqref{eq:joint}
+is exactly the relative radius there. More generally the same
+argument strengthens any relative promise with that equality
+on sufficiently large nonempty blocks. A joint promise determines
+a unique answer since it includes the relative interval. The
+choice of $A$ is for a fixed tolerance function. No procedure
+for finding a convergence rate from an arbitrary function is
+being assumed.
+\end{proof}
+
+\subsection{A conditional smaller construction}\label{sec:six}
+Suppose separately that wheels of the defined kind with $\ell=6$
+exist for all sufficiently large $r$. For any such wheel and
+regular instance, \eqref{eq:totals} gives $N=96m$ and
+$M=138m+2K$. Use header $L=139.002m$. The low case has $M\le L$,
+while the high case has
+\[
+           M\ge139.998m>(152/151-10^{-4})L .
+\]
+Thus hardness of the regular promise with these parameters for
+arbitrarily large fixed $r$ implies deterministic hardness of
+the numerical cubic source in \cite[Theorem~1.1, part 1]{P15}.
+The bounded parity premise supplies the needed regular promises.
+This implication retains the six-checker existence hypothesis.
+Theorem~\ref{thm:parity} uses only the twelve-checker construction
+proved here.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{P15} \href{https://github.com/roymend/math/blob/main/complexity-theory/approximation/papers/15-gap-reductions.pdf}{\emph{Transferring cut gaps to succinct graph tensor problems}}, Tensor Geometry and Classical Complexity, paper XV, 2026.
+
+\bibitem{Hastad} J. H{\aa}stad, \href{https://www.cs.umd.edu/~gasarch/TOPICS/pcp/hastadopt.pdf}{Some optimal inapproximability results}, \emph{J. ACM} \textbf{48} (2001), 798--859.
+
+\bibitem{P14} \href{https://github.com/roymend/math/blob/main/complexity-theory/approximation/papers/14-cubic-graph-tensors.pdf}{\emph{Cubic graph tensors with seven equal objectives}}, Tensor Geometry and Classical Complexity, paper XIV, 2026.
+
+\bibitem{Wheels} P. Berman and M. Karpinski, \href{https://theory.cs.uni-bonn.de/marek/publications/OSTIR.pdf}{\emph{On some tighter inapproximability results}}, extended version, Definition~2 and Remark~1.
+\end{thebibliography}
+\endgroup
+\end{document}

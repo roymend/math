@@ -1,0 +1,489 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Transferring cut gaps to succinct graph tensor problems},pdfsubject={Tensor geometry and classical complexity, XV}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-15}{XV}}\quad\textcolor{slate}{Gap reductions on succinct inputs}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\cut}{\operatorname{mc}}
+\newcommand{\NP}{\mathrm{NP}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-15}{XV}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries Transferring cut gaps to succinct\\[1pt]graph tensor problems\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{An exact formula for seven parameters of cubic
+graphs gives approximation reductions for each parameter separately.
+The numerical transfer from cubic maximum cut preserves deterministic
+or randomized reductions. A second transfer starts from graphs of
+degrees one through three. It yields a deterministic positive
+relative gap and allows any fixed additive error. Both transfers
+work for simple triangle-free cubic outputs and for any fixed girth
+bound. We specify the promises, the finite encodings and the role
+of each external complexity premise.}
+
+\section{The decision problems}\label{sec:overview}
+
+A graph can describe an exponentially large tensor. For a simple
+cubic graph $K$ on $N$ vertices give each end of every edge a
+bit, and group the three bits at each vertex into one of eight
+indices. The array has $8^N$ entries. Its support consists of
+the assignments agreeing along all edges and each surviving
+entry is one. We give a reduction to estimating a numerical
+parameter from the graph. The order of the tensor grows.
+
+Fix a field and one of the seven objectives of \cite[\S1]{P14}.
+They are maximum cut, the normalized $\cat$ and Ptolemaic distance
+suprema, and the base-two rank exponents for ordinary, support,
+border and border-support rank. In all four tensor problems the
+power groups corresponding legs. A support choice may depend on
+the power. The border condition uses the algebraic closure.
+Write $B(K)$ for just the selected value.
+
+An input supplies a graph in a fixed block representation together
+with a header. A fixed strict inequality $C(a)$ uses the header
+and an estimate $a$. At tolerance $\eps\ge0$ a relative promise
+has answer $b\in\{0,1\}$ if $B(K)\ge0$ and
+\begin{equation}\label{eq:robust}
+  \forall a\in\R,\quad |a-B(K)|\le\eps B(K)
+                     \quad\Longrightarrow\quad(C(a)\iff b=1).
+\end{equation}
+For additive tolerance $\eta\ge0$ require \eqref{eq:robust}
+with radius $\eta$ alone. All graph inputs have at least one block.
+There is no promise when the test changes answer in the specified
+interval. Substitution of $a=B(K)$ proves disjointness once
+the input determines the graph and header. An approximation
+algorithm with rational output solves this decision problem by
+one comparison. It receives neither a cut nor another objective
+value. The graph may be any admissible graph with the indicated
+block shape and promise.
+
+\subsection{The two output classes}
+The replacements of \cite[Theorem~1.1]{P14} have a finite block
+of vertices per vertex of a source cubic network $H$. Such a network
+pairs three ports at each vertex with ports at other vertices.
+Parallel edges are allowed. For every nonempty $H$ with $n$
+vertices and $M=\cut(H)$ the output is simple cubic and satisfies
+\begin{equation}\label{eq:amount}
+                           B(K)=cn+M.
+\end{equation}
+In the triangle-free case the block has $21$ vertices and $c=30$.
+For any fixed integer $g>0$ the girth-at-least-$g$ case uses
+$21+60s_g$ vertices and $c=c_g=30(3s_g+1)$, where $s_g$ is the
+factorial of the number of ternary words of length at most $g$.
+These are constants of the problem. Our choices make $c$ integral.
+The large block for fixed girth is used for an existence result.
+
+\begin{theorem}[Transfers]\label{thm:transfers}
+The following conclusions hold for every fixed field and separately
+for each of the seven objectives.
+\begin{enumerate}
+\item Suppose it is $\NP$-hard on nonempty cubic networks to
+distinguish $M\le L$ from $M\ge(152/151-10^{-4})L$ for a supplied
+positive rational $L$. The corresponding relative promises are
+$\NP$-hard with tolerance $10^{-4}$ on triangle-free outputs
+and $1/(1000(c_g+1))$ at fixed girth. The implication holds
+separately for deterministic and for randomized reductions.
+\item A deterministic hard cubic source with ratio $1+1/(k+1)$,
+$k\ge0$ integral, gives relative tolerance $1/(4(k+1)(c+1))$
+in either class. Such a ratio can be fitted inside any constant
+ratio greater than one.
+\item Suppose a deterministic hard source distinguishes cut
+fractions at most $s$ from fractions at least $t$ on nonempty
+graphs of degrees one through three, for $s<t$. For any rationals
+$s<u<v<t$ one obtains relative tolerance $(v-u)/(4(2c+3))$
+in either class. One also obtains hardness for every fixed
+additive tolerance. The encoding for the additive result can
+depend on the chosen tolerance.
+\end{enumerate}
+\end{theorem}
+
+The precise source encodings and target comparisons follow below.
+These results concern the approximation aspect of
+\cite[Problem~8.6]{Zhou}. They give no decision procedure for
+general tensors at fixed order. The numerical proof starting
+from projected labels in the subsequent papers has a different
+source premise.
+
+\section{Computation on words}\label{sec:machine}
+
+We make explicit which changes of representation are part of
+the reductions. Alphabets are fixed and finite. A deterministic
+machine has finite control and two stacks over a finite cell set.
+Initially the left stack is empty and the right stack carries the
+input in reading order after a fixed cell encoding. A transition
+sees the state and the two tops, with a special observation for
+an empty stack. It either halts, or removes each available top,
+prefixes a fixed word to each remaining stack, changes state
+and emits a fixed word. The words are chosen by the finite
+transition table. The budget counts the final halt inspection.
+Granting more steps after a successful evaluation preserves
+the output.
+
+Use time bounds $k(n+1)^d$ for integers $k,d\ge0$. A polynomial
+word function has one such total machine. A binary language
+belongs to $\NP$ in this convention if membership of a word $x$
+is equivalent to existence of a binary witness of polynomially
+bounded length such that a polynomial word function on the pair,
+separated by a fresh delimiter, outputs the one-bit word $1$.
+A promise problem is a relation between words and answer bits.
+Deterministic hardness means every such language has a polynomial
+map taking each input to a word related to its membership bit.
+In the randomized version the map takes an additional uniform
+binary tape of length $k(|x|+1)^d$ after a delimiter. At least
+two thirds of the tapes must give the correct relation on each
+input. No promise is required of unsuccessful tapes.
+
+These are conventional finite-machine formulations. A tape with
+a head can be represented by the two stacks on its sides, keeping
+the current cell on top of the right stack. Conversely the two
+stacks and the output have length at most linear in input length
+plus time on a fixed machine and can be stored and scanned on
+tapes with polynomial overhead. We use this background identification
+when interpreting external complexity results.
+
+\begin{lemma}[Changing output letters]\label{lem:letters}
+Postcomposing a machine by any letter-to-letter substitution
+preserves its computation time. If the substitution carries each
+promised word to one with the same answer, deterministic and
+randomized hardness both transfer.
+\end{lemma}
+\begin{proof}
+Apply the substitution to the words emitted by transitions.
+Induction on the step budget from any initial state and stacks
+gives exactly the substituted output on success and the same
+insufficiency of budget otherwise. Thus a polynomial bound still
+works. In the randomized case every previously successful tape
+still succeeds.
+\end{proof}
+
+\begin{lemma}[Composition on promised inputs]\label{lem:pipe}
+Suppose a first machine takes at most $t$ steps on input $x$
+and a second takes at most $k$ steps on its output. There is a
+fixed composed machine with step bound
+\[
+                (2(|x|+At)+4)t+k,
+\]
+where $A$ is the sum over the first transition table of the two
+push lengths and the emission length. Consequently deterministic
+hardness transfers by a machine with a polynomial bound and
+correctness only on promised inputs.
+\end{lemma}
+\begin{proof}
+Store the first machine's work stacks as such, with the reversed
+output so far in second-machine input cells below the left work
+stack. Distinguish work, temporarily parked work and output by
+cell tags. In one simulated step inspect the two work tops,
+treating the visible output buffer as an empty work stack. Update
+the work stacks and remember the transition index. Move the left
+work to tagged positions on top of the right stack. Prefix the
+reversed emitted word to the buffer and restore the parked cells
+in reverse transfer order. This reestablishes the invariant.
+
+The total number of work and buffer cells never exceeds
+$T=|x|+At$. A step uses at most $2T+4$ transitions, including
+switches of phase. On a halt inspection clear both work stacks,
+reverse the buffer onto the right stack and start the second
+machine, within the same allowance for that inspection. The
+second computation now takes its own $k$ steps. Induction on
+the first budget gives the displayed bound. Since the first
+output has length at most $At$, the composite time is polynomial
+if the first map is polynomial and the second satisfies its
+polynomial bound on the image. In a reduction the entire image
+is promised.
+\end{proof}
+
+\section{A local change of the graph table}\label{sec:table}
+
+For a nonnegative integer $n$ a table has one entry for every
+ordered pair $i,j\in[n]$, in fixed product order. Each entry
+contains the equality bit $[i=j]$ and a binary relation on a
+fixed finite set of local ports. With one vertex per position
+the relation is
+\[
+                 P_{ij}(\alpha,\beta)=
+       [\text{the mate of $(i,\alpha)$ is $(j,\beta)$}].
+\]
+With a block of local vertices $D$, the local ports are
+$D\times[3]$. The same format describes larger blocks containing
+layers or copies. The header consists of $n$ copies of a size
+letter followed by two binary words with distinct tags for
+the two fields. Body letters have a separate tag. For the cubic
+source a field $w$ represents
+\[
+      \nu(w)=1+\sum_{\ell=0}^{|w|-1} w_\ell 2^\ell .
+\]
+The fields $p,q$ give $L=\nu(p)/\nu(q)>0$. We allow empty fields.
+For the subcubic source below the first field has $d$ one-bits
+and the second is empty, giving a unary count $d$ by its length.
+
+\begin{lemma}\label{lem:decode}
+The encoding determines $n$, both fields and the graph on the
+specified labeled blocks.
+\end{lemma}
+\begin{proof}
+Count size letters and filter by each field tag. The remaining
+letters recover every relation by its position. The mate of
+each local port is the unique port recorded for it across all
+destination blocks. This also recovers fixed points used to
+denote empty ports below.
+\end{proof}
+
+\begin{lemma}[Block substitution]\label{lem:block}
+Suppose a replacement gives each local output port $x$ either
+a fixed mate $y_0$ in its block or a designated original port
+$\alpha$ to follow. In the latter case a source mate with local
+port $\beta$ leads to a fixed local output port $h(\beta)$ there.
+The table of the new graph is obtained by a single substitution
+per input letter preserving the header. Both replacements
+in \eqref{eq:amount} have this form.
+\end{lemma}
+\begin{proof}
+At cell $(i,j)$ the output relation on $x,y$ is respectively
+\[
+        [i=j][y=y_0],\qquad
+     [\,\exists\beta\quad P_{ij}(\alpha,\beta)=1,\
+                              h(\beta)=y\,].
+\]
+The equality bit is copied. All tests are on a single letter
+and fixed data. In the constructions of \cite[\S\S3--4]{P14}
+the terminal's external port follows its original port and the
+destination is the corresponding terminal port. Every internal
+mate is local, also in the girth construction.
+\end{proof}
+
+\subsection{Two source ratios}\label{sec:ratios}
+
+The source promise is $M\le L$ versus $M\ge\lambda L$, with
+$\lambda>1$. It is disjoint by Lemma~\ref{lem:decode} and
+positivity of $L$. The target uses the same header, requires a
+simple cubic graph on the chosen blocks meeting the triangle or
+girth restriction, and uses \eqref{eq:robust}. In particular the
+target relation has disjoint answers by the same lemma.
+
+\begin{proof}[Proof of parts 1 and 2 of Theorem~\ref{thm:transfers}]
+For $\lambda=152/151-10^{-4}$ take the comparisons
+\[
+ \begin{array}{ll}
+       10000(a-30n)>10031L &\text{for the triangle-free output},\\
+       1000(a-c_g n)>1001L &\text{for the girth output}.
+ \end{array}
+\]
+They separate the two cases for every estimate in the claimed
+intervals by \cite[Proposition~6.2]{P14}. Apply
+Lemmas~\ref{lem:block} and \ref{lem:letters}.
+
+For part 2 put $h=1/(4(k+1))$ and use $\lambda=1+4h$.
+An estimate with relative tolerance $h/(c+1)$ gives
+$|a-cn-M|\le hM$, since $M\ge n$ by \cite[Lemma~6.1]{P14}.
+Compare
+\[
+                            a-cn>(1+h)L .
+\]
+The low side fails. The high side passes because
+$(1-h)(1+4h)>1+h$ for $0<h\le1/4$.
+Apply the same letter substitution. Given any ratio $R>1$
+choose $k$ large enough that $1+1/(k+1)\le R$. A reduction
+to the stronger promise then also lands in this one.
+\end{proof}
+
+\step{The premise for part 1}
+The constants are motivated by the gap calculation before
+Theorem~10 of Berman and Karpinski \cite[p.~13]{BK}.
+The loss $10^{-4}$ lies in their stated range $(0,1/302)$.
+Their definition of an Eq-reduction \cite[p.~9]{BK} allows
+randomized computations. Our deterministic implication in
+part 1 takes deterministic hardness of the displayed numerical
+promise as a separate hypothesis. The randomized implication
+uses the success convention in \S\ref{sec:machine}. Neither
+implication serves as the source of the deterministic parity
+construction in the subsequent papers.
+
+\section{From degrees one through three}\label{sec:degree}
+
+Use a nonempty loopless graph with $n$ vertices and $m$ edges
+and with all degrees in $\{1,2,3\}$. Give each incidence its own
+port, keeping unused ports as fixed points. Parallel edges are
+permitted. Let $d=2m$ count used ports, so $n\le d\le3n$.
+The header uses $n,d$ as above. The low case is $2M\le sd$
+and the high case $2M\ge td$ for $s<t$ and maximum cut $M$.
+They are disjoint since $d>0$ and the source table and counts
+are recoverable.
+
+\begin{lemma}\label{lem:double}
+Take two layers and match each unused port to its copy in the
+other layer. The new loopless cubic network has maximum cut
+$2M+3n-d$. Doubling followed by either replacement is a single
+letter substitution with both layers inside the output block.
+\end{lemma}
+\begin{proof}
+Every cut counts its two restrictions and one additional indicator
+per unused port for opposite layer labels at that vertex.
+This gives the upper bound. Use a maximum cut in one layer and
+its complement in the other to attain it.
+
+For each pair of layers form the intermediate relation from
+$P_{ij}$ by retaining the matched pair only for equal layers
+when $i\ne j$, or opposite layers when $i=j$. Only unused ports
+can occur on the diagonal. For further replacement equality of
+the intermediate vertices means $i=j$ and equal layers. Apply
+the relation formula of Lemma~\ref{lem:block} with that equality
+test, for all layer pairs inside one letter. The result is the
+relation for the two layers of output blocks.
+\end{proof}
+
+\begin{proposition}\label{prop:degree}
+For any $s<u<v<t$ with $u,v$ rational the relative-error transfer
+of part 3 uses the test
+\begin{equation}\label{eq:paired}
+           2\big(a-(2c+3)n+d\big)>(u+v)d .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:amount} and Lemma~\ref{lem:double} the selected
+objective is
+\[
+                 B=(2c+3)n-d+2M .
+\]
+It satisfies $0\le B\le(2c+3)d$, since $2M\le d$ and $n\le d$.
+With relative tolerance $\eps=(v-u)/(4(2c+3))$ the error in
+$a$ is at most $(v-u)d/4$. At the true value the left side
+of \eqref{eq:paired} equals $4M$, at most $2sd$ or at least
+$2td$. The perturbation is at most $(v-u)d/2$, which preserves
+the required strict comparison. The error and test use only
+rational arithmetic for rational estimates since $c$ is integral.
+Admit all simple cubic graphs of the indicated layer shape with
+the structural restriction, and impose \eqref{eq:robust} for this
+comparison. Lemmas~\ref{lem:decode}, \ref{lem:double}
+and \ref{lem:letters} give disjointness and the reduction.
+The proof uses only the local substitution property and the
+formula for $B$, so it also applies to any scheme with these
+properties for a given output class.
+\end{proof}
+
+\subsection{Additive error}\label{sec:additive}
+
+Choose a positive integer $r$ so that $r(v-u)/6\ge\eta$.
+Take $r$ disjoint copies of the doubled cubic network
+\emph{before} the replacement. Encode the copy and layer inside
+the block. In Lemma~\ref{lem:double} require equal copy indices
+for any matched pair. This is still one substitution since $r$
+is fixed, and the complete table still determines the graph.
+
+\begin{lemma}\label{lem:copies}
+For any cubic network, the value of a cut on $r$ copies is the
+sum of the $r$ restrictions and the maximum cut multiplies by $r$.
+The output value for the above instance is $rB$. An error at
+most $\eta n$ in this value permits \eqref{eq:paired} with $a/r$
+in place of $a$.
+\end{lemma}
+\begin{proof}
+Edges are within copies. Restrict to get the upper bound and
+repeat an optimum for equality. Both the order and the maximum
+cut in \eqref{eq:amount} therefore multiply by $r$. The doubled
+network has $2n$ vertices, so its maximum cut is at least $2n$.
+Thus $B\ge(2c+2)n$. In particular
+\[
+        \eps B\ge \frac{(v-u)(2c+2)n}{4(2c+3)}
+                      \ge\frac{v-u}{6}n\ge\frac{\eta n}{r}.
+\]
+Apply Proposition~\ref{prop:degree} after division by $r$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:transfers}]
+Since $n\ge1$ the fixed additive radius $\eta$ suffices.
+Require the comparison with $a/r$ to give the promised bit on
+the whole additive interval. This is disjoint by evaluating
+at the true value. The copy table and the same letter substitution
+argument complete the reduction. The order of operations uses no
+identity for tensor ranks of disjoint unions. The choices of
+$u,v$ and then $r$ work simultaneously for every field,
+objective and girth parameter.
+\end{proof}
+
+\step{The premise for part 3}
+Chuzhoy and Khanna \cite[Theorem~5.1]{CK} give the source gap
+with $s=(1-\xi)\gamma$, $t=\gamma$ for some
+$0<\xi<1/2<\gamma$, using degrees one through three.
+We use that result externally in the word convention specified
+here. A conventional graph description can be converted by ordering
+the at most three incidences at each vertex, marking all spare
+ports fixed, counting the incidences and filling the square table.
+Conversely scan the table and keep each nontrivial match once.
+These are polynomial changes of representation. The internal
+implication starts with hardness of the word promise. It makes
+no numerical claim about the unknown constants of that theorem.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{P14} \href{https://github.com/roymend/math/blob/main/complexity-theory/approximation/papers/14-cubic-graph-tensors.pdf}{\emph{Cubic graph tensors with seven equal objectives}}, Tensor Geometry and Classical Complexity, paper XIV, 2026.
+
+\bibitem{Zhou} H. Zhou, \href{https://arxiv.org/abs/2611.38525v3}{\emph{Asymptotic spectral geometry and the complexity of tensors}}, arXiv:2611.38525v3, 2026.
+
+\bibitem{BK} P. Berman and M. Karpinski, \href{https://eccc.weizmann.ac.il/report/2001/053/}{\emph{Efficient amplifiers and bounded degree optimization}}, ECCC TR01-053, 2001. See the \href{https://theory.cs.uni-bonn.de/ftp/reports/cs-reports/2001/85230-CS.pdf}{report}, pp.~9 and 13.
+
+\bibitem{CK} J. Chuzhoy and S. Khanna, \href{https://www.cis.upenn.edu/~sanjeev/papers/journal_dir_multicut.pdf\#page=24}{\emph{Polynomial flow-cut gaps and hardness of directed cut problems}}, \S5, Theorem~5.1, PDF pp.~23--24.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>TensorFrontier · Proof guide</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #fffefb; --side: #f5f5ef; --text: #1d2b2d; --muted: #536064;
+  --link: #00665a; --tint: #ddefe9; --rule: #d6ddd7;
+  --notice: #884619; --wash: #fdf1df;
+  --mono: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --serif: Georgia, "Times New Roman", serif;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper: #161b1d; --side: #1d2427; --text: #e4eae8; --muted: #b3bfbf;
+    --link: #83ddc7; --tint: #203f3a; --rule: #374848;
+    --notice: #ffca8b; --wash: #362c21;
+  }
+}
+* {box-sizing:border-box}
+body, h1, h2, p, pre, ol, ul {margin:0}
+body {background:var(--paper);color:var(--text);overflow-wrap:anywhere}
+h1 {font:normal clamp(1.9rem,3vw,2.8rem)/1.1 var(--serif);letter-spacing:-.02em}
+h2 {font-size:1rem;font-weight:620}
+a, summary {color:var(--link);text-underline-offset:3px}
+summary {cursor:pointer;font-weight:600}
+a:hover {text-decoration-thickness:2px}
+:focus-visible {outline:3px solid var(--notice);outline-offset:2px}
+button,input,select {font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:.48rem .75rem;min-width:0}
+button {cursor:pointer;color:var(--link);font-weight:600}
+button:hover {background:var(--tint)}
+code, pre {font: .88rem/1.6 var(--mono)}
+small,.muted {color:var(--muted);font-size:.875rem}
+.micro {font-size:.75rem;font-weight:650;letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+header, .layout {max-width:1580px;margin:auto}
+header {display:flex;align-items:center;gap:1rem;padding:1rem 2rem}
+.brand {font:600 1.36rem/1.3 var(--serif);display:flex;gap:.6rem;align-items:center;letter-spacing:-.03em}
+.brand svg {color:var(--link)}
+header small {padding-left:1.1rem;border-left:1px solid var(--rule);letter-spacing:.02em}
+header button {margin-left:auto;display:none}
+.layout {display:grid;grid-template-columns:clamp(19rem,27vw,25rem) minmax(0,1fr);border-top:1px solid var(--rule)}
+aside {background:var(--side);border-right:1px solid var(--rule);position:sticky;top:0;height:100dvh;display:flex;flex-direction:column}
+.find {display:grid;gap:.55rem;padding:1.2rem 1.35rem .75rem;border-bottom:1px solid var(--rule)}
+.find label {font-weight:600;font-size:.9375rem}
+#count {font-size:.825rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#listing {padding:.1rem .6rem 2rem;overflow:auto;scrollbar-width:thin}
+#listing .micro {padding:1rem .75rem .35rem}
+.entry {display:block;color:inherit;text-decoration:none;padding:.55rem .75rem;border-left:3px solid transparent;font-size:.94rem;line-height:1.3}
+.entry:hover, .refs a:hover {background:var(--paper);text-decoration:underline}
+.entry[aria-current] {border-color:var(--link);background:var(--tint);font-weight:625}
+.entry small {display:block;font-size:.76rem;line-height:1.4;margin-top:.14rem;font-weight:400}
+.entry code {font-size:.835rem}
+main {width:100%;max-width:68rem;padding:clamp(1.5rem,3.6vw,3.6rem) clamp(1.5rem,4.6vw,4.7rem) 4.5rem;min-width:0}
+#intro,.part,.stack {display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+#intro {gap:.75rem}
+#eyebrow {color:var(--link)}
+#name {color:var(--muted)}
+#abstract {font:1.22rem/1.55 var(--serif);max-width:74ch}
+.note {padding:.85rem 1rem;background:var(--side);border-left:3px solid var(--rule);font-size:.93rem}
+.note.premise {background:var(--wash);border-color:var(--notice)}
+.note a {display:block;margin-top:.5rem}
+#views {display:flex;gap:clamp(1rem,3.3vw,2.35rem);margin:1.3rem 0;border-bottom:1px solid var(--rule)}
+#views a {font-size:.96rem;color:var(--muted);padding:.65rem 0;text-decoration:none;border-bottom:3px solid transparent}
+#views a[aria-current] {color:var(--link);border-color:currentColor;font-weight:650}
+#views a:hover {color:var(--text)}
+.row {display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem 1rem;justify-content:space-between}
+.row select, .row input {max-width:100%}
+#panel {min-width:0}
+.type,.file {background:var(--side);border:1px solid var(--rule);border-radius:6px}
+.type {white-space:pre-wrap;padding:1rem 1.15rem;overflow-wrap:anywhere}
+.type a {text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.type a:hover {text-decoration-color:currentColor}
+.block {display:grid;gap:.45rem;grid-template-columns:minmax(0,1fr)}
+.block li {padding:.2rem 0}
+.block ul {padding-left:1.25em}
+details[open] summary {margin-bottom:.55rem}
+.sourceTitle {line-height:1.4}
+.file {max-height:65dvh;overflow:auto;padding:.5rem 0;counter-reset:linenum}
+.line {display:grid;grid-template-columns:3.6rem minmax(0,1fr);white-space:pre-wrap;padding:.05rem .75rem .05rem 0}
+.line::before {content:counter(linenum);counter-increment:linenum;user-select:none;color:var(--muted);text-align:right;padding-right:.9rem;font-size:.8rem}
+.line.mark {background:var(--tint);box-shadow:inset 3px 0 var(--link)}
+.line.comment {color:var(--muted)}
+.path {margin-left:.5rem;padding-left:1rem;border-left:2px solid var(--rule);list-style:none}
+.path li {position:relative;padding:.15rem .2rem .4rem .45rem;line-height:1.35}
+.path li::before {content:"";position:absolute;width:.5rem;height:.5rem;left:calc(-1rem - 5px);top:.64rem;border-radius:50%;background:var(--link)}
+.path .pick {font-weight:650}
+.path small {display:block;margin-top:.6rem}
+#tools {display:flex;gap:.6rem;flex-wrap:wrap}
+#tools input {flex:1;min-width:min(12rem,100%)}
+#tools select {max-width:100%}
+.refs {border-top:1px solid var(--rule);list-style:none;padding:0}
+.refs a {display:flex;align-items:baseline;justify-content:space-between;gap:.3rem .8rem;padding:.63rem .15rem;border-bottom:1px solid var(--rule);text-decoration:none}
+.refs small {flex-shrink:0;max-width:8.5rem}
+.detail {border-top:1px solid var(--rule);padding-top:1rem}
+footer {border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.2rem}
+footer p + p {margin-top:.65rem}
+footer code {font-size:.8rem}
+[hidden] {display:none!important}
+@media (max-width:880px) {
+  header {padding:.9rem 1.2rem}
+  header button {display:block}
+  .layout {display:block}
+  aside {position:static;display:none;height:min(72dvh,38rem);border-right:none;border-bottom:1px solid var(--rule)}
+  aside.open {display:flex}
+  main {max-width:none}
+}
+@media (max-width:540px) {
+  header {padding:.75rem 1rem;gap:.5rem}
+  header small {display:none}
+  .brand {font-size:1.18rem;gap:.4rem}
+  main {padding:1.35rem 1rem 2rem}
+  #views {justify-content:space-between;gap:.5rem}
+  #views a {font-size:.875rem}
+  #abstract {font-size:1.13rem}
+  .type {padding:.7rem}
+  code, pre {font-size:.815rem}
+  .line {grid-template-columns:2.7rem minmax(0,1fr)}
+  .refs a {display:grid}
+  .refs small {max-width:none}
+}
+@media (pointer:coarse) {
+  button,input,select,.refs a,.entry,#views a,summary {min-height:44px}
+  .entry {padding-top:.75rem;padding-bottom:.75rem}
+}
+@media print {
+  body {color:black;background:white}
+  header button,aside,#views,#tools,.more {display:none!important}
+  .layout {display:block}
+  main {max-width:none;padding:1rem 0}
+  .file {max-height:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="29" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M4 22 16 4l12 18-12 6ZM4 22l12-6 12 6M16 4v24" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+      <g fill="currentColor"><circle cx="16" cy="4" r="2.7"/><circle cx="28" cy="22" r="2.7"/><circle cx="4" cy="22" r="2.7"/><circle cx="16" cy="16" r="2.7"/><circle cx="16" cy="28" r="2.7"/></g>
+    </svg>
+    TensorFrontier
+  </div>
+  <small>Proof guide</small>
+  <button id="browse" aria-controls="catalogue" aria-expanded="false">Browse</button>
+</header>
+<div class="layout">
+  <aside id="catalogue" aria-label="Audited declarations">
+    <div class="find">
+      <label for="query">Find a result</label>
+      <input type="search" id="query" placeholder="Try clique, Zhou or Label Cover" autocomplete="off" spellcheck="false">
+      <select id="scope" aria-label="Limit to a build">
+        <option value="3">All builds</option>
+        <option value="0">Mathlib only</option>
+        <option value="1">Through core</option>
+        <option value="2">Through plane</option>
+      </select>
+      <div id="count" role="status"></div>
+    </div>
+    <nav id="listing" aria-label="Results"></nav>
+  </aside>
+  <main>
+    <noscript>Enable JavaScript for local navigation or read docs/THEOREMS.md in the source distribution.</noscript>
+    <article>
+      <div id="intro">
+        <p id="eyebrow" class="micro"></p>
+        <h1 id="title" aria-live="polite"></h1>
+        <code id="name"></code>
+        <p id="abstract"></p>
+        <div id="caution" class="note"></div>
+      </div>
+      <nav id="views" aria-label="Read this result"></nav>
+      <div id="panel" class="part"></div>
+    </article>
+    <footer class="muted">
+      <details>
+        <summary>Reading the checks</summary>
+        <p>These are audited declarations, including definitions, intermediate lemmas and several formulations of the same result. The smallest build shown is the first one that checks this entry by name. Summaries are editorial. The Lean type and its definitions determine the precise claim.</p>
+        <p>The axiom list comes from Lean’s <code>#print axioms</code>. An explicit premise such as <code>BoundedCover</code> can appear in a theorem with only standard axioms. A successful kernel check establishes the formal implication. Originality and correspondence with the literature need separate review.</p>
+        <p>The dependency view follows the type and body of each reachable local declaration, including generated code. It stops at references to named theorems in OAI, Lemmata and FixedPointTheorems. It omits imported definitions, instances, their internal proofs and references to Lean and Mathlib. Zero tracked references does not establish independence.</p>
+        <p>Navigation, search and local source views work offline. Explicit paper and upstream source links open in a new tab. See STATUS.md, REFERENCES.md and THIRD_PARTY.md in the source release for citations, version details and adaptations.</p>
+        <p id="stamp"></p>
+      </details>
+    </footer>
+  </main>
+</div>
+<script type="application/json" id="catalog">@@CATALOG@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {entries, nodes, sources, guide, fingerprint, lean} = JSON.parse($("catalog").textContent);
+const short = name => name.replace(/^TensorFrontier\./, "");
+const scopes = ["Mathlib only", "Core", "Plane", "Full"];
+const notes = new Map(guide.map(g => [g.name, g]));
+const audited = new Map(entries.map(e => [short(nodes[e.id].name), e]));
+const names = new Map(nodes.map((n, i) => [n.name, i]));
+const order = [...notes.keys(), ...Array.from(audited.keys()).filter(n => !notes.has(n))];
+const normalize = s => s.toLowerCase().replace(/[^a-z0-9\u0370-\u03ff\u2080-\u2089]+/g, " ").trim();
+const fields = new Map(order.map(n => {
+  const e = audited.get(n);
+  const g = notes.get(n);
+  return [n, normalize([n, g?.context, g?.title, g?.summary, g?.scope, e.type,
+    nodes[e.id].mod, n.includes("clique") ? "k clique" : ""].join(" "))];
+}));
+let root, view, selected, tree, earlier;
+const small = matchMedia("(max-width:880px)");
+
+function element(tag, text, className) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (className) e.className = className;
+  return e;
+}
+function href(n, v = "statement", id) {
+  return "#" + encodeURIComponent(n) + (v === "statement" ? "" : "/" + v)
+    + (id === undefined ? "" : "/" + id);
+}
+function link(label, url) {
+  const el = element("a", label);
+  el.href = url;
+  if (url.startsWith("https://")) {
+    el.rel = "noopener noreferrer";
+    el.target = "_blank";
+    el.append(" ↗");
+  }
+  return el;
+}
+function inside(label, mode, id) {
+  return link(label, href(root, mode, id));
+}
+function navigation(id) {
+  const n = nodes[id];
+  const label = n.ref ? n.ref + " · " + n.name : short(n.name);
+  const el = inside(null, "trace", id);
+  el.append(element("code", label));
+  return el;
+}
+function matches(s, q) {
+  return q.every(t => s.includes(t));
+}
+function list() {
+  const words = normalize($("query").value).split(" ");
+  const level = Number($("scope").value);
+  const block = document.createDocumentFragment();
+  let group, count = 0;
+  for (const name of order) {
+    const e = audited.get(name);
+    if (scopes.indexOf(e.scope) > level || !matches(fields.get(name), words)) continue;
+    const g = notes.get(name);
+    const category = g ? "Selected results" : name.split(".")[0];
+    if (group !== category) {
+      block.append(element("h2", category, "micro"));
+      group = category;
+    }
+    const a = link(null, href(name));
+    a.className = "entry";
+    if (name === root) a.setAttribute("aria-current", "page");
+    if (g) a.append(g.title, element("small", g.context));
+    else a.append(element("code", name));
+    block.append(a);
+    count++;
+  }
+  if (!count) block.append(element("p", "Try fewer search terms or select a larger build.", "entry muted"));
+  $("listing").replaceChildren(block);
+  $("count").textContent = count + " of " + audited.size + " audited declarations";
+}
+function positionEntry() {
+  const nav = $("listing");
+  nav.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  const chosen = Array.from(nav.querySelectorAll("a")).find(a => a.hash === href(root));
+  if (!chosen) return;
+  chosen.setAttribute("aria-current", "page");
+  const r = chosen.getBoundingClientRect(), box = nav.getBoundingClientRect();
+  if (r.top < box.top || r.bottom > box.bottom) nav.scrollTop += r.top - box.top - box.height / 3;
+}
+function browse(open) {
+  $("catalogue").classList.toggle("open", open);
+  $("browse").setAttribute("aria-expanded", String(open));
+  $("browse").textContent = open ? "Close" : "Browse";
+  if (open) {
+    positionEntry();
+    $("query").focus();
+  }
+}
+$("browse").addEventListener("click", () => browse(!$("catalogue").classList.contains("open")));
+$("listing").addEventListener("click", e => {
+  if (small.matches && e.target.closest("a")) {
+    browse(false);
+    window.scrollTo(0, 0);
+  }
+});
+$("query").addEventListener("input", list);
+$("scope").addEventListener("change", list);
+$("query").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("listing").querySelector("a")?.click();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("catalogue").classList.contains("open")) {
+    browse(false);
+    $("browse").focus();
+  }
+});
+
+// BFS gives one shortest dependency path, never a claim that the proof is minimal.
+function closure(start) {
+  const q = [start], parent = new Map([[start, null]]);
+  for (const id of q) {
+    for (const dep of nodes[id].deps || []) {
+      if (parent.has(dep)) continue;
+      parent.set(dep, id);
+      q.push(dep);
+    }
+  }
+  return parent;
+}
+function describe(e, g) {
+  const n = nodes[e.id];
+  const tag = (n.theorem ? "Theorem" : "Construction") + " · " + e.scope;
+  const title = g?.title || root.split(".").pop();
+  $("title").textContent = title;
+  $("eyebrow").textContent = (g ? g.context + "  /  " : "") + tag;
+  $("name").textContent = n.name;
+  $("abstract").hidden = !g;
+  $("abstract").textContent = g?.summary || "";
+  const note = $("caution");
+  const projection = "Cubic.Parity.Projection.";
+  const source = e.type.startsWith("TensorFrontier." + projection + "EdgeList.Source →");
+  const table = e.type.startsWith("TensorFrontier." + projection + "BoundedCover →");
+  const expanded = !table && e.type.includes(".Projection.LabelCoverInput →");
+  const parity = e.type.includes(".Bounded.HastadInput →");
+  const flats = /TensorFrontier\.Flats /.test(e.type) && root !== "State.all_flats";
+  let message = g?.scope;
+  if (!message) {
+    if (source) message = "The first premise is bounded-degree Label Cover on a list of edges in the specified word encoding.";
+    else if (table) message = "This version takes the edge-pair table as input. The edge-list theorem supplies this premise.";
+    else if (expanded) message = "This step takes the padded input as a hypothesis. A separate machine constructs that input.";
+    else if (parity) message = "This step assumes the four-variable parity gap. The projection-game argument supplies this premise.";
+    else if (flats) message = "The type mentions Flats. The full library includes the all-field existence proof.";
+    else if (e.type.includes(".Parity.WheelExistence 6")) message = "This alternative assumes a six-checker construction. The main proof establishes existence for twelve checkers.";
+    else if (e.type.includes(".Hardness.NPHard") || e.type.includes(".Hardness.RandomHard"))
+      message = "Read the source promise and the direction of the implication. The main edge-list reduction is linked below.";
+  }
+  note.hidden = !message;
+  note.classList.toggle("premise", source);
+  note.textContent = message || "";
+  if (source) {
+    note.append(link("Read the external premise in Lean", href(projection + "EdgeList.Source", "source")));
+    note.append(link(...notes.get(projection + "EdgeList.Source.accuracy").citation));
+  } else if (table) note.append(link("How the edge list supplies this premise", href(projection + "EdgeList.Source.bounded")));
+  else if (expanded) note.append(link("See the padding proof", href(projection + "padding")));
+  else if (parity) note.append(link("See the parity proof", href(projection + "parity")));
+  else if (flats && !g) note.append(link("See the geometric input", href("State.all_flats")));
+  else if (message && !g) note.append(link("Main edge-list reduction", href(projection + "EdgeList.Source.accuracy")));
+  document.title = title + " · TensorFrontier";
+}
+function tabs() {
+  $("views").replaceChildren();
+  for (const [key,label] of [["statement","Statement"],["source","Source"],["trace","Dependencies"]]) {
+    const a = inside(label, key);
+    if (view === key) a.setAttribute("aria-current", "page");
+    $("views").append(a);
+  }
+}
+function statement(e, g) {
+  const top = element("div", null, "row");
+  top.append(element("h2", "Lean statement"), inside("View source at line " + nodes[e.id].line, "source"));
+  const type = element("pre", null, "type");
+  // Link exact visible identifiers only when the compiled graph confirms the edge or path.
+  for (const s of e.type.split(/(TensorFrontier\.[\p{L}\p{N}_'.]+)/u)) {
+    const id = names.get(s);
+    if (tree.has(id) && id !== e.id) type.append(inside(s, "trace", id));
+    else type.append(s);
+  }
+  const ax = element("div", null, "block");
+  ax.append(element("h2", "Axioms reported by Lean"), element("code", e.axioms.join(" · ") || "None"),
+    element("p", "Axioms and theorem hypotheses are different. Read the premises of the type above. Lean’s display may hide implicit arguments, universes and coercions.", "muted"));
+  $("panel").append(top, type, ax);
+  if (g) {
+    const related = element("div", null, "block");
+    const ul = element("ul");
+    for (const name of g.related) {
+      const li = element("li");
+      li.append(link(notes.get(name)?.title || name, href(name)));
+      ul.append(li);
+    }
+    related.append(element("h2","Related statements"), ul);
+    $("panel").append(related);
+  }
+  const local = Array.from(tree.keys()).filter(id => !nodes[id].url).length;
+  const line = inside(local + " local declarations · " + (tree.size - local) + " tracked upstream theorems", "trace");
+  $("panel").append(line);
+}
+function file(node) {
+  const container = element("div", null, "block");
+  const top = element("div", null, "row");
+  const path = node.mod.replaceAll(".", "/") + ".lean";
+  const button = element("button", node.line ? "Line " + node.line : "File start");
+  top.append(element("code", path, "sourceTitle"), button);
+  const pre = element("pre", null, "file");
+  const lines = sources[node.mod].split("\n");
+  if (lines.at(-1) === "") lines.pop();
+  let target;
+  lines.forEach((text, i) => {
+    const row = element("span", null, "line");
+    row.append(element("span", text || "\u00a0"));
+    if (text.trimStart().startsWith("--")) row.classList.add("comment");
+    if (i + 1 === node.line) {
+      row.classList.add("mark");
+      target = row;
+    }
+    pre.append(row);
+  });
+  const center = () => {
+    pre.scrollTop = 0;
+    if (target) pre.scrollTop = target.getBoundingClientRect().top - pre.getBoundingClientRect().top - 72;
+  };
+  button.addEventListener("click", center);
+  container.append(top);
+  if (!node.line) container.append(element("p","Lean supplied the module without a line number. This can occur for generated declarations.","muted"));
+  container.append(pre);
+  requestAnimationFrame(center);
+  return container;
+}
+function inspect(id, origin) {
+  const part = element("section", null, "stack");
+  const n = nodes[id];
+  const title = element("div", null, "row");
+  title.append(element("h2","One shortest path"), inside("All dependencies", "trace"));
+  const path = element("ol", null, "path");
+  const ids = [];
+  for (let here = id; here !== null; here = tree.get(here)) ids.unshift(here);
+  for (const i of ids) {
+    const row = element("li");
+    if (i === id) row.append(element("code", short(n.name), "pick"));
+    else if (i === origin) row.append(inside(root, "statement"));
+    else row.append(navigation(i));
+    path.append(row);
+  }
+  part.append(title, path);
+  if (n.url) {
+    part.append(link(n.ref + " · " + n.mod + (n.line ? " · line " + n.line : " · file"), n.url),
+      element("p","This is the boundary of the tracked proof references. The link opens the pinned upstream source online.","muted"));
+  } else {
+    const alias = short(n.name);
+    if (audited.has(alias)) part.append(link("Open this audited statement", href(alias)));
+    part.append(file(n));
+  }
+  return part;
+}
+function dependencies(e) {
+  if (selected !== undefined) {
+    $("panel").append(inspect(selected, e.id));
+    return;
+  }
+  const direct = nodes[e.id].deps.filter(x => x !== e.id);
+  const local = [], upstream = [];
+  for (const id of tree.keys()) {
+    if (id !== e.id) (nodes[id].url ? upstream : local).push(id);
+  }
+  const groups = [
+    ["Direct references", direct],
+    ["Upstream theorems", upstream.sort((a,b) => a-b)],
+    ["Reachable local declarations", local.sort((a,b) => a-b)]
+  ];
+  const tools = element("div");
+  tools.id = "tools";
+  const select = element("select");
+  select.setAttribute("aria-label","Reference set");
+  for (const [name, items] of groups) select.add(new Option(name + " · " + items.length));
+  const search = element("input");
+  search.type = "search";
+  search.setAttribute("aria-label","Filter dependencies");
+  search.placeholder = "Find a dependency";
+  tools.append(select, search);
+  const info = element("p", null, "muted");
+  info.setAttribute("role","status");
+  const list = element("ul", null, "refs");
+  const more = element("button", "Show more", "more");
+  const about = element("p","Select a reference to trace its path and inspect the source. This index follows local declarations and named theorems in the three extra libraries. Lean and Mathlib references are omitted.","muted");
+  let limit = 60;
+  function display() {
+    const words = normalize(search.value).split(" ");
+    const rows = groups[select.selectedIndex][1].filter(id => {
+      const n = nodes[id];
+      return matches(normalize(n.name + " " + n.mod + " " + (n.ref || "")), words);
+    });
+    info.textContent = rows.length ? "Showing " + Math.min(rows.length,limit) + " of " + rows.length : "No matching references";
+    more.hidden = rows.length <= limit;
+    list.replaceChildren();
+    for (const id of rows.slice(0, limit)) {
+      const n = nodes[id], li = element("li"), a = navigation(id);
+      a.append(element("small", n.url ? "Upstream" : n.theorem ? "Theorem" : "Local"));
+      li.append(a);
+      list.append(li);
+    }
+  }
+  const filter = () => { limit = 60; display(); };
+  select.addEventListener("change", filter);
+  search.addEventListener("input", filter);
+  more.addEventListener("click", () => { limit += 60; display(); });
+  $("panel").append(about, tools, info, list, more);
+  display();
+}
+function render() {
+  const [key, mode, id] = location.hash.slice(1).split("/");
+  let first;
+  try { first = decodeURIComponent(key); } catch { first = ""; }
+  root = audited.has(first) ? first : guide[0].name;
+  view = ["source", "trace"].includes(mode) ? mode : "statement";
+  const e = audited.get(root);
+  const g = notes.get(root);
+  if (earlier !== root) tree = closure(e.id);
+  const requested = id && /^\d+$/.test(id) ? Number(id) : undefined;
+  selected = view === "trace" && tree.has(requested) && requested !== e.id ? requested : undefined;
+  describe(e, g);
+  tabs();
+  $("panel").replaceChildren();
+  if (view === "source") $("panel").append(file(nodes[e.id]));
+  else if (view === "trace") dependencies(e);
+  else statement(e, g);
+  if (key && !audited.has(first)) $("panel").prepend(element("p", "Unknown link. Showing the first selected result.", "note premise"));
+  if (small.matches) browse(false);
+  positionEntry();
+  if (earlier !== root) window.scrollTo(0,0);
+  else {
+    const bounds = $("views").getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > window.innerHeight * .64)
+      $("views").scrollIntoView({block:"start"});
+  }
+  earlier = root;
+}
+$("stamp").append(lean + " · Build input SHA-256 ", element("code", fingerprint));
+window.addEventListener("hashchange", render);
+list();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=30mm,bottom=28mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695F}
+\definecolor{slate}{HTML}{4E6473}
+\definecolor{hair}{HTML}{AEBFC6}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The excess in odd-order asymptotic tensor rank},pdfsubject={Tensor geometry and classical complexity, IV}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.2pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\hfuzz}{0.1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\makeatletter
+\def\ps@papers{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small
+  \textcolor{jade}{\bfseries \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-4}{IV}}\quad\textcolor{slate}{Odd-order asymptotic rank}\hfill
+  \textcolor{ink}{\bfseries\thepage}}\vskip4pt{\color{hair}\hrule height.45pt}}}
+\let\@evenhead\@oddhead}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.2ex plus -1ex minus -.2ex}
+  {1.45ex plus .15ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.4ex plus -.7ex minus -.2ex}
+  {.95ex plus .15ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{papers}
+\newtheoremstyle{result}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\arank}{\widetilde R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MaxCut}{\operatorname{MaxCut}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\paperabstract}[1]{\begingroup\small\noindent\textbf{\color{ink}Abstract.}\enspace#1\par\endgroup\vspace{6pt}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{jade}\rule{\textwidth}{1.6pt}}\par
+\vspace{3pt}
+\noindent{\sffamily\small\color{jade}\bfseries \href{https://github.com/roymend/math/tree/main/collections/tensor-frontier}{TENSOR GEOMETRY AND CLASSICAL COMPLEXITY}\hfill \href{https://github.com/roymend/math/blob/main/collections/tensor-frontier/CONCORDANCE.md\#paper-4}{IV}}\par
+\vspace{13pt}
+{\raggedright\noindent\color{ink}\fontsize{23}{26}\selectfont\bfseries The excess in odd-order\\[2pt]asymptotic tensor rank\par}
+\vspace{7pt}
+\noindent{\color{slate}\small\sffamily AI-assisted research manuscript\hfill December 2026}\par
+\vspace{11pt}
+
+\paperabstract{For order $2m+1$ and a common cap $d$ on the local
+dimensions, the largest possible base-$d$ asymptotic rank exponent,
+optimized also over $d$, is $m+\Theta(1/m)$ uniformly over fields.
+This answers the growth question in Zhou's Problem~8.3. The scaled
+excess lies asymptotically between $1/8$ and $5/16$. We use a local
+test for the price of a shared bit near the projection of a site onto
+a long segment. A pair of these tests and a quadratic mass inequality
+confine the sites to a thin neighborhood of a diameter. A displaced
+median then bounds the sum of the distances to one center.}
+
+\section{The odd-order problem}\label{sec:problem}
+
+Let $F$ be a field. The rank of an array $T$ is the minimum number
+of products of single-index functions that sum to $T$. Write
+$\arank_F(T)$ for the limit of the $s$th roots of the ranks of its
+$s$th tensor powers, grouping the $s$ copies of each index. Define
+\[
+ \sigma_n(F)=\sup_{d\ge2}\ \sup_{T\ne0}\ \log_d\arank_F(T),
+\]
+where $d$ is integral and all $n$ dimensions of $T$ are at most $d$.
+For $n=2m+1$ we can get $m$ just by testing equality on $m$ disjoint
+pairs and ignoring the last site. The matrix flattening across the
+pairs has rank $d^m$ and retains this property under powers. How much
+can the last site add?
+
+\begin{theorem}\label{thm:main}
+For every field $F$ and integer $m\ge1$,
+\[
+      \sigma_{2m+1}(F)\ \ge\ \frac{m^2}{\sqrt{m^2-1/4}} .
+\]
+For every $\eps>0$ there is $M$ such that for all $m\ge M$ and all $F$,
+\begin{equation}\label{eq:bounds}
+ \frac18\le m\big(\sigma_{2m+1}(F)-m\big)\le\frac5{16}+\eps .
+\end{equation}
+In particular the excess is between $1/(8m)$ and $1/(2m)$ for all
+sufficiently large $m$, uniformly in $F$.
+\end{theorem}
+
+Zhou \cite[Definition~3.26, Theorems~5.23 and~5.26]{Zhou}
+gave the displayed lower bound and an upper bound of order $m^{-1/3}$
+on the excess. We recover the lower bound using only a spectral plane
+and a star extension. Our contribution is the upper estimate
+in \eqref{eq:bounds}. This settles the order of growth in
+\cite[Problem~8.3]{Zhou}. Both the best asymptotic constant and the
+separate question there about $\sigma_3(F)$ remain unresolved by
+this argument.
+
+\section{Reducing to a diameter}\label{sec:diam}
+
+Write $xy$ for distance. In a $\cat$ space we use the comparison
+\begin{equation}\label{eq:cn}
+ d(z,\gamma(t))^2\le(1-t)(zx)^2+t(zy)^2-t(1-t)(xy)^2
+\end{equation}
+on a segment from $x$ to $y$ parameterized by fraction $t$.
+This holds on all its subsegments. We specify our spectral inputs,
+using the normalization of \cite{Euc,P1}.
+
+\begin{proposition}\label{prop:sites}
+For every array in the definition with $n\ge2$, put
+$H=\log_d\arank_F(T)$. There are sites $x_i$ in one $\cat$ spectral
+price space such that
+\begin{align}
+ H&\le\sum_i x_i z &&\text{for every center }z, \label{eq:star}\\
+ 2\sum_{i,j}w_iw_j\,x_i x_j&\le(\textstyle\sum_i w_i)^2
+              &&\text{for all }w_i\ge0, \label{eq:mass}\\
+ P(x_i,x_j,x_k)&\le1 &&\text{for every ordered triple}. \label{eq:bit}
+\end{align}
+Here $P$ denotes the base-two spectral price of one binary letter
+shared by the three listed parties.
+\end{proposition}
+\begin{proof}
+Take a spectral point attaining asymptotic rank and realize it at
+scale one. Transport to $z$ costs at most $\log_2 d$ per unit of
+distance per leg, and a collapsed placement has price zero.
+The mass bound and the grouping of a binary diagonal into any three
+sites hold for that same point by \cite[Proposition~2.2 and
+Theorem~3.1]{P1}. This simultaneous choice matters in the local
+argument below.
+\end{proof}
+
+In particular the diameter $D$ is at most one by testing two sites.
+Write $e=1-D$. For $n=2m+1$, if $H\le m$ we are done with the upper
+bound. Otherwise $D$ is necessarily close to one.
+
+\begin{lemma}\label{lem:var}
+Under \eqref{eq:star}--\eqref{eq:mass} with $H\ge0$ we have
+$4H^2\le Dn^2$. In particular $H>m$ implies $me\le1$ for $n=2m+1$.
+\end{lemma}
+\begin{proof}
+Let $V(y)=\sum_i(x_i y)^2$ and $Q=\sum_j V(x_j)$. From any $y$,
+try moving a fraction $1/(k+1)$ toward $x_j$, $k\ge0$. By
+\eqref{eq:cn} the new point $z_j$ satisfies
+\[
+ (k+1)^2 V(z_j)\le k(k+1)V(y)+(k+1)V(x_j)-kn(x_j y)^2 .
+\]
+Averaging gives a choice $z$ with
+$(k+1)^2 nV(z)\le k^2 n V(y)+(k+1)Q$. Iterating from $k=0$ gives
+$2k^2 nV(y_k)\le k(k+1)Q$. Since $H^2\le nV(y_k)$ by Cauchy--Schwarz,
+we have $2H^2\le Q$. Finally $Q\le D\sum_{i,j}x_i x_j\le Dn^2/2$.
+Substitute $H>m$ and simplify to get the last assertion.
+\end{proof}
+
+The rest of the upper bound takes advantage of the two ends of this
+long wire. We first obtain a local geometric test, then separate the
+resulting scalar estimates from the spectral argument.
+
+\section{A local price test at a projection}\label{sec:local}
+
+Let $x,y$ be a pair at distance $D>0$ and $z$ another site. Write
+$\gamma:[0,D]\to X$ for their unit-speed segment and let $o=\gamma(a)$
+minimize the distance to $z$. Such a point exists by compactness of the
+parameter interval. Set
+\[
+       b=D-a,\qquad R=zo,\qquad p=zx,\qquad q=zy.
+\]
+Applying \eqref{eq:cn} to a short step from a minimizer toward any
+other point of the segment, dividing by the fraction moved and letting
+it decrease to zero gives Pythagoras in the form
+\begin{equation}\label{eq:pyth}
+       (z\gamma(v))^2\ge R^2+(a-v)^2,\qquad 0\le v\le D .
+\end{equation}
+
+\begin{lemma}[Two side tests]\label{lem:side}
+Suppose $0<a<D$, $R>0$ and $P(x,y,z),P(y,x,z)\le1$. There is a number
+$c\in[-1,0]$ and a price $J\le1$ such that
+\begin{align}
+ a^2+R^2-2aRc&\le p^2, \label{eq:hinge}\\
+ D+\sqrt{a^2+R^2-2aRc}+\sqrt{b^2+R^2+2bRc}
+       &\le 2J . \label{eq:side}
+\end{align}
+A second such test holds with $(a,p)$ and $(b,q)$ exchanged.
+Its $c$ and $J$ may be different.
+\end{lemma}
+
+The point of the test is that the last radical comes from continuing
+one flat sector across the foot in a calculation. The actual two
+sides need not fit into a single Euclidean chart. Related angle
+and price comparisons appear in \cite{Tomar}.
+
+\begin{proof}
+Use the following results on spectral price spaces \cite{Zoom,Patch}.
+We state the forms needed here so that the role of each hypothesis
+is visible.
+\begin{enumerate}
+\item Prices are convex under moving all sites along their segments
+through a common fraction. In particular moving out from one center
+through a fraction $\lambda$ costs at most $\lambda$ times the
+original price.
+\item Take the pointed ultralimit about $o$ with distances and prices
+divided by $\lambda_n=1/(n+1)$ along a free ultrafilter. It has
+$\cat$ comparison and spectral prices. A segment from $o$ to $x$
+gives a ray whose mark of parameter $s$ is represented by the
+fraction $s\lambda_n$ for sufficiently large $n$. Along two such
+rays, separation at parameter $s$ equals $s$ times separation at
+parameter one. The latter is at most the distance between the
+original ends.
+\item Two segments from one origin with exactly linear separation
+at equal fractions span a Euclidean triangular patch in this
+spectral space. More precisely the map obtained by joining points at
+equal fractions has the metric of the Euclidean triangle with the
+same three lengths. On a convex planar patch the binary diagonal
+on three positions costs half their perimeter. This follows from
+the flat diagonal law and triangle width. If the comparison triangle
+collapses, points with the same planar image have distance zero, so
+the chart factors through the image and the same formula applies.
+\end{enumerate}
+
+Write $X,Y,Z,O$ for the three marks at parameter one and the origin
+of the rescaled space. Thus $OX=a$, $OY=b$, $OZ=R$ and $XY=D$.
+The last equality follows already at every scale. The price
+$J=P_{\rm lim}(X,Y,Z)$ is at most $P(x,y,z)$ by the first two inputs.
+
+Write $\Delta=XZ$. At a positive fraction $\lambda$ the point $z_\lambda$
+on $oz$ still has $o$ as a closest point on the base. Otherwise the
+triangle inequality via $z_\lambda$ would contradict minimality for $z$.
+Apply \eqref{eq:pyth} to $z_\lambda$ and the mark at fraction $\lambda$
+on $ox$. Divide by $\lambda^2$ and pass to the limit. We get
+\[
+      a^2+R^2\le\Delta^2,\qquad \Delta\le p,\qquad \Delta\le a+R .
+\]
+Consequently $c=(a^2+R^2-\Delta^2)/(2aR)\in[-1,0]$ and
+\eqref{eq:hinge} holds.
+
+Use just the patch $OXZ$, with coordinates
+\[
+          O=(0,0),\qquad X=(a,0),\qquad
+          Z=(Rc,R\sqrt{1-c^2}).
+\]
+Contract the three positions $X,Y,Z$ toward $X$, keeping the fraction
+$t=a/D$. The new positions are $X,O,W$ with $W=(1-t)X+tZ$ in this
+patch. Since $(1-t)a=tb$,
+\[
+ XW=t\Delta,\quad XO=tD,\quad
+ OW=t\sqrt{b^2+R^2+2bRc}.
+\]
+Their price is half their perimeter and at most $tJ$. Division by
+$t$ proves \eqref{eq:side}. Start from $Y$ for the other orientation.
+\end{proof}
+
+\begin{proposition}[Distance to a diameter]\label{prop:tube}
+For the list of Proposition~\ref{prop:sites}, choose $x,y$ realizing
+its diameter $D$ and take any site $z$ in the list. Its distance
+$R$ to the segment satisfies
+\[
+       R^2\le e+\frac{(\sqrt e+e)^2}{4},
+       \qquad
+       R\le\sqrt{5e/4}+e/2.
+\]
+\end{proposition}
+\begin{proof}
+The assertion is immediate if $D=0$ or $R=0$. Otherwise
+the foot is interior, since \eqref{eq:pyth} at the
+opposite endpoint would otherwise contradict the diameter.
+Set $u=-Rc$ in the first test, and use $v$ for its counterpart in
+the second. Then $0\le u,v\le R$, $a+u\le p$, $b+v\le q$. For
+$h^2=R^2-u^2$ the Euclidean triangle inequality in $\R^2$ gives
+\[
+ \sqrt{D^2+4h^2}
+ \le\sqrt{(a+u)^2+h^2}+\sqrt{(b-u)^2+h^2}
+ \le2-D ,
+\]
+where the last inequality is \eqref{eq:side}. Hence $R^2-u^2\le e$
+and likewise $R^2-v^2\le e$.
+
+On $x,y,z$ the mass test is
+\begin{equation}\label{eq:triple}
+ 4(AB D+ACp+BCq)\le(A+B+C)^2\quad(A,B,C\ge0).
+\end{equation}
+Take $A=B=1$, $C=2\max(p+q-1,0)$ to obtain $p+q\le1+\sqrt e$.
+It follows that $2\min(u,v)\le u+v\le\sqrt e+e$. This proves the
+first bound. Squaring the proposed second bound verifies it directly.
+
+\end{proof}
+
+\section{Moving the median inward}\label{sec:median}
+
+The distance estimate alone would be expensive if charged for every
+site. We pay it in full only for the median. Write $r(h)=z\gamma(h)$
+for the distance function of a single site.
+
+\begin{lemma}\label{lem:end}
+Let $c_0>0$. If $a\le h\le D$ and $2048 e\le c_0 h$, then
+$r(h)\le h+c_0e$. For $0\le h\le a$ the reflected statement holds
+with $D-h$ in place of $h$ in the condition and bound.
+\end{lemma}
+\begin{proof}
+Suppose $r(h)>h$. Since $r(h)\le R+h-a$, we have $R>a$,
+so \eqref{eq:pyth} implies $4a\le3p$ and $q\ge D-a$.
+Use $(A,B,C)=(7/8,1,1/8)$ in \eqref{eq:triple}. It gives
+\[
+             7p+8q\le8D+64e,\qquad p\le64e ,
+\]
+the latter because $7p-8a\ge p$. Comparison at $h/D$ and $q\le D$
+give
+\[
+ r(h)^2\le (1-h/D)p^2+(h/D)q^2-h(D-h)
+       \le h^2+p^2\le h^2+4096e^2\le(h+c_0 e)^2 .
+\]
+Reflection exchanges $x$ and $y$.
+\end{proof}
+
+Assume $e\le1/128$, so Proposition~\ref{prop:tube} gives $R\le1/8$.
+Choose $0\le w\le1/8$ with $2048e\le c_0w$. Sort the $2m+1$ feet
+by their parameters and let $t$ be their median. Choose as center
+the point with parameter
+\[
+                 h=\max(w,\min(t,D-w)).
+\]
+For each of the first $m$ sites we claim $r(h)\le h+c_0 e$.
+If its foot is to the left of $h$ or at $h$, use Lemma~\ref{lem:end}.
+If $h<a\le t$, the only possible displacement was to $h=D-w$.
+Here $r(h)\le R+w\le1/4\le h$. The last $m$ sites are handled by
+reflection and each costs at most $D-h+c_0 e$. Ties in the sort
+cause no change. The median site costs at most $R+w$. Consequently
+\begin{equation}\label{eq:bill}
+       H\le mD+2mc_0e+\sqrt{5e/4}+e/2+w .
+\end{equation}
+
+\begin{proof}[Proof of the upper bound of Theorem~\ref{thm:main}]
+Fix $\eps>0$ and set $c_0=\min(1/8,\eps/4)$ and $L=2048/c_0$.
+Require
+\[
+        m\ge\max\{128,8L,(L+1)/c_0\}.
+\]
+When $H>m$, Lemma~\ref{lem:var} gives $me\le1$, so $w=Le$ meets
+all conditions. Inequality~\eqref{eq:bill} becomes
+\[
+       H-m+m(1-3c_0)e\le\sqrt{5e/4}.
+\]
+For any $A>0$, completing the square gives
+$A(\sqrt{5e/4}-Ae)\le5/16$. Apply this to $A=m(1-3c_0)$ to get
+\[
+             m(H-m)\le \frac{5}{16(1-3c_0)}\le\frac5{16}+\eps .
+\]
+All choices were independent of the field, the alphabet cap and the
+array. Take the supremum.
+\end{proof}
+
+\section{A lower bound surviving a change of space}\label{sec:lower}
+
+In using a spectral placement for a lower bound we need to preserve
+the calculation even if an extension is allowed to add a new center.
+We give the precise four-point argument.
+
+\begin{lemma}\label{lem:four}
+Let $A,B,C,O$ be points in a $\cat$ space with $AB=D>0$,
+$AO=OB=D/2$, $CA=CB=K$, $CO=h$ and $K^2=h^2+D^2/4$.
+For $M>0$, $\alpha^2+1/4=M^2$, every point $z$ satisfies
+\[
+                \alpha D+h\le M(zA+zB)+zC .
+\]
+\end{lemma}
+\begin{proof}
+For the segment $S(t)$ from $A$ to $B$, comparison for observer $C$
+holds with equality at the midpoint. The equality propagates along
+this segment \cite{Plane}. Equivalently, the nonnegative difference
+between the comparison quadratic and the squared distance is concave
+by subsegment comparison, and vanishes at $1/2$. Thus
+$(CS(t))^2=h^2+(t-1/2)^2 D^2$.
+Let $r=zA+zB$, $t=zA/r$ and $x=zS(t)$. Then
+\[
+ x^2\le t(1-t)(r^2-D^2)\le(r^2-D^2)/4 .
+\]
+Cauchy--Schwarz applied to $(\alpha,1/2)$ and $(D,2x)$ gives
+$\alpha D+x\le Mr$. Use $h\le CS(t)\le zC+x$.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of the lower bound of Theorem~\ref{thm:main}]
+Use the all-field spectral plane \cite{Plane}. Put
+\[
+ \alpha=\sqrt{m^2-1/4},\quad t=1/(2\alpha),\quad
+ D=1-t^2,\quad K=(1+t^2)/2.
+\]
+Here $0<t<1$. Place $m$ sites at $A=(-D/2,0)$, $m$ at $B=(D/2,0)$
+and one at $C=(0,t)$. Preserve $O=(0,0)$ as an extra site.
+The price of the binary diagonal including this site is at most
+one. Indeed moving the extra label to either $A$ or $B$ leaves a
+triangle of semiperimeter $(D+2K)/2=1$, and convexity in this label
+gives the same upper bound at its midpoint.
+
+Theorem~3.1 of \cite{P1} supplies another $\cat$ space with these
+distances and a center with sum over the $2m+1$ sites at most
+$\sigma_{2m+1}(F)$. The extra label has no spoke in this sum.
+In that space Lemma~\ref{lem:four} with $M=m$ gives a lower bound
+on the same sum of
+\[
+           \alpha(1-t^2)+t=\alpha+\frac1{4\alpha}
+              =\frac{m^2}{\sqrt{m^2-1/4}} .
+\]
+Finally $(1-u)^{-1/2}\ge1+u/2$ at $u=1/(4m^2)$ gives the lower
+estimate in \eqref{eq:bounds}.
+\end{proof}
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Zhou} H. Zhou, \href{https://arxiv.org/abs/2611.38525v3}{\emph{Asymptotic spectral geometry and the complexity of tensors}}, arXiv:2611.38525v3, 2026.
+
+\bibitem{Euc} OpenAI, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}, November 24, 2026 edition.
+
+\bibitem{P1} \href{https://github.com/roymend/math/blob/main/tensor-geometry/papers/01-spectral-prices.pdf}{\emph{Spectral prices for wires, stars and shared labels}}, Tensor Geometry and Classical Complexity, paper I, 2026.
+
+\bibitem{Tomar} T. S. Tomar, \href{https://hexagonmath.org/pdf/2612.00226v5}{\emph{Euclidean prices for tensors and graphs}}, Hexagon 2612.00226v5, 2026.
+
+\bibitem{Zoom} OpenAI, \emph{Spectral placement and radial blowups}, Lean revision \texttt{231fff3d84}. See \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/PlacedCoupledRelocation.lean\#L59}{coupled relocation}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/Book/BookBlowup.lean\#L30}{comparison} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/Book/BookBlowup.lean\#L123}{prices in the ultralimit}, and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/CurvatureBlowup/Blowup.lean\#L117}{separation of two rays}.
+
+\bibitem{Patch} OpenAI, \emph{Spectral sectors and flat prices}, Lean revision \texttt{231fff3d84}. See the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/SectorTriangleMetric.lean\#L16}{sector metric}, the \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/SpectralFlatLaw.lean\#L100}{flat diagonal law} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/TriangleWidth.lean\#L51}{triangle width}.
+
+\bibitem{Plane} OpenAI, \emph{All-field spectral plane and equality in comparison}, Lean revision \texttt{231fff3d84}. See \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/EveryField.lean\#L67}{existence of a plane}, \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Geometry/HyperbolicGroups/ConeData.lean\#L267}{midpoint equality} and \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Geometry/HyperbolicGroups/CATZeroFurther.lean\#L44}{its propagation along a segment}.
+\end{thebibliography}
+\endgroup
+\end{document}
