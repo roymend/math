@@ -2,27 +2,42 @@
 
 *Boundary maps and relative Heegaard splittings* · December 2026
 
-**[Read the manuscript (PDF, 243 pages)](isotopy.pdf)** · [LaTeX source](source/) · [References](source/references.tex)
+**[Read the manuscript (PDF, 253 pages)](isotopy.pdf)** · [LaTeX source](source/) · [References](source/references.tex)
 
-This manuscript proposes a solution to the connected case of Problem 3.32, posed by Marc Lackenby in [*K3: A New Problem List in Low-Dimensional Topology*](https://doi.org/10.1090/surv/295). The proposed proof is open for review. The paper gives mathematical algorithms and pseudocode. This directory contains no software implementation or Lean formalization.
+When do two embeddings of a surface differ by a motion of the surrounding space? What changes if only the surface has to move through embeddings? The manuscript proposes a uniform decision procedure for both questions, given finite piecewise linear models of **compact connected tame surfaces**. Genus and the number of boundary circles are unrestricted.
 
-## The question
+The proposed proof is open for review. The closed case in three-space addresses the connected case of Problem 3.32, recorded by Marc Lackenby in [*K3: A New Problem List in Low-Dimensional Topology*](https://doi.org/10.1090/surv/295). The paper gives mathematical algorithms and pseudocode. The repository has no full implementation or Lean formalization of this result.
 
-Take the boundary of a thin tube around a trefoil knot in the three-sphere. Delete a point inside the tube to obtain a torus in three-space. Then repeat the construction with a point outside the tube. In one case the bounded region is a solid torus. In the other it has nonabelian fundamental group. The two tori cannot be ambient isotopic in three-space, although filling in the deleted point gives the same surface in the three-sphere.
+## Versions of the problem
 
-The algorithm takes two connected closed tame surfaces of any genus, given by finite piecewise linear models. In three-space it keeps track of the side containing infinity. It handles both unparametrized images and embeddings with a prescribed identification. In either case the maps on the two sides must agree on the common boundary.
+Every row admits both **ordinary isotopy** through embeddings and **ambient isotopy** by homeomorphisms of the ambient space. Each can compare unparametrized images or require a prescribed point correspondence at the end. The boundary may move during the isotopy. The relative problem of fixing a boundary link pointwise throughout is outside the claim.
+
+| Surface | Ambient space | Test after cutting |
+| --- | --- | --- |
+| Closed | $S^3$ | Try both matchings of the two pieces and require one common surface map. |
+| Closed | $\mathbb{R}^3$ | Require the common map to match the pieces containing infinity. |
+| With boundary | $S^3$ | Test the lift of one surface map on the entire boundary of the single cut piece. |
+| With boundary | $\mathbb{R}^3$ | Use the same test. The complement is connected, so infinity adds no restriction. |
+
+Surfaces with boundary may be orientable or nonorientable. An annulus and a Möbius band both give a torus as the boundary of the cut piece. The annulus gives two seams on that torus and the Möbius band gives one. The [worked examples](source/chapter00.tex#L286) explain which information the algorithm retains and why adding an unrestricted twist at a seam can give the wrong answer.
 
 ## Reading guide
 
-For the algorithm itself, start with **[Chapter 17](source/chapter17.tex)**. Sections 17.1–17.3 give the procedure and termination argument. Theorem 17.1 states the result on page 231 of the printed text (PDF page 238).
+For the procedure, start with **[§17.1](source/chapter17.tex#L5)** on PDF page 242. It branches into [Closed](source/chapter17.tex#L25) and [WithBoundary](source/chapter17.tex#L45). [Theorem 17.1](source/chapter17.tex#L181) states all four endpoint questions on printed page 240 (PDF page 247).
 
 | Topic | Where to look |
 | --- | --- |
-| Ordinary and ambient isotopy | [§0.2, Lemma 0.2](source/chapter00.tex). Craggs’s theorem gives the same endpoint classification even if intermediate embeddings are wild. The ambient motion may follow a different path. |
-| The algebraic invariant | [§§0.4–0.5](source/chapter00.tex). The diagram of Bellettini, Paolini and Wang records the two inclusion homomorphisms on fundamental groups and the surface intersection form. The equivalence algorithm assumes both input diagrams are realizable by such surfaces. |
-| The main new claim | [§0.6](source/chapter00.tex). The relative splitting assertion asks for an effective list of splitting classes with a genus bound, up to homeomorphisms fixing the entire boundary, and a way to locate a given splitting in that list. |
-| Reduction to that claim | [Chapter 1](source/chapter01.tex) and [Chapter 2](source/chapter02.tex) set up and solve the boundary equations using the relative splitting assertion. |
-| Proof of the splitting assertion | Chapters 3–7 develop the moves and induction. Chapters 8–12 treat hyperbolic blocks and Chapters 13–16 use annuli. The two finite graph constructions culminate in [Chapter 12](source/chapter12.tex) and [Chapter 16](source/chapter16.tex). |
+| Endpoints | [§0.2](source/chapter00.tex#L47) handles infinity and uses Craggs’s theorem to show that ordinary and ambient isotopy have the same possible endpoints, even with wild intermediate embeddings. The ambient motion may follow a different path. |
+| Closed surfaces | [§0.3](source/chapter00.tex#L71) derives the common-map criterion for two complementary pieces. |
+| Surfaces with boundary | [§0.4](source/chapter00.tex#L102) constructs the cut and proves the lift criterion. [§0.5](source/chapter00.tex#L138) realizes the lift using a product or twisted interval bundle and prescribes the seam annuli. |
+| Prescribed correspondence | [Corollary 0.4](source/chapter00.tex#L96) and [Proposition 0.6](source/chapter00.tex#L130) use direct extension tests, independent of the relative splitting assertion. |
+| Free correspondence | [Chapters 1](source/chapter01.tex) and [2](source/chapter02.tex) solve the resulting boundary equations using the [relative splitting assertion](source/chapter00.tex#L318). This is the main new claim to check. |
+| Relative splittings | Chapters 3–7 develop the moves and induction. The two finite graph constructions culminate in [Chapter 12](source/chapter12.tex) for hyperbolic blocks and [Chapter 16](source/chapter16.tex) for annular tests. |
+| Termination and correctness | [§17.3](source/chapter17.tex#L155) gives the termination arguments. [§17.4](source/chapter17.tex#L179) assembles the proof for both types of cut and both ambient spaces. |
+
+## Invariants
+
+For a closed surface, the [diagram of Bellettini, Paolini and Wang](source/chapter00.tex#L191) records the two inclusion homomorphisms on fundamental groups and the surface intersection form. For nonempty boundary, the manuscript gives a [marked inclusion](source/chapter00.tex#L225) from the group of the cut boundary into the group of the cut manifold. Changes of marking must come from lifts of surface homeomorphisms. In both settings the [algebraic decision procedure](source/chapter17.tex#L213) assumes the input data are realizable.
 
 ## Building the PDF
 
@@ -35,6 +50,6 @@ tectonic --untrusted isotopy.tex
 
 The checked build used [Tectonic](https://tectonic-typesetting.github.io/) 0.17.0. The first run may download TeX packages. The output is `source/isotopy.pdf` within this project, separate from the published PDF.
 
-[isotopy.tex](source/isotopy.tex) sets the style and includes each chapter, the [notation guide](source/notation.tex) and the bibliography. All eight [vector figures](source/figures/) are included. To regenerate them, run `python draw.py` in the source directory with [ReportLab](https://pypi.org/project/reportlab/) installed.
+[isotopy.tex](source/isotopy.tex) sets the style and includes each chapter, the [notation guide](source/notation.tex) and the bibliography. All nine [vector figures](source/figures/) are included. To regenerate them, run `python draw.py` in the source directory with [ReportLab](https://pypi.org/project/reportlab/) installed.
 
 The argument and manuscript were developed with OpenAI Codex.

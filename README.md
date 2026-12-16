@@ -8,9 +8,9 @@ Research papers, LaTeX sources and formal proofs in geometric topology and algeb
 
 [Reading guide](geometric-topology/surface-isotopy/) · [LaTeX source](geometric-topology/surface-isotopy/source/) · [Decision algorithm](geometric-topology/surface-isotopy/source/chapter17.tex)
 
-When can one embedded surface be carried onto another by a continuous motion of the surrounding space? This manuscript proposes a decision procedure for connected closed tame surfaces of arbitrary genus in $\mathbb{R}^3$ and $S^3$, given finite piecewise linear models. The central question is whether a **single surface map** extends over both complementary regions.
+When can one embedded surface be moved onto another? The manuscript proposes a decision algorithm for **ordinary and ambient isotopy** of compact connected tame surfaces in $\mathbb{R}^3$ and $S^3$. It treats closed surfaces and surfaces with boundary, including nonorientable ones, given finite piecewise linear models. It covers both images and parametrized embeddings.
 
-The proposed proof is open for review. Its main new claim concerns recognition of relative Heegaard splittings with the boundary fixed. The [reading guide](geometric-topology/surface-isotopy/#reading-guide) locates that claim and the arguments supporting it.
+Cutting along a closed surface gives two pieces that must admit a common surface map. With boundary there is one piece, and the two local sides meet at each boundary circle. The [reading guide](geometric-topology/surface-isotopy/#reading-guide) explains both tests and where the proof uses relative Heegaard splittings. The proposed proof is open for review.
 
 ## Complexity theory
 
