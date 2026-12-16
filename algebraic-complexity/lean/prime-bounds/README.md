@@ -4,9 +4,9 @@ The papers and Lean proofs share one development. The two applications are indep
 
 | Paper | Read | Lean entry points in `PrimeBounds` |
 |---|---|---|
-| A superquadratic lower bound for one dense linear solve | [PDF](papers/LinearSolve.pdf) · [TeX](papers/LinearSolve.tex) | `dense_solve`, `single_coordinate`, `ordinary_solve`, `superquadratic` |
-| A lower bound for Frobenius-twisted matrix multiplication in characteristic two | [PDF](papers/Frobenius.pdf) · [TeX](papers/Frobenius.tex) | `twisted_trace`, `twisted_product`, `right_twisted_product` |
-| Adding a Euclidean sheet to a spectral space | [PDF](papers/Sheets.pdf) · [TeX](papers/Sheets.tex) | `relative_sheet`, `opposite_plane`, `spine_bound`, `unit_tip_price`, `Twist.three_cost` |
+| A superquadratic lower bound for one dense linear solve | [PDF](../../papers/LinearSolve.pdf) · [TeX](../../papers/LinearSolve.tex) | `dense_solve`, `single_coordinate`, `ordinary_solve`, `superquadratic` |
+| A lower bound for Frobenius-twisted matrix multiplication in characteristic two | [PDF](../../papers/Frobenius.pdf) · [TeX](../../papers/Frobenius.tex) | `twisted_trace`, `twisted_product`, `right_twisted_product` |
+| Adding a Euclidean sheet to a spectral space | [PDF](../../papers/Sheets.pdf) · [TeX](../../papers/Sheets.tex) | `relative_sheet`, `opposite_plane`, `spine_bound`, `unit_tip_price`, `Twist.three_cost` |
 
 The underlying tensor inequalities are `word_cost` and `ordered_polar`. See [the theorem statements](PrimeBounds.lean), [the circuit predicates](PrimeBounds/Core.lean), [the sheet theorem](PrimeBounds/Statements.lean) and the [paper-to-proof guide](PROOFS.md). [Sources and acknowledgments](SOURCES.md) gives the dependency revisions and licenses.
 
@@ -95,7 +95,7 @@ Each TeX file is self-contained, including its diagrams and bibliography. From t
 
 ```sh
 for paper in Sheets LinearSolve Frobenius; do
-  tectonic "papers/$paper.tex"
+  tectonic --untrusted "../../papers/$paper.tex"
 done
 ```
 

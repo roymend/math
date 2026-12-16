@@ -1,13 +1,13 @@
 # Algebraic complexity
 
-How hard is it to solve a single dense linear system? The first two papers give bounds in different field and circuit models. The third studies matrix multiplication with one factor squared entrywise in characteristic two. The fourth develops the tensor geometry used in the second and third papers. All four include Lean 4 proofs.
+How hard is it to solve a single dense linear system? The first two papers give bounds in different field and circuit models. The third studies matrix multiplication with one factor squared entrywise in characteristic two. The fourth develops the tensor geometry used in the second and third papers. The [papers directory](papers/) pairs each PDF with its LaTeX source. Two independent [Lean 4 projects](lean/) contain the proofs.
 
 | Paper | Files | Lean |
 | --- | --- | --- |
-| The arithmetic exponent of one dense linear solve | [PDF](paper.pdf) · [TeX](paper.tex) | [Characteristic zero](SingleSolve/Exponent.lean) · [Uniform across fields](SingleSolve/Across.lean) |
-| A superquadratic lower bound for one dense linear solve | [PDF](prime-bounds/papers/LinearSolve.pdf) · [TeX](prime-bounds/papers/LinearSolve.tex) | [Solve theorems](prime-bounds/PrimeBounds.lean#L44) |
-| A lower bound for Frobenius-twisted matrix multiplication in characteristic two | [PDF](prime-bounds/papers/Frobenius.pdf) · [TeX](prime-bounds/papers/Frobenius.tex) | [Trace and product theorems](prime-bounds/PrimeBounds.lean#L70) |
-| Adding a Euclidean sheet to a spectral space | [PDF](prime-bounds/papers/Sheets.pdf) · [TeX](prime-bounds/papers/Sheets.tex) | [Sheet theorem](prime-bounds/PrimeBounds/Statements.lean#L22) |
+| The arithmetic exponent of one dense linear solve | [PDF](papers/SolveExponent.pdf) · [TeX](papers/SolveExponent.tex) | [Characteristic zero](lean/single-solve/SingleSolve/Exponent.lean) · [Uniform across fields](lean/single-solve/SingleSolve/Across.lean) |
+| A superquadratic lower bound for one dense linear solve | [PDF](papers/LinearSolve.pdf) · [TeX](papers/LinearSolve.tex) | [Solve theorems](lean/prime-bounds/PrimeBounds.lean#L44) |
+| A lower bound for Frobenius-twisted matrix multiplication in characteristic two | [PDF](papers/Frobenius.pdf) · [TeX](papers/Frobenius.tex) | [Trace and product theorems](lean/prime-bounds/PrimeBounds.lean#L70) |
+| Adding a Euclidean sheet to a spectral space | [PDF](papers/Sheets.pdf) · [TeX](papers/Sheets.tex) | [Sheet theorem](lean/prime-bounds/PrimeBounds/Statements.lean#L22) |
 
 The circuit results concern **identities of rational functions** in independent input variables. Computed values can be reused freely. A divisor must be a nonzero rational function, so a circuit may have poles at particular nonsingular inputs. Over a finite field, agreement only on field-valued inputs is a different requirement.
 
@@ -54,13 +54,23 @@ multiplications and divisions. Here only base-field coefficients are free, and s
 
 ## Shared tensor geometry
 
-The [geometry paper](prime-bounds/papers/Sheets.pdf) attaches a Euclidean half-ball to a specified flat while preserving tensor prices throughout the original spectral space. The solve proof adds several sheets along different hyperplanes. The twisted-product proof uses a single new segment opposite every direction in an old plane.
+The [geometry paper](papers/Sheets.pdf) attaches a Euclidean half-ball to a specified flat while preserving tensor prices throughout the original spectral space. The solve proof adds several sheets along different hyperplanes. The twisted-product proof uses a single new segment opposite every direction in an old plane.
+
+## Building the papers
+
+Each TeX file includes its bibliography and any diagrams. To rebuild all four PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root in a POSIX shell.
+
+```sh
+for paper in SolveExponent LinearSolve Frobenius Sheets; do
+  tectonic --untrusted "algebraic-complexity/papers/$paper.tex"
+done
+```
 
 ## Finding the proofs
 
 ### PrimeBounds
 
-The three papers in [`prime-bounds/`](prime-bounds/) share a Lean project. The [paper-to-proof guide](prime-bounds/PROOFS.md) maps sections and lemmas to source files. Start with the [main theorems](prime-bounds/PrimeBounds.lean), the [circuit definitions](prime-bounds/PrimeBounds/Core.lean) or the [geometric statements](prime-bounds/PrimeBounds/Statements.lean). The [source notes](prime-bounds/SOURCES.md) identify the public dependencies and their revisions.
+The superquadratic lower bound, the Frobenius product and the sheet construction share the [PrimeBounds project](lean/prime-bounds/). The [paper-to-proof guide](lean/prime-bounds/PROOFS.md) maps sections and lemmas to source files. Start with the [main theorems](lean/prime-bounds/PrimeBounds.lean), the [circuit definitions](lean/prime-bounds/PrimeBounds/Core.lean) or the [geometric statements](lean/prime-bounds/PrimeBounds/Statements.lean). The [source notes](lean/prime-bounds/SOURCES.md) identify the public dependencies and their revisions.
 
 ### SingleSolve
 
@@ -72,13 +82,13 @@ All declarations below are in the `SingleSolve` namespace.
 
 | Result | Lean declarations |
 | --- | --- |
-| Border-rank reduction and gate lower bound | [`solve_border`, `solve_lower`](SingleSolve/Lower.lean) |
-| Equivalence with $Ax=b$ and the coordinate formula $(A^{-1}b)_i$ | [`system_iff`, `correct_iff_inverse`](SingleSolve/Exponent.lean) |
-| Uniform construction and specialization | [`uniform_upper`, `specialize`](SingleSolve/Uniform.lean) |
-| Characteristic-zero exponents | [`solve_exponent`, `coordinate_exponent`](SingleSolve/Exponent.lean) |
-| Exponents for one circuit family over all fields | [`all_fields_exponent`, `all_fields_coordinate_exponent`](SingleSolve/Across.lean) |
+| Border-rank reduction and gate lower bound | [`solve_border`, `solve_lower`](lean/single-solve/SingleSolve/Lower.lean) |
+| Equivalence with $Ax=b$ and the coordinate formula $(A^{-1}b)_i$ | [`system_iff`, `correct_iff_inverse`](lean/single-solve/SingleSolve/Exponent.lean) |
+| Uniform construction and specialization | [`uniform_upper`, `specialize`](lean/single-solve/SingleSolve/Uniform.lean) |
+| Characteristic-zero exponents | [`solve_exponent`, `coordinate_exponent`](lean/single-solve/SingleSolve/Exponent.lean) |
+| Exponents for one circuit family over all fields | [`all_fields_exponent`, `all_fields_coordinate_exponent`](lean/single-solve/SingleSolve/Across.lean) |
 
-[`SingleSolve.lean`](SingleSolve.lean) imports the 18 [proof modules](SingleSolve/), including the [diagonal pole argument](SingleSolve/Orbit.lean) and [block inversion formula](SingleSolve/Schur.lean).
+[`SingleSolve.lean`](lean/single-solve/SingleSolve.lean) imports the 18 [proof modules](lean/single-solve/SingleSolve/), including the [diagonal pole argument](lean/single-solve/SingleSolve/Orbit.lean) and [block inversion formula](lean/single-solve/SingleSolve/Schur.lean).
 
 ## Verifying the proofs
 
@@ -87,17 +97,17 @@ The projects use Lean 4.34.1. Install Git, Python 3.10 or later and [Elan](https
 **PrimeBounds** covers the two lower bounds and the geometry paper. On Linux, the following command checks all 55 axiom reports and replays the named declarations and their dependencies from an empty kernel environment.
 
 ```sh
-python3 algebraic-complexity/prime-bounds/verify.py --low-maps --threads 1 --replay
+python3 algebraic-complexity/lean/prime-bounds/verify.py --low-maps --threads 1 --replay
 ```
 
-The full check includes the proof of existence of spectral flats over every field and can take many hours. See the [build instructions](prime-bounds/README.md#verification) for resource requirements, a smaller component check and the verification record.
+The full check includes the proof of existence of spectral flats over every field and can take many hours. See the [build instructions](lean/prime-bounds/README.md#verification) for resource requirements, a smaller component check and the verification record.
 
 **SingleSolve** covers characteristic zero and the uniform result.
 
 ```sh
-python3 algebraic-complexity/verify.py
+python3 algebraic-complexity/lean/single-solve/verify.py
 ```
 
-The [verifier](verify.py) fetches the pinned OpenAI sources, downloads the Mathlib cache, builds the proof and checks the 12 declarations in [Audit.lean](Audit.lean). A successful run ends with `All 12 axiom checks passed.`
+The [verifier](lean/single-solve/verify.py) fetches the pinned OpenAI sources, downloads the Mathlib cache, builds the proof and checks the 12 declarations in [Audit.lean](lean/single-solve/Audit.lean). A successful run ends with `All 12 axiom checks passed.`
 
 Both projects reject dependencies on axioms other than `propext`, `Classical.choice` and `Quot.sound`.
