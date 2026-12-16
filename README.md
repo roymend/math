@@ -18,9 +18,9 @@ How many arithmetic operations does it take to solve one dense linear system? Th
 
 | Paper | PDF and source | Lean project |
 | --- | --- | --- |
-| The arithmetic exponent of one dense linear solve | [PDF](algebraic-complexity/papers/SolveExponent.pdf) · [TeX](algebraic-complexity/papers/SolveExponent.tex) | [SingleSolve](algebraic-complexity/lean/single-solve/) |
-| A superquadratic lower bound for one dense linear solve | [PDF](algebraic-complexity/papers/LinearSolve.pdf) · [TeX](algebraic-complexity/papers/LinearSolve.tex) | [PrimeBounds](algebraic-complexity/lean/prime-bounds/) |
-| A lower bound for Frobenius-twisted matrix multiplication in characteristic two | [PDF](algebraic-complexity/papers/Frobenius.pdf) · [TeX](algebraic-complexity/papers/Frobenius.tex) | [PrimeBounds](algebraic-complexity/lean/prime-bounds/) |
-| Adding a Euclidean sheet to a spectral space | [PDF](algebraic-complexity/papers/Sheets.pdf) · [TeX](algebraic-complexity/papers/Sheets.tex) | [PrimeBounds](algebraic-complexity/lean/prime-bounds/) |
+| The arithmetic exponent of one dense linear solve | [PDF](complexity/algebraic-complexity/papers/SolveExponent.pdf) · [TeX](complexity/algebraic-complexity/papers/SolveExponent.tex) | [SingleSolve](complexity/algebraic-complexity/lean/single-solve/) |
+| A superquadratic lower bound for one dense linear solve | [PDF](complexity/algebraic-complexity/papers/LinearSolve.pdf) · [TeX](complexity/algebraic-complexity/papers/LinearSolve.tex) | [PrimeBounds](complexity/algebraic-complexity/lean/prime-bounds/) |
+| A lower bound for Frobenius-twisted matrix multiplication in characteristic two | [PDF](complexity/algebraic-complexity/papers/Frobenius.pdf) · [TeX](complexity/algebraic-complexity/papers/Frobenius.tex) | [PrimeBounds](complexity/algebraic-complexity/lean/prime-bounds/) |
+| Adding a Euclidean sheet to a spectral space | [PDF](complexity/algebraic-complexity/papers/Sheets.pdf) · [TeX](complexity/algebraic-complexity/papers/Sheets.tex) | [PrimeBounds](complexity/algebraic-complexity/lean/prime-bounds/) |
 
-The [algebraic complexity guide](algebraic-complexity/) compares the circuit models and links the main results to their Lean declarations. For reproducibility, see the [verification commands](algebraic-complexity/README.md#verifying-the-proofs) and the [PrimeBounds paper-to-proof guide](algebraic-complexity/lean/prime-bounds/PROOFS.md).
+The [algebraic complexity guide](complexity/algebraic-complexity/) compares the circuit models and links the main results to their Lean declarations. For reproducibility, see the [verification commands](complexity/algebraic-complexity/README.md#verifying-the-proofs) and the [PrimeBounds paper-to-proof guide](complexity/algebraic-complexity/lean/prime-bounds/PROOFS.md).

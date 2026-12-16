@@ -62,7 +62,7 @@ Each TeX file includes its bibliography and any diagrams. To rebuild all four PD
 
 ```sh
 for paper in SolveExponent LinearSolve Frobenius Sheets; do
-  tectonic --untrusted "algebraic-complexity/papers/$paper.tex"
+  tectonic --untrusted "complexity/algebraic-complexity/papers/$paper.tex"
 done
 ```
 
@@ -97,7 +97,7 @@ The projects use Lean 4.34.1. Install Git, Python 3.10 or later and [Elan](https
 **PrimeBounds** covers the two lower bounds and the geometry paper. On Linux, the following command checks all 55 axiom reports and replays the named declarations and their dependencies from an empty kernel environment.
 
 ```sh
-python3 algebraic-complexity/lean/prime-bounds/verify.py --low-maps --threads 1 --replay
+python3 complexity/algebraic-complexity/lean/prime-bounds/verify.py --low-maps --threads 1 --replay
 ```
 
 The full check includes the proof of existence of spectral flats over every field and can take many hours. See the [build instructions](lean/prime-bounds/README.md#verification) for resource requirements, a smaller component check and the verification record.
@@ -105,7 +105,7 @@ The full check includes the proof of existence of spectral flats over every fiel
 **SingleSolve** covers characteristic zero and the uniform result.
 
 ```sh
-python3 algebraic-complexity/lean/single-solve/verify.py
+python3 complexity/algebraic-complexity/lean/single-solve/verify.py
 ```
 
 The [verifier](lean/single-solve/verify.py) fetches the pinned OpenAI sources, downloads the Mathlib cache, builds the proof and checks the 12 declarations in [Audit.lean](lean/single-solve/Audit.lean). A successful run ends with `All 12 axiom checks passed.`
