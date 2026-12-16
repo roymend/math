@@ -1,0 +1,670 @@
+% Standalone article. Compile twice with a recent TeX distribution or run Tectonic.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.05in,bottom=1.05in,left=1.12in,right=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15364A}
+\definecolor{sea}{HTML}{00635F}
+\definecolor{line}{HTML}{829DA7}
+\definecolor{rust}{HTML}{A64123}
+\hypersetup{pdftitle={A superquadratic lower bound for one dense linear solve},colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{23pt}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}A superquadratic lower bound for a dense solve}
+\fancyhead[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\D}{\Delta}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/#1.lean}{#2}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.14em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\newcommand{\bb}{\mathbf b}
+\newcommand{\FV}{\mathcal F}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\Jj}{\mathcal J}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\Ic}{\mathcal I}
+\newcommand{\Front}{\operatorname{front}}
+\newcommand{\Back}{\operatorname{back}}
+\newcommand{\save}{\operatorname{save}}
+\newcommand{\V}{\mathsf V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\fA}{\mathsf A}
+\newcommand{\fB}{\mathsf B}
+\newcommand{\pair}{\mathsf{pair}}
+\newcommand{\single}{\mathsf{single}}
+\newcommand{\splitc}{\mathsf{split}}
+\newcommand{\overF}{\mathbb L}
+\newcommand{\cost}{\mathcal H}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A superquadratic lower bound for\\[3pt] one dense linear solve\par}
+\medskip
+{\small\sffamily\color{sea}December 2026}
+\end{center}
+
+\begin{abstract}
+Over every field, computing even one prescribed coordinate of the generic solution of $M x=\bb$ requires
+$\Omega(n^2\log n/(\log\log n)^{3/2})$ multiplications and divisions. Linear combinations are free, even with coefficients from the rational function field annihilated by all first partial derivatives. Thus in characteristic $p$ one can supply arbitrary $p$-th powers for free. The proof extracts an alternating matrix word by mixed differentiation. We partition uses of weights into short intervals and choose a common change of basis that kills a different derivative on each interval. This forces a decomposition over polynomially many partitions of the word. A placement on several Euclidean sheets in the asymptotic spectrum of tensors bounds the cost of such a decomposition.
+\end{abstract}
+
+\section{The result}
+
+Let $K$ be a field, $M=(M_{ij})$ an $n\times n$ matrix and $\bb=(b_j)$ a column of independent indeterminates, all algebraically independent over $K$. Write $\FV=K(M,\bb)$ and $x=M^{-1}\bb$. The determinant is nonzero by evaluation at the identity. All logarithms below have base two.
+
+A straight-line program starts with the input variables and every member of a specified set of free coefficients $C\subseteq\FV$. It keeps every value it computes. For available $u,v$ it may form $u+a v$ for $a\in C$ at zero cost, or $uv$ or $u/v$ at cost one, requiring $v\ne0$ in the latter case. The size $s$ counts the charged gates. We allow arbitrary reuse. The ordinary choice is $C=K$. We also allow
+\[
+ C_0=\{a\in\FV:\partial a/\partial t=0\text{ for every input variable }t\}.
+\]
+This is a subfield by the product and quotient rules, containing $\FV^p$ in characteristic $p>0$. Equivalently, the first variation of $a$ vanishes in every direction. Correctness is an identity in $\FV$, even when $K$ is finite. The program may have poles at particular nonsingular inputs.
+
+\begin{theorem}\label{th:main}
+There is an absolute $n_0$ such that for every $n\ge n_0$, field $K$ and prescribed $i$, a program with $C=C_0$ returning $x_i$ satisfies
+\[
+             s\ \ge\ 10^{-18}
+             \frac{n^2\log n}{(\log\log n)^{3/2}} .
+\]
+The conclusion holds in particular for $C=K$ and for computing the whole solution. For each fixed $A>0$ it implies $s>An^2$ for all sufficiently large $n$, uniformly in $K$ and $i$.
+\end{theorem}
+
+When every binary gate is counted, the characteristic-zero exponent is $9/4$~\cite{C}. The last block in that reduction is rescaled by dividing by positive integer exponents. A denominator such as $(\det M)^p$ can make all the relevant exponents zero in the field \cite[Fixed positive characteristic]{C}. Our bound works even when the program is chosen separately for each field. It excludes $O(n^2)$ cost and leaves the optimal exponent open in positive characteristic. The factor beyond $n^2$ is subpolynomial.
+
+\paragraph{How the proof works.}
+Differentiation in the right-hand side produces a linear network computing rows of $M^{-1}$. Its weights can depend on all the inputs and the same weight can occur many times. The key is to control the \emph{order of occurrences}. We number them backwards from the output and assign each interval of occurrences a marker. We choose a family of matrix directions for each marker. Every weight used in that interval has zero first variation along every direction in the family. At the same time the mixed variation of the answer gives an ordered matrix product on a large block.
+
+The product rule can now be stopped at one of a short list of cuts. In particular, all contributions from a fixed charged gate and cut can be added before counting terms. The remaining issue is quantitative. Some cuts isolate neighboring matrices and are expensive to distinguish in a single Euclidean flat. We give each intervening matrix a separate sheet along a hyperplane. This arrangement preserves every wire length while giving a small, uniform saving for every cut.
+
+\section{The word and its cuts}\label{sec:word}
+
+Fix integers $m,k\ge1$, put $d=2k+1$, $D=d+1$, and order the set $\Jj$ of $d$ slots as
+\begin{equation}\label{eq:word}
+  \fA_0,\ \fB_0,\ \fA_1,\ \fB_1,\ \ldots,\ \fB_{k-1},\ \fA_k .
+\end{equation}
+Their positions $\sigma(i)$ start at zero. Slot $i$ has two indices, a row and a column, called its legs. There is an initial leg and a terminal leg. All $2D$ legs take values in $[m]=\{1,\ldots,m\}$. Join the initial leg to the first row, each column to the following row, and the last column to the terminal leg. These $D$ pairs are the wires. Define the tensor $W$ to be one if both ends of every wire agree and zero otherwise. These are the coefficients of the ordered product between the two exterior indices.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+\foreach \i/\lab in {0/{\fA_0},1/{\fB_0},2/{\fA_1},3/{\fB_1},4/{\fA_2}} {
+ \pgfmathsetmacro{\x}{1.95*\i}
+ \ifodd\i\def\mycol{rust}\else\def\mycol{sea}\fi
+ \draw[rounded corners=2pt,\mycol,fill=\mycol!5] (\x-.57,-.36) rectangle (\x+.57,.36);
+ \node[\mycol] at (\x,0) {$\lab$};
+ \foreach \a in {-.57,.57} \fill[\mycol] (\x+\a,0) circle (1.65pt);
+}
+\foreach \i in {0,...,3} \draw[ink,thick] (1.95*\i+.57,0)--(1.95*\i+1.38,0);
+\draw[ink,thick] (-1.38,0) node[left] {initial}--(-.57,0) (8.37,0)--(9.18,0) node[right] {terminal};
+\foreach \a in {-1.38,9.18} \fill[ink] (\a,0) circle(1.65pt);
+\foreach \i in {0,...,5} \node[ink,font=\scriptsize] at (1.95*\i-.975,.22) {$\i$};
+\end{tikzpicture}
+
+{\small The word for $k=2$. The six numbered wires will each have length two.}
+\end{center}
+
+For $P\subseteq\Jj$ write $L(P)$ for all its legs and $L(i)=L(\{i\})$. Adjoin the initial leg to $L(P)$ to form $\Front(P)$, or the terminal leg to form $\Back(P)$. Complements are taken in the set of slots or the set of legs as appropriate. A cut $c$ specifies three disjoint sets of legs $a_c,b_c,c_c$ covering all legs. We use the following cuts.
+\begin{center}
+\small
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Cut & $a_c$ & $b_c$ & $c_c$\\
+\midrule
+$\pair(i,j)$, $i\ne j$ & $L(i)$ & $L(j)$ & $L(\{i,j\})^c$\\
+$\single(P,i)$, $i\notin P$ & $L(i)$ & $\Back((P\cup\{i\})^c)$ & $\Front(P)$\\
+$\splitc(P)$ & $\varnothing$ & $\Back(P^c)$ & $\Front(P)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To decide which cuts to keep, give each leg an integer vector in $\mathbb Z^{k+1}$ with standard basis $\delta_0,\ldots,\delta_k$. Use $-\delta_0,-\delta_k$ for the exterior legs, $\delta_i$ for both legs of $\fA_i$, and $-\delta_j,-\delta_{j+1}$ in that order for $\fB_j$. Ends of a wire have opposite vectors. Write $\mu(U)$ for the sum on a leg set $U$, and $t(c)=\sum_i c_i$ for the total of an integer vector.
+
+\begin{definition}\label{def:legal}
+A pair of distinct slots is legal. A split is legal when $t(\mu(\Front(P)))=-5$. A single is legal when $i=\fA_r\notin P$ and
+\[
+             c=\mu(\Front(P))+\delta_r\ne0,\qquad
+             t(c)\in\{-2,0,2\}.
+\]
+\end{definition}
+
+Here is the particular collection $\Cc$ we use. Include all pairs of distinct slots. Form $P$ from the empty set or a prefix through some $\fA_i$, adjoining up to two arbitrary $\fB$ slots. For each such $P$, try $\single(P,\fA_i)$ for each $\fA_i$ and $\splitc(P\cup\{\fB_j\})$ for each $\fB_j$. Keep just the legal cuts. This gives
+\begin{equation}\label{eq:menu}
+    1\le|\Cc|\le d^2+(k+2)(k+1)^2 d\le D^4
+\end{equation}
+by encoding a prefix and two optional extra slots, then one further slot.
+
+For a finite label set $\Ic$, a decomposition means
+\begin{equation}\label{eq:expand}
+ W(\ell)=\sum_{c\in\Cc}\ \sum_{\alpha\in\Ic}
+        X_{c\alpha}(\ell|_{a_c})\,Y_{c\alpha}(\ell|_{b_c})\,Z_{c\alpha}(\ell|_{c_c}),
+\end{equation}
+where $\ell$ assigns a value to each leg. Factors are arbitrary functions on the indicated legs. We prove the following two bounds.
+
+\begin{proposition}[From a circuit to the word]\label{prop:word}
+Let $r,u,m$ be positive integers satisfying
+\[
+    2r+Dm\le n,\qquad u<r^2,\qquad 6s+2n\le d u .
+\]
+A program as in Theorem~\ref{th:main} gives \eqref{eq:expand} over an extension of $\FV$, with $1\le|\Cc|\le D^4$, all cuts legal, and $|\Ic|\le12s+4n$.
+\end{proposition}
+
+\begin{proposition}[Cost of the word]\label{prop:cost}
+Suppose \eqref{eq:expand} holds over any field for the collection $\Cc$ just defined. Let $h\ge1$ be an integer with $2D\le2^h$. For a real number $R\ge2\log m$ satisfying $|\Ic|\le2^R$ one has
+\begin{equation}\label{eq:cost}
+     \frac{\log m}{10^{10}D}
+          \le 3(R-2\log m) + 4h(3\sqrt{2h}+1).
+\end{equation}
+\end{proposition}
+
+The proof of Proposition~\ref{prop:word} occupies Sections~\ref{sec:diff}--\ref{sec:stop}. The factor $D^{-1}$ in Proposition~\ref{prop:cost} will come from moving groups of legs a distance of order $D^{-1}$. The term of order $h^{3/2}$ pays for summing over the cuts.
+
+\section{Differentiating the program}\label{sec:diff}
+
+Write $J_{ij}=\partial x_i/\partial b_j$. Differentiating $M x=\bb$ gives $MJ=I$, so $J=M^{-1}$ and $JM=I$. Differentiating in a matrix entry gives
+\begin{equation}\label{eq:reverse}
+               \frac{\partial x_i}{\partial M_{aj}}=-x_j J_{ia}.
+\end{equation}
+
+\begin{lemma}\label{lem:reverse}
+From the given program one can compute all $x_j$ at cost at most $3s+n$.
+\end{lemma}
+\begin{proof}
+We recall the reverse accumulation argument of Baur and Strassen \cite{B}, including the division count for our coefficients. Run the original program. Maintain an expression for $\dd x_i$ as a sum of $\lambda\,\dd z$ with $\lambda$ available and $z$ in the portion of the program still to be traversed. Starting with $1\,\dd x_i$, process gates in reverse order. Collect all contributions to the current $z$ by addition. For $z=u+av$ the substitution is free since $\dd a=0$. For $z=uv$ form $\lambda v,\lambda u$, and for $z=u/v$ form $\lambda/v,-(\lambda/v)z$. Thus each charged gate costs at most two further operations. On reaching the inputs, collect the coefficients of each input differential, discarding differentials of free coefficients. This computes all first partials at total cost at most $3s$.
+
+Choose $a$ with $J_{ia}\ne0$, which exists since $JM=I$. Use \eqref{eq:reverse} and $n$ divisions by this entry. The choice of $a$ is made for the rational functions, with no test at run time.
+\end{proof}
+
+\begin{lemma}\label{lem:network}
+There are two computations over $\FV$.
+\begin{enumerate}
+\item A scalar program of cost $p\le6s+2n$ makes a set of weights available.
+\item A vector computation starts with the zero vector and the standard basis of $\FV^n$. It uses free linear combinations over $C_0$ and $q\le6s+2n$ steps $v\mapsto a v$ with available weights $a$. Its values include every row of $J$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:reverse} and propagate the vector of partials with respect to $\bb$ forward. The product rule uses two weighted steps. For $z=u/v$ propagate $(\dd u-z\,\dd v)/v$, using the weights $z$ and $1/v$. Recording the original scalar program and forming the extra reciprocal at each quotient at most doubles its cost. The vector computation retains every earlier vector.
+\end{proof}
+
+Let $w$ be the list of the $q$ pairs $(a,v)$ of weight and vector operand, in order from last operation to first. Number the occurrences from zero. The interval number of occurrence $\nu$ is $\lfloor\nu/u\rfloor$, which is less than $d$ under Proposition~\ref{prop:word}. Thus each slot of \eqref{eq:word} has at most $u$ occurrences assigned to it. The weight computations are joint, and an occurrence refers to its own vector operand. Neither the list nor the partition requires a bound on how often a particular weight occurs.
+
+\section{A common frame for all intervals}\label{sec:frame}
+
+Pass to the rational function field $\overF=\FV(g)$ in the entries of an independent generic invertible $n\times n$ matrix $g$. Choose disjoint sets $B,C$ of $r$ coordinates each, and disjoint blocks $I_0,\ldots,I_d$ of $m$ coordinates each outside $B\cup C$. For an $n\times n$ matrix $A$ over $\overF$ write
+\[
+                         \mathcal D(A)=M g A g^{-1}.
+\]
+Here $C$ denotes a coordinate set.
+
+\begin{lemma}[Lifting a matrix unit]\label{lem:lift}
+Let $\lambda_1,\ldots,\lambda_e$ be linear forms on matrices over $\FV$, extended to $\overF$, with $e<r^2$. For $p,q$ outside $B\cup C$ there is a matrix $A$ such that all $\lambda_j(\mathcal D(A))=0$ and
+\begin{equation}\label{eq:lift}
+          A_{ab}=(E_{pq})_{ab}\qquad(a\notin B,\ b\notin C).
+\end{equation}
+The same frame $g$ works for every family of forms defined over $\FV$.
+\end{lemma}
+\begin{proof}
+Call a matrix good if it satisfies the homogeneous equations. Restrict to matrices supported on $B\times C$. The $r^2$ entries outnumber the equations, so there is a good $U$ there with $U_{ij}\ne0$ for some $i\in B,j\in C$.
+
+For a matrix $S$ let $\partial_S$ be differentiation over $\FV$ with $\partial_S g=gS$. It acts entrywise on matrices. Put
+\[
+           T_S U=\partial_S U+S U-U S .
+\]
+Then $\partial_S \mathcal D(U)=\mathcal D(T_S U)$ by differentiating $g g^{-1}=I$. Since each $\lambda_j$ has coefficients in $\FV$, the matrix $T_SU$ is good. This is the reason for using a variable frame.
+
+Take $V=T_{E_{pi}}U$. Every column of $V$ outside $C$ vanishes, since column $p$ of $U$ is zero. For $a\notin B$ one has $V_{aj}=[a=p]U_{ij}$, where brackets denote indicators. For $a\notin B,b\notin C$ we therefore have
+\[
+       (T_{E_{jq}}V)_{ab}=-[a=p][b=q]U_{ij}.
+\]
+Divide by $-U_{ij}$. This is valid in every characteristic.
+\end{proof}
+
+For each slot $i$ use the forms
+\[
+              H\longmapsto
+              \sum_{a,b} H_{ab}\,\frac{\partial z}{\partial M_{ab}}
+\]
+for the weights $z$ occurring in interval $\sigma(i)$. Pad with zero forms if necessary. For every choice of the two legs of $i$ use Lemma~\ref{lem:lift} with $p$ the chosen row in $I_{\sigma(i)}$ and $q$ the chosen column in $I_{\sigma(i)+1}$. Denote the resulting matrix by $A_i$. It depends on only these two legs. The direction for marker $i$ is $H_i=(\mathcal D(A_i),0)$ in the variables $(M,\bb)$.
+
+\paragraph{Mixed variations.}
+For $S\subseteq\Jj$ write $[S]z$ for the mixed partial of a rational function $z\in\FV$ contracted with these directions. For $S=\{i_1,\ldots,i_l\}$ in increasing order of position, the definition is
+\[
+ [S]z=\sum_{t_1,\ldots,t_l} H_{i_1,t_1}\cdots H_{i_l,t_l}
+         \,\partial_{t_l}\cdots\partial_{t_1}z,\qquad
+ [\varnothing]z=z,
+\]
+where the $t_j$ run over input variables. The partials are taken before contraction. In particular they never differentiate the chosen directions. There is no division by factorials. The ordinary Leibniz rule gives
+\begin{equation}\label{eq:leibniz}
+         [S](zv)=\sum_{T\subseteq S}[T]z\,[S\setminus T]v .
+\end{equation}
+One can induct on $|S|$, removing the first marker and assigning it to one factor. The result also applies entrywise to scalar-vector and matrix products. Every nonempty variation of a free coefficient vanishes. A variation of order at least two of an input vanishes. Our choice of directions gives the additional identity
+\begin{equation}\label{eq:silent}
+           [\{i\}]a=0\quad\text{if the weight $a$ occurs in interval $\sigma(i)$.}
+\end{equation}
+
+\begin{lemma}[Reading the word]\label{lem:read}
+Put $Q_S=g^{-1}([S]J) M g$. For a leg assignment $\ell$, let $p_0$ and $q_d$ be the coordinates selected by the exterior legs in $I_0$ and $I_d$. Then
+\[
+                    (Q_{\Jj})_{p_0q_d}=(-1)^d W(\ell).
+\]
+\end{lemma}
+\begin{proof}
+Since $MJ=I$, \eqref{eq:leibniz} gives
+\[
+       Q_\varnothing=I,\qquad
+       Q_S=-\sum_{i\in S} A_i Q_{S\setminus\{i\}}\quad(S\ne\varnothing).
+\]
+Consider column $q_d$. All entries of this column in rows $C$ vanish by induction. Indeed such a row is outside $B$, and the matrix unit in \eqref{eq:lift} has its row outside $C$. Terms from columns in $C$ vanish by the induction hypothesis. Thus at any row outside $B$ we can use the prescribed matrix units in the recurrence.
+
+Starting at $p_0$, only the unit of position zero can contribute and its row must agree with the initial leg. The recurrence then continues at the column selected by this slot, in $I_1$. Inductively the next slot is forced, and the two ends of the next wire must agree. The last check is made by $Q_\varnothing=I$ against $q_d$. This yields the indicated sign and every equality in $W$ exactly once.
+\end{proof}
+
+\section{Stopping the product rule}\label{sec:stop}
+
+We now show that the expansion of $Q_{\Jj}$ can be grouped as in \eqref{eq:expand}. The argument works backwards through vector operations. Think of $P$ as the set of markers already assigned to weights, leaving $P^c$ to be applied to the current vector. A true prefix $P_t$ is the set of the first $t$ slots in \eqref{eq:word}, including $P_0=\varnothing$.
+
+\subsection{The order test}
+
+Call the following sets $P$ live.
+\begin{itemize}
+\item The empty set and a singleton $\{\fB_j\}$.
+\item The prefix through $\fA_r$, with zero, one or two additional distinct $\fB_j$ for $j\ge r$.
+\end{itemize}
+For any live set, $t(\mu(\Front(P)))$ is $-3,-1$, or $1$. In fact the empty set starts at $-\delta_0$, the prefix through $\fA_r$ gives $\delta_r$, and an extra $\fB_j$ subtracts $\delta_j+\delta_{j+1}$.
+
+\begin{lemma}\label{lem:test}
+Given live $P$ and $i\notin P$, one may stop at $\single(P,i)$ or $\splitc(P\cup\{i\})$ belonging to $\Cc$, or continue with $P\cup\{i\}$ live. In the continuation case, for $0\le t<d$ we have
+\begin{equation}\label{eq:prefix}
+       P\cup\{i\}=P_{t+1}
+        \ \Longrightarrow\ P=P_t\ \text{ and }\ \sigma(i)=t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $i=\fA_l$ stop at a single unless $\mu(\Front(P))+\delta_l=0$. The total in the nonzero case meets Definition~\ref{def:legal}. In the zero case the total before addition must have been $-1$. If $P$ was empty this forces $l=0$. Otherwise $P$ was the prefix through $\fA_r$ with one extra $\fB_j$. Then $j\ge r$, $l>r$ and
+\[
+                  \delta_r+\delta_l=\delta_j+\delta_{j+1}.
+\]
+The coordinate $r$ forces $j=r$, whence $l=r+1$. Both continuations append the correct next slot.
+
+For $i=\fB_l$, stop at a split if the old total is $-3$, which makes the new total $-5$. Otherwise the set stays live. A prefix containing $\fB_l$ must contain $\fA_l$. Thus a first slot $\fB_l$ cannot give a prefix. After a prefix through $\fA_r$, an extra $\fB_l$ in a true prefix must have $l=r$, and two distinct extra $\fB$ slots cannot give a prefix. This proves \eqref{eq:prefix}. Each stopping cut belongs to the collection constructed in Section~\ref{sec:word}.
+\end{proof}
+
+For example, let $k=2$. After $\fA_0,\fB_1$ the test for $\fA_1$ gives $\delta_0-\delta_2$, so this contribution stops at a single. After $\fA_0,\fB_0$ the same test gives zero. In that case we have a true prefix and must keep track of the interval number.
+
+\subsection{Fixed factors and repeated use}
+
+For a vector $v$ define
+\[
+       T_S(v)=\sum_a ([S]v_a)(M g)_{a q_d}.
+\]
+This depends only on $\Back(S)$. Similarly $[S]z$ depends only on $L(S)$. Dependence here concerns the leg assignment. Field elements themselves cost no legs.
+
+From the scalar program of Lemma~\ref{lem:network} form a set $G$ of pairs, recording $(z,v)$ for a product $zv$ and $(z/v,v)$ for a quotient $z/v$. Take as labels the disjoint union of $G$ with the set of distinct pairs occurring in $w$. This gives
+\begin{equation}\label{eq:labels}
+                       |\Ic|\le p+q\le 12s+4n.
+\end{equation}
+\par\noindent\begin{minipage}{\linewidth}
+Fix $X,Y$ in \eqref{eq:expand} by the following table, taking zero in the other cases.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Cut & Label & $X$ & $Y$\\
+\midrule
+$\pair(i,j)$ & $(z,v)\in G$ & $[\{i\}]z$ & $[\{j\}]v$\\
+$\single(P,i)$ & $(a,v)$ in $w$ & $[\{i\}]a$ & $T_{(P\cup\{i\})^c}(v)$\\
+$\splitc(P)$ & $(a,v)$ in $w$ & $1$ & $T_{P^c}(v)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+Each factor is independent of legs outside its indicated set. Let $\Vv$ be the space of all right sides of \eqref{eq:expand} as the functions $Z$ vary. It is a vector space over $\overF$. In particular a sum of arbitrarily many terms using a given cut and label can be collected by adding their $Z$ factors. This is where we avoid paying for all the paths through the program.
+
+\begin{lemma}\label{lem:scalar}
+For any value $z$ of the scalar program, $|S|\ge2$, and $f$ depending only on legs outside $L(S)$, we have $f[S]z\in\Vv$.
+\end{lemma}
+\begin{proof}
+Induct through that program. The claim holds for the starting values by vanishing and passes through free operations. In \eqref{eq:leibniz} for a product, if one factor receives at least two markers, use induction on this factor. The other factor can be included in $f$ since its markers are disjoint. The only remaining possibility is one marker on each factor. This is the first row of the table with the corresponding ordered pair.
+
+For $z=u/v$ write $u=zv$ and solve for the full variation,
+\[
+          v[S]z=[S]u-\sum_{T\subsetneq S}[T]z\,[S\setminus T]v .
+\]
+Use induction on $|S|$ for the smaller variations of $z$ and program induction for $u,v$. The one-plus-one case uses the recorded pair $(z,v)$. Since $v\ne0$ and it uses no legs, division by it preserves membership in $\Vv$.
+\end{proof}
+
+\subsection{Why a contribution must stop}
+
+At interval number $a$ impose the condition
+\begin{equation}\label{eq:safe}
+             P=P_t,\quad 0\le t\le d
+               \quad\Longrightarrow\quad t\le a\ \text{ and }\ t<d.
+\end{equation}
+It holds at the start with $P=\varnothing$ and persists as $a$ increases. It rules out $P=\Jj$.
+
+\begin{lemma}\label{lem:route}
+Take any initial part of the vector program. Its reverse list is a suffix of $w$, say with the first $\nu$ occurrences removed. Let $v$ be any vector available at the end of this part. For every live $P$ satisfying \eqref{eq:safe} at $a=\lfloor\nu/u\rfloor$ and every $f$ on $\Front(P)$,
+\[
+                             f T_{P^c}(v)\in\Vv .
+\]
+\end{lemma}
+\begin{proof}
+Induct on this initial part, keeping the removed list as a parameter. At an initial vector, $P^c$ is nonempty, so the variation vanishes. Free linear operations preserve the claim. Consider a last weighted operation $zv$. For the preceding program the removed list has one more entry. Its interval number is at least $a$, so \eqref{eq:safe} still holds for $P$. The induction hypothesis applies to all previous vectors. For the new vector expand
+\[
+           f T_{P^c}(zv)
+               =\sum_{U\subseteq P^c} f[U]z\,T_{P^c\setminus U}(v).
+\]
+If $|U|\ge2$, Lemma~\ref{lem:scalar} applies to $[U]z$ since both other factors avoid $L(U)$. If $U$ is empty, put $z$ into $f$ and apply induction.
+
+Suppose $U=\{i\}$. The term is zero if $\sigma(i)=a$ by \eqref{eq:silent}. Otherwise use Lemma~\ref{lem:test}. A single uses the second row of the table with $Z=f$. A split uses the last row with $Z=f[\{i\}]z$ on the enlarged front. In the continuation case use the same enlarged front and multiplier for induction. To check \eqref{eq:safe}, suppose $P\cup\{i\}=P_{t+1}$. By \eqref{eq:prefix} and \eqref{eq:safe} we have $t=\sigma(i)\le a$. Equality was excluded, so $t+1\le a$. Moreover $a<d$ since the current occurrence exists and $q\le du$. This proves the induction step even when the same weight occurs in different intervals.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:word}]
+Use Lemma~\ref{lem:route} at $\nu=0$, $P=\varnothing$ on each row $v_j$ of $J$, with $f=(g^{-1})_{p_0j}$. The sum of these expressions is $(Q_{\Jj})_{p_0q_d}$. Lemma~\ref{lem:read} and closure under multiplication by $((-1)^d)^{-1}$ put $W$ in $\Vv$. Equations \eqref{eq:menu} and \eqref{eq:labels} give the counts.
+\end{proof}
+
+\section{Pricing the word}\label{sec:price}
+
+We recall the rules used from OpenAI's spectral geometry \cite{E,L}. We work over the field of the decomposition, which can be the large field $\overF$. A spectral space assigns a nonnegative price $\cost$ to a tensor with its legs placed at a finite list of sites. Legs at the same site are grouped. We use zero as an upper-bound convention for the zero tensor. Write $\D(S)$ for the price of a single common binary label on a nonempty finite set of sites $S$.
+
+\begin{itemize}
+\item An equality wire of dimension $m$ between two sites costs their distance times $\log m$. Prices add for independent products of nonzero tensors. Local linear maps cannot increase price. In particular we may move a leg by contracting an equality wire.
+\item A shared label of size $l\ge1$ on $S$ costs $\D(S)\log l$. The price of a sum of $b$ tensors of the same format on $S$ is at most the largest of their prices plus $\D(S)\log b$.
+\item $\D$ is monotone and submodular on intersecting sets. Also $\D(\{x,y\})=d(x,y)$ and
+\begin{equation}\label{eq:tri}
+       2\D(\{x,y,z\})\le d(x,y)+d(y,z)+d(z,x).
+\end{equation}
+\end{itemize}
+See \cite[Sections 2--4]{E}, \oai{IntersectingSubmodularity}{intersecting submodularity} and \oai{TriangleSemiperimeter}{the semiperimeter bound} in \cite{L}. We use the flats of \cite[Theorem 1.2]{E} and the sheet and unit-tip bounds of~\cite{S}.
+
+Let $x_l$ be the site of leg $l$ and $O$ a common origin. We will have $d(x_l,O)=1$ and opposite ends of each wire at distance two. Thus
+\begin{equation}\label{eq:target}
+                            \cost(W)=2D\log m .
+\end{equation}
+Suppose a cut has leg sets $U_1,U_2,U_3$ and choose three centers $y_1,y_2,y_3$, possibly coincident. Put
+\[
+   \save(U,y)=\sum_{l\in U}\big(1-d(y,x_l)\big),\quad
+   B_y=\D(\{y_1,y_2,y_3\}),\quad
+   \gamma=\frac1{10^{10}D}.
+\]
+At the centers, the inner sum over $\Ic$ in \eqref{eq:expand} is obtained by local maps on a shared label of size $|\Ic|$. Indeed each center emits its own factor conditional on the label, and the shared label sums their products. An empty leg set allows a scalar factor. There is at least one label because the word is nonzero. Move the legs to their sites. The total price of this term of the outer sum is at most
+\begin{equation}\label{eq:move}
+                 B_y R+\Big(2D-\sum_{a=1}^3\save(U_a,y_a)\Big)\log m .
+\end{equation}
+We seek centers satisfying
+\begin{equation}\label{eq:margin}
+             B_y\le3,\qquad
+             \sum_{a=1}^3\save(U_a,y_a)\ge2B_y+\gamma.
+\end{equation}
+Then \eqref{eq:move} is at most $(2D-\gamma)\log m+3(R-2\log m)$, by $R\ge2\log m$.
+
+\subsection{Placing the legs}
+
+Work first in a spectral Euclidean flat, inside a CAT$(0)$ spectral space. Reserve a $2h$-dimensional subspace $S$ for use in the shared label estimate. In the orthogonal complement take mutually orthogonal unit vectors
+\[
+                    e,\quad g_0,\ldots,g_k,\quad f_0,\ldots,f_{k+1}.
+\]
+The $g_i$ here denote coordinate vectors. Let
+\[
+ \alpha=\frac{51}{100},\quad \rho=\frac15,\quad
+ \beta=1-\rho-2\alpha^2=\frac{1399}{5000},\qquad
+ v_i=\sqrt{\rho}\,e+\sqrt{\beta}\,g_i+\alpha(f_{i+1}-f_i).
+\]
+These are unit vectors. Distinct $v_i,v_j$ have inner product at most $\rho$, equal to $\rho-\alpha^2$ for neighbors. Put the two exterior legs at $-v_0,-v_k$ and both legs of $\fA_i$ at $v_i$.
+
+For each $\fB_j$ use the hyperplane $H_j=f_{j+1}^{\perp}$. Attach an isometric copy of the positive unit half-ball along its intersection with $H_j$, using \cite[Theorem 1.1]{S} successively. Write $b_j$ for the new isometry. It fixes the equatorial unit ball and preserves the old space at every step. For $v=v_j$ or $v_{j+1}$ let
+\[
+      R_j(v)=\operatorname{proj}_{H_j}v-\alpha f_{j+1}.
+\]
+The two $v$'s have heights $\alpha,-\alpha$ above $H_j$. Put the two legs of $\fB_j$, in order, at
+\[
+                       b_j(-R_j(v_j)),\qquad b_j(-R_j(v_{j+1})).
+\]
+Both are unit tips. The distance from $v$ to $b_j(-R_j(v))$ is two. Indeed the projection has norm strictly less than one, and the squared distance given by the sheet theorem is $4\nm{\operatorname{proj}_{H_j}v}^2+4\alpha^2=4$. This proves \eqref{eq:target} including the two exterior wires.
+
+Each tip is the top of a Euclidean unit half-ball based on the unit ball of $S$. For an old tip $a$ use $(w,t)\mapsto w+ta$. For a new tip use $(w,t)\mapsto b_j(w-tR_j(v))$. These maps are isometries on $\nm w^2+t^2\le 1$, $w\in S$, $t\ge0$, by orthogonality to $S$. By \cite[Corollary 5.2]{S},
+\begin{equation}\label{eq:tips}
+              \D(\{x_l:l\text{ a leg}\})\le 3\sqrt{2h}+2D\,2^{-h}
+                                    \le3\sqrt{2h}+1.
+\end{equation}
+Only one sheet at a time was used for a wire. No distances between two new sheets are needed.
+
+\subsection{Moving legs within common hyperplanes}
+
+For an integer vector $c$ set $\V(c)=\sum_i c_i v_i$. Call a unit vector $p$ admissible for a set $U$ of legs if $p\in H_j$ whenever $U$ contains a leg of $\fB_j$. Let $\Pi_U$ zero out the coordinates $f_{j+1}$ for these $j$.
+
+\begin{lemma}\label{lem:move}
+For $0\le z\le1$ and $p$ admissible for $U$,
+\begin{equation}\label{eq:movelem}
+             \save(U,zp)\ \ge\ z\ip{p}{\V(\mu(U))}-Dz^2 .
+\end{equation}
+If $\Pi_U\V(c)\ne0$ we can choose such a $p$ with $\ip{p}{\V(c)}=\nm{\Pi_U\V(c)}$.
+\end{lemma}
+\begin{proof}
+A leg in the old flat is at the vector $a=\pm v_i$ specified by its integer vector. For a leg on a sheet, the point $zp$ belongs to the attaching hyperplane, so we can measure distance in that sheet. Its leg vector there has the same inner product with $p$ as the corresponding $a=-v_i$. For a unit vector the length in question is at most
+\[
+            \sqrt{1-2z\ip pa+z^2}\ \le\ 1-z\ip pa+z^2/2 .
+\]
+Sum over at most $2D$ legs. The last assertion follows by normalizing the projection.
+\end{proof}
+
+Write
+\[
+    Q_U(c)=\nm{\Pi_U\V(c)}^2,\qquad
+    b(c)=\rho\, t(c)^2+\beta\sum_i c_i^2 .
+\]
+The coordinates $e,g_i$ survive every projection, giving $Q_U(c)\ge b(c)$. Moreover if $U,T$ have no $\fB$ slot in common, each $f$ coordinate survives in at least one projection. Thus
+\begin{equation}\label{eq:sumscore}
+                  Q_U(c)+Q_T(-c)\ge \nm{\V(c)}^2+b(c).
+\end{equation}
+These elementary inequalities will handle all cuts except a neighboring pair.
+
+\section{Finding centers for each cut}\label{sec:centers}
+
+Set $\tau=1/(100D)$. We will use
+\begin{equation}\label{eq:step}
+                   (D+1/2)\tau^2+\gamma\le\tau/40 ,
+\end{equation}
+which follows by substitution for $D\ge1$. The conditions \eqref{eq:margin} are symmetric under relabeling the three groups.
+
+\paragraph{Two groups at one center.}
+Suppose $U$ is the union of two groups and $\nm{\Pi_U\V(\mu(U))}\ge2+1/25$. Put their centers at $\tau p$ as in Lemma~\ref{lem:move}, and the third at $O$. Then $B_y=\tau$ and the total saving is at least $(2+1/25)\tau-D\tau^2$, sufficient by \eqref{eq:step}.
+
+Use this for a split, taking the empty group and the front, or for a pair of two $\fA$'s or two $\fB$'s, taking those two slots. In each case $|t(c)|\ge4$ for $c=\mu(U)$. Integrality gives $\sum_i c_i^2\ge |t(c)|$, so $b(c)\ge16\rho+4\beta>(2+1/25)^2$.
+
+For a pair $\fA_i,\fB_j$ with $i\notin\{j,j+1\}$, take those two slots. Then
+\[
+      \V(\mu(U))=2v_i-v_j-v_{j+1}\in H_j .
+\]
+Its squared norm is at least $6-6\rho-2\alpha^2>(2+1/25)^2$ by the inner product bounds. This proves \eqref{eq:margin} in these cases.
+
+\paragraph{A single.}
+Let the isolated slot be $\fA_i$, let $U$ be the front, $T$ the back, and put $c=\mu(U)+\delta_i$. Then $\mu(T)+\delta_i=-c$ since the total vector of all legs is zero. We claim
+\begin{equation}\label{eq:singledir}
+          \max\{Q_U(c),Q_T(-c)\}\ge (1+1/40)^2.
+\end{equation}
+By legality, $c\ne0$ and $t(c)$ is $0$ or $\pm2$. For total $\pm2$, $b(c)\ge4\rho+2\beta$ suffices. If $\sum c_i^2\ge4$, $4\beta$ suffices. In the remaining case a nonzero integral vector of sum zero and squared norm less than four must equal $\delta_l-\delta_j$ for $l\ne j$. Indeed, it has a positive and a negative entry and subtracting one such difference leaves a vector of sum zero and squared norm at most one. Thus $\nm{\V(c)}^2\ge2-2\rho$. Equation \eqref{eq:sumscore} gives a maximum at least $1-\rho+\beta$, proving \eqref{eq:singledir}.
+
+Interchange front and back if necessary, so that $Q_U(c)$ works. Put the isolated center at $v_i$, the center for $U$ at $\tau p$ for the normalized projection of $\V(c)$, and the remaining center at $O$. The isolated legs save two. By \eqref{eq:tri},
+\[
+              2B_y\le2+\tau-\tau\ip p{v_i}+\tau^2/2 .
+\]
+This implies $B_y\le3$. Subtracting this bound from the saving given by Lemma~\ref{lem:move} and the two isolated legs gives at least
+$\tau(\ip p{\V(c)}-1)-(D+1/2)\tau^2\ge\gamma$.
+
+\subsection{A neighboring pair}\label{sec:neighbor}
+
+Suppose $\fA_i$ is adjacent to $\fB_j$ in the word. Let $l$ be the other element of $\{j,j+1\}$. Abbreviate
+\[
+    v=v_i,\quad w=v_l,\quad
+    R'=R_j(v),\quad S'=R_j(w),\qquad
+    \eta=\ip{R'}{S'}=\rho+\alpha^2.
+\]
+Indeed the old inner product was $\rho-\alpha^2$, and changing the two opposite normal coordinates to the same $-\alpha$ adds $2\alpha^2$. In particular $1\le\nm{R'-S'}\le2$.
+
+Choose the signed unit normal $p=\pm f_{j+1}$ with $\ip p{w-v}=2\alpha$. Put
+\[
+  z=\frac1{10^5D},\qquad u=\frac z{100},\qquad
+  x=v,\qquad y=b_j(-zS'),\qquad t=up .
+\]
+Use $x$ for $\fA_i$, $y$ for $\fB_j$, and $t$ for all other legs. The three savings are at least
+\begin{equation}\label{eq:adjgain}
+                    2,\qquad z(1+\eta)-z^2,\qquad 2\alpha u-Du^2 .
+\end{equation}
+For the second, the distances in the new sheet are $1-z$ and at most $1-z\eta+z^2/2$. For the third, the remaining integer vector is $\delta_l-\delta_i$ and $p$ is admissible since no leg of $\fB_j$ remains.
+
+The key is a bound on the label price at the three centers. Join them through the two common points
+\[
+                       O=0,\qquad Z=\frac{z}{1+z}(R'-S').
+\]
+Here $Z\in H_j$ and $z/2\le\nm Z\le1$, so it is a point of the shared equator. Apply submodularity twice to the three sets $\{a,Z,O\}$ for $a=x,y,t$, keeping the common pair in both intersections. By monotonicity and \eqref{eq:tri},
+\begin{align}
+        2\D(\{x,y,t\})
+        &\le 2\sum_{a=x,y,t}\D(\{a,Z,O\})-4\nm Z \notag\\
+        &\le 1+z+u+d(x,Z)+d(y,Z)+d(t,Z)-\nm Z .\label{eq:glue}
+\end{align}
+Using $Z$ as an extra common point lets us estimate the two terms from different sheets as a single straight segment. In fact $d(x,Z)=\nm{R'-Z}$ because $v$ and $R'$ have the same projection and absolute height. Also $d(y,Z)=\nm{Z+zS'}$ in the new sheet. In Euclidean coordinates $Z$ divides the segment from $R'$ to $-zS'$, so
+\[
+ d(x,Z)+d(y,Z)=\nm{R'+zS'}\le 1+z\eta+z^2/2 .
+\]
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+\begin{scope}[xshift=-3cm]
+\draw[line,thick] (-2.2,0)--(2.2,0) node[right] {$H_j$};
+\draw[ink,very thick] (-1.7,-.95) -- (0,0) ;
+\node[ink] at (-1.42,-.34) {$d(x,Z)$};
+\draw[rust,very thick] (0,0) -- (1.02,.57) ;
+\node[rust] at (.05,.58) {$d(y,Z)$};
+\fill[ink] (-1.7,-.95) circle(1.6pt) node[left] {$R'$};
+\fill[rust] (1.02,.57) circle(1.6pt) node[above right] {$-zS'$};
+\fill[sea] (0,0) circle(1.7pt) node[below right] {$Z$};
+\end{scope}
+\begin{scope}[xshift=3cm]
+\draw[line,thick] (-1.8,-.55)--(1.9,-.55) node[right] {$H_j$};
+\draw[sea,very thick] (-1.24,-.55) -- (1.2,-.55) node[midway,below] {$\nm Z$};
+\draw[ink,thick] (1.2,-.55) -- (1.2,.64) node[midway,right] {$u$} -- (-1.24,-.55)
+ node[midway,above left=-1pt] {$d(t,Z)$};
+\draw[sea] (.98,-.55)--(.98,-.33)--(1.2,-.33);
+\fill[sea] (-1.24,-.55) circle(1.7pt) node[below] {$Z$};
+\fill[ink] (1.2,-.55) circle(1.6pt) node[below] {$O$};
+\fill[ink] (1.2,.64) circle(1.6pt) node[above] {$t$};
+\end{scope}
+\end{tikzpicture}
+
+{\small The two distances through $Z$ form a straight segment in Euclidean coordinates.\\
+The third distance comes from a right triangle. The drawings use different scales.}
+\end{minipage}
+\end{center}
+Finally $p$ is orthogonal to $Z$, giving
+$d(t,Z)=\sqrt{\nm Z^2+u^2}\le\nm Z+u^2/z$. Hence
+\begin{equation}\label{eq:adjcost}
+       2\D(\{x,y,t\})\le 2+z(1+\eta)+z^2/2+u+u^2/z\le6 .
+\end{equation}
+Subtract \eqref{eq:adjcost} from the total in \eqref{eq:adjgain}. The difference is at least
+\[
+          (2\alpha-1)u-\tfrac32 z^2-Du^2-u^2/z
+               \ \ge\ \gamma.
+\]
+For example, after division by $z$ the positive term is $2/10^4$, while the three losses are at most $3/(2\cdot10^5),10^{-9},10^{-4}$ and $\gamma/z=10^{-5}$. This proves \eqref{eq:margin}. The small positive coefficient $2\alpha-1$ explains the choice $\alpha>1/2$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:cost}]
+All legal cuts satisfy \eqref{eq:margin}. Use \eqref{eq:move} for each, and the sum bound with \eqref{eq:tips} for the whole decomposition. Since $\log|\Cc|\le4\log D\le4h$, we obtain
+\[
+   2D\log m\le(2D-\gamma)\log m+3(R-2\log m)+4h(3\sqrt{2h}+1).
+\]
+This is \eqref{eq:cost}.
+\end{proof}
+
+\section{Choice of parameters}\label{sec:parameters}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write $x=\log n$, $y=\log x$, and $P=y\sqrt y$. We use the following conditions on $n$,
+\begin{equation}\label{eq:large}
+        n\ge100,\quad x,y\ge1,\quad 8192x\le n,\quad
+                         2\cdot10^{15} P\le x .
+\end{equation}
+They hold eventually. Indeed $(\log a)^3\le216a$ for $a\ge1$ by $\ln2\ge1/2$ and $\exp(t)\ge1+t$ with $t=(\ln a)/3$. Hence $x^3\le216n$ and $y^3\le216x$ for large $n$. These give \eqref{eq:large} once $x\ge2000$ and $y\ge10^{18}$, using $P\le y^2$. The case $s>n^2x$ is immediate, so take $s\le n^2 x$.
+
+Choose
+\[
+  r=\lfloor n/4\rfloor,\quad u=r^2-1,\quad
+  k=\left\lfloor\frac{6s+2n}{u}\right\rfloor+1,\quad
+  D=2k+2,\quad m=\left\lfloor\frac n{2D}\right\rfloor .
+\]
+Since $r\ge n/8$ and $r\ge2$, $u\ge n^2/128$. Therefore
+\begin{equation}\label{eq:width}
+                 D n^2\le 256(6s+2n)+4n^2
+                         \le 1600s+10n^2 .
+\end{equation}
+It follows that $D\le2048x$ and $4D\le n$. In particular $m\ge1$ and $n\le4Dm$. The blocks fit since $2r+Dm\le n$, and $6s+2n\le(2k+1)u$, so Proposition~\ref{prop:word} applies.
+
+Set $h=\lceil y\rceil+12$ and $R=2x+h$. We have $h\le14y$, $4h\le x$ and $2^h\ge4096x\ge2D$. The label count in \eqref{eq:labels} satisfies
+\[
+                 |\Ic|\le12s+4n\le n^2 2^h=2^R .
+\]
+Since $m\le n\le4Dm\le2^{h+1}m$ we have $x/2\le\log m\le x$ and $0\le R-2\log m\le5h$. Now Proposition~\ref{prop:cost} gives
+\[
+   \frac{x}{2\cdot10^{10} D}
+      \le 15h+4h(3\sqrt{2h}+1)\le5000P ,
+\]
+where we used $\sqrt{2h}\le6\sqrt y$. Consequently $x\le10^{14} D P$. Multiply by $n^2$ and apply \eqref{eq:width},
+\[
+              n^2x\le 10^{14}(1600s+10n^2)P .
+\]
+By \eqref{eq:large} the term $10^{15}n^2 P$ is at most $n^2x/2$. Absorbing it gives $n^2x\le10^{18}sP$, as required. Any ordinary circuit is also allowed over $C_0$ since $K\subseteq C_0$. A full solver returns the unique solution, so we can take its first coordinate. Finally, $x/P\ge y/216$ by $y^3\le216x$ and $P\le y^2$. Since $y\to\infty$, the bound exceeds $An^2$ eventually for every fixed $A$.
+\end{proof}
+
+\paragraph{Formal statements.}
+The names below are relative to the namespace \texttt{PrimeBounds}. In the table, \texttt{Solve} stands for \texttt{Circuit.Solve}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Lean declaration\\
+\midrule
+Free coefficients & \texttt{Circuit.still\_iff\_partials}, \texttt{Circuit.pow\_still}\\
+Reverse and forward differentiation & \texttt{Solve.Solves.full}, \texttt{Solve.forward\_query}\\
+Common frame & \texttt{Solve.Flag.compress}\\
+Reading the product & \texttt{Solve.Chain.result}\\
+Order test & \texttt{Path.policy}\\
+Collecting contributions & \texttt{Solve.Weighted.collect}\\
+Word decomposition & \texttt{Path.word\_bound}\\
+Movement of the centers & \texttt{Path.margins}\\
+Spectral estimate & \texttt{Path.alternating\_bound}, \texttt{word\_cost}\\
+Finite bound under \eqref{eq:large} & \texttt{Path.solve\_bound}, \texttt{solve\_finite}\\
+\midrule
+Theorem~\ref{th:main} & \texttt{single\_coordinate}, \texttt{ordinary\_solve}\\
+Any full solution & \texttt{dense\_solve}\\
+Growth beyond every quadratic & \texttt{superquadratic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The word estimate is applied over $\overF$, which contains the inputs and the entries of the generic frame. In \cite{L}, \texttt{OAI.Hierarchy.prime\_flats} gives unbounded dimensions over prime fields. The theorem \texttt{UnboundedPrimeFieldFlats.all\_dimensions} then gives the required dimension over $\overF$. The text and the formalization were prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{B} W.~Baur and V.~Strassen.
+\href{https://doi.org/10.1016/0304-3975(83)90110-X}{The complexity of partial derivatives}.
+\emph{Theoretical Computer Science} \textbf{22} (1983), 317--330.
+\bibitem{C} \href{https://github.com/roymend/math/blob/26ca80f757bcafc67a24cdad00aaf27ea2aad477/algebraic-complexity/paper.pdf}{\emph{The arithmetic exponent of one dense linear solve in characteristic zero}}.
+Preprint, December 12, 2026, Theorem 1. \texttt{roymend/math}, revision \texttt{26ca80f757bc}.
+\bibitem{E} OpenAI.
+\href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.
+Preprint, November 24, 2026. Family 379, especially Theorem 1.2 and Sections 2--5.
+\bibitem{L} OpenAI.
+\href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/docs/379.md}{\emph{Euclidean tensor geometry and its applications to complexity and combinatorics}}.
+Lean 4 development, \texttt{openai/math}, revision \texttt{231fff3d8465}.
+Links in the text point to files in \texttt{OAI/LinearAlgebra/SpectralBooks}.
+\bibitem{S} \emph{Adding a Euclidean sheet to a spectral space}. Companion paper in this collection, December 2026. Theorem 1.1, Corollaries 4.2, 5.2 and 5.3. Distributed with the same Lean development.
+\end{thebibliography}
+\end{document}

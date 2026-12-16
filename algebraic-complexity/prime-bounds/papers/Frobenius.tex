@@ -1,0 +1,347 @@
+% Standalone article. Compile twice with a recent TeX distribution or run Tectonic.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.05in,bottom=1.05in,left=1.12in,right=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15364A}
+\definecolor{sea}{HTML}{00635F}
+\definecolor{line}{HTML}{829DA7}
+\definecolor{rust}{HTML}{A64123}
+\hypersetup{pdftitle={A lower bound for Frobenius-twisted matrix multiplication in characteristic two},colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{23pt}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}A lower bound for a Frobenius-twisted product}
+\fancyhead[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\D}{\Delta}
+\newcommand{\half}{\tfrac12}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.14em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\newcommand{\sq}{^{[2]}}
+\newcommand{\oo}{\mathsf O}
+\newcommand{\ext}{\mathcal E}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A lower bound for Frobenius-twisted\\[3pt]matrix multiplication in characteristic two\par}
+\medskip
+{\small\sffamily\color{sea}December 2026}
+\end{center}
+
+\begin{abstract}
+Over every field of characteristic two, a formal arithmetic circuit computing $X\sq Y$ for $m\times m$ matrices needs $\Omega(m^{2+1/90000})$ nonscalar multiplications and divisions. Here $X\sq$ is the entrywise square. The same bound holds for the scalar $\tr(X\sq YZ)$. We reduce the circuit to an ordered four-index tensor and a constraint on its polarization. An exterior-algebra identity controls the cost of separating the two copies of $X$. Three iterations of a midpoint inequality, with one endpoint tilted toward an unsquared input, give the exponent gap.
+\end{abstract}
+
+\section{The result}
+
+Entrywise squaring is additive in characteristic two. Its differential vanishes, so the usual extraction of a bilinear algorithm from the mixed second derivative loses an entire input. This obstructs a direct application of the matrix multiplication theorem of OpenAI \cite{M}. It also makes the distinction between formal and pointwise computation particularly important here. On matrices with entries in $\F_2$ squaring has no effect on a numerical input, even though $X_{ij}^2$ and $X_{ij}$ are different polynomials.
+
+\begin{theorem}\label{thm:main}
+Let $k$ be any field of characteristic two, let $m\ge1$, and put
+\[
+     \omega_* = 2+\frac{1}{90000},\qquad C=6\cdot 2^{28}.
+\]
+A rational arithmetic circuit of cost $s$ satisfies the following bounds for the indicated outputs.
+\begin{align}
+ \tr(X\sq YZ) & & m^{\omega_*} &\le C(s+1),\label{eq:trace}\\
+ X\sq Y\ \text{or}\ XY\sq & & m^{\omega_*} &\le C(s+m^2+1).\label{eq:product}
+\end{align}
+In particular $m^{\omega_*}\le 2Cs$ for all sufficiently large $m$, uniformly in $k$.
+\end{theorem}
+
+The input entries are independent variables. Constants in $k$, affine linear operations and reuse are free. Each product of two computed quantities costs one, including squaring, and each division by a nonzero rational function costs one. A product by a scalar may be taken as a linear operation. Correctness is an identity in the rational function field. The theorem allows poles at numerical inputs. It does not address a model in which the Frobenius map itself is free.
+
+To deduce \eqref{eq:product} from \eqref{eq:trace}, adjoin independent entries of $Z$ and form $\sum_{i,k}(X\sq Y)_{ik}Z_{ki}$ at cost $m^2$. A circuit for $XY\sq$ run on $(Y^\top,X^\top)$ gives $(X\sq Y)^\top$ at the same cost. Both variable substitutions are injective and preserve nonzero denominators. For the asymptotic claim, $m^{1/90000}\ge4C$ implies $C(m^2+1)\le m^{\omega_*}/2$.
+
+\newpage
+\subsection*{Proof strategy}
+We keep two copies of the squared input in an ordered tensor $U$. At a fixed placement of the four indices, the price of a tensor measures its complexity under local linear maps. The circuit controls the price of $U$ when $X_1$ is close to $Y$ and $X_2$ is close to $Z$. It controls the price of the polar $A$ when $X_1,X_2$ coincide. The goal is a bound on the diagonal part of $U$ strong enough to contradict the price of three independent wires at quadratic cost. The crucial estimate concerns $U$ with its two copies \emph{separated}. A naive independent charge for the copies loses the desired gain. Section~\ref{sec:switch} uses an auxiliary exterior algebra to replace one such charge by the price of $A$. Section~\ref{sec:tilt} turns the replacement into a strict gain by choosing the slope of a Euclidean segment.
+
+\section{The ordered tensor problem}\label{sec:normal}
+
+Write $N=m^2$ and regard the matrices as vectors with $N$ coordinates. Let $T$ be the trilinear form $\tr(XYZ)$. For a multilinear form $U(X_1,X_2,Y,Z)$ let $\tau$ interchange the first two slots. Write $\delta U$ for the three-slot form with $(i,y,z)$ coefficient $U_{iiyz}$. Equivalently, after substituting the same $X$ twice, keep only the square monomials and replace each $X_i^2$ by $X_i$.
+
+\begin{theorem}[Ordered polar estimate]\label{thm:polar}
+Over a field of characteristic two suppose that, for an integer $r\ge1$,
+\begin{align}
+ U&=\sum_{a,b=1}^r d_{ab}\,\ell_a(X_1) f_a(Y)\,k_b(X_2) g_b(Z),\label{eq:u}\\
+ A:=U+\tau U&=\sum_{a=1}^r B_a(X_1,X_2)\,a_a(Y)b_a(Z),\label{eq:a}\\
+ T&=\delta U+V,\qquad \rank_{\rm tensor}V\le r.\label{eq:v}
+\end{align}
+The $B_a$ are arbitrary bilinear forms. All one-input forms are linear, and the couplings $d_{ab}$ are unrestricted scalars. Then
+\[
+                \omega_*\log_2 m\le\log_2 r+28 .
+\]
+\end{theorem}
+
+The lists may have dependencies and zero entries. No approximation or passage to border rank is used. We first prove that Theorem~\ref{thm:polar} implies Theorem~\ref{thm:main}.
+
+\begin{lemma}[A single list of quadratics]\label{lem:list}
+Let $P$ be an output of a cost-$s$ rational circuit. At an independent base input $b$ write $Q(u)=[t^4]P(b+tu)$. Over the rational function field of $b$ this coefficient can be written
+\begin{equation}\label{eq:quartic}
+        Q(u)=\sum_{i,j=1}^h D_{ij}\,q_i(u)q_j(u),
+        \qquad q_i=L_i R_i,\qquad 1\le h\le3(s+1),
+\end{equation}
+where $L_i,R_i$ are linear and $D_{ij}$ are scalars.
+\end{lemma}
+
+\begin{proof}
+Use the rational function field of an independent base input $b$ as the new field, and translate by $b+t u$. Every nonzero divisor has nonzero constant coefficient. We may therefore expand the entire computation in $t$ through degree four. This is the power-series method of division elimination \cite{Str}. We include the count because arbitrarily many linear operations are allowed.
+
+Write $a_j$ for the coefficient of $t^j$ at a wire $a$. Record a pair $(a,b')$ for every charged product $a b'$, and record $(a,b')$ also when $a$ is the quotient $c/b'$, using the identity $a b'=c$. In either case, at degree $j\ge2$, after the two terms $a_0 b'_j+a_j b'_0$ the remaining contribution is
+\begin{equation}\label{eq:rest}
+                 \sum_{\nu=1}^{j-1}a_\nu b'_{j-\nu}.
+\end{equation}
+For a quotient we solve for $a_j$ by dividing by $b'_0$. The lower coefficients of the quotient have already been computed at this step.
+
+All first coefficients are linear in the direction $u$. All second coefficients lie in the span of the at most $s$ products $a_1 b'_1$. All third coefficients lie in the span of the at most $2s$ products $a_1 b'_2$ and $b'_1 a_2$. At degree four, \eqref{eq:rest} gives products of two quadratics or products of a linear form and one of the listed cubic products. These assertions follow by induction over gates, and then over degree at each gate.
+
+Collect the linear multipliers of each cubic product \emph{before} expanding its quadratic part. A cubic $Lq$ then contributes $(L'L)q$ for just one new linear form $L'$. This adds at most $2s$ products of linear forms to the original quadratic list. Include a dummy pair $(0,0)$ in the initial list and keep all three resulting slots, even when zero. The resulting list is nonempty and $h\le3(s+1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:polar}]
+Apply Lemma~\ref{lem:list} to the trace. Its fourth coefficient is the trace polynomial evaluated on the directions, by expanding each monomial. For $x,y,z$ supported in the $X,Y,Z$ blocks, put
+\[
+ P(x)=Q(x+y+z)-Q(x+y)-Q(x+z)+Q(x),\qquad E(x)=P(x)-P(0).
+\]
+Each term remaining in $E(x)$ involves all three blocks, so its degree in $x$ is one or two. Take $\lambda$ to be any one of the base indeterminates. Then $\lambda^2-\lambda\ne0$ in $k(b)$, even if $k=\F_2$. Thus
+\[
+                 \frac{E(\lambda x)-\lambda E(x)}{\lambda^2-\lambda}
+\]
+keeps exactly the terms of multidegree $(2,1,1)$. Put
+\[
+ b_i(x,y)=L_i(x)R_i(y)+R_i(x)L_i(y),\qquad
+ w_{ij}=D_{ij}+D_{ji}.
+\]
+From $q_iq_j$ we keep $q_i(x)b_j(y,z)$ and $b_i(x,y)b_j(x,z)$, and the same two terms with $i,j$ exchanged. Summing in \eqref{eq:quartic} therefore gives $U(x,x,y,z)+C_0(x,x,y,z)$, where
+\begin{align*}
+ U(x,x',y,z)&=\sum_{i,j} w_{ij}\, b_i(x,y)b_j(x',z),\\
+ C_0(x,x',y,z)&=\sum_{i,j} w_{ij}\,L_i(x)R_i(x')b_j(y,z).
+\end{align*}
+The two terms of each $b_i$ give \eqref{eq:u} with $r=2h$. For fixed $j$, the $i$-sum in $C_0$ is one bilinear form times $b_j(y,z)$.
+
+Set $y=e_\beta$ and $z=e_\gamma$ in their respective blocks. The extracted target equals $\sum_\alpha T_{\alpha\beta\gamma}x_\alpha^2$. Testing $x=e_\alpha$ gives \eqref{eq:v} with $V=\delta C_0$, using two labels per $j$ in the formula for $C_0$. Subtract the two individual tests from the test at $e_\alpha+e_{\alpha'}$. The target vanishes by additivity of squaring. Hence $A=-(C_0+\tau C_0)$, giving \eqref{eq:a} with the same $2h$ labels. Theorem~\ref{thm:polar} now gives $m^{\omega_*}\le 2^{28}r\le C(s+1)$.
+\end{proof}
+
+\section{The placement and the price rules}\label{sec:geom}
+
+From now on $U,A,V$ satisfy \eqref{eq:u}--\eqref{eq:v}. All logarithms are to base two. Put $L=\log r$. We use compatible spectral prices from \cite{E} and the companion paper \cite{S}. We recall the needed rules so that every numerical charge below can be read directly.
+
+A tensor has a real log price $H$ depending on the sites of its indices. Local linear maps at a site are free. Independent nonzero tensor products add prices. A label with $r$ choices shared by the sites $S$ costs $\D(S)L$. For two sites the price per bit is their distance, so an index of size $a$ can travel from $p$ to $q$ for $d(p,q)\log a$. For three sites the price per bit is at most half the perimeter. An ordinary sum of two tensors has price at most the larger price plus $\D(S)$, where $S$ is the set of output sites. The sum rule follows by first making a direct sum and then adding locally. To bound $\D(S)$ one can also send a bit from a common center to each leg, paying the sum of the distances \cite[Section 2]{S}. For upper bounds we assign zero price to zero tensors. Whenever we cancel a product price, we first dispose of the case of a zero factor.
+
+If each index moves to the midpoint of its two proposed endpoint sites, the resulting price is at most the average of the two endpoint prices \cite[Proposition 3.3]{E}. All indices use the same pair of endpoint placements in this rule. Fixed indices are allowed.
+
+Take a Euclidean plane with orthonormal axes $e,w$, origin $\oo$, and place $Y,Z$ at $e,-e$. Start with the Euclidean spectral flat in dimension $66$ supplied by \cite[Theorem 1.2]{E}. Apply \cite[Corollary 4.2]{S} with a common $64$-dimensional subspace perpendicular to the plane. There is a new unit-speed ray segment $R_s$, $R_0=\oo$, with
+\begin{align}
+ d(R_s,v)&=s+\nm v &&(v\text{ in the plane},\ 0\le s\le1),\label{eq:antipode}\\
+ \D(\{R_s,e,-e\})&\le D(s):=2+17s^2+s/1250 &&(0<s\le1/50).\label{eq:D}
+\end{align}
+For \eqref{eq:D} the three sites are tips of heights $s,1,1$ over the same spine ball, so \cite[Corollary 5.3]{S} applies. The estimate exploits this extra flat. Half the perimeter alone would give $2+s$.
+
+Write $u(p,q)=H(U;p,q,e,-e)$ and $a(p,q)=H(A;p,q,e,-e)$. Equation~\eqref{eq:u} gives, for every site $c$,
+\begin{equation}\label{eq:direct}
+ u(p,q)\le [\D(\{e,p,c\})+\D(\{-e,q,c\})]L .
+\end{equation}
+Share one label for each list, with both labels available at $c$ for the scalar $d_{ab}$. Equation~\eqref{eq:a} similarly gives
+\begin{equation}\label{eq:coincide}
+                 a(R_s,R_s)\le D(s)L .
+\end{equation}
+There is no rank restriction on the local two-input map at $R_s$.
+
+\section{The exterior switch}\label{sec:switch}
+
+The next lemma uses the exterior multiplication and contraction operators that occur in the proof of joint convexity \cite[Section 3.2]{E}. Here the two orders of the operators are paired with \emph{different} tensors. The error is measured by the polar.
+
+\begin{lemma}\label{lem:ex}
+For $0<s\le1/50$,
+\begin{equation}\label{eq:switch}
+ \max\{u(R_s,\oo),u(\oo,R_s)\}
+        \le\max\{D(s)L,a(R_s,\oo)\}+10 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We can assume $U\ne0$. Suppress the $Y,Z$ slots in the notation $U_{kj}$. On $\ext=\bigwedge k^N$, let $L_i$ be multiplication by the $i$th basis vector and $D'_j$ contraction by the $j$th coordinate covector. In the basis indexed by subsets these operators insert $i$ when absent, or delete $j$ when present, respectively, giving zero in the other case. All signs are positive in characteristic two. For $i\ne j$ the two orders have equal effect and cancel in the sum. For $i=j$ exactly one order succeeds at each basis state. Hence
+\[
+                       D'_j L_i+ L_i D'_j=[i=j]\,I_{\ext}.
+\]
+Keep $k$ at $R_s$ and $i$ at $\oo$. Place the incoming and outgoing exterior states at $e$ and $-e$, respectively. We write operator products in composition order, so $D'_j L_i$ inserts first. Consider the three arrays
+\begin{equation}\label{eq:terms}
+ \sum_j U_{kj}D'_j L_i,\qquad
+ \sum_j U_{jk} L_i D'_j,\qquad
+ \sum_j A_{kj} L_i D'_j .
+\end{equation}
+Their sum is $U_{ki}I_{\ext}$, since $A_{kj}=U_{kj}+U_{jk}$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+\foreach \x/\lab in {0/{e},4/{\oo},8/{-e}} {
+ \node[ink] at (\x,1.02) {$\lab$};
+ \draw[line,densely dotted] (\x,.75)--(\x,-2.05);
+}
+\foreach \y/\tag in {0/{U_{kj}},-.8/{U_{jk}},-1.6/{A_{kj}}}{
+ \draw[->,sea,thick] (-.6,\y)--(8.6,\y);
+ \node[anchor=east,ink] at (-.95,\y) {$\tag$};
+}
+\foreach \x/\y/\op in {4/0/{L_i},8/0/{D'_j},0/-.8/{D'_j},4/-.8/{L_i},4/-1.6/{L_i D'_j}} {
+ \node[fill=white,draw=sea,rounded corners=2pt,minimum width=.82cm,minimum height=.56cm] at (\x,\y) {$\op$};
+}
+\end{tikzpicture}
+
+{\small Action on the exterior state, read from left to right.}
+\end{minipage}
+\end{center}
+
+To make the first term, group \eqref{eq:u} by $a$. One label on $R_s,e,-e$ supplies $\ell_a$ at $R_s$, $f_a$ at $e$ and the remaining joint $(j,Z)$ factor at $-e$. Carry an exterior state along $e,\oo,-e$. Act with $L_i$ at the middle and $D'_j$ at the end, contracting $j$ there. For the second term group by $b$ instead. The $(j,Y)$ factor is now available at $e$, so $D'_j$ acts at the beginning of the wire. For the third term place $A$ at $(R_s,\oo,e,-e)$ and use both operators at $\oo$.
+
+The wire costs $2\log\dim\ext$ in each construction. The two additions cost at most $5$ each, since one can send a bit from $\oo$ separately to the six output legs at total distance $s+4$. The output contains an independent identity wire of length two. Its price cancels by product additivity. This proves the bound for $u(R_s,\oo)$. Interchange both ordered slots and the endpoints $e,-e$ to obtain the other bound. The polar is symmetric in the ordered slots.
+\end{proof}
+
+\section{Tilting and iterating}\label{sec:tilt}
+
+Say that a pair $(b,c)$ is valid at $t$ when
+\begin{equation}\label{eq:level}
+       \max\{u(\oo,tw),u(tw,\oo)\}\le bL+c.
+\end{equation}
+The direct bound \eqref{eq:direct} with center $\oo$ gives validity of $(F(t),0)$ for $t\ge0$, where
+\[
+ F(t)=2+\tfrac12t+\tfrac14t^2 .
+\]
+Indeed the two half-perimeters sum to $1+(1+t+\sqrt{1+t^2})/2$. To improve this bound put
+\[
+        v=t(3e/10+4w/10),\qquad J(t)=2+\tfrac{186}{1000}t+\tfrac7{16}t^2 .
+\]
+Using $p=c=v$, $q=tw$ in \eqref{eq:direct} gives
+\begin{equation}\label{eq:tilted}
+ u(v,tw)\le\left(\nm{e-v}+
+   \frac{\nm{-e-v}+\nm{-e-tw}+\nm{v-tw}}2\right)L\le J(t)L .
+\end{equation}
+Here $\nm v=t/2$ and $\nm{v-tw}=t\sqrt{.45}\le .672t$. Bound each of the other three lengths by $\sqrt{1+x}\le1+x/2$. The opposite tilt $t(-3e/10+4w/10)$ works for the reversed order.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Latex,scale=.94]
+\begin{scope}[xshift=-2.75cm]
+\draw[line,->] (-1.86,0)--(1.93,0) node[right] {$e$};
+\draw[line,->] (0,-.31)--(0,2.84) node[above] {$w$};
+\draw[sea,densely dashed] (0,2.4)--(.72,.96);
+\draw[rust,thick] (0,0)--(.72,.96);
+\draw[line,dotted] (.72,0)--(.72,.96)--(0,.96);
+\foreach \x/\y in {0/0,0/2.4,.72/.96} \fill[ink] (\x,\y) circle(1.55pt);
+\node[anchor=north east] at (0,0) {$\oo$};
+\node[anchor=east] at (0,2.4) {$tw$};
+\node[anchor=west] at (.72,.96) {$v$};
+\node[anchor=east] at (0,.96) {$0.4t$};
+\node[anchor=north] at (.91,0) {$0.3t$};
+\end{scope}
+\begin{scope}[xshift=2.65cm]
+\draw[ink,thick] (-1.6,2.53)--(1.6,2.53);
+\draw[ink,thick] (0,1.18)--(2.4,1.18);
+\draw[line,densely dashed] (0,2.42)--(0,1.29);
+\foreach \x/\y in {-1.6/2.53,1.6/2.53,0/1.18,2.4/1.18} \fill[ink] (\x,\y) circle(1.55pt);
+\foreach \x/\y in {0/2.53,1.2/1.18} \fill[rust] (\x,\y) circle(2.1pt);
+\node[above] at (-1.6,2.6) {$(R_t,\oo)$};
+\node[above] at (1.6,2.6) {$(\oo,2tw)$};
+\node[anchor=east] at (-.12,1.18) {$(R_{t/2},tw)$};
+\node[below] at (2.4,1.09) {$(v,tw)$};
+\node[below,rust] at (1.2,.64) {$(\oo,tw)$};
+\draw[rust] (1.2,1.04)--(1.2,.62);
+\end{scope}
+\end{tikzpicture}
+
+{\small The tilted endpoint in the old plane and the two successive midpoint operations.}
+\end{minipage}
+\end{center}
+
+\begin{lemma}[One improvement]\label{lem:iterate}
+Suppose $(b,c)$ is valid at $2t$, with $c\ge0$ and $0<2t\le1/50$. Put
+\[
+ B(t,b)=\max\left\{D(t),\frac{D(2t)+b}{2}\right\},
+ \qquad G(t,b)=\frac{B(t,b)+b}{4}+\frac{J(t)}2.
+\]
+Then
+\begin{equation}\label{eq:B}
+ \max\{u(R_t,\oo),u(\oo,R_t)\}\le B(t,b)L+c+13 ,
+\end{equation}
+and $(G(t,b),c+13)$ is valid at $t$.
+\end{lemma}
+
+\begin{proof}
+First $a(\oo,2tw)\le bL+c+3$. Indeed adding the two orders in \eqref{eq:level} costs at most $2+2t$ by sending a bit from $\oo$. The pair $(R_t,\oo)$ is the simultaneous midpoint of $(R_{2t},R_{2t})$ and $(\oo,2tw)$ by \eqref{eq:antipode}. Apply joint convexity to $A$, use \eqref{eq:coincide} and then Lemma~\ref{lem:ex}. This proves \eqref{eq:B}.
+
+Next keep the $Y,Z$ sites fixed and use joint convexity twice on $U$ to obtain
+\begin{align*}
+ u(R_{t/2},tw)&\le\half\big(u(R_t,\oo)+u(\oo,2tw)\big),\\
+ u(\oo,tw)&\le\half\big(u(R_{t/2},tw)+u(v,tw)\big).
+\end{align*}
+For the second midpoint, $\oo$ lies halfway between $R_{t/2}$ and $v$ since $\nm v=t/2$ and \eqref{eq:antipode} holds. This is where we need a ray opposite two noncollinear directions in the plane. Substituting \eqref{eq:B}, \eqref{eq:level} and \eqref{eq:tilted} gives the asserted coefficient and at most $c+13$ in additive error. For the other order apply the same construction to $U'(x,x',y,z)=U(x',x,z,y)$ with $e$ renamed $-e$ and the two lists interchanged. No invariance of prices under reflection is needed.
+\end{proof}
+
+To see the gain, start from $F(2t)$. The coefficient of $t$ in $G(t,F(2t))$ near zero is $.4682$, smaller than $.5$ in $F(t)$. The following computation uses the full expressions, including their quadratic terms.
+
+\section{The final comparison}\label{sec:final}
+
+Begin with $(F(1/200),0)$ and apply Lemma~\ref{lem:iterate} three times. The entries are exact rational numbers.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$t$ & valid coefficient $b$ & additive term $c$\\
+\midrule
+$1/400$ & $256157099/128000000$ & $13$\\
+$1/800$ & $2048604543/1024000000$ & $26$\\
+$1/1600$ & $16386318713/8192000000$ & $39$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use \eqref{eq:B} once more at $t=1/3200$ with the last line. The coefficient and the error are now
+\[
+        H_*=\frac{32770377209}{16384000000},\qquad 52 .
+\]
+Interpolate the two orders $(R_t,\oo),(\oo,R_t)$ to put both copies at $p=R_{1/6400}$. Their coordinate diagonal can be taken locally at $p$, so $\delta U$ costs at most $H_*L+52$. The correction $V$ costs at most $D(1/6400)L$ by \eqref{eq:v}. Since $D(1/6400)\le H_*$ and $D(1/6400)\le3$, adding $V$ gives
+\begin{equation}\label{eq:up}
+                 H(T;p,e,-e)\le H_* L+55 .
+\end{equation}
+
+The tensor on the left is exactly a product of three independent equality wires of size $m$. Its three matrix indices just group pairs of the wire ends. By \eqref{eq:antipode} its price is
+\[
+ \big(d(p,e)+d(p,-e)+d(e,-e)\big)\log m
+                  =(4+1/3200)\log m .
+\]
+Since $H_*\ge2$ and
+\[
+ 4+\frac1{3200}-\left(2+\frac1{90000}\right)H_*
+      =\frac{132002791}{1474560000000000}>0,
+\]
+\eqref{eq:up} implies $\omega_*\log m\le L+55/H_*\le L+28$. This proves Theorem~\ref{thm:polar}.
+
+\paragraph{Scope of the argument.}
+The auxiliary identity wire may have dimension $2^{m^2}$ because its entire price cancels. The only overhead is the cost of the two additions. This cancellation uses an exact polar equation. An approximate decomposition with a polar error tending to zero would require a separate analysis. Likewise, replacing the trace by its square twists all three inputs and removes the two unsquared slots used in the reduction.
+
+\paragraph{Verification.}
+The accompanying Lean 4 modules \texttt{Quartic}, \texttt{Extract} and \texttt{Pairing} implement the normal form. \texttt{Switch} proves Lemma~\ref{lem:ex}, \texttt{Iterate} proves Lemma~\ref{lem:iterate}, and \texttt{TiltBound} proves the estimate used in \texttt{ordered\_polar} (Theorem~\ref{thm:polar}). The finite trace and product bounds use \texttt{TraceBound}, \texttt{ProductBound} and \texttt{Statements}. In \texttt{PrimeBounds.lean}, the theorems \texttt{twisted\_trace}, \texttt{twisted\_product} and \texttt{right\_twisted\_product} supply the uniform conclusions. The text and the formalization were prepared with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{E} OpenAI.
+\href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.
+Preprint, November 24, 2026. Family 379, especially Theorem 1.2, Section 3.2 and Proposition 3.3.
+\bibitem{M} OpenAI. \href{https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{\emph{The matrix multiplication exponent is nine fourths}}. Preprint, November 24, 2026. Family 379, Theorem 1.1.
+\bibitem{S} \emph{Adding a Euclidean sheet to a spectral space}. Companion paper in this collection, December 2026. Theorem 1.1, Corollaries 4.2, 5.2 and 5.3. Distributed with the same Lean development.
+\bibitem{Str} V.~Strassen.
+\href{https://doi.org/10.1515/crll.1973.264.184}{Vermeidung von Divisionen}.
+\emph{J. Reine Angew. Math.} \textbf{264} (1973), 184--202.
+\end{thebibliography}
+\end{document}

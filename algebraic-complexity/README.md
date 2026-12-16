@@ -1,21 +1,28 @@
-# The arithmetic exponent of one dense linear solve
+# Algebraic complexity
 
-[Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Lean proofs](SingleSolve/) · [Axiom audit](Audit.lean)
+How hard is it to solve a single dense linear system? The first two papers give bounds in different field and circuit models. The third studies matrix multiplication with one factor squared entrywise in characteristic two. The fourth develops the tensor geometry used in the second and third papers. All four include Lean 4 proofs.
 
-How many arithmetic operations does it take to solve $Ax=b$ for a generic $n \times n$ matrix and a single right-hand side? **The optimal exponent is $9/4$, even if the circuit only has to return one prescribed coordinate of $x$.** The coordinate may depend on $n$.
+| Paper | Files | Lean |
+| --- | --- | --- |
+| The arithmetic exponent of one dense linear solve | [PDF](paper.pdf) · [TeX](paper.tex) | [Characteristic zero](SingleSolve/Exponent.lean) · [Uniform across fields](SingleSolve/Across.lean) |
+| A superquadratic lower bound for one dense linear solve | [PDF](prime-bounds/papers/LinearSolve.pdf) · [TeX](prime-bounds/papers/LinearSolve.tex) | [Solve theorems](prime-bounds/PrimeBounds.lean#L44) |
+| A lower bound for Frobenius-twisted matrix multiplication in characteristic two | [PDF](prime-bounds/papers/Frobenius.pdf) · [TeX](prime-bounds/papers/Frobenius.tex) | [Trace and product theorems](prime-bounds/PrimeBounds.lean#L70) |
+| Adding a Euclidean sheet to a spectral space | [PDF](prime-bounds/papers/Sheets.pdf) · [TeX](prime-bounds/papers/Sheets.tex) | [Sheet theorem](prime-bounds/PrimeBounds/Statements.lean#L22) |
 
-The result holds in two settings.
+The circuit results concern **identities of rational functions** in independent input variables. Computed values can be reused freely. A divisor must be a nonzero rational function, so a circuit may have poles at particular nonsingular inputs. Over a finite field, agreement only on field-valued inputs is a different requirement.
 
-- **Characteristic zero.** The circuit family may be tailored to any fixed field of characteristic zero.
-- **Uniform across fields.** For each dimension, the same gates and integer constants must work over every field. Specializing to the rationals gives the lower bound. The upper bound uses matrix multiplication circuits over the integers.
+## One dense linear solve
 
-The proof leaves open whether a circuit family tailored to a fixed positive characteristic can do better.
+Let $A$ be a generic $n \times n$ matrix and let $b$ be a single right-hand side. Both lower bounds apply even to one prescribed coordinate of $A^{-1}b$. The coordinate may depend on $n$.
 
-## Model and bounds
+### Characteristic zero and algorithms uniform across fields
 
-The entries of $A$ and $b$ are independent indeterminates. Each addition, subtraction, multiplication, or division costs one gate. Intermediate values can be reused freely. Correctness means equality in the rational function field, and each divisor must be a nonzero rational function. A circuit can therefore have poles at particular nonsingular numerical inputs.
+**The optimal exponent is $9/4$** in both of the following models.
 
-For $n \ge 6$, every size-$s$ circuit in either setting that computes one prescribed coordinate satisfies
+- Over a fixed field of characteristic zero, the circuit family may be tailored to the field.
+- For a family uniform across fields, the same gates and integer constants must work over every field for each dimension. Specializing to the rationals gives the lower bound. The upper bound uses matrix multiplication circuits over the integers.
+
+Each addition, subtraction, multiplication or division costs one gate. For $n \ge 6$, every size-$s$ circuit computing one prescribed coordinate satisfies
 
 $$
 s \ge \frac{\lfloor n/3\rfloor^{9/4}}{18}.
@@ -23,9 +30,41 @@ $$
 
 For every $\varepsilon>0$, the full solution can be computed in $O_\varepsilon(n^{9/4+\varepsilon})$ gates. The exponent is the infimum of the achievable powers of $n$.
 
-## Proof and formalization
+### Circuits tailored to any field
 
-The main reduction turns a circuit for one coordinate into a geometric border-rank bound of $18s$ for square matrix multiplication of side $m$ whenever $3m \le n$. Clearing divisions costs at most three multiplications per gate. A weighted substitution isolates a product of pivot powers in the denominator. A three-block matrix then recovers the matrix multiplication tensor from the trilinear part, with at most six rank-one terms per multiplication. Characteristic zero ensures that the resulting row weights are invertible.
+For every sufficiently large $n$, over **every field**, the number $s$ of multiplications and divisions satisfies
+
+$$
+s \ge 10^{-18}\frac{n^2\log_2 n}{(\log_2\log_2 n)^{3/2}}.
+$$
+
+The threshold is independent of the field. Linear combinations are free, even with coefficients annihilated by all first partial derivatives. In characteristic $p$ this includes every $p$-th power in the rational function field. The proof groups repeated uses of weights into intervals and extracts an ordered matrix product by mixed differentiation.
+
+This rules out quadratic cost. The optimal exponent for a circuit family tailored to a fixed positive characteristic remains open.
+
+## Frobenius-twisted multiplication
+
+In characteristic two, let $X^{[2]}$ denote the entrywise square of $X$. Computing $X^{[2]}Y$, $XY^{[2]}$ or even the scalar $\operatorname{tr}(X^{[2]}YZ)$ for $m \times m$ matrices takes
+
+$$
+\Omega\!\left(m^{2+1/90000}\right)
+$$
+
+multiplications and divisions. Here only base-field coefficients are free, and squaring counts as a multiplication. The proof uses an exterior-algebra identity to control the two copies of the squared input.
+
+## Shared tensor geometry
+
+The [geometry paper](prime-bounds/papers/Sheets.pdf) attaches a Euclidean half-ball to a specified flat while preserving tensor prices throughout the original spectral space. The solve proof adds several sheets along different hyperplanes. The twisted-product proof uses a single new segment opposite every direction in an old plane.
+
+## Finding the proofs
+
+### PrimeBounds
+
+The three papers in [`prime-bounds/`](prime-bounds/) share a Lean project. The [paper-to-proof guide](prime-bounds/PROOFS.md) maps sections and lemmas to source files. Start with the [main theorems](prime-bounds/PrimeBounds.lean), the [circuit definitions](prime-bounds/PrimeBounds/Core.lean) or the [geometric statements](prime-bounds/PrimeBounds/Statements.lean). The [source notes](prime-bounds/SOURCES.md) identify the public dependencies and their revisions.
+
+### SingleSolve
+
+The characteristic-zero reduction turns a circuit for one coordinate into a geometric border-rank bound of $18s$ for square matrix multiplication of side $m$ whenever $3m \le n$. Clearing divisions costs at most three multiplications per gate. A weighted substitution isolates a product of pivot powers in the denominator. A three-block matrix then recovers the matrix multiplication tensor from the trilinear part, with at most six rank-one terms per multiplication. Characteristic zero ensures that the resulting row weights are invertible.
 
 The matching upper bound uses recursive block inversion. The matrix multiplication bounds come from [OpenAI family 379](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/docs/379.md), including the [integral upper bound](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/MatrixExponent/Integral/UpperBound.lean).
 
@@ -39,24 +78,26 @@ All declarations below are in the `SingleSolve` namespace.
 | Characteristic-zero exponents | [`solve_exponent`, `coordinate_exponent`](SingleSolve/Exponent.lean) |
 | Exponents for one circuit family over all fields | [`all_fields_exponent`, `all_fields_coordinate_exponent`](SingleSolve/Across.lean) |
 
-## File guide
+[`SingleSolve.lean`](SingleSolve.lean) imports the 18 [proof modules](SingleSolve/), including the [diagonal pole argument](SingleSolve/Orbit.lean) and [block inversion formula](SingleSolve/Schur.lean).
 
-Start with the [paper](paper.pdf) for the mathematical argument. To see the final theorem statements in Lean, open [Exponent.lean](SingleSolve/Exponent.lean) for characteristic zero or [Across.lean](SingleSolve/Across.lean) for the all-fields model.
+## Verifying the proofs
 
-- [`SingleSolve/`](SingleSolve/) contains 18 modules that together prove the results. Each covers a step of the argument, so a reader can inspect the [diagonal pole argument](SingleSolve/Orbit.lean) or the [block inversion formula](SingleSolve/Schur.lean) independently.
-- [`SingleSolve.lean`](SingleSolve.lean) imports the entire proof. [`Audit.lean`](Audit.lean) asks Lean which axioms the main theorems use.
-- [`lean-toolchain`](lean-toolchain), [`lakefile.toml`](lakefile.toml), and [`lake-manifest.json`](lake-manifest.json) specify the compiler, build targets, and dependency versions. [`verify.py`](verify.py) runs the checks.
-- [`paper.tex`](paper.tex) is the source of [`paper.pdf`](paper.pdf).
+The projects use Lean 4.34.1. Install Git, Python 3.10 or later and [Elan](https://github.com/leanprover/elan) with `lake` on your path. Run each command from the repository root.
 
-## Verify the proofs
-
-Install Git, Python 3.10 or later, and [Elan](https://github.com/leanprover/elan) with `lake` on your path. From the repository root, run
+**PrimeBounds** covers the two lower bounds and the geometry paper. On Linux, the following command checks all 55 axiom reports and replays the named declarations and their dependencies from an empty kernel environment.
 
 ```sh
-cd algebraic-complexity
-python3 verify.py
+python3 algebraic-complexity/prime-bounds/verify.py --low-maps --threads 1 --replay
 ```
 
-The [verification script](verify.py) fetches the pinned OpenAI sources, downloads the mathlib cache, builds [SingleSolve](SingleSolve.lean) with [Lean 4.34.1](lean-toolchain), and checks the 12 declarations in [Audit.lean](Audit.lean). The first build compiles the OpenAI dependency and may take some time.
+The full check includes the proof of existence of spectral flats over every field and can take many hours. See the [build instructions](prime-bounds/README.md#verification) for resource requirements, a smaller component check and the verification record.
 
-A successful run ends with `All 12 axiom checks passed.` The audit checks that each declaration depends only on `propext`, `Classical.choice`, and `Quot.sound`.
+**SingleSolve** covers characteristic zero and the uniform result.
+
+```sh
+python3 algebraic-complexity/verify.py
+```
+
+The [verifier](verify.py) fetches the pinned OpenAI sources, downloads the Mathlib cache, builds the proof and checks the 12 declarations in [Audit.lean](Audit.lean). A successful run ends with `All 12 axiom checks passed.`
+
+Both projects reject dependencies on axioms other than `propext`, `Classical.choice` and `Quot.sound`.
