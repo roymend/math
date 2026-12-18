@@ -2,7 +2,7 @@
 
 [Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/) · [Lean proofs](lean/)
 
-This repository contains 27 research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The remaining five papers study the isotopy of surfaces and links of surfaces.
+This repository contains 28 research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other six manuscripts cover binary 3-SAT and the isotopy of surfaces and surface links.
 
 ## Tensor Geometry and Classical Complexity
 
@@ -18,10 +18,11 @@ The [tensor geometry guide](tensor-geometry/) brings together five papers. [*Add
 
 ## Complexity theory
 
-The [complexity guide](complexity-theory/) groups 16 papers by the objects being computed.
+The [complexity guide](complexity-theory/) groups 17 papers by the objects being computed.
 
 | Subject | Papers | Questions |
 | --- | --- | --- |
+| [Binary 3-SAT](complexity-theory/binary-3sat/) | [Research draft](complexity-theory/binary-3sat/papers/binary-3sat-lower-bound.pdf) | How much time or Boolean circuit size is needed to decide satisfiability when variable names are written in binary? |
 | [Algebraic complexity](complexity-theory/algebraic-complexity/) | Three linear algebra papers and V–VI | How hard is a single dense solve? What if a matrix factor is squared entrywise? How much of a clique polynomial can be discarded while keeping a lower bound? |
 | [Graph polynomials and symmetry](complexity-theory/graph-polynomials/) | VII–XIII | When do graph widths characterize arithmetic size? How do the answers change for rectangular matrices and injective maps? |
 | [Approximation on cubic graphs](complexity-theory/approximation/) | XIV–XVII | How can one graph encode a maximum cut, two geometric optima and four tensor exponents with the same value? |

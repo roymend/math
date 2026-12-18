@@ -1,0 +1,663 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern,microtype,xcolor,booktabs,fancyhdr,enumitem}
+\definecolor{sea}{HTML}{075C64}
+\definecolor{ink}{HTML}{1D3245}
+\definecolor{blue}{HTML}{214E80}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=blue,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Quantitative lower bounds for binary 3-SAT on tapes and in circuits},pdfauthor={Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Binary 3-SAT on tapes and in circuits}
+\fancyhead[R]{\small\sffamily\color{sea}Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.6em}
+\setlength{\parskip}{2.4pt}
+\clubpenalty=10000 \widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\Tag}{\operatorname{Tag}}
+\newcommand{\Sat}{\operatorname{SAT}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\pl}{\operatorname{polylog}}
+\newcommand{\soft}{\widetilde O}
+\newcommand{\AH}{\widehat A_h}
+\newcommand{\Ca}{\mathcal C}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Wi}{\mathcal W}
+\newcommand{\TM}{\mathcal M}
+\newcommand{\Liu}{\cite{L}}
+\newcommand{\blockref}{\cite[\S13.5]{G}}
+\newcommand{\batchref}{\cite[Theorem 12.1]{C}}
+\newcommand{\gl}{\operatorname{lg}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\revlink}[2]{\href{https://mathcommunity.github.io/oai-math-revised/papers/#1-November-24-2026/paper.pdf}{#2}}
+\begin{document}
+\begin{center}
+{\sffamily\small\bfseries\color{sea}COMPUTATIONAL COMPLEXITY \hspace{1.2em} / \hspace{1.2em} RESEARCH DRAFT}\\[12pt]
+{\Large\bfseries\color{ink}Quantitative lower bounds for binary 3-SAT\\[3pt] on tapes and in Boolean circuits}\\[8pt]
+{\small 18 December 2026 \quad$\cdot$\quad Proposed proof for independent review}
+\end{center}
+
+
+\noindent
+We give a quantitative refinement of the binary 3-SAT lower bound of Yilin Liu \Liu. The proposed bound for an ordinary deterministic multitape Turing machine with unrestricted work tapes, and separately for the size of a general fan-in-two Boolean circuit, is
+\[
+ \boxed{\quad\Omega\!\left(M(\log M)^{27/(25k)}\right)\quad}
+\]
+Theorems~\ref{main} and~\ref{circuit} also cover growing control and circuits for several inputs at once. Here $M$ is the input length and $k$ measures how many old positions merge during a block of tensor identities. With the original block we improve the exponent permitted by the parameter choices of \Liu. A second construction pairs consecutive demands along a walk and reduces $k$ further. Its bound is $k\le 2^{34}\gamma\log(2d)$ for a normalized port family of degree $d$ and Poincar\'e bound $\gamma$. If no port family exists we use the stronger square-root bound from the other branch of the argument.
+
+\section{Statement and comparison}
+
+Logarithms are binary, and $\gl x=1+\log x$ for $x\ge1$. A formula has $m$ ordered clauses, each given by three sign bits and three identifiers of width $w=\lceil\log(m+1)\rceil$, interleaved as in \Liu. Thus $M=3m(w+1)$. We allow all formulas in this encoding. It suffices to work on the subclass $\Ca_m$ where all $m$ names occur, each clause has three distinct variables, and the signed clauses are distinct up to reordering.
+
+There are fixed numbers of linear tapes and heads, a fixed finite alphabet, and at most $2^S$ states, with $S=S(M)\ge1$. Each head starts at the origin and moves by at most one cell per step. We permit length-dependent transition rules and advice on auxiliary tapes, simultaneous reads, coincidence tests and writes in a fixed priority order. The input starts at the origin.
+
+We use the term \emph{ports} as in \cite[Definition 11.1]{G}. This is the existence of bounded-degree regular symmetric multigraphs of unbounded order satisfying a common squared-distance Poincar\'e inequality for all spectral spaces over the field. If $\bits$ has ports we can take loop-free graphs with fixed power-of-two degree $d\ge2$, unbounded power-of-two orders, and an integral upper bound $\gamma\ge1$ on this constant \cite[\S11]{G}. Write $\Gamma$ for the minimum possible $\gamma\log(2d)$ with these conventions. For the construction in Section~\ref{sec:new} put
+\begin{equation}\label{kdef}
+  \kappa=2^k=\prod_i K_i,\qquad  11\le k\le 2^{34}\Gamma ,
+\end{equation}
+where $K_i$ is the number of old positions packed at each new one in shrinking substep $i$. Without ports set $k=11$ by convention.
+
+\begin{theorem}\label{main}
+Put $H=\log M$ and $V=\max\{1,\min(H^{1/k},(H/S)^{1/(k-1)})\}$. Every deterministic decider as above, for each sufficiently large $m$, satisfies
+\begin{equation}\label{lb}
+ \min_{\epsilon\in\{0,1\}}\ \max_{\substack{F\in\Ca_m\\\Sat(F)=\epsilon}} T_{\TM}(F)
+ \ =\ \Omega_{\TM}\!\left(M V^{27/25}\right).
+\end{equation}
+The same lower bound holds for the maximum over unsatisfiable inputs of $\sum_{\pi}(1+|\pi|)$, summing over all accepting paths of a nondeterministic recognizer of unsatisfiability with bounded branching. Without ports both bounds can be replaced by $\Omega_{\TM}(M\sqrt{\log M})$ for $S=O(\sqrt{M\log M})$.
+\end{theorem}
+
+\begin{theorem}[Circuit size]\label{circuit}
+For each fixed $c_1>0$ and $1\le t\le M^{c_1}$ consider a circuit that, on $t$ separate inputs from $\Ca_m$, outputs their satisfiability bits, or just the OR of those bits. Over the full binary basis with arbitrary sharing, depth, fan-out and length-dependent wiring, its gate count satisfies
+\begin{equation}\label{cirbound}
+       \Omega\!\left(tM(\log M)^{27/(25k)}\right).
+\end{equation}
+Without ports the bound strengthens to $\Omega(tM\sqrt{\log M})$.
+\end{theorem}
+
+\step{What the control bound measures.}
+A fixed program with a finite state set has $S=O(1)$, regardless of the amount of information it stores on its work tapes. Theorem~\ref{main} also covers a family of machines with control growing with the input. For example, if $S=(\log M)^{\theta}$, $0\le\theta<1$, the power of $\log M$ above linear is
+\[
+              \tfrac{27}{25}\min\{1/k,(1-\theta)/(k-1)\}
+\]
+for this choice of $k$. At $S=\log M/\log\log M$ the corresponding factor is $(\log\log M)^{27/(25(k-1))}$.
+
+\begin{proposition}[Unbounded free control]\label{free}
+If arbitrary length-dependent state sets and transition rules are free, the optimal deterministic worst-case time here is $\Theta(M)$, also separately on each answer class.
+\end{proposition}
+\begin{proof}
+Use the states of the binary prefix tree through depth $M$. On reading a bit move right and go to the corresponding child. Store the correct answer at every leaf, with arbitrary values off the promise. This uses fewer than $2^{M+1}$ states and takes $M+O(1)$ steps for any Boolean predicate. The two inputs in the linear bound in Section~\ref{sec:transfer} agree for $\Omega(M)$ initial bits and have different answers. Every correct deterministic machine must reach a differing bit on both.
+\end{proof}
+
+The argument uses theorems of \cite{G,C} and the trajectory construction of \Liu. It does not assume the existence or nonexistence of ports. The value of $k$ in the ports case depends on the available port graphs. We have no numerical value for $\Gamma$.
+
+\step{What improves.}
+The displayed choices of \cite[\S\S2,5,6.2]{L} use $c=\eta/4$, $s=\lceil 3\eta\log u\rceil$ and $2^{C_0s}\le u^{1/4}$. Thus $c\le 1/(48C_0)$. For the original block write $k_{\rm old}=\sum_i(2d_i+1+\log d_i)$ where $d_i$ are its successive input degrees \cite[\S13.2]{G}. The occurrence count from \cite[Theorem 13.1]{G} used to choose $C_0$ includes $2^{s k_{\rm old}}$ original positions under a final position, as checked below. With this prescription $C_0\ge k_{\rm old}$. Corollary~\ref{exact} gives $\Omega_{\TM}(M V)$ with $k=k_{\rm old}$ using this same block. Thus even retaining the old block, we increase the exponent permitted by those choices by at least a factor of $48$. With either block this gives
+\[
+ \Omega_{\TM}\!\left(M\left(1+\frac{\log M}{S}\right)^{1/k}\right)
+\]
+since $V\ge\max(1,(H/S)^{1/k})$. This is a comparison to the specific parameter choices of that proof. The bare existential statement about some $c>0$ gives no numerical exponent to beat. In the case without ports we retain Liu's stronger time exponent. No separation of polynomial time from NP follows.
+
+For the circuit comparison, Liu uses \cite[Lemma 7.20]{Z}, which invokes list distinctness. With the block of \cite[\S13.5]{G}, the construction of \cite[\S14.2]{G} takes $s=\lceil 2a\log h\rceil$ and bounds the unfolded occurrence counts by $O(h^{0.1})$. This choice restricts $a\le1/(20k_{\rm old})$. The list-distinctness argument in \cite[\S4.3]{M} then takes $\sigma<a/4$. Our direct proof bypasses those two losses. These are estimates for the displayed constructions, with the same qualification as for time.
+
+
+\section{The quantities controlled by the block}\label{sec:block}
+
+We recall the content of the identities we need. The base is a loop-free regular directed multigraph of fixed in- and out-degree $d_0$. Positions above a base vertex carry a binary lane index. Each arc sends every lane $g$ to $g\oplus\tau$ at the target, with fixed mask $\tau$ for that arc. Its actual width may vary by lane and may be zero. An internal edge of width $a$ identifies two $a$-bit strings. Exterior indices remain free.
+
+The local identities in \cite[Theorems 12.1 and 13.1]{G} replace the product of wire equalities by an exact sum over admitted term indices and new internal bits. In a substep each old position moves intact to one new position. The new local contraction uses the old factors assigned to it, ties, sums over local indices, and entries of fixed motif maps. New widths and slices are functions of the preceding widths and the terms. The one layout per shrinking substep is selected by the lower of two total energy scores with a deterministic tie rule. Fix a solution of the finitely many scalar equations in $\bits$. Identities hold for all choices of old tensors and all exterior assignments.
+
+Let $P$ denote the initial number of positions. We may pad the initial base to a common size with trivial factors and zero-width arcs. Suppose each initial width is $O(B)$, with $B\ge1$. If the current number of positions is $P'$ and the current degree is $d'$, write
+\[
+ \mathcal E=P'd'\sum_{\text{actual arcs }a} w_a^2,
+\]
+where $w_a$ is the width in bits. Each block consumes a fixed $b_0$ lane coordinates. We supply at least $b_0s$ for $s$ blocks.
+
+
+
+\subsection{A smaller block}\label{sec:new}
+
+Here we establish \eqref{kdef}. We give the changes to \cite[\S\S12--13]{G} in detail. In this subsection $P$ is the current number of positions and $a$ the current degree in each direction. The mass of each actual arc is $p=1/(Pa)$. A bit string of width $b$ and mass $\mu$ costs $b^2/\mu$. Concatenation with masses added cannot increase cost by Cauchy--Schwarz. Splitting an integer into $m$ pieces as evenly as possible gives sum of squares at most the square of the total divided by $m$, plus $m/4$.
+
+\step{The input from tensor geometry.}
+For a fixed set of parties let $\mathcal D$ be the demand edges, and $\mathcal S$ a connected spanning multigraph of supply edges, with respective positive rational masses $p_e,q_e$. If in every spectral wire pseudometric
+\[
+     \sum_{\mathcal D}p_e\,d_e^2\le H_0\sum_{\mathcal S}q_e\,d_e^2 ,
+\]
+then for every fixed $H_1>H_0$ the demand wire tensor has an exact expansion into images of supply wire tensors under local maps. For each admitted term the widths obey
+\[
+       \sum_{\mathcal S} c_e^2/q_e
+                 \le H_1 \sum_{\mathcal D} b_e^2/p_e + O(1).
+\]
+This is \cite[Theorem 12.1]{G}. Multiplying all masses by $\mu$ changes the additive term to $O(1/\mu)$. We will use the CAT(0) realization of the pseudometrics from \cite[Corollary 3.4 and Lemma 4.4]{G}. The choice of grouping sites may be made after fixing the term, since the identity holds on all demand half-indices.
+
+
+\begin{lemma}[Two consecutive demands]\label{mot}
+For five sites $0,1,2,3,*$ in a CAT(0) space,
+\begin{equation}\label{pathmot}
+ d_{02}^2+d_{13}^2\le d_{01}^2+2d_{12}^2+d_{23}^2+d_{0*}^2+d_{*3}^2 .
+\end{equation}
+In a layout keeping the first coordinate or one keeping the second, place the sites at the indicated coordinates
+\[
+\begin{array}{c|ccccc}
+  & 0 & 1 & 2 & 3 & * \\\hline
+ \text{first}& A & A & C & C & A\\
+ \text{second}& Z & B & B & D & D
+\end{array}
+\]
+respectively. Each supply edge on the right is local in one layout. In either layout the coefficients of the retained edges sum to three.
+\end{lemma}
+
+\begin{proof}
+The CAT(0) quadrilateral inequality \cite[Eq.~(4.5)]{G} bounds $d_{02}^2+d_{13}^2-d_{01}^2-d_{23}^2$ by $d_{03}^2+d_{12}^2$. Apply this to the two halves of a geodesic from $0$ to $3$ against the segment from $1$ to $2$. The left sides telescope, giving the bound $d_{03}^2/2+2d_{12}^2$. Now use the triangle inequality through $*$. The first coordinate retains $12,*3$ and the second retains $01,23,0*$.
+\end{proof}
+
+\begin{lemma}[A walk through bundles]\label{pack}
+For each power of two $a\ge4$ there is a shrinking substep with a power-of-two fiber size $K\le 2^{61}a^2$. The output degree can be any power of two $a'\ge 2^{62}a^2$. In every term
+\[
+                 \mathcal E'\le 0.876\,\mathcal E+O_{a,a'}(P^2).
+\]
+The unweighted slots commute with translations of the remaining lane.
+\end{lemma}
+
+\begin{proof}
+The construction pairs two successive demands from a permutation of the oriented bundles. The old vertex tensors themselves never split. We detail the orientations, including when an original base arc is traversed backwards.
+
+\step{Coordinates at an old position.}
+At each base number the $q=2a$ incidences, distinguishing parallel arcs. An incidence may be traversed either way. All shifts are binary, so the same displacement works in reverse. Let
+\[
+       T=2^{14},\qquad b_*=2T^2,\qquad
+       U_0=b_*^l,\qquad K=qU_0,
+\]
+where $l$ is the least positive integer with $(b_*^l-1)/(b_*-1)\ge q+1$. Then $l\ge2$ and $U_0<b_*^2(q+1)$, whence $K\le 2^{61}a^2$. Color the base greedily with $q+1$ colors and assign them pairwise nonproportional nonzero linear forms on $\mathbb F_{b_*}^l$. This field is used only for indexing, with addition in a binary basis.
+
+Split the lane into $(U,z,j,g)$, with $U\in\mathbb F_{b_*}^l$, $z$ a $q$-valued incidence number, $j$ a $T$-valued binary tag and $g$ the remaining lane. Split the value of the form of the vertex color at $U$ into $(i,\alpha,\delta)$ of sizes $2,T,T$. A new position has base $(x,J)$ and lane $g$. The old position over $x$ has two possible images. In layout $i$ it uses its own site $(x,J,g)$ with $J=j+\alpha$. In the opposite layout it follows incidence $z$ to $y$ and uses
+\[
+                  (y,J+\delta,g+\tau_z^g).
+\]
+Here $\tau_z^g$ is the shift on the remaining lane for that incidence. In each layout exactly $K/2$ old positions arrive at each own site, and $U_0/2$ through each of $q$ incidences. Indeed $j,g$ are uniquely determined for any prescribed destination and choice of the other fields. Hence $P'=P/K$ and every new site receives exactly $K$ old positions.
+
+\step{Bundles.}
+Consider an old arc $e$ from $x_0$ to $x_1$, in either orientation. At the ends write the coordinates as $i_0,J_0,\delta_0,g_0,z_0$ and $i_1,J_1,\delta_1,g_1,z_1$. Here $g_1=g_0+\tau_e^g$ and $z_1=z_0+\tau_e^z$. Group wires with fixed
+\[
+     e,\ z_0,\ g_0,\ i_0,\ i_1,\ J_0,\ J_1,\ \delta_0,\ \delta_1 .
+\]
+Every bundle has
+\begin{equation}\label{mult}
+         n=T U_0/b_*^2\quad\text{wires},\qquad aK/n=8a^2 T^3 .
+\end{equation}
+In fact the two forms are independent even after translating $U$ by the arc mask. For each of the $T$ choices of $j$ at the first end, the two form values are specified, giving $U_0/b_*^2$ choices of $U$. Reversal gives the same bundle. Its two ends each go to a common site in either layout. Use a common concatenation order based on the original arc orientation. The variables $i_0,i_1$ are fair and independent, as are the four tags in the bundle list, when enumerating bundles with fixed base incidence, $z_0,g_0$.
+
+\step{The successor permutation.}
+If $i_0=i_1$, keep the bundle as one direct wire. Otherwise use both orientations. Fix an oriented mixed bundle with $i_0=i$ and $i_1=1-i$. Let $x_{-1}$ be the neighbor selected by $z_0$, and $x_2$ that selected by $z_1$. In layouts $i$ and $1-i$, in that order, its two ends have the coordinates
+\[
+              (A,Z),\quad (C,B),
+\]
+where $A,B$ are the two own sites at $x_0,x_1$ and $Z,C$ are the selected sites at $x_{-1},x_2$. Write $J_2=J_1+\delta_1$, $g_2=g_1+\tau_{z_1}^g$ for the fields of $C$.
+
+The next bundle traverses the selected incidence from $x_1$ to $x_2$. Give it the following data, listing the original endpoint indices along the walk:
+\[
+\begin{array}{c|cc}
+      & x_1 & x_2\\\hline
+    \text{own layout}&1-i&i\\
+    \text{own tag}&J_1&J_2\\
+    \text{remaining lane}&g_1&g_2\\
+    \text{shift of tag on moving}&J_0+J_1&\delta_0\\
+    \text{selected incidence}&e\text{ at }x_1&\text{forced by the new arc shift}
+\end{array}
+\]
+By \eqref{mult} this is an available bundle, even if the two steps use the same arc. Its two ends have coordinates $(A,B),(C,D)$ for some site $D$ with tag $J_2+\delta_0$. In particular the move back along $e$ recovers $g_0$. This transformation is bijective. From the next bundle, its first selected incidence recovers $e$, its underlying arc recovers $z_1$, hence $z_0$, and its tags and shifts recover $J_0,J_1,\delta_0,\delta_1$. The other fields are forced. This proves the permutation assertion and realizes precisely the four demanded sites of Lemma~\ref{mot}.
+
+\step{The expansion.}
+Pair each oriented mixed bundle with its successor. Every unoriented mixed bundle occurs four times, once as first in each orientation and once as second in each orientation. Split its concatenation evenly among these four occurrences in a prescribed order. Give each demand mass $\mu=np/4$. Direct wires keep mass $np$ at this point. The sum of the costs of the demands and the direct wires is at most $\mathcal E+O_a(P^2)$ by concatenation and balanced splitting.
+
+Set $\rho_0=0.87525$. In each pair use the conversion for \eqref{pathmot} with supply masses $\mu c_e/(2\rho_0)$ where $c_e$ are the displayed coefficients. Thus $H_0=2\rho_0$ and we may take $H_1=1.751$. Give each direct wire target mass $np/\rho_0$. After fixing all the terms take a common layout retaining the smaller total supply cost. Even when sites coincide, charge all edges indicated as retained in Lemma~\ref{mot}. Every supply edge is charged in just one of the two layout scores. Direct costs agree between layouts. The total retained cost is at most
+\[
+             0.8755\,\mathcal E+O_a(P^2).
+\]
+This is a tensor identity before placement. In particular the intermediate sites $1,2$ of a pair need not be the same old position. The relevant demand half-indices simply join the maps at the sites specified by the layout. All bits of an absorbed supply edge are summed at its local site. Whole old factors go to their prescribed images with all exterior indices.
+
+\step{Balancing the slots.}
+Orient the direct wires by their old directions and the supply edges as $01,12,23,0*,*3$. At total old mass one, the direct wires have total target mass $1/(2\rho_0)$. There are $Pa/n$ oriented mixed bundles, so the total retained supply mass is
+\[
+          \frac{Pa}{n}\frac{np}{4}\frac{3}{2\rho_0}
+                =\frac{3}{8\rho_0}.
+\]
+Together these give $(7/8)/\rho_0$.
+
+For each type separately, the initial and terminal sites of these retained wires are uniformly distributed over the new positions. Here a type can specify both old layout bits and the role of the edge. To see this, a uniform bundle of prescribed layout bits has a uniform base incidence and a uniform selected incidence number at either end. Choosing an own or moved endpoint gives a uniform base vertex by regularity. Tags and remaining lanes are uniform by translation. This proves the assertion for sites $0,2$ and, by bijectivity of the successor, for $1,3$. The auxiliary $*$ uses coordinates of $0$ and $3$.
+
+Handle coincidences by treating \emph{every} retained wire whose two tags agree specially. For direct wires the two tags are independent in either placement. In a mixed motif the four tags at $Z,A,B,C$ are
+\[
+              J_0+\delta_0,\quad J_0,\quad J_1,\quad J_1+\delta_1
+\]
+and the tag at $D$ is $J_1+\delta_1+\delta_0$. For each retained type, equality of the two endpoint tags has frequency $1/T$, independently of the base incidences, selected slots and remaining lane. Conditional on equality the common tag is still uniform by joint translation. For example equality at $Z,D$ is the same condition as equality at $A,C$. Thus the endpoints are uniform also in the equality and inequality sublists separately.
+
+Replace an equal-tag wire by two consecutive wires through the source site with the low tag bit flipped. Tie the strings at that site, giving each of the two wires twice the target mass. This preserves cost and ensures distinct bases. It preserves uniform endpoints within each new type, and the total target mass becomes
+\[
+                 (1+3/T)(7/8)/\rho_0 \le 1 .
+\]
+At $p'=1/(P'a')$ split every payload of target mass $\nu$ evenly among $\lfloor\nu/p'\rfloor$ slots. The smallest unrounded count satisfies
+\[
+            \frac{np}{8\rho_0p'}=\frac{a'}{64\rho_0 a^2 T^3}
+                \ \ge\ 2^{14}.
+\]
+All counts within each type are identical. By uniformity both the in-count and out-count are the same at all sites, at most $a'$. Add zero-width arcs at the common deficit to the next tag cyclically. The loss is at most the factor $1/(1-2^{-14})$, plus $O_{a,a'}(P^2)$ in rounding, and $0.8755/(1-2^{-14})<0.876$.
+
+\step{References.}
+The grouping, succession, choice of extra site and slot subdivision all use only translations on the remaining lane. The tuples specifying the bundle, the orientation, the surviving type, the hop and the subdivision number suffice for slot identifiers, using lanes relative to a site. Widths play no part in these lists. Greedy coloring is one base scan. All incidences of a slot can be recovered by bounded lists for fixed $a,a'$, including the inverse successor. Numerical slices are intersections of bounded lists of strings with known lengths. This gives the same representative and numerical operations as in \cite[\S13.6]{G}.
+\end{proof}
+
+
+\begin{lemma}\label{smooth}
+Given port graphs as in Section 1 with parameters $d,\gamma$, there are loop-free ones of the same sufficiently large orders and degree $L=(2d)^{128\gamma}$ with Poincar\'e bound $9/4$.
+\end{lemma}
+
+\begin{proof}
+Here is an explicit smoothing estimate in the spirit of \cite[Lemma 4.1]{C}. Let $P_0$ be the symmetric normalized adjacency, $\pi$ uniform, $A=(I+P_0)/2$. Write $E_K(x)=\sum_{ij}\pi_i K_{ij}d(x_i,x_j)^2$ and $V(x)$ for two independent uniform draws. Work in a complete CAT(0) spectral space. Write $R$ for the minimum mean squared radius of the placement $x$. Assume $R>0$. We have $2R\le V(x)\le 4R$ by the barycenter variance inequality and the triangle inequality. For the distribution $(A^t)_{i\bullet}$ on the $x_j$ let $b_i^t$ be its barycenter, and let $r_t$ be the mean of these conditional variances. Thus $r_0=0$ and $r_t\le R$ by stationarity.
+
+Condition on the first step and apply the variance inequality at the next barycenter. Laziness and the squared triangle inequality give
+\[
+ r_{t+1}-r_t
+ \ge \sum_{ij}\pi_i A_{ij}d(b_i^{t+1},b_j^t)^2
+ \ge \tfrac14 E_{P_0}(b^t)
+ \ge \frac{V(b^t)}{4\gamma}.
+\]
+Indeed the middle sum averages the distance squares to $b_i^t$ and to a $P_0$-neighbor $b_j^t$ from $b_i^{t+1}$. If $R_t$ is the minimum mean squared radius of $b^t$, then $\sqrt R\le\sqrt{r_t}+\sqrt{R_t}$ by the $L^2$ triangle inequality under the joint law $\pi_i(A^t)_{ij}$, using the center of $b^t$. Hence
+\[
+       r_{t+1}-r_t\ \ge\ \frac{R_t}{2\gamma}
+                 \ \ge\ \frac{(R-r_t)^2}{8\gamma R}.
+\]
+Taking reciprocals of positive deficits gives $r_T\ge RT/(T+8\gamma)$, also true if a deficit vanishes. Two independent draws from a common row of $A^T$ have joint law $\pi_i(A^{2T})_{ij}$ after averaging the row. Thus $E_{A^{2T}}(x)\ge 2r_T$. At $T=64\gamma$ this proves $V(x)\le (9/4)E_{A^{2T}}(x)$.
+
+The counts of this symmetric kernel with denominator $L$ are integers. Holding arcs have even total count since $L$ is even and off-diagonal arcs occur in pairs. Each vertex has at least $d^{2T}$ holds and at most $L$. At sufficiently large orders no vertex has more than half the total. List holds consecutively by vertex and pair the first half with the second in order. Each pair of distinct sites receives opposite arcs in place of the holds. This only increases the edge energy.
+\end{proof}
+
+\begin{lemma}\label{refresh}
+From degree $D$, a sufficiently large order of the graphs of Lemma~\ref{smooth}, one can return to degree $a_0=4L$ without changing the number of positions and with
+\[
+                  \mathcal E'\le 16.01\,\mathcal E+O_D(P^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Follow \cite[\S13.4]{G}, giving parallel slots to both kinds of wires. Use $\log D$ lane bits to designate $D$ ports over each old base vertex and remaining lane, moving this index into the base. Every old base arc sends the ports of a source block bijectively to the ports of one target block. Concatenate its $D$ wires in source-port order and run the resulting stream from the port of its outgoing slot to the port of its incoming slot. Split it evenly among $L$ parallel external arcs of mass $p'=1/(Pa_0)$. Each port has $L$ external arcs in each direction. The ratio of the old aggregate mass $Dp$ to $Lp'$ is four, so the external cost is at most $4\mathcal E+O_D(P^2)$.
+
+Tie each old half-wire to its segment at the prescribed port. Discard local ties from the energy accounting. In each block the other ties are two copies of the ordered pairs of distinct ports with mass $p=1/(PD)$. Their total demand cost over the blocks is at most $2\mathcal E$. Use three copies of the degree-$L$ graph of Lemma~\ref{smooth}, in both directions as prescribed by the adjacency counts, with mass $p'$ per arc. For all spectral placements the demand squared-distance sum with masses is at most
+\[
+          \frac{2(9/4)Dp}{3Lp'}=6
+\]
+times the corresponding supply sum. Using the fixed-motif conversion after dividing masses by $p$, take $H_1=6.005$. The total multiplier is $4+2\cdot 6.005=16.01$. The supply graph is connected by the Poincar\'e comparison. Old factors stay at their own ports. The bijections and split streams retain the common translations of the remaining lane.
+\end{proof}
+
+\step{Parameters and comparison with the original block.}
+Choose $d,\gamma$ attaining $\Gamma$. Start with $a_0=4L$. Use $22$ shrinking steps, taking $a_{i+1}=2^{62}a_i^2$ except for the last output, which is any sufficiently large admissible $D\ge 2^{62}a_{21}^2$. Refresh once. Repeat this cycle $10$ times as one block. All degrees, tags, templates and lane costs are fixed constants. Since $(16.01\cdot 0.876^{22})^{10}<1/4$, at a block boundary with $P$ positions we have
+\begin{equation}\label{blockineq}
+        \mathcal E_{\rm next}\le\tfrac14\mathcal E+O(P^2).
+\end{equation}
+The last output degree does not occur in the packing factors. For $0\le i\le21$,
+$\log a_i=2^i(128\Gamma+64)-62$. Consequently the position count decreases by a power of two $2^k$ with
+\[
+ k\le10\sum_{i=0}^{21}(2\log a_i+61)
+      \le 20(2^{22}-1)(128\Gamma+64)\le 2^{34}\Gamma .
+\]
+The lower bound $k\ge11$ is immediate here.
+
+One can also compare the two blocks using any \emph{same} normalized witness $(d,\gamma)$ in the two constructions. The original \cite[\S\S13.3--13.5]{G} takes $\rho>31/32$, $C_*\ge4\gamma$, and requires $C_*\rho^{s_0}\le1/4$. Hence $s_0>\log_{32/31}(16\gamma)$. With original base degrees $d_i$, the positivity of all subdivision counts there implies $d_{i+1}\ge 2 d_i$ since $K_i=2^{2d_i+1}d_i$ and each relative mass is at most $4/3$. Thus
+\[
+ k_{\rm old}\ge \sum_{i<s_0} 2d_i \ge d\,2^{s_0}
+          >2^{87}\gamma\log(2d).
+\]
+Here $d\ge\log(2d)$ for powers of two $d\ge2$. This comparison concerns the indicated implementations only.
+
+
+\subsection{Consequences for local descriptions}
+\begin{lemma}\label{energy}
+In each history, at block boundary $i$, $0\le i\le s$, there are $P/\kappa^i$ positions. Each position there has precisely $\kappa^i$ initial positions under it. The local contraction has a description tree with $O(\kappa^i)$ nodes. Over any one level within block $i$ (starting from boundary $i$), let $x_a$ be the total incident internal width at position $a$. At a new position of a substep, let $y_a$ count the lengths of all strings needed to perform just that substep there, including child interfaces, new incident strings, hidden strings and inputs to local map entries. We may include the largest demand width of the whole motif at every one of its maps. Then
+\begin{equation}\label{second}
+ \sum_a (1+x_a)^2 +\sum_a (1+y_a)^2
+       \ \le\ C P B^2(\kappa/4)^i
+\end{equation}
+at each such level, omitting $y_a$ if absent. The final internal bit count is $O(2^{-s}PB)$.
+\end{lemma}
+
+\begin{proof}
+For the new block the counts follow from Section~\ref{sec:new}. For an original shrinking substep put $K=2^{2d_i+1}d_i$. The packing in \cite[Lemma 13.2]{G} sends $K/2$ thick positions to each new position. In the first layout each receives $K/2$ thin positions via one translated tag. In the second it receives $K/(2d_i)$ via each of $d_i$ incoming slots. The refresh relabels positions bijectively. This proves the fiber counts. The immediate preimages form a forest because no old factor is duplicated. There are a fixed number of substeps in one block. Summing the geometric bound on the number of nodes at preceding block boundaries gives $O(\kappa^i)$ nodes including intermediate levels. Each node has boundedly many local maps and slice records.
+
+In either block, as in \cite[Eq.~(13.2) and \S13.5]{G}, $\mathcal E_i=O(4^{-i}P^2B^2)$, using the convergent rounding sum $\sum_j(4/\kappa^2)^j$. The fixed substep bounds give the same estimate up to fixed constants inside the block. There are $\Theta(P/\kappa^i)$ positions and the degrees are fixed. Dividing by $P'd'$ gives the squared-width bound. Bounded incidence gives the $x_a$ estimate. Each string counted in $y_a$ has length bounded by a fixed multiple of one plus a sum of boundedly many incoming widths. Each of these widths is used a bounded number of times. Indeed the bundles, pieces, motif roles, subdivisions and port lists all have fixed sizes, and the map padding and selector lengths are linear in one plus the maximum demand width by \cite[Theorem 12.1]{G}. Cauchy--Schwarz proves \eqref{second}. The last assertion follows from the energy bound at $s$.
+\end{proof}
+
+
+\section{Opening only the large contractions}\label{sec:cut}
+Let $h$ be the address length, $N=2^h$, and take a power of two $v=2^s$ tending to infinity. For now assume that
+\begin{equation}\label{pars}
+ p=v,\qquad Q=2^{\lceil\log(\kappa^s(\gl v)^2)\rceil},\qquad
+ b=\lceil h/Q\rceil,\qquad B=pb,\qquad b\ge(\gl h)^{a_0}
+\end{equation}
+for a sufficiently large fixed $a_0$. Thus $b\kappa^s=o(h)$, $B=o(h)$, $Q=v^{O(1)}$ and $bQ=\Theta(h)$. A short word is $b$ bits. Throughout, $\soft$ hides powers only of $\gl v$. Each initial position has a label of $O(1)$ words and a bounded number of exterior ports of $B$ bits. The label specifies its tensor relative to fixed parameters common to the network. Let $E$ be the total number of exterior bits.
+
+A descriptor for a node holds its immediate operations, constant-length lists of local field identifiers, numerical widths and offsets, term indices, and child numbers. These are the records in \cite[\S13.6]{G}, with global names replaced by local ones. All numerical fields have $O(\log h)$ bits, since all widths are at most $2^{O(s)}(B+1)$ and $v\le h$. Local labels at the leaves also fit. A subtree has a self-delimiting description of $O(\kappa^s b)=o(h)$ bits by Lemma~\ref{energy}. It need not contain any of the actual hidden strings, or a list of the global names of its exterior ports. These ports are read in tree order.
+
+\begin{lemma}\label{cut}
+Fix an admitted history and an assignment to the final internal wires. Let $e_a$ denote the number of exterior bits under node $a$. For a sufficiently small constant $\theta>0$, open a visited node precisely if $x_a+e_a>\theta h$. Begin at the roots and visit the children only of opened nodes. Then
+\begin{equation}\label{opencost}
+ \sum_{a\ {\rm opened}} (1+x_a+y_a+e_a)
+ \ =\ O\left(PB/v+(1+s)E\right).
+\end{equation}
+The total argument length of all subtrees where the visit stops is $O(PB/v+(1+s)E)$. Their descriptions have total length $O(Pb)$.
+\end{lemma}
+
+\begin{proof}
+Initial positions satisfy $x_a+e_a=O(B)=o(h)$, so the procedure never needs to open a leaf. On a level in block $i$, even counting \emph{all} nodes over threshold, their number is at most
+\[
+  \frac{4}{\theta^2h^2}\sum_a x_a^2+\frac{2E}{\theta h}.
+\]
+Indeed either $x_a$ or $e_a$ exceeds $\theta h/2$, and exterior bits are disjoint at a fixed level. Using $z\le h+z^2/h$ and \eqref{second}, their contribution to \eqref{opencost} is at most
+\[
+ O\!\left(\frac{P B^2}{h}(\kappa/4)^i+E\right).
+\]
+There are a fixed number of levels per block. Since $\kappa>4$, the sum is dominated, apart from the exterior contribution, by
+\[
+ O\!\left(\frac{P B^2}{h}(\kappa/4)^s\right)
+   = O\!\left(\frac{PB}{v}\frac{b\kappa^s}{h}\right).
+\]
+This proves \eqref{opencost}. At stopping nodes the incident strings come from the final network or from a parent substep. Both lengths have already been bounded. Each exterior bit occurs at one stopping node. Finally the stopped subtrees are disjoint, and the entire forest has $O(P)$ nodes.
+\end{proof}
+
+\step{Exact evaluation.}
+At a stopping node a table can evaluate the complete contraction, including all its local sums, from the subtree description and its arguments. Choose $\theta$ small enough that the record with its delimiters is at most $h/8$ bits for large $h$. At an opened node we sum explicitly over just the local indices in that substep. For each assignment we evaluate its ties, map entries and the resulting child contractions. This is an expansion by distributivity over $\bits$. The stopping decision depends only on descriptions, never on the bits being summed.
+
+\begin{lemma}\label{scan}
+A map entry at an opened node of maximum demand width $m_0$ can be evaluated using $O(1+m_0/b)$ local word operations and a sequence of table records of length at most $h/8$ bits each, of total length $O(b+m_0)$. For fixed arguments a nonzero product has exactly one successful choice of the auxiliary records.
+\end{lemma}
+
+\begin{proof}
+Here the construction of the maps matters. We use the particular maps in the proof of \cite[Theorem 12.1]{G}. In the nontrivial case there are $O(1+m_0)$ repetitions of a fixed base identity with a fixed-size selector per repetition. At a map the incident supply strings give copies of the selector stream and payloads. Check their selector copies, and for each valid selector consume the prescribed, bounded numbers of bits from each payload. Demand fields consist of prescribed consecutive pieces with surplus bits fixed to zero. Check the totals of the selector-dependent widths, including the coordinates required by the term index. Multiply the base entries. In $\bits$ this is a zero-one test. At zero demand the unit case is immediate.
+
+The tapes for this scan can be read separately, with a constant number of counters recording lengths and offsets of $O(\log h)$ bits each. Partition the selector stream into chunks of $\lfloor c_*h\rfloor$ repetitions for a small fixed $c_*>0$, apart from the last. For each chunk guess the ending counters and use the implied consecutive substrings of the arguments. A table record includes the template, starting and ending counters, numerical parameters and these substrings. It checks the entire finite scan on the chunk and its product. Each repetition consumes at most a fixed number of bits, so the records fit. Insist on the prescribed initial and terminal conditions. A successful scan determines all counters and substrings uniquely. Guesses beyond any length bound fail. Non-word-aligned portions of $t$ bits are extracted by shifts and masks in $O(1+t/b)$ word operations, and the same bound covers padding. Summing over the chunks gives the claim. This argument uses the fixed-base selector description, not an assumption that an arbitrary polynomial-time map has a linear-size circuit.
+\end{proof}
+
+
+\section{From a fast recognizer to a smaller network}
+
+Write $A_h=\Tag(h,h)$ for the Boolean predicate on $N$ payloads $p_j$ followed by $N$ pairs $(a_i,q_i)$ of $h$-bit numbers. The addresses must form a permutation of $[0,N)$, with $q_i=p_{a_i}$. Let $\AH$ pad each numerical field to $Qb$ bits with required leading zeros.
+
+We work with the augmented networks of \cite[\S4]{L}. Paired word indices are summed, exterior ones fixed, and products and sums taken in $\bits$. The exceptional factor is $\AH$, charged $3NQ$ incident words. Ordinary factors of arity at most four include pins, equality and copies, free summation, Boolean and bitwise operations, selection, comparison, shifts, arithmetic modulo $2^b$ and relations specified by a circuit description of at most $b$ bits. Size counts factors and incident words. Ordinary labels take $O(b)$ bits. After the calculation, each ordinary factor can be converted to a trivalent bit network in $O(h^4)$ size, and $\AH$ has this cost per incident word by bitonic sorting and comparison. Deterministic gates have one consistent evaluation on each input.
+
+\begin{proposition}\label{compiler}
+Assume ports. Let \eqref{pars} hold. Suppose a machine with $O(B)$ control bits has by time $T\le Nh f$, $1\le f\le v$, an odd number of accepting paths on each true $A_h$ input and zero on each false one. If $G$ is an augmented network of size at most $m'$ with $N^2\le m'\le N^4$ and $e$ exterior words, then for a power of two $d=v^{O(1)}$ there is an augmented realization of $G^{\otimes d}$ of size
+\begin{equation}\label{compilerbound}
+                 \soft\!\left(d\left(m' f/v+e\right)\right).
+\end{equation}
+All constants are uniform in $G$ and $m'$. The replication factor is independent of $G$. For ordinary input networks the same conclusion holds with $f=1$ and no assumption on machines. Any fixed polynomial upper bound $N^J$ may replace $N^4$.
+\end{proposition}
+
+\subsection{The operations used to implement the sum}
+
+We spell out the costs because $v$ can grow arbitrarily slowly relative to $h$. A long record of $O(h)$ bits occupies $O(Q)$ words. By \cite[Lemma 4.1]{L} and \cite[Lemma 14.2]{G}, sorting $z=N^{O(1)}$ long records stably, or performing simultaneous lookup with $z$ records including the dictionary, costs $O((z+N)Q)$ in augmented size. Indeed a sort of length $N$ guesses destinations and sorted records, using common destinations for constantly many $h$-bit fields checked by $\AH$. Original indices order ties uniquely. Longer lists in this range need a bounded number of layers of length-$N$ sorts. Dictionary entries precede requests with the same key, and a scan and a return sort complete lookup.
+
+A deterministic random-access trace with $z$ long-record steps using shifts, comparisons, bit operations, addition and index products costs $O((z+N)Q^4)$. One checks local transitions, sorts memory accesses by address and time, and enforces matching with the latest write. Inputs, initial writes, final reads and canonical padding are included in the bound on steps. Products can be computed with half-word digits. On arrays of $W=v^{O(1)}$ short words a computation of $O(W)$ word steps costs $\soft(W)$ using bitonic sorting of the access records. For a verifier with a guessed input this trace is unique after fixing that input. All local numerical updates on a bounded list of $O(\log h)$-bit integers using $(\gl h)^{O(1)}$ bit operations can be done with $O(1)$ word factors. Choose $a_0$ large enough for their fixed circuit descriptions and check the high zeros. This includes lengths, offsets and arithmetic involving $b$. No power of $\log h$ is charged per short word.
+
+\subsection{Trajectories and lanes}
+
+Take $R=Q^4$, $\lambda=2^{b_0s}R$, $d=p\lambda$ and $D=db=\lambda B$. We use \cite[\S5, especially Lemma 5.1]{L} with these parameters. Here is the accounting and the interface to the rest of the proof.
+
+Isolate exterior words and the legs of exceptional factors by equalities. Stack the ordinary part with $p$ copies per lane and $\lambda$ lanes, giving width $B$ and one common label per initial factor type. Replace each exceptional factor by $d$ runs of the machine. Reading the zero padding and copying the retained bits, followed by a rewind, costs $O(Nh)$ and preserves path counts. A marked deadline and unique frozen continuations give a common time bound $O(Nhf+D)$ divisible by $D$.
+
+For every run guess the head block numbers at times divisible by $D$, on tapes with blocks of $D$ cells. Denote this list by $\rho$. Enforce initial positions, ranges and increments. At each long interval take the union of three-block neighborhoods of starting heads per tape. Successive uses of each physical block are connected in order, with initial and final endpoints even for unused blocks inside the chosen span. Keep the states and offsets as indices.
+
+Inside an interval split into $\lambda$ periods of $B$ steps and pieces of $B$ cells. A local tensor counts labeled paths subject to boundary data on the three pieces per head, combining overlaps and enforcing write priority. The piece records include addresses and times. Fixed sentinels replace duplicates. Sort records by piece and time and match successive contents. Chain states and offsets. A path forces these data, and conversely consistent local paths glue. Bitonic layers use other banks or fixed XOR neighbors, with all candidate links present. This gives $O(1+\log^2\lambda)$ bases per interval, width $O(B)$ and $O(\log h)$-bit parameters relative to the common machine. The latter bound uses $D=h^{O(1)}$. A $d$-by-$d$ tile of input words across runs is transposed by exchanging index bits successively as in \cite[\S5]{L}, using $O(d\log d)$ bases and fixed XOR masks. Advice words are pinned before that exchange. Every leaf label still has $O(1)$ words.
+
+Across $d$ runs per exceptional factor there are $O(Nhf/b+d)$ intervals and $O(1+Nhf/D)$ tiles per tape. As $h/b=\Theta(Q)$, after degree reduction by trees, loop subdivision, zero-width regularization and padding we get a common initial position count
+\begin{equation}\label{positions}
+ \lambda m'\le P=\soft(\lambda m'f)=\soft(dm'f/v),\qquad
+                   E=deb .
+\end{equation}
+The topology is allowed to depend on $\rho$. The restricted network $H_\rho$ has the form in Section~\ref{sec:block}. Each run has one coarse record. Summing $H_\rho$ over the allowed records realizes $G^{\otimes d}$, pointwise also at all legs subsequently contracted.
+
+
+\subsection{Building the descriptions}
+
+Reserve the last $\log R$ lane bits $r$ throughout. A group fixes the other coordinates and varies $r$. Guess the layout of each shrinking substep. By \cite[Lemma 6.1]{L}, each combinatorial reference between neighboring stages is a group reference with a fixed mask, of the form
+\begin{equation}\label{mask}
+                   (g,r)\longmapsto (g',r\oplus\mu).
+\end{equation}
+Indeed colors and tag offsets depend on the base, the consumed bits are disjoint from $r$, and the relative slot order in \cite[\S13.6]{G} commutes with translations of $r$. Keep all candidate slices and zero widths. Numerical data can still vary by position. Long references can be computed on representatives by the scans there, after sorting block visits into chronological order and merging overlaps. The initial labels are specified per base together with a fixed local rule for the lane. At each stage there are $O(P/R)$ representative operations, with a bounded number of earlier neighbors for each greedy decision. The trace cost over $O(s)$ stages is $\soft((P/R+N)Q^4)=\soft(P)$.
+
+Here and below an array with a record-dependent number of active locations has a fixed maximum capacity. Its active length and address convention are determined, unused guesses and unused rows are zero, and overflow rejects. For an admitted record all the bounds below hold independently of its bits.
+
+Guess the canonical term encoding once at each actual motif. Compute admission, widths and numerical slice intersections by the short operations above, using \cite[Theorem 12.1 and Lemma 13.3]{G}. Verify both layout scores at each shrinking substep. Common mass cancels and the remaining coefficients have a fixed common denominator. Adding $O(P)$ numbers of $O(\log h)$ bits in a balanced tree costs $O(P+Q)$ words since level $j$ has $O(P/2^j)$ sums of $O(\log h+j)$ bits. The tie rule fixes the layout before continuing to the next substep. These checks can be made on a guessed layout sequence because induction from the initial data forces that sequence.
+
+\step{Avoiding repeated transmissions.}
+Each substep requires only boundedly many immediate numerical records per position. A list of $z$ group references carrying $q$ words per position, counting source packets as well, can be realized by simultaneous lookup on rows of $Q$ words and conditional exchanges on the $\log R$ mask bits. Its cost is
+\[
+ O\big(z(Rq+Q)+NQ+zRq\log R\big).
+\]
+Each long key holds group, slot and row. The exchanges deliver position $r$ to $r\oplus\mu$. For immediate data $q=O(1)$, $z=O(P/R)$, so all levels cost $\soft(P)$.
+
+After that calculation every node has its own descriptor, including copied numerical data for all its local maps. To assemble the trees, send each child description to its \emph{one} parent, concatenating in the fixed child order. Every earlier group maps bijectively, by a mask, onto the positions of one parent group, by the whole-position rule. In block $i$ the group count is $O(P/(R\kappa^i))$ and each child description takes $O(\kappa^i)$ words per position. These are valid fixed upper bounds also for padding intermediate substeps. Thus $zRq=O(P)$ and $zQ=O(P)$ per stage for these transmissions too. Global names of exterior groups and their accumulated XOR masks require one long record per original group port, passed along the same grouped references. The numerical phase never fetches a whole tree in order to check a slice. This distinction prevents a quadratic cost in the size of an unfolded tree.
+
+\subsection{Packing variable lengths in a fixed network}
+
+It remains to show that the savings of Lemma~\ref{cut} can be realized in one fixed network. For each final group, store its description trees in a fixed control area. Include headers for each final arc end and for each original group of exterior ports below it. Across all groups there are $O(P/R)$ such headers because the original groups have one parent at each step. All control areas together cost $O(P)$ words, including $Q$-word rounding and a minimum of $R$ words each.
+
+For each incident slot, concatenate the $R$ argument fields in source order. The source length at $r$ equals the destination length at $r\oplus\mu$. Hence one pair of identical streams, padded at the end, serves the arc. A destination scan in source order can write the current field offset at index $r\oplus\mu$ and advance by that field length, including length zero. For an exterior group port use a stream of $RB$ bits in its original order and the accumulated mask. Rows of $Q$ words permit a long key per row with constant-factor overhead.
+
+For each group reserve additional local work space. The following quantities bound its required number of words up to fixed factors:
+\begin{itemize}
+\item the controls, streams and rows just described,
+\item one word per local field, and the ceilings in words of $x_a+y_a+e_a$ at every node above threshold, whether visited or not,
+\item the traversals of the descriptions and the header copies needed to process these areas.
+\end{itemize}
+All counts are derived from the descriptions alone, in $\soft(P)$ total word operations before allocating variable areas. For example, sum exterior counts up each tree, taking $O(1)$ short words per node. For row counts use lengths known from the descriptors, without reading the operands. Long stream names are present once per header at this stage. Allowing a factor polynomial in $\gl v$ for traversals is harmless. Lemma~\ref{cut} and the final width bound give the global word budget
+\begin{equation}\label{budget}
+ \soft\!\left(P+\frac{PB}{vb}+\frac{E}{b}+\frac{P}{R}Q\right)
+                 =\soft(P+de).
+\end{equation}
+In particular, direct sums of the local lengths do not require a reserve of the maximum possible length at every position.
+
+Choose a power of two $W=v^{O(1)}$, at least $R$, bounding the entire allocation of any group, in words, rounded to multiples of $Q$. This is possible because individual field lengths are $2^{O(s)}(B+1)$, tree sizes are $O(\kappa^s)$, and $B/b=v$. The prefix sum of group lengths costs $O(Q)$ per group. For a prefix $jW+t$, $0\le t<W$, place the whole next group at offset $t$ in array $j$ of length $2W$. Allocations within an array are disjoint. A fixed pool of total size \eqref{budget} suffices, since $W\le P$. Scatter the fixed control rows by sorting with destination placeholders. Guess operand rows. Use the array controls to produce their exact headers, with stream identifier, side and ordinal. Another long-record sort and scan matches the two sides of each internal stream and matches exterior streams with their inputs. Verify ranges and impose zeros on all gaps and end padding. Both sorts cost at most the bound in \eqref{budget}, as $P\ge N^2$.
+
+\step{Checking an array.}
+Traverse the trees in the prescribed order. Guess local summed indices at opened nodes and check all identifications. At a stopping node write its description and arguments into a table record. Use Lemma~\ref{scan} for the maps outside these subtrees. The local work takes $\soft(W)$ per array. Indeed extracting or appending a $t$-bit field takes $O(1+t/b)$ operations by shifts and bitwise operations, long headers are copied at cost $O(Q)$ per full row, and child and stream offsets are local word indices. No evaluation of a large table is part of this trace. All calls are written out as records. The trace bound for local arrays applies also with fixed guesses for the hidden strings and chunk counters.
+
+Pack the records greedily into keys of $\lfloor h/2\rfloor$ bits, with an unambiguous terminator or length prefix and zero padding. Every record fits in less than half a key and the total payload including descriptions is $O(Wb)$ per array after reserving the work space above. There are $O(W/Q)$ keys, including a final partial key. The common table has at most $\sqrt N$ entries and returns the product of all the checks and local contractions in a key. The empty product is one. Its entries are fixed pins, which is legitimate for exact nonuniform network volume. The transition table of the machine, the templates, scalar choices and word conventions are common. One simultaneous lookup followed by multiplication of the returned bits costs $\soft(P+de)$. There is no factor of $N$ per array.
+
+\begin{proof}[Conclusion of Proposition~\ref{compiler}]
+Fix exterior words. Sum over $\rho$, admitted terms, and one string per final arc. The expansion of the wire identities gives a product of local contractions for each such choice. Opening nodes merely expands some of the latter sums. The remaining local sums are included in the table values. For each contributing assignment of the exposed local indices, the layout, descriptions, all offset computations, chunk boundaries, sort witnesses and padding are forced. The labeled path counts in a leaf are already tensor entries. Conversely all successful checks specify the indices of just such an expanded term. Thus summing the network over its free guesses gives the required tensor exactly in $\bits$. By \eqref{positions} and \eqref{budget} its size is $\soft(dm'f/v+de)$.
+\end{proof}
+
+
+\section{Iteration and transfer to satisfiability}\label{sec:transfer}
+
+\begin{lemma}\label{iter}
+Under ports, augmented realizations for every network in the size range $N^2\le m'\le N^3$ with replication $d=v^{O(1)}$ and new size at most
+\[
+                d\left(m'/2+e(\gl v)^C\right)
+\]
+are impossible on any sequence as in \eqref{pars}. A fixed multiplier of the exterior term is harmless.
+\end{lemma}
+
+\begin{proof}
+We use the exact batch lower bound \batchref{}, with the standing ports hypothesis of Part II there. For the signed path-count tensor $U_\ell$ reduced over $\bits$, some fixed $\xi,\delta>0$ satisfy
+\begin{equation}\label{hard}
+       \Vol_{\bits}(U_\ell^{\otimes j})>j\ell^{1+\delta}
+       \qquad (1\le j\le 2^{\ell^\xi})
+\end{equation}
+for all large $\ell$. Volume counts vertices and wires of a trivalent bit network, including exterior wires. One copy has a polynomial-size exact network by the clocked verifier with unused guess bits fixed. This is the tensor used in \cite[\S4.3]{M}.
+
+Take $\ell=\lceil h^\beta\rceil$ for $\beta>\max(2/\xi,6/\delta)$ and start with $j=N^2$ copies. Encode one bit per word with high bits pinned to zero, also on the exterior. There are $e=j\ell$ exterior words. For current size bound $m'$ the ratio $x=m'/(j\ell)$ starts polynomial in $h$ and becomes at most $x/2+O((\gl v)^C)$ after a step, with $j$ replaced by $dj$. After $O(\log h)$ steps $x=O((\gl v)^C+1)$. Throughout, $\log j=2h+O((\log h)^2)$, so $N^2\le m'\le N^3$ for large $h$, and $j$ lies within \eqref{hard}. Expand all remaining factors to trivalent bit networks and fix unused exterior bits. The volume per original exterior bit is $O(h^4(1+(\gl v)^C))=o(\ell^\delta)$, contradicting \eqref{hard}.
+Exactly the same conclusion holds with the interval $[N^2,N^3]$ replaced by $[N^r,N^{r+1}]$ for any fixed integer $r\ge2$. Start at $j=N^r$ so $\log j=rh+O((\log h)^2)$.
+\end{proof}
+
+\step{Intermediate estimates.}
+Write $T_*$ for either worst-case measure in Theorem~\ref{main} and $s_c$ for the circuit size in Theorem~\ref{circuit}. First we prove, for either compression block, estimates with losses
+\begin{equation}\label{weak}
+ T_*=\Omega_{\TM}\!\left(M\left(1+\frac{V}{(\gl V)^A}\right)\right),
+ \qquad
+ s_c=\Omega\!\left(\frac{tM H^{1/k}}{(\gl H)^A}\right)
+\end{equation}
+for some fixed $A$. Section~\ref{sec:exact} will use the strict energy bounds to recover the powers in \eqref{lb} and \eqref{cirbound}.
+
+\begin{proof}[Proof of the time estimate in \eqref{weak}]
+We include the reductions to specify the quantifiers. Set $h=w-5$ and $N=2^h$, so $16N\le m<32N$, $H=\Theta(h)$, $M=\Theta(Nh)$. The projection in \cite[Lemma 2.1]{L} has core
+\[
+ \left(\bigvee_j Z_j\right)
+ \ \land\ \bigwedge_j(\neg Z_j\vee\neg X_{p_j})
+ \ \land\ \bigwedge_i(\neg Z_{a_i}\vee X_{q_i}).
+\]
+This is satisfiable precisely when some $j$ has no record $(j,p_j)$. Indeed a true $Z_j$ forces $X_{p_j}$ false and all corresponding $X_{q_i}$ true, and one such $Z_j$ suffices. With $N$ records, coverage of all $N$ required pairs is exactly $A_h$. Each binary clause expands to two ternary clauses by a fresh variable with both signs. A disjunction chain uses $N-2$ clauses. The five name ranges fit below $6N$. Fill to $m$ with positive triples on variable $m$ and successive edges of the cycle on $1,\ldots,m-1$, odd starting points first. They cover the names and are simultaneously satisfied by setting variable $m$ true. The projection takes $O(Nh)$ multitape time and gives only formulas in $\Ca_m$.
+
+Write $W_m$ for the maximum accepting work of the recognizer on unsatisfiable inputs. Identity addresses and all-zero payloads give an unsatisfiable instance. Changing just the last $q_i$ to one yields a satisfiable instance with the same initial $\Omega(M)$ bits in the output order of \Liu. Each accepting path on the former must reach a differing bit. This supplies $W_m=\Omega(M)$. We need only consider finite $W_m$.
+
+On a projected input nondeterministically list a nonempty strictly lexicographically increasing sequence of accepting paths. Simulate each afresh, retaining the preceding label string to check order. With $r$ accepting paths the list machine has $2^r-1$ accepting paths. Each accepted list takes $O(Nh+W_m)$ time and $O(S)$ control bits by the reset and comparison construction of \cite[\S2]{L}. In particular there are no accepting computations on false $A_h$ inputs. In the no-ports case \cite[\S3]{L} now gives $\Omega(Nh^{3/2})$ when $S=O(\sqrt{M\log M})$. Indeed the state only adds $O(S)$ bits at each epoch boundary of the proof there. Its row block has length $2^{\lfloor h/2\rfloor}h=\Theta(\sqrt{M\log M})$, so the bound on each wire remains a constant times the block length. The trajectory count records the head blocks only and is unchanged.
+
+Suppose there are ports. If the bound fails for a large fixed $A$, select a sequence with $W_m=o(M(1+V/(\gl V)^A))$. The linear bound forces $V\to\infty$. Round $V/(\gl V)^J$ down to a power of two $v$ for a large fixed $J$. Then $\gl v=\Theta(\gl V)$. In \eqref{pars} the condition $b\ge(\gl h)^{a_0}$ follows by taking $kJ>a_0+3$. Indeed $V\le H^{1/k}$, and $x/(\gl x)^J$ is eventually increasing. Moreover
+\[
+  \frac{S}{B}=O\!\left(\frac{S v^{k-1}(\gl v)^2}{h}\right)=O(1)
+\]
+by $V^{k-1}\le H/S$ on this sequence. The list machine has a deadline $Nh f$ with $f\ge1$ and $f=O(1+W_m/(Nh))$. In Proposition~\ref{compiler} let $C$ bound the powers of $\gl v$ hidden by $\soft$. The construction fixes $C$ independently of $A$. With $A>J+C+2$ we have $(\gl v)^C f/v=o(1)$. Hence \eqref{compilerbound} contradicts Lemma~\ref{iter}. This establishes the accepting-work assertion.
+
+For a deterministic decider fix a truth value $\epsilon$. Take as deadline its maximum time on that class at length $M$, marked on an advice tape. If unfinished at the cutoff its answer is $1-\epsilon$. Accept just when the answer is unsatisfiable. The resulting unique accepting path has time at most the cutoff plus $O(1)$ and uses $O(S)$ control bits. Applying the preceding bound to each value proves the time claim in \eqref{weak}. Constant factors in $S$ only change $V$ by bounded factors.
+\end{proof}
+
+
+\section{General Boolean circuits}
+
+\begin{proof}[Proof of the circuit estimate in \eqref{weak}]
+For a size-$s_c$ circuit on $t$ inputs, apply the projection independently and pin all outputs, or the OR output, to zero. Gate relations, pins and copy trees give a trivalent bit network for $A_h^{\otimes t}$ of volume $O(s_c+tNh)$ over $\bits$. Every gate has a uniquely determined value. Without ports, fixing the addresses to uniform permutations gives a topology for $tNh$ independent bit wires with $N$ equiprobable destinations each. By \cite[Lemma 4.1]{M} this costs $\Omega(tNh\sqrt h)$.
+
+In the ports case we need only the part of Proposition~\ref{compiler} for \emph{ordinary input networks}. This part needs no machine hypothesis. Start directly with the $p$ copies on each lane, $P=O(\lambda m')$, and no trajectories, so $f=1$. The construction still allows $\AH$ in its output. It works for each fixed polynomial size range in $N$ by the same length lifting.
+
+Take $v$ as in the proof for $S=1$. Both $\gl v=\Theta(\gl h)$ and $b=(\gl h)^{O(1)}$ follow from $v=\Theta(h^{1/k}/(\gl h)^J)$. Set $f_c=1+s_c/(tNh)$. Take $r$ large enough that $tNQ\le N^r$, which is possible since $t\le M^{c_1}$. In any augmented network of size at most $m'\in[N^r,N^{r+1}]$ collect the exceptional factors in batches of $t$. Use the trivalent network for their product. This is valid even when legs in a batch are subsequently contracted with each other. Fill a partial batch with the identity permutation and all-zero payloads, of value one. Split each padded field into bits, checking leading zeros. Each bit of the trivalent network can use one short word, enforcing zero high bits.
+
+There are at most $m'/(3NQt)+1$ batches, each costing $O(tNh f_c)$ words, so the resulting ordinary network has size $O(m' b f_c)$. The exterior word count is still $e$. On a putative violating sequence $f_c$ is at most a power of $h$, so the new size bound lies in a fixed polynomial range in $N$. The ordinary construction gives augmented size
+\[
+                       \soft\!\left(d(m' b f_c/v+e)\right).
+\]
+For $s_c=o(tNh\, h^{1/k}/(\gl h)^A)$, choosing $A$ sufficiently large after $J$ and the fixed overhead exponents makes the coefficient of $dm'$ tend to zero. This contradicts Lemma~\ref{iter} on $[N^r,N^{r+1}]$.
+
+The same reasoning gives the circuit estimate of \eqref{weak} for the volume of any trivalent bit network over $\bits$ realizing the product of the unsatisfiability indicators on the promise. Circuit size follows as a special case.
+\end{proof}
+
+
+\section{Removing the log-log denominator}\label{sec:exact}
+
+\begin{corollary}[No logarithmic denominator]\label{exact}
+The estimates in \eqref{weak} imply Theorems~\ref{main} and~\ref{circuit} using the strict energy inequality of the walk construction. In the ports case one can also take $k=2^{34}\Gamma$ in those theorems.
+
+Even using the original block from \cite[\S13.5]{G}, one obtains $\Omega_{\TM}(M V)$ and $\Omega(tM(\log M)^{1/k_{\rm old}})$, where $V$ is evaluated at $k_{\rm old}$. In particular, removing the denominator does not require decreasing the original exponent $1/k_{\rm old}$.
+\end{corollary}
+
+\begin{proof}
+Without ports the square-root bounds suffice for $S\le H$ since $V\le H^{1/k}$ and $k=11$. For $S>H$ use $V=1$ and the linear time bound. The circuit bound is immediate in this case as well. Now assume ports.
+
+\step{Where the slack comes from.}
+Suppose a block has packing factor $\kappa=2^k$ and energy bound $\omega\mathcal E+O(P^2)$ with $\omega<1/4$. Choose an integer $l\ge1$ such that
+\begin{equation}\label{slack}
+                   (4\omega)^l\le 1/4.
+\end{equation}
+Grouping $l$ blocks together costs $l$ times as many lane coordinates and gives the energy decrease budgeted for $l+1$ blocks. We check the hypothesis and quantify it in both constructions.
+
+For the walk, using just the rounded price gives $\omega=(16.01\cdot0.876^{22})^{10}$ and $l=256$ works. Keep instead the unrounded coefficient proved in Lemma~\ref{pack}. Direct rational comparisons give
+\[
+ \rho_*=\frac{1751/2000}{1-2^{-14}}=\frac{1793024}{2047875},
+ \qquad
+ \omega_*=\left(\frac{1601}{100}\rho_*^{22}\right)^{10},
+ \qquad 4^{13}\omega_*^{12}<\frac{191}{200}<1 .
+\]
+Thus we may use $l=12$ with the very same degrees, placements, maps and $k$.
+
+For the original block the stated upper bound $C_*\rho^{s_0}\le1/4$ need not be strict. Inspect the fixed maps of \cite[proof of Theorem 12.1]{G}. If the chosen shrinking template has advertised comparison factor $H'$, that proof fixes the base size, selector rate and a number $R$ so its actual bound before squaring has the form
+\[
+          \|c\|_q\le (\|b\|_p+C)\lambda_* ,
+          \qquad \lambda_*<\sqrt{H'} .
+\]
+Indeed $\lambda_*$ is $R$ plus the fixed selector fraction times $\|\mathbf 1\|_q$ there. This bound holds for every admitted index, including indices with no valid selector sequence. Take any $H''$ strictly between $\lambda_*^2$ and $H'$. Absorb the linear term on squaring into $(H''-\lambda_*^2)\|b\|_p^2+O(1)$. Finitely many templates allow a common strict improvement. The same slot counts therefore work with $\rho'=H''/(2(1-\delta_0))<\rho$ in \cite[Eq.~(13.3)]{G}. Keeping the old refresh bound gives $\omega=C_*(\rho')^{s_0}<1/4$. Alternatively one can use the conversion theorem initially with a strictly smaller admissible $H'$ and keep every degree and packing count unchanged. This proves \eqref{slack} for some fixed $l$ with $k=k_{\rm old}$.
+
+\step{Rechecking the parameters.}
+Write $r=l+1$. At the beginning of a group with $P$ positions,
+\[
+ \mathcal E_{\rm next}\le \omega^l\mathcal E+
+    C P^2\sum_{j=0}^{l-1}\omega^{l-1-j}\kappa^{-2j}
+    \le 4^{-r}\mathcal E+O(P^2).
+\]
+The new fiber size and effective exponent parameter are
+\[
+             \widehat\kappa=\kappa^l,\qquad
+             \widehat k=\frac{lk}{r}.
+\]
+Use $j_0$ groups and $v=2^{rj_0}$. In \eqref{pars} replace $\kappa^s$ by $\widehat\kappa^{j_0}=v^{\widehat k}$, keeping $p=v$. Supply $lb_0j_0$ lane coordinates before the reserved coordinates. Since $k\ge11$ and $r\le2l$, $\widehat\kappa>4^r$. Thus the energy rounding series has ratio $4^r/\widehat\kappa^2<1$. In \eqref{second} the new bound is $CPB^2(\widehat\kappa/4^r)^i$ for group $i$, including its intermediate levels. The final width is $O(PB/v)$. Summing as in Lemma~\ref{cut} gives the same opening cost since
+\[
+  \frac{PB^2}{h}\left(\frac{\widehat\kappa}{4^r}\right)^{j_0}
+       =\frac{PB}{v}\frac{b\widehat\kappa^{j_0}}{h}.
+\]
+The description length per root is $O(b\widehat\kappa^{j_0})$. The number of levels is $O(\log v)$ and all local array and replication sizes are $v^{O(1)}$. Thus the verification and iteration still apply. In the final parameter choice round $v$ down to a power of $2^r$, changing estimates by at most fixed factors. We obtain \eqref{weak} with $\widehat k$ and some fixed logarithmic loss exponent $A$.
+
+\step{Absorbing the loss at the stated exponent.}
+Let $\widehat V$ denote $V$ with $\widehat k$ in place of $k$. When $H/S\ge1$,
+\[
+ \widehat V\ge V^{r/l}
+ \quad\text{since}\quad
+ k/\widehat k=r/l,\qquad (k-1)/(\widehat k-1)>r/l .
+\]
+The same inequality is trivial if both are one. For any fixed $\nu<r/l$, eventual monotonicity of $x/(\gl x)^A$ gives
+\[
+         1+\frac{\widehat V}{(\gl\widehat V)^A}
+           =\Omega\!\left(1+\frac{V^{r/l}}{(\gl V)^A}\right)
+           =\Omega(V^\nu).
+\]
+Likewise $H^{1/\widehat k}/(\gl H)^A=\Omega(H^{\nu/k})$. For the original block take $\nu=1$. For the walk take $\nu=27/25$ since $13/12-27/25=1/300>0$. This proves both assertions with no denominator. Increasing $k$ can only weaken the two conclusions.
+\end{proof}
+\step{Comparison as a power.}
+In the ports case, if $c_{\rm L}$ denotes a specific exponent obtained by the choices of \cite[\S\S2,5,6.2]{L} using the original block with a normalized witness, the bounds above in particular give
+\[
+   c_{\rm L}\le\frac{1}{48k_{\rm old}},\qquad
+   \frac{1}{k}\ge\frac{1}{2^{34}\Gamma}>\frac{1}{k_{\rm old}} .
+\]
+For fixed control the ratio of the resulting lower-bound functions grows at least as $(\log M)^{1/k-c_{\rm L}}$. For $S=o(\log M)$ the analogous ratio grows at least as a constant times $(\log M/S)^{1/k-c_{\rm L}}$. These comparisons use the explicitly described blocks. They do not assign a value to an unspecified existential constant.
+
+
+\section*{A short separate check of the exponent gain}
+A smaller improvement follows just by varying two parameters in \Liu. This check needs none of the new packing or opening lemmas. It assumes the constructions of that paper with their stated resource estimates.
+
+Keep the $\eta<1/4$ chosen in \cite[\S\S5--6]{L}, $u\le h^{1/4}$ and $s=\lceil3\eta\log u\rceil$. The original time exponent on $1+\log M/S$ is $c_{\rm L}=\eta/4$. Change the putative deadline for the permutation machine from $O(Nh u^\eta)$ to $O(Nh u^{2\eta})$. All local parameters, including $K\le u^{1/4}$ in that paper's notation, stay unchanged. The interval and tape-span counts scale linearly with the longer deadline. Thus the new bound on $P$ in \cite[Eq.~(6)]{L} is $\soft(dm'u^{2\eta}/p)$, where $\soft$ now hides powers of $1+\log u$. Equation (10) there and $p=u^2$ give size
+\[
+   \soft\!\left(dm'\big(u^{2\eta-3/2}+u^{2\eta}2^{-s}\big)+de\right)
+      \ \le\ d\left(m'u^{-\eta/2}+e(1+\log u)^{O(1)}\right)
+\]
+for all large $u$. Indeed the first exponent is less than $-\eta$ and $2^{-s}\le u^{-3\eta}$. The coefficient of $dm'$ tends to zero, so the same iteration in \cite[\S4]{L} still contradicts the exact batch lower bound. Without ports the transposition argument suffices since $u^{2\eta}\le h^{\eta/2}=o(\sqrt h)$. Applying the same choice of $u$ in \cite[\S2]{L} now gives the exponent $2c_{\rm L}$ with no denominator. This is an independent way to see a strict gain for the specific parameter selection of the paper.
+
+
+\section*{Scope and checks for review}
+The new arguments include the walk of Lemma~\ref{pack}, the smoothing and degree estimates, the bound \eqref{opencost} and the separation of bounded numerical references from the disjoint transmission of whole description trees. An independent check should in particular verify the selector scan against the fixed-base construction in \cite[\S12]{G}, and the uniformity in $v$ when $S$ is close to $\log M$. The circuit argument uses only the same contraction estimate on ordinary networks. The control parameter is separate from workspace. No bound here applies to the shortest accepting path of an arbitrary nondeterministic machine or establishes a superlinear time bound for general random-access machines. The cited mathematical results are taken as inputs. This draft has not been independently or formally verified.
+
+\step{Finite checks.}
+The accompanying \texttt{check\_walk.py} uses rational arithmetic for the displayed energy factors, degree and regrouping estimates, including the final strict inequality in Corollary~\ref{exact}. For the incidence test it takes $T=2$ instead of $2^{14}$ so actual lanes can be enumerated. With $a=4$, $U_0=64$ and a binary remaining lane it checks an oriented complete graph, a multigraph with parallel arcs and a graph with all masks zero. It enumerates $188\,416$ wires in all. It checks the preimage sizes, bundle reversal, successor permutation, joint placement of the demands, four uses of each mixed bundle, equal-tag frequencies and balance of each slot type after the extra hop. These are consistency checks of Lemma~\ref{pack}. They do not test the existence of the tensor identities or the asymptotic circuit estimates.
+
+\begin{thebibliography}{G}
+\small
+\bibitem[L]{L} Yilin Liu.
+\href{https://hexagonmath.org/pdf/2612.03277v1}{\emph{Time and finite control for 3-SAT on multitape Turing machines}}.
+Hexagon 2612.03277v1, 17 December 2026. In particular Lemma 2.1, Proposition 2.2 and Sections 3--6.
+\bibitem[G]{G} OpenAI with community contributions.
+\revlink{Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.
+Community revision, 10 December 2026. Sections 11--14.
+\bibitem[C]{C} OpenAI.
+\revlink{Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent}{\emph{Circuit lower bounds for Hamiltonian cycle and the permanent}}.
+24 November 2026. Theorems 4.2 and 12.1, with the standing assumptions of Part II.
+\bibitem[M]{M} OpenAI.
+\revlink{The-matrix-multiplication-exponent-is-nine-fourths}{\emph{The matrix multiplication exponent is nine fourths}}.
+24 November 2026. Lemma 4.1 and Section 4.3.
+\bibitem[Z]{Z} Huanyi Zhou.
+\href{https://arxiv.org/pdf/2611.38525v3}{\emph{Asymptotic Spectral Geometry and the Complexity of Tensors}}.
+arXiv:2611.38525v3, Lemma 7.20 and Remark 7.23.
+\end{thebibliography}
+\end{document}
