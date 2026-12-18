@@ -2,7 +2,7 @@
 
 [Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/) · [Lean proofs](lean/)
 
-This repository contains 26 research manuscripts with PDFs and LaTeX sources. The 21 papers in tensor geometry and complexity theory have companion Lean 4 proofs. The five geometric topology manuscripts present mathematical proofs and algorithms for review.
+This repository contains 27 research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The remaining five papers study the isotopy of surfaces and links of surfaces.
 
 ## Tensor Geometry and Classical Complexity
 
@@ -28,16 +28,26 @@ The [complexity guide](complexity-theory/) groups 16 papers by the objects being
 
 ## Geometric topology
 
+[Connected surfaces](geometric-topology/surface-isotopy/) · [Surface links](geometric-topology/surface-links/) · [Degree-one maps](geometric-topology/degree-one-maps/) · [Geometric topology guide](geometric-topology/)
+
+### Isotopy of surfaces
+
 **[Isotopy of connected surfaces in three-space and the three-sphere](geometric-topology/surface-isotopy/isotopy.pdf)** · [Reading guide](geometric-topology/surface-isotopy/) · [Algorithm](geometric-topology/surface-isotopy/source/chapter17.tex#L5) · [Main theorem](geometric-topology/surface-isotopy/source/chapter17.tex#L181)
 
 **When are two embeddings of a surface isotopic?** The main manuscript proposes a decision algorithm for compact connected tame surfaces of arbitrary genus in $\mathbb{R}^3$ and $S^3$, given finite piecewise linear models. It covers closed surfaces and surfaces with boundary, including nonorientable ones. It treats both ambient and ordinary isotopy, whether we compare the images alone or prescribe where each point must go.
 
 The closed case in three-space addresses [Problem 3.32 in the Kirby problem list](https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf#page=154). Cutting along the surface gives two pieces. Even when the corresponding pieces are homeomorphic, the maps on the two sides must [agree on the surface](geometric-topology/surface-isotopy/source/chapter00.tex#L79). Each side can allow infinitely many boundary maps up to isotopy. The proposed proof uses [relative Heegaard splittings](geometric-topology/surface-isotopy/source/chapter00.tex#L318) to decide whether a common map exists.
 
-**Extensions.** [Four companion papers](geometric-topology/surface-links/) extend the algorithm to finite families of disjoint surfaces that may be linked or nested. They also give two direct decision procedures for special cases and a [complete group invariant](geometric-topology/surface-links/papers/04-marked-diagrams.pdf) for mixtures of closed and bordered surfaces. The [geometric topology guide](geometric-topology/) explains how the results fit together.
+**Extensions.** [Four companion papers](geometric-topology/surface-links/) extend the algorithm to finite families of disjoint surfaces that may be linked or nested. They also give two direct decision procedures for special cases and a [complete group invariant](geometric-topology/surface-links/papers/04-marked-diagrams.pdf) for mixtures of closed and bordered surfaces.
+
+### Degree-one maps and Heegaard genus
+
+**[Degree-one maps that increase Heegaard genus](geometric-topology/degree-one-maps/degree-one.pdf)** · [Reading guide and source](geometric-topology/degree-one-maps/) · [Lean project](lean/kirby-3-33/) · [External hypotheses](lean/kirby-3-33/INPUTS.md)
+
+Can a degree-one map between closed orientable three-manifolds increase Heegaard genus? The preprint proposes a counterexample to [Problem 3.33 in *K3*](https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf#page=155) with source genus at most **11** and target genus **12**. The construction gives arbitrarily large increases for reducible targets. For a connected sum of many copies of a fixed manifold, the least possible source genus per copy tends to the rank of the summand’s fundamental group. The companion Lean proofs establish the repeated-sum results under explicit geometric and numerical hypotheses.
 
 ## Reading the formal proofs
 
-The [Lean guide](lean/) identifies the project for each paper and links to build instructions, theorem statements and dependency records. The [collection concordance](collections/tensor-frontier/CONCORDANCE.md) maps 484 audited entries to specific passages in papers I–XVII. These include definitions and intermediate lemmas.
+The [Lean guide](lean/) identifies the papers covered by each project and links to build instructions, theorem statements and dependency records. The [collection concordance](collections/tensor-frontier/CONCORDANCE.md) maps 484 audited entries to specific passages in papers I–XVII. These include definitions and intermediate lemmas.
 
 The manuscripts are AI-assisted research presented for review. Lean checks the statements under their stated hypotheses. The [document checks](collections/tensor-frontier/CHECKS.md) explain how the exposition was compared with the proofs. The [approximation guide](complexity-theory/approximation/#the-hardness-assumption) identifies the external Label Cover premise for the numerical hardness result.

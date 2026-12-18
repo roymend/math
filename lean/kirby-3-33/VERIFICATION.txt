@@ -1,0 +1,86 @@
+Clean project verification on Linux x86-64
+The project had no pre-existing build outputs. Mathlib and its pinned dependencies were cached.
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+$ lake build
+✔ [8924/8940] Built Kirby333.Basis (24s)
+✔ [8925/8940] Built Kirby333.Rank (2.5s)
+✔ [8926/8940] Built Kirby333.Spaces (2.5s)
+✔ [8927/8940] Built Kirby333.Pasting (2.3s)
+✔ [8928/8940] Built Kirby333.Matching (2.6s)
+✔ [8929/8940] Built Kirby333.Cone (3.1s)
+✔ [8930/8940] Built Kirby333.Product (2.8s)
+✔ [8931/8940] Built Kirby333.Assembly (2.9s)
+✔ [8932/8940] Built Kirby333.Paths (2.3s)
+✔ [8933/8940] Built Kirby333.Blocks (2.7s)
+✔ [8934/8940] Built Kirby333.Arcs (2.5s)
+✔ [8935/8940] Built Kirby333.Pinching (2.8s)
+✔ [8936/8940] Built Kirby333.Tube (2.5s)
+✔ [8937/8940] Built Kirby333.Filling (2.4s)
+✔ [8938/8940] Built Kirby333.Results (2.4s)
+✔ [8939/8940] Built Kirby333 (2.1s)
+Build completed successfully (8940 jobs).
+
+$ lake env lean -DwarningAsError=true Audit.lean
+Checked 767 declarations across 16 modules.
+Kirby333.counterexample (h : Kirby333.GeometricInputs) (S : Kirby333.Sums) (exampleY : Kirby333.BZ) :
+  ¬Kirby333.GenusMonotonicity
+Kirby333.stable_genus (h : Kirby333.GeometricInputs) (S : Kirby333.Sums) (L : Kirby333.LowerInputs)
+  (Y : Kirby333.Closed3) (P : Kirby333.Powers Y) :
+  Filter.Tendsto (fun k => ↑(Kirby333.least (P.term k)) / ↑k) Filter.atTop (nhds ↑(Kirby333.rank Y))
+Kirby333.eleven_twelve {D : Kirby333.Geometry} (J : Kirby333.Inputs D) (S : Kirby333.Sums) (bz : Kirby333.BZ) :
+  ∃ M N, Kirby333.DegreeOne M N ∧ Kirby333.genus M ≤ 11 ∧ Kirby333.genus N = 12
+Kirby333.negative {D : Kirby333.Geometry} (J : Kirby333.Inputs D) (S : Kirby333.Sums) (bz : Kirby333.BZ) :
+  ¬Kirby333.GenusMonotonicity
+Kirby333.stable {D : Kirby333.Geometry} {Y : Kirby333.Closed3} (J : Kirby333.Inputs D) (S : Kirby333.Sums)
+  (L : Kirby333.LowerInputs) (P : Kirby333.Powers Y) :
+  Filter.Tendsto (fun k => ↑(Kirby333.least (P.term k)) / ↑k) Filter.atTop (nhds ↑(Kirby333.rank Y))
+'Kirby333.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kirby333.eleven_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kirby333.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kirby333.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kirby333.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kirby333.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kirby333.stable_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ LEAN_NUM_THREADS=2 lake env leanchecker -v Kirby333
+replaying Kirby333
+replaying Kirby333.Paths
+replaying Kirby333.Pinching
+replaying Kirby333.Cone
+replaying Kirby333.Filling
+replaying Kirby333.Arcs
+replaying Kirby333.Pasting
+replaying Kirby333.Basis
+replaying Kirby333.Product
+replaying Kirby333.Rank
+replaying Kirby333.Assembly
+replaying Kirby333.Tube
+replaying Kirby333.Blocks
+replaying Kirby333.Results
+replaying Kirby333.Spaces
+replaying Kirby333.Matching
+Exit status 0
+
+SHA-256 of project sources, build configuration and audit driver
+43e9db7d00b6613c38b56d8602041ec8eb4ade49f3748e4faae0f30a8d0a10c8  Audit.lean
+43a55d26eb3c6678936f28307a6070d4d8ed6433ed9382219406204de42cb873  Kirby333.lean
+5fe00c9fc8663a838f290a2d4e7cd0129eb504b1310d2f44e7e42b657eaa3811  Kirby333/Arcs.lean
+8c7f562714ade10f72d6ac84b42b473cc0af7dded09122af0fdc12730117266e  Kirby333/Assembly.lean
+01f879495f959134d6697f1292ec230537530fde1b21dde785b265c0effaad1a  Kirby333/Basis.lean
+2fd08b354188174b4a9e3ce522ed85b05cf07c8e2c1ad61103869dbdc59a875c  Kirby333/Blocks.lean
+3dd1e75f732cfe160f7fec10275e50f0f5507e7dff023de7404fc88c33516a38  Kirby333/Cone.lean
+690448fe778351b651d827fbbf9b9168cb40b3f65852f35fba3731159edf1a8a  Kirby333/Filling.lean
+8146921b56baf27bfaa4e930cd30d67d6f8f831511eb1f9f97d3039ab1c1ff8b  Kirby333/Matching.lean
+f7a6f723c763d25a2fc036ec214c25623f04b4d1668630dd04d00f8b22fe722f  Kirby333/Pasting.lean
+1390adacdc58d2fd39685b43b0a51107b8b1f09e0ab985103872ba0de0df872f  Kirby333/Paths.lean
+4b460fda1d0ff61d3b4ec51cceb2699663df5f1cb065bab061a1767fc84c5407  Kirby333/Pinching.lean
+97e4521d2c7f946e78e34689a277eafce939997159e551d3fd4ae4a0348719f6  Kirby333/Product.lean
+c84b4b04682f8b307823e00fad038d3dfab6b893d055b4d7b1604a75ec21e8b0  Kirby333/Rank.lean
+04fa039c90b5254c5830db75be81f19d8193b59334de461789cf566d7c258486  Kirby333/Results.lean
+952fb43ad9a742edb0df018b711a8b95465f25d21b49104f3014119a03a2f417  Kirby333/Spaces.lean
+37571a461335d9120ad4b09645237b5b88bab91f6d6370e638e303fa64013db7  Kirby333/Tube.lean
+9bfc764623ebe8af3c0e21ff2ea014cceadfbe544ac3f0ae55e6551604ca115a  lakefile.toml
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+765ff4406092f56ed36c48a5bcd4f8794c2ff48f057ab8a56f73e642bb80df75  lake-manifest.json

@@ -1,8 +1,12 @@
 # Geometric topology
 
-[Mathematics](../) · **[Read the main manuscript (PDF, 253 pages)](surface-isotopy/isotopy.pdf)** · [Reading guide](surface-isotopy/) · [LaTeX source](surface-isotopy/source/) · [Bibliography](surface-isotopy/source/references.tex)
+[Mathematics](../) · [Surface isotopy](surface-isotopy/) · [Links of surfaces](surface-links/) · [Degree-one maps](degree-one-maps/) · [Lean project](../lean/kirby-3-33/)
+
+The six manuscripts address two questions in the Kirby problem list. The first five study when embedded surfaces can be moved onto one another (Problem 3.32 and extensions). The sixth studies what a degree-one map can do to Heegaard genus (Problem 3.33). The two arguments are independent.
 
 ## Isotopy of connected surfaces in three-space and the three-sphere
+
+**[Read the main manuscript (PDF, 253 pages)](surface-isotopy/isotopy.pdf)** · [Reading guide](surface-isotopy/) · [LaTeX source](surface-isotopy/source/) · [Bibliography](surface-isotopy/source/references.tex)
 
 Given two embeddings of the same surface, can a continuous motion of the surrounding space carry one onto the other? What if we require only that the surface stay embedded as it moves?
 
@@ -42,8 +46,18 @@ Each component can have a prescribed endpoint map or be left free, allowing the 
 | Arbitrary genus and any mixture of free and prescribed maps | [III · Simultaneous isotopy of surface links](surface-links/papers/03-simultaneous-isotopy.pdf) | Reduce the problem to simultaneous boundary equations and apply the algorithm developed for connected surfaces. |
 | Algebraic classification | [IV · A complete group invariant for surface links](surface-links/papers/04-marked-diagrams.pdf) | Use one group per complementary region and record how the groups of the cut boundaries enter it. |
 
-## Proof status and collected edition
+### Status and collected edition of the isotopy papers
 
-These AI-assisted research manuscripts are open for review. The main proof and its extension in Paper III rely on the relative splitting argument. The prescribed-map test, the special cases in Paper II and the completeness proof for the invariant in Paper IV are independent of that argument. The [proof guide](surface-links/CHECKS.md) traces these dependencies and explains the [finite example checks](surface-links/check_examples.py). The topology papers contain mathematical algorithms and pseudocode. There is no full software implementation or Lean formalization.
+The connected-surface proof and its extension in Paper III rely on the relative splitting argument. The prescribed-map test, the special cases in Paper II and the completeness proof for the invariant in Paper IV are independent of that argument. The [proof guide](surface-links/CHECKS.md) traces these dependencies and explains the [finite example checks](surface-links/check_examples.py). The five isotopy manuscripts provide mathematical algorithms and pseudocode. The repository contains no full implementation or Lean formalization of the isotopy algorithms.
 
-The [collected edition (PDF, 313 pages)](../collections/surface-links/Links-of-Surfaces.pdf) includes all five manuscripts. The connected-surface manuscript begins on PDF page 61. See the [contents and build instructions](../collections/surface-links/) for page ranges and sources.
+The [collected edition (PDF, 313 pages)](../collections/surface-links/Links-of-Surfaces.pdf) includes all five isotopy manuscripts. The connected-surface manuscript begins on PDF page 61. See the [contents and build instructions](../collections/surface-links/) for page ranges and sources.
+
+## Degree-one maps that increase Heegaard genus
+
+**[Read the preprint (PDF, 11 pages)](degree-one-maps/degree-one.pdf)** · [Reading guide](degree-one-maps/) · [LaTeX source](degree-one-maps/source/degree-one.tex) · [Lean project](../lean/kirby-3-33/)
+
+[Problem 3.33 in *K3*](https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf#page=155) asks whether a degree-one map from $M$ to $N$ forces the Heegaard genus of $M$ to be at least that of $N$. The paper proposes a counterexample using a manifold whose fundamental group has rank two and whose Heegaard genus is three.
+
+For four copies joined by connected sum, the target has genus 12. The construction gives a source of genus at most 11 by [joining punctured splittings](degree-one-maps/source/degree-one.tex#L408) and [extending the map across one ball](degree-one-maps/source/degree-one.tex#L524). With more copies the increase is unbounded. These examples have reducible targets. The case of an irreducible target remains outside the scope of the argument.
+
+The [limit theorem](degree-one-maps/source/degree-one.tex#L590) identifies the least source genus per summand in the limit with the rank of the summand’s fundamental group. The [Lean statements](../lean/kirby-3-33/Kirby333.lean) cover repeated sums and depend on [explicit external hypotheses](../lean/kirby-3-33/INPUTS.md), including the geometric constructions described in the paper.

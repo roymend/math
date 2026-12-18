@@ -1,0 +1,746 @@
+% Anonymous manuscript. Compile with Tectonic, XeLaTeX or pdfLaTeX.
+% The two vector diagrams assembly.pdf and tree.pdf are included.
+\documentclass[11pt,letterpaper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,microtype,geometry,fancyhdr,titlesec,xcolor}
+\usepackage[unicode,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\geometry{left=1.1in,right=1.1in,top=1.05in,bottom=1.02in,headheight=25pt,headsep=15pt,footskip=30pt}
+\definecolor{ink}{HTML}{152F44}
+\definecolor{sea}{HTML}{006961}
+\definecolor{rust}{HTML}{994019}
+\definecolor{slate}{HTML}{465E70}
+\definecolor{ruleblue}{HTML}{AEC2CF}
+\hypersetup{pdftitle={Degree-one maps that increase Heegaard genus},
+ pdfauthor={},pdfsubject={A counterexample to genus monotonicity and a limit formula},
+ colorlinks=true,linkcolor=sea,citecolor=rust,urlcolor=sea}
+\setlength{\parindent}{1.16em}
+\setlength{\parskip}{.18em plus .04em}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.053}
+\raggedbottom
+\widowpenalty=9500 \clubpenalty=9500
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}Degree-one maps and Heegaard genus}
+\fancyhead[R]{\sffamily\small\color{sea}\nouppercase{\rightmark}}
+\fancyfoot[C]{\sffamily\small\color{slate}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height .4pt\hfill}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\newtheoremstyle{paper}{.65em}{.52em}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{paper}
+\newtheorem{main}{Theorem}\renewcommand{\themain}{\Alph{main}}
+\newtheorem{consequence}[main]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\ensuremath{\square}}}
+\newcommand{\topic}[1]{\par\addvspace{.55em}\noindent{\bfseries\color{ink}#1}\enspace\ignorespaces}
+\newcommand{\fig}[4][1]{\par\addvspace{.68em}\noindent\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{#2.pdf}}\par
+  \nobreak\noindent{\small\textbf{\color{sea}Figure #3.}\enspace #4\par}\addvspace{.6em}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{[0,1]}
+\newcommand{\next}{\clearpage}
+\begin{document}
+\thispagestyle{plain}\pdfbookmark[1]{Main results}{start}
+\noindent{\sffamily\small\bfseries\color{sea}GEOMETRIC TOPOLOGY\hfill
+ \color{slate}ANONYMOUS PREPRINT}\par
+\vspace{4pt}{\color{ruleblue}\hrule height .5pt}\vspace{.19in}
+{\raggedright\fontsize{23}{27}\selectfont\bfseries\color{ink}%
+Degree-one maps that increase\\Heegaard genus\par}
+\vspace{.15in}
+\begingroup\small
+\noindent\textbf{Abstract.}
+We give a negative answer to Problem~3.33 in \emph{K3} by constructing a
+degree-one map between closed connected orientable three-manifolds with
+source of Heegaard genus at most eleven and target of genus twelve.
+The increase can be arbitrarily large. The examples have reducible targets.
+For a manifold $Y$, let $d(Y)$ be the least Heegaard genus of a source
+admitting a degree-one map to $Y$. We prove that $d(\#^kY)/k$ tends to the
+rank of $\pi_1Y$. The construction joins punctured Heegaard splittings by
+matching maps on the handlebodies that will be removed. A single extension
+across a ball resolves all the spherical boundary conditions together.
+\par\endgroup
+\section{Results}\label{results}
+Throughout, closed three-manifolds are connected and orientable.
+Write $g(Y)$ for Heegaard genus and $r(Y)$ for the smallest size of a
+generating set of $\pi_1Y$. We write $M\to_1 N$ when, for suitable orientations,
+a continuous map $f:M\to N$ satisfies $f_*[M]=[N]$ in integral homology.
+Li asks in \cite[Problem~3.33]{K3} whether $M\to_1 N$ implies
+$g(M)\ge g(N)$.
+
+\begin{main}\label{upper}
+Suppose $N=Y_1\#\cdots\#Y_k$, with $k\ge2$. There is a closed three-manifold
+$M$ with $M\to_1 N$ and
+\[
+                  g(M)\le r(N)+\max_{1\le i\le k}g(Y_i).
+\]
+\end{main}
+\begin{consequence}\label{negative}
+There exist $M,N$ with $M\to_1 N$, $g(M)\le11$ and $g(N)=12$.
+For every integer $n\ge0$ one can arrange $M\to_1 N$ and $g(M)+n<g(N)$.
+\end{consequence}
+\noindent The identity ensures that $d(N)=\min\{g(M):M\to_1 N\}$ exists. Let
+$N_k=\#^kY$ be a connected sum of $k$ copies of $Y$.
+\begin{consequence}\label{limit}
+For every $Y$ and every $k\ge2$,
+\[
+ k\,r(Y)\le d(N_k)\le k\,r(Y)+g(Y).
+ \qquad\text{In particular,}\qquad
+ \lim_{k\to\infty}\frac{d(N_k)}{k}=r(Y).
+\]
+\end{consequence}
+\noindent The proof works for either gluing sign at each sum.
+The limit concerns the minimum over degree-one sources.
+For the targets themselves, additivity gives $g(N_k)/k=g(Y)$.
+
+\topic{Context.}
+Li formulates the question as a handlebody replacement problem
+\cite[Conjectures~1.1--1.2]{Li} and proves the inequality for a specified
+replacement of a knot exterior in a homology sphere by a solid torus
+\cite[Theorem~1.3]{Li}. Boileau and Wang give a rigidity result under
+smallness and additional hypotheses on the map \cite[Theorem~1]{BW}.
+In our examples $N$ is a nontrivial connected sum. The case of an irreducible target is beyond the scope of this paper.
+
+
+\next
+\section{The example and the construction}\label{strategy}
+
+\begin{proof}[Proof of Corollary~\ref{negative} from Theorem~\ref{upper}]
+Boileau and Zieschang constructed closed orientable Seifert manifolds $Y$
+with $r(Y)=2$ and $g(Y)=3$ \cite{BZ}. These two values are also recorded
+explicitly in \cite[end of \S2]{Pie}. Fix one such $Y$.
+Cutting $N_k$ along the summing spheres and applying van Kampen gives a
+free product of $k$ copies of $\pi_1Y$. The union of generating pairs
+generates, so $r(N_k)\le 2k$. Heegaard genus is additive under connected
+sum \cite[p.~171]{BSS}. Hence Theorem~\ref{upper} gives
+\[
+             M_k\to_1 N_k,\qquad
+             g(M_k)\le 2k+3,\qquad g(N_k)=3k.
+\]
+For $k=4$ this reads $g(M_4)\le 11<12=g(N_4)$. Taking $k>n+3$
+gives the second assertion.
+\end{proof}
+
+\topic{Where the genus is saved.}
+Give every summand a splitting of the same genus $h$. Set $m=r(N)$
+and $G=m+h$. We add $m$ handles to each splitting by summing with
+the double of a handlebody. At each end of each piece, the new handles
+carry the same $m$ generators of the target group. This permits an
+independent change of free basis at every end to be joined. We call the two end handlebodies of a
+collared splitting its \emph{caps}.
+\fig{assembly}{1}{The four numbered circles denote spherical punctures.
+Each vertical interface represents a whole closed surface of genus $G$.
+The narrow strips below carry homotopies. Filling the punctures restores a
+product between the two surviving handlebodies.}
+
+\noindent The product calculation controls the topology of the source. The
+map still has spherical boundary values, which can be essential in the
+target. We join the holes along arcs whose images can be moved into a
+simply connected part of the target. There the obstruction on the one
+remaining sphere can be computed in homology.
+
+\topic{Two independent roles of the extra handles.}
+The common tuple first allows adjacent ends to be matched without affecting
+the maps on the spherical boundaries. It then gives surjectivity on
+fundamental groups from the last handlebody alone. This second use is
+what allows us to prescribe the images of the joining arcs up to homotopy.
+We will need that surjectivity in the complement of a point where the
+degree is to be measured.
+
+\next
+\section{Splittings and the target}\label{target}
+We use piecewise linear (PL) models, locally flat balls and collars. The maps between
+manifolds and their homotopies need only be continuous. For the passage
+to PL models in dimension three see Moise \cite{Moise}. We recall the
+splitting and collar conventions to specify the markings used below.
+
+\topic{Handlebodies.}
+A handlebody of genus $a$ is a ball with $a$ one-handles attached.
+It is also the product of a disk with $a$ open subdisks removed and an
+interval. It retracts onto a rose, a bouquet of $a$ circles. A genus $a$ Heegaard
+splitting expresses a closed manifold as two such handlebodies identified
+along their entire boundaries. A collar may be inserted at this surface
+or absorbed into the two handlebodies. The smallest possible $a$ is the
+Heegaard genus. Splittings exist, for example by thickening the one-skeleta
+of a triangulation and its dual cellulation \cite[Proposition~3.22]{Cal}.
+
+Put $h=\max_i g(Y_i)$. Use a splitting of genus $h$ for each $Y_i$.
+Whenever necessary one raises the genus by one by stabilizing, that is,
+by taking the connected sum of the splitting with the genus-one splitting
+of $S^3$ along disks on the splitting surfaces. We describe this operation
+in \S\ref{pinch} for a general auxiliary splitting.
+
+\topic{The target and a point to be protected.}
+Write the splitting surface of $Y_i$ as $\Sigma_i$. In a bicollar of
+$\Sigma_i$ choose a small closed ball $B_i$ disjoint from the middle level.
+Reserve a second, disjoint coordinate neighborhood centered at
+$b_i\in\Sigma_i$ for a later connected sum. Choose a point $p_i$ deep
+inside the left handlebody, outside both neighborhoods and the bicollar.
+Write $T_i=Y_i\setminus\intr B_i$. Use the model
+\[
+  P=S^3\setminus\bigcup_{i=1}^k\intr C_i,\qquad
+  N=P\ \cup\ \bigsqcup_{i=1}^k T_i ,
+\]
+where the $C_i$ are disjoint balls. Glue $\partial T_i$ to
+$\partial C_i\subset\partial P$ by maps reversing boundary orientations.
+Denote the inclusions by $a_i:T_i\hookrightarrow N$. This is the
+ordinary iterated connected sum. Indeed, attaching each $T_i$ replaces
+a ball of $S^3$ by a punctured summand. The remaining balls are untouched.
+The choice of ball does not matter, by shrinking it in a collar and
+moving it through coordinate balls along a path. Changes of attaching
+maps of the same sign are absorbed in a collar by isotopy of the
+two-sphere \cite[\S1.1]{Hat3}. One may choose the orientations of the
+summands to accommodate either gluing sign.
+
+Set $p=a_1(p_1)$ and $Z=N\setminus\{p\}$. Let $U\subset Z$ be the open
+neighborhood formed by adjoining short, half-open collars to $P$ in
+the $T_i$. It retracts onto $P$. Filling each sphere of $P$ by a ball
+preserves $\pi_1$ by van Kampen and gives $S^3$, so $U$ is simply
+connected. Likewise $Z\hookrightarrow N$ induces an isomorphism on
+$\pi_1$, by applying van Kampen to a ball about $p$ and its punctured
+interior \cite[Theorem~1.20]{Hat}.
+
+\topic{Boundary signs.}
+In the homology calculation use $P^{-}$, the same central region with
+the opposite orientation. Its oriented faces then have precisely the
+orientations transported from the $\partial T_i$. Fix orientation-preserving
+parametrizations $\tau_i:S^2\to\partial T_i$. The maps
+$a_i\tau_i$ will be viewed either in $U$ or in $N$.
+
+\next
+\section{Matching the maps on the ends}\label{matching}
+Choose $z_0\in Z$. Set
+\[
+ \Gamma=\pi_1(N,z_0),\qquad m=r(N),\qquad G=m+h.
+\]
+Fix an epimorphism $s:F_m\to\Gamma$ from the free group with generators
+$x_1,\ldots,x_m$. Write $F_{m+h}$ on the letters $x_1,\ldots,x_m$ and
+$y_1,\ldots,y_h$ and regard $F_m$ as its first free factor.
+
+For a map $a:H\to N$ on a genus $G$ handlebody, choose an interior
+basepoint $o$, a free basis at $o$ and a path from $a(o)$ to $z_0$.
+Call the resulting homomorphism $A:F_{m+h}\to\Gamma$ a
+\emph{labeling} of $a$. Say that $a$ carries $s$ if some labeling
+restricts to $s$ on $F_m$. Such a map is surjective on fundamental
+groups. If $a$ misses $p$, the transport path can be taken in $Z$
+without changing its relative path class in $N$. Indeed, first choose
+any path in $Z$ between its endpoints and then correct by a loop,
+using the isomorphism in \S\ref{target}.
+
+\begin{lemma}\label{match}
+Let $a:H\to Z$ and $b:H'\to Z$ be maps of oriented genus $G$
+handlebodies carrying $s$. There is an orientation-reversing PL
+homeomorphism $\phi:H\to H'$ for which $a\simeq b\phi$ in $Z$.
+\end{lemma}
+\begin{proof}
+Take labelings $A,B$ extending $s$. For each $j$ choose
+$w_j\in F_m$ with $s(w_j)=B(y_j)^{-1}A(y_j)$. The assignment
+\[
+             e(x_i)=x_i,\qquad e(y_j)=y_j w_j
+\]
+is an automorphism, with inverse given by replacing $w_j$ with
+$w_j^{-1}$. Hence $B e=A$. In particular the proof only compares
+tuples with the same generating initial segment.
+
+Using the chosen bases, interpret $e$ as a based isomorphism from
+$\pi_1H$ to $\pi_1H'$. After an oriented identification of the two handlebodies, we may use
+self-homeomorphisms. For genus at least two the map from the
+orientation-preserving handlebody mapping class group to the outer
+automorphism group is onto \cite[Theorem~6.3]{Hen}. The usual generators
+are realized by PL handle moves. In genus one, reversing both factors of
+$S^1\times D^2$ induces inversion and preserves orientation. In genus
+zero the group is trivial. Reflection in the interval of the planar
+product model reverses orientation and acts trivially on the spine.
+Thus either orientation sign is available for an outer realization.
+
+Choose the reversing sign. Move the image basepoint to the desired point by
+an interior isotopy. Pushing this point around a loop changes the induced
+based isomorphism by an inner automorphism. Indeed, subdivide the loop
+into segments in coordinate balls and move the point by ball-supported
+PL isotopies. The track of the vertex in the resulting homotopy gives
+the conjugation, with the inverse loop available for the other sign.
+This realizes the required based isomorphism exactly.
+
+Finally, the transported homomorphisms agree in $\pi_1Z$. Take a rose spine through $o$ with vertex $o$.
+Move this vertex along the first transport path followed by the reverse
+of the second.
+For each edge the boundary loop of the edge times the interval is
+nullhomotopic by that equality. Fill each square and use the retraction
+of the handlebody onto the graph. This gives the desired free homotopy.
+\end{proof}
+
+\noindent A labeling is allowed to use a different basis at each of the two
+ends of a piece. No homeomorphism of the entire piece realizing both
+basis changes is required. The graph argument also explains why no
+condition on $\pi_2(Z)$ occurs in this lemma.
+
+\next
+\section{A punctured splitting for each summand}\label{pinch}
+Let $V$ be a handlebody of genus $m$, with $t\in\partial V$.
+Take its double
+\[
+                D_m=V^-\cup_{\partial V} V^+
+\]
+using two copies identified by the identity, with opposite orientations.
+The two coordinate maps to $V$ agree on the common boundary and define
+the fold $\lambda:D_m\to V$. Each restriction is a homeomorphism.
+Choose a free basis of $\pi_1(V,t)$ indexed by $x_1,\ldots,x_m$.
+
+\topic{Two balls with different roles.}
+Form $Y_i\#D_m$ at $b_i$ and $t$. Use balls meeting the respective
+splitting surfaces in equatorial disks. Identify the boundary spheres by
+an orientation-reversing map matching equators and the chosen hemispheres.
+The new splitting surface is the connected sum of the old surfaces.
+In each half the corresponding hemisphere of the summing sphere is a
+separating disk. Cutting there gives the old halves with a boundary
+half-ball shaved off each. Gluing along a disk joins their zero-handles
+and keeps their one-handles. Thus the new halves have genus $G$.
+
+Choose a bicollar of the new splitting surface $F_i$ and write
+\[
+          Y_i\#D_m=L_i\ \cup\ (F_i\times[-1,1])\ \cup\ R_i .
+\]
+The two handlebodies $L_i,R_i$ are the original halves shortened by
+collars. Use the old collar away from the connected sum and product
+coordinates along the equator of the summing sphere. This is possible
+by choosing the ball charts as product charts for the splitting surfaces
+and shrinking the collars there. Choose the small ball $B_i$ of
+\S\ref{target} in an untouched part of the open product.
+Our punctured source piece is
+\[
+           X_i=(Y_i\#D_m)\setminus\intr B_i .
+\]
+The point corresponding to $p_i$ lies in $\intr L_i$ and will be
+denoted by $q_i$. The coordinate $\tau_i$ also parametrizes $\partial X_i$.
+
+\topic{Pinching and folding.}
+Collapse the summing sphere to a point. On either side the sphere
+and an adjacent collar, with that end collapsed, form the cone on $S^2$.
+Identify this cone with the ball that was deleted from that summand.
+Choose the radial coordinates to preserve the equator and the two
+hemispheres. The identification is unchanged outside the chosen
+neighborhoods. It gives, after folding,
+\[
+  c_i:X_i\longrightarrow T_i\vee D_m
+       \xrightarrow{\,1\vee\lambda\,} T_i\vee V,
+                  \qquad b_i\sim t .
+\]
+We use $c_i$ for the composite. It agrees with the original coordinates
+on $\partial X_i$ and in a neighborhood of $q_i$, and
+$c_i^{-1}(p_i)=\{q_i\}$. Each summing disk, including its portion
+in the shortened cap, is sent to the wedge point.
+
+\topic{Choice of origins.}
+On either cap take the basepoint in the interior of its separating
+disk. This is an interior point of the cap. Both origins therefore
+map to the same wedge point. These choices will let us compare the
+first $m$ images as based elements, without a separate conjugation
+for each generator.
+
+\next
+\section{Maps on the punctured splittings}\label{blocks}
+
+\begin{lemma}\label{factor}
+For either $H=L_i$ or $H=R_i$ there is a basis of $\pi_1 H$
+whose first $m$ elements map under $(c_i|_H)_*$ to the chosen basis
+of $\pi_1(V,t)$ followed by the inclusion of $V$ in the wedge.
+\end{lemma}
+\begin{proof}
+Let $K$ be the part of $H$ cut off on the double side, including the
+separating disk. Write $\iota:K\to H$ and $j:V\to T_i\vee V$ for
+the inclusions. The collapse on the double side followed by the
+coordinate homeomorphism gives a based map $\rho:K\to V$ with
+\[
+                 (c_i|_H)\iota=j\rho .
+\]
+We claim that $\rho_*$ is an isomorphism. Before shortening the cap,
+the radial description on its auxiliary half collapses the boundary
+disk to a point and identifies the result with $V$. Collapsing a
+contractible subcomplex is a homotopy equivalence
+\cite[Proposition~0.17]{Hat}. Shortening on this side only removes a
+boundary collar, so inclusion back into the unshortened part is a
+homotopy equivalence. The basepoint stays on the disk throughout.
+The old puncture $B_i$ is on the other side.
+
+The complementary part of $H$ is a genus $h$ handlebody. Indeed,
+the puncture lies in the intervening product, outside the shortened
+caps. Van Kampen at the separating disk gives $\pi_1H$ as the free
+product of the two groups. Pull the chosen basis back by $\rho_*$
+and extend it by any basis of the complementary group. More explicitly,
+if $u:F_m\to\pi_1(V,t)$ is the chosen basis isomorphism, the first
+factor is parametrized by $\iota_*\rho_*^{-1}u$. We obtain
+\[
+             (c_i|_H)_*\,\iota_*\,\rho_*^{-1}u=j_*u.
+\]
+The same $u$ works on both sides because the fold identifies the two copies of $V$ by the identity.
+\end{proof}
+
+\begin{prop}\label{stage}
+There are maps $f_i:X_i\to N$ such that $f_i\tau_i=a_i\tau_i$
+on the boundary and both caps carry $s$. Among all the $f_i$ the
+only inverse image of $p$ is $q_1$, and $f_1$ is a homeomorphism
+onto an open set near $q_1$.
+\end{prop}
+\begin{proof}
+Put $b_i'=a_i(b_i)\in Z$ and choose a transport path in $Z$ from
+$b_i'$ to $z_0$. Realize the elements $s(x_j)$, transported back to
+$b_i'$, by loops in $Z$. This is possible by the point-deletion
+isomorphism. There is a based map $v_i:(V,t)\to(Z,b_i')$ sending
+the chosen basis to those loop classes. To see this, use a rose spine
+of $V$ with a path to $t$ as needed. Assign the images of the spine
+generators according to the prescribed homomorphism and collapse the
+extra path to the basepoint. Equivalently one can choose the basis
+from a handle description with $t$ on the zero-handle, send that
+handle to $b_i'$, and map each one-handle by its interval coordinate.
+
+On $T_i\vee V$ paste $a_i$ and $v_i$, the latter followed by
+$Z\hookrightarrow N$. The values at the wedge point agree. Compose
+with $c_i$ to obtain $f_i$. Lemma~\ref{factor} proves the assertion
+about the labelings with the same transport path on the two caps.
+The whole auxiliary image misses $p$. The stated trace and the
+single inverse image follow from the untouched coordinates in
+\S\ref{pinch} and injectivity of $a_i$.
+\end{proof}
+
+\next
+\section{Joining the pieces}\label{assembly}
+\begin{prop}\label{joined}
+There is a closed $M$ with a genus $G$ splitting and disjoint balls
+$B_1,\ldots,B_k$ such that $X=M\setminus\bigcup_i\intr B_i$
+admits a map $F:X\to N$ with the following properties. Its boundary maps are $a_i\tau_i$
+in the given sphere coordinates. The fiber of $p$ is a single point
+$q$ in the first cap, near which $F$ is a local homeomorphism. Moreover,
+\[
+      F^\circ:X\setminus\{q\}\longrightarrow Z,\qquad
+      F^\circ=F|_{X\setminus\{q\}},
+      \quad\text{is surjective on fundamental groups.}
+\]
+\end{prop}
+\begin{proof}
+For $i<k$, the maps on $R_i$ and $L_{i+1}$ miss $p$. By
+Lemma~\ref{match} choose a reversing homeomorphism and a homotopy
+\[
+ \phi_i:R_i\longrightarrow L_{i+1},\qquad
+ H_i:f_i|_{R_i}\simeq f_{i+1}|_{L_{i+1}}\phi_i
+                 \quad\text{in } Z .
+\]
+The pairs of caps are disjoint. Starting with the last piece, prepend
+the preceding pieces one at a time. At the join indexed by $i$ delete the
+interiors of $R_i$ and $L_{i+1}$. Insert $\partial R_i\times\I$,
+attaching by the identity at zero and $\phi_i|_{\partial R_i}$ at one.
+Give $X_i$ the orientation induced by $Y_i$ on its unchanged part.
+The two exposed boundaries have the opposite orientations to those of
+the removed caps, so the reversing map gives an oriented gluing.
+In particular every retained $\tau_i$ is still positive for the
+boundary orientation.
+Map the cylinder by $(x,t)\mapsto H_i(x,t)$ for $x\in\partial R_i$.
+At $t=0$ the value is $f_i(x)$, and at $t=1$ it is
+$f_{i+1}(\phi_i(x))$. Thus the maps on this finite closed cover agree
+on their intersections and give a continuous map on the union.
+
+At every step the right cap is still $R_k$, and the new left cap is
+$L_i$. Their maps have not changed. No sphere has been removed, and
+the inserted maps miss $p$. Thus the final $F$ has all the prescribed
+traces and the original local sheet at $q=q_1$.
+
+Fill the spherical holes by balls for the moment, disregarding the map.
+Between $L_1$ and $R_k$ there is a succession of surface products.
+To see that they give one product, suppose the right end of one is
+identified with the left end of the next via $u$. Use a common model for the surface, and normalize each left end to
+the identity. If the first product coordinate takes the right marking $x$ to $(1,r(x))$, change the second surface coordinate by
+$r u^{-1}$. Rescale the two interval coordinates to $[0,1/2]$ and
+$[1/2,1]$. In coordinates, the two formulas are
+\[
+ (t,z)\longmapsto(t/2,z),\qquad
+ (t,z)\longmapsto((1+t)/2,r u^{-1}(z)).
+\]
+The two images meet only at height $1/2$. There the formulas identify
+precisely the pairs on the graph of the end identification.
+The resulting continuous bijection to the product is a homeomorphism
+by compactness. Its new right marking is unrestricted, so the process
+iterates. Absorbing half the product into each cap gives the asserted
+splitting of $M$.
+
+Finally, take a basepoint in $R_k$. Since this cap carries $s$, its
+composite map into $N$ induces an epimorphism. This map factors through
+$X\setminus\{q\}$ and then through $Z$. The inclusion $Z\to N$ induces
+an injection on fundamental groups. Thus any loop class in $Z$ is
+already obtained from $R_k$ by comparing their images in $N$.
+This proves the last assertion.
+\end{proof}
+
+\next
+\section{Prescribing the paths between holes}\label{arcs}
+The individual spheres separate in $N$ and hence are nullhomologous
+there. This gives no general nullhomotopy criterion, since $N$ need
+not be simply connected. We arrange to work in $U$ instead.
+
+\begin{lemma}\label{paths}
+Let $a:D\to Z$ be a map with $D$ path connected and
+$a_*:\pi_1(D,b)\to\pi_1(Z,a(b))$ onto. For $x,y\in D$ and any path
+$\beta$ from $a(x)$ to $a(y)$, some path $\alpha$ from $x$ to $y$
+satisfies $a\alpha\simeq\beta$ relative to the endpoints.
+\end{lemma}
+\begin{proof}
+Write $*$ for concatenation in traversal order and a bar for path reversal.
+Choose paths $u:x\to b$ and $v:b\to y$. Take a loop $\delta$ at $b$ with
+\[
+      [a\delta]=[\overline{au}*\beta*\overline{av}].
+\]
+Then $\alpha=u*\delta*v$ has the desired property by cancellation.
+\end{proof}
+
+For each $i<k$ select an arc endpoint on sphere $i$ and one on sphere
+$i+1$, using distinct points on every intermediate sphere. The two
+images lie in $P$. Choose a joining path in $P\subset U$. Apply
+Lemma~\ref{paths} to $F^\circ$ at the basepoint of
+Proposition~\ref{joined}. The domain of $F^\circ$ is path connected, since paths can
+be rerouted around a point in a three-ball. This gives the required
+relative path classes in the punctured source.
+
+\fig[.89]{tree}{2}{Four holes joined in a chain. Only the relative homotopy classes of the arc images are prescribed. The ball on the left lies in the filled manifold.}
+
+\noindent Push the path interiors off the boundary, keeping disjoint short
+end segments in collars. By relative PL general position the paths can
+simultaneously be made disjoint properly embedded arcs $\gamma_i$ in
+$X\setminus\{q\}$. Apply \cite[Theorem~4.3 and Corollary~4.4]{Bry} to
+the disjoint union of the intervals, relative to their endpoints, using
+the collars for properness. The double-point dimension bound is
+$2\cdot1-3<0$. All these changes preserve the required classes.
+
+Choose a small closed ball $Q$ about $q$ in $\intr X$ disjoint from
+the arcs. On $X\setminus\intr Q$ the map takes values in $Z$.
+Homotope the arc maps to the chosen paths, rel endpoints, holding
+$\partial X$ and $\partial Q$ fixed. This union of arcs and boundary
+components is a subcomplex in a suitable triangulation. The homotopy
+extension property \cite[Proposition~0.16]{Hat} extends the homotopy
+with target $Z$. Paste the original map back on $Q$. The resulting
+$F':X\to N$ retains the original boundary maps and the unique sheet at
+$q$, and sends every $\gamma_i$ into $P$.
+
+\next
+\section{One extension and the degree}\label{fill}
+We finish the proof of Theorem~\ref{upper}.
+View $X$ as a subset of the closed $M$ in Proposition~\ref{joined}.
+The restored balls $B_i$ are now present as subsets of $M$, with no
+map specified on their interiors.
+
+\topic{A ball with a thin shell.}
+Since $U$ is open, $(F')^{-1}(U)$ is a neighborhood in $X$ of
+$\partial X\cup\bigcup_i\gamma_i$. Enlarge each $B_i$ by a small
+outer collar and attach thin disjoint tubes along the arcs,
+using the collared ends as attaching disks. Choose the collars and
+tubes sufficiently small that their union with the balls, denoted by
+$B$, satisfies
+\[
+ q\notin B,\qquad R=B\setminus\bigcup_{i=1}^k\intr B_i
+            \subset X,\qquad F'(R)\subset U .
+\]
+Indeed the arcs are compact and disjoint, and PL regular neighborhoods
+may be taken arbitrarily small \cite[\S3]{Bry}. The resulting $B$ is
+a ball. Starting with $B_1$, each tube joins the ball already obtained
+to a new ball along disks. Gluing two balls in this way gives a ball,
+as is seen by absorbing the tube into a collar and identifying the
+two balls with the opposite halves of a single ball. Knotting of the
+arcs in $M$ does not affect this intrinsic description.
+
+\topic{The signed boundary calculation.}
+Give $R$ the orientation from $M$, put $S=\partial B$ with its outward
+orientation, and give $S_i=\partial B_i$ the orientation from
+$\partial X$. The outward normal of $R$ at $S_i$ points into $B_i$,
+so $\partial R$ consists of $S$ and these $S_i$ with exactly these signs.
+Write $b=F'|_R:R\to U$. The boundary of the relative fundamental class
+of $R$ maps to zero in $H_2(U;\Z)$ \cite[\S3.3]{Hat}. Thus
+\[
+         (b|_S)_*[S]+\sum_i(b|_{S_i})_*[S_i]=0 .
+\]
+By the prescribed traces, the inner sum is the image of the entire
+oriented boundary of $P^{-}$ under its inclusion in $U$. It too vanishes,
+using the same relative fundamental class calculation on $P^{-}$.
+Consequently $(b|_S)_*[S]=0$ \emph{in $H_2(U;\Z)$}.
+
+Since $U$ is simply connected, the Hurewicz isomorphism
+$\pi_2(U)\to H_2(U;\Z)$ \cite[Theorem~4.32]{Hat} makes $b|_S$
+nullhomotopic in $U$. A homotopy from a constant map to $b|_S$
+descends under $(t,x)\mapsto tx$ from $\I\times S^2$ to the ball
+in ball coordinates. Use this extension on $B$ and keep $F'$ on
+$M\setminus\intr B$. They agree on $S$. This replaces the map on $R$.
+
+\topic{Local degree.}
+The pasted map $f:M\to N$ still has $f^{-1}(p)=\{q\}$ and is a local
+homeomorphism at $q$. The induced map on local third homology is an
+isomorphism by excision. The fundamental classes restrict to local
+generators \cite[Theorems~2.20 and 3.26]{Hat}. In the commutative square
+\[
+\begin{array}{ccc}
+ H_3(M) & \xrightarrow{\ f_*\ } & H_3(N)\\
+ \big\downarrow && \big\downarrow\\
+ H_3(M,M\setminus\{q\}) & \xrightarrow{\ f_*\ } &
+ H_3(N,N\setminus\{p\})
+\end{array}
+\]
+the two vertical maps and the bottom map are therefore isomorphisms.
+Orient $M$ so that the degree is $1$. The replacement
+inside $B$ leaves the splitting of $M$ unchanged, so $g(M)\le G$.
+\hfill\qedsymbol
+
+\next
+\section{The limiting genus}\label{stable}
+
+\begin{lemma}\label{lower}
+If $M\to_1 N$, then $r(N)\le r(M)\le g(M)$.
+In particular $r(N)\le d(N)$.
+\end{lemma}
+\begin{proof}
+Choose a degree-one map $f$ and let $\widetilde N\to N$ be the
+connected cover corresponding to $f_*\pi_1M$, so that $f$ lifts.
+If the cover has infinitely many sheets, $\widetilde N$ is noncompact
+and $H_3(\widetilde N;\Z)=0$, contradicting degree one. If there
+are $a$ sheets, orient the cover by pullback. Its degree is $a$,
+so $a$ divides one. Thus $f_*$ is onto
+\cite[Proposition~3.29 and \S3.3, Exercise~10]{Hat}.
+
+The resulting epimorphism gives $r(N)\le r(M)$ by taking images of
+generators. For the other
+inequality, take a minimum splitting of $M$. Starting with one
+handlebody, one obtains $M$ by attaching two-handles along a complete
+meridian system of the other and then a three-handle. Thus the fundamental
+group of the first handlebody, free of rank $g(M)$, surjects onto $\pi_1M$.
+Minimizing over the sources proves the last claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{limit}]
+By van Kampen and Grushko's theorem \cite{Gru}, applied successively,
+\[
+          r(N_k)=\rank\Bigl(\mathop{\ast}_{i=1}^k\pi_1Y\Bigr)
+                   =k\,r(Y).
+\]
+To bound $r(N_k)$ from above it suffices to take the union
+of the generating sets, as in \S\ref{strategy}. Grushko's theorem supplies
+the reverse inequality. Lemma~\ref{lower} and Theorem~\ref{upper}
+now give, for $k\ge2$,
+\[
+       k\,r(Y)\le d(N_k)\le k\,r(Y)+g(Y).
+\]
+Dividing by $k$ bounds $d(N_k)/k$ between $r(Y)$ and
+$r(Y)+g(Y)/k$. Both bounds tend to $r(Y)$.
+\end{proof}
+
+\topic{How large can the increase be?}
+For a fixed target $N$, the largest possible value of $g(N)-g(M)$
+among all $M\to_1 N$ is $g(N)-d(N)$, since the minimum is attained.
+Additivity and Corollary~\ref{limit} give
+\[
+ k\bigl(g(Y)-r(Y)\bigr)-g(Y)
+ \ \le\ g(N_k)-d(N_k)\
+ \le\ k\bigl(g(Y)-r(Y)\bigr).
+\]
+Thus every strict rank--genus gap yields examples, with an increase per
+summand tending to precisely that gap. For the Boileau--Zieschang
+choice the increase lies between $k-3$ and $k$. The estimate for $k=4$
+requires only an upper bound on the source genus. It does not determine
+the minimum genus of a source for that target.
+
+If $r(Y)=g(Y)$, the identity map and the lower bound give
+$d(N_k)=g(N_k)$ for every $k$. More generally, the same lower bound
+excludes a counterexample with any target $N$ satisfying $r(N)=g(N)$.
+Thus among families of repeated sums, a strict rank--genus gap in the
+summand is both necessary and sufficient for an increase to occur for
+some $k$.
+
+\topic{Scope.}
+The argument uses the summing spheres twice, to separate the copies of
+the punctured summand and to provide the simply connected region for
+the final extension. A gap $r(Y)<g(Y)$ alone does not supply this
+geometry for the single target $Y$.
+
+\next
+\markright{References}
+\phantomsection\pdfbookmark[1]{References}{refpage}
+\begingroup
+\normalsize
+\begin{thebibliography}{BSS}
+\setlength{\itemsep}{.9em}
+\bibitem[BSS]{BSS}
+D.~Bachman, S.~Schleimer and E.~Sedgwick,
+\href{https://doi.org/10.2140/agt.2006.6.171}{Sweepouts of amalgamated
+3-manifolds}. \emph{Algebr. Geom. Topol.} \textbf{6} (2006), 171--194.
+See the \href{https://msp.org/agt/2006/6-1/agt-v6-n1-p06-p.pdf\#page=1}{opening paragraph}
+for additivity and classical sources.
+
+\bibitem[K3]{K3}
+R.~\.Inan\c{c} Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\href{https://doi.org/10.1090/surv/295}{\emph{K3: A New Problem List in
+Low-Dimensional Topology}}. Mathematical Surveys and Monographs
+\textbf{295}, American Mathematical Society, Providence, RI, 2026.
+\href{https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf\#page=155}{Problem~3.33},
+proposed and recorded by T.~Li, pp.~155--156 of the preliminary version.
+
+\bibitem[BW]{BW}
+M.~Boileau and S.~Wang,
+\href{https://msp.org/agt/2005/5-4/agt-v5-n4-p07-p.pdf}{Degree one maps
+between small 3-manifolds and Heegaard genus}.
+\emph{Algebr. Geom. Topol.} \textbf{5} (2005), 1433--1450.
+
+\bibitem[BZ]{BZ}
+M.~Boileau and H.~Zieschang,
+\href{https://doi.org/10.1007/BF01388469}{Heegaard genus of closed
+orientable Seifert 3-manifolds}. \emph{Invent. Math.} \textbf{76}
+(1984), 455--468.
+
+\bibitem[Bry]{Bry}
+J.~L.~Bryant,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/pltop.pdf}{Piecewise linear topology}.
+In R.~J.~Daverman and R.~B.~Sher (eds.), \emph{Handbook of Geometric
+Topology}, North-Holland, Amsterdam, 2002, 219--259. References to
+theorem numbers use the linked version.
+
+\bibitem[Cal]{Cal}
+D.~Calegari, \href{https://sschleimer.warwick.ac.uk/Teach/2018_3MFDS/References/Calegaris_notes.pdf}{\emph{Notes on 3-manifolds}}.
+University of Chicago lecture notes, Winter 2014. See pp.~22--23
+for handlebodies and Heegaard splittings.
+
+\bibitem[Gru]{Gru}
+I.~A.~Grushko, On the bases of a free product of groups.
+\emph{Mat. Sb. (N.S.)} \textbf{8} (50) (1940), 169--182 (Russian).
+See also \cite[pp.~13--14]{Cal} for a proof of the rank formula.
+
+\bibitem[Hat]{Hat}
+A.~Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{\emph{Algebraic Topology}}.
+Cambridge University Press, Cambridge, 2002.
+See also \S1.A for graphs and \S2.B for invariance of domain.
+
+\bibitem[Hat3]{Hat3}
+A.~Hatcher, \href{https://sschleimer.warwick.ac.uk/Teach/2021_3MFDS/References/2007notes_on_basic_three-manifold_topology.pdf\#page=11}{\emph{Notes on Basic 3-Manifold Topology}}.
+Lecture notes, \S1.1, especially the discussion of the connected sum
+operation.
+
+\bibitem[Hen]{Hen}
+S.~Hensel, \href{https://www.math.lmu.de/~hensel/papers/hno4.pdf\#page=21}{A primer on handlebody groups}.
+In \emph{Handbook of Group Actions}, vol.~V, Adv. Lect. Math.
+\textbf{48}, International Press, 2020, 143--177.
+See Theorem~6.3 in the linked version.
+
+\bibitem[Li]{Li}
+T.~Li, \href{https://doi.org/10.1112/topo.12253}{Heegaard genus, degree-one
+maps, and amalgamation of 3-manifolds}. \emph{J. Topol.}
+\textbf{15} (2022), 1540--1579.
+See also \href{https://arxiv.org/pdf/2007.14534\#page=2}{\S1 of the preprint}.
+
+\bibitem[Moi]{Moise}
+E.~E.~Moise, \href{https://doi.org/10.2307/1969769}{Affine structures in
+3-manifolds. V. The triangulation theorem and Hauptvermutung}.
+\emph{Ann. of Math.} (2) \textbf{56} (1952), 96--114.
+
+\bibitem[Pie]{Pie}
+R.~Piergallini,
+\href{https://mat.unicam.it/piergallini/home/papers/hspheres.pdf\#page=5}{Covering homotopy 3-spheres}.
+\emph{Comment. Math. Helv.} \textbf{67} (1992), 287--292.
+The Boileau--Zieschang examples are described in the last paragraph
+of \S2.
+\end{thebibliography}
+\endgroup
+
+\end{document}
