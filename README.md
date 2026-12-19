@@ -1,8 +1,8 @@
 # Mathematics
 
-[Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/) · [Lean proofs](lean/)
+[Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/) · [Number theory](number-theory/) · [Lean proofs](lean/)
 
-This repository contains 28 research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other six manuscripts cover binary 3-SAT and the isotopy of surfaces and surface links.
+This repository contains 30 research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other eight manuscripts cover binary 3-SAT, the isotopy of surfaces and surface links, and shifted prime correlations.
 
 ## Tensor Geometry and Classical Complexity
 
@@ -46,6 +46,15 @@ The closed case in three-space addresses [Problem 3.32 in the Kirby problem list
 **[Degree-one maps that increase Heegaard genus](geometric-topology/degree-one-maps/degree-one.pdf)** · [Reading guide and source](geometric-topology/degree-one-maps/) · [Lean project](lean/kirby-3-33/) · [External hypotheses](lean/kirby-3-33/INPUTS.md)
 
 Can a degree-one map between closed orientable three-manifolds increase Heegaard genus? The preprint proposes a counterexample to [Problem 3.33 in *K3*](https://bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/b/22144/files/2026/04/K3-problem-list-watermarked.pdf#page=155) with source genus at most **11** and target genus **12**. The construction gives arbitrarily large increases for reducible targets. For a connected sum of many copies of a fixed manifold, the least possible source genus per copy tends to the rank of the summand’s fundamental group. The companion Lean proofs establish the repeated-sum results under explicit geometric and numerical hypotheses.
+
+## Number theory
+
+How much can divisor sums tell us about pairs of primes two units apart? Two [research drafts on shifted prime correlations](number-theory/) approach this question independently.
+
+- [A spectral estimate for shifted Möbius divisor correlations](number-theory/papers/divisor-correlation.pdf) proposes an estimate for larger divisors of $n$ and $n+2$. For equally sized divisors, the proposed range extends up to exponents strictly below $4/7$.
+- [Unitary divisors and a reflection identity for shifted prime correlations](number-theory/papers/unitary-reflection.pdf) relates the prime-pair average to a signed average over pairs of composites. The sign of that average remains the central difficulty.
+
+Both drafts await independent review. Neither proves the twin prime conjecture or improves the bound on prime gaps.
 
 ## Reading the formal proofs
 

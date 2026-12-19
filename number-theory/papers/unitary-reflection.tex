@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.00in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{1D3043}
+\definecolor{accent}{HTML}{126561}
+\definecolor{smoke}{HTML}{495D6C}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{smoke}\shorttitle}
+\fancyhead[R]{\footnotesize\sffamily\color{smoke}19 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{smoke}Research manuscript \enspace / \enspace Draft for review}
+\fancyfoot[R]{\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.22em}
+\setlength{\emergencystretch}{1.9em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\eph}{\mathrm{e}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\varphi}
+\newcommand{\titling}[1]{\thispagestyle{opening}\noindent{\small\sffamily\bfseries\color{accent} ANALYTIC NUMBER THEORY \hfill 19 DECEMBER 2026}\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries #1\par}\vspace{5pt}
+\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par\vspace{3pt}}
+\newcommand{\synopsis}[1]{\begingroup\small\noindent{\sffamily\bfseries\color{accent}Abstract.}\enspace #1\par\endgroup\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\textbf{Provenance.} This draft was generated with OpenAI Codex in response to a research question. No human authorship or independent verification is asserted. The arguments require review before submission.\par}
+
+\newcommand{\shorttitle}{Unitary divisors and shifted prime correlations}
+\hypersetup{pdftitle={Unitary divisors and a reflection identity for shifted prime correlations}}
+\newcommand{\av}[2]{\mathcal C_h(#1,#2)}
+\newcommand{\mt}{\mu_{\!*}}
+\newcommand{\Lp}{\Lambda_{\!*}}
+\newcommand{\up}{\mathbin{\|}}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\begin{document}
+\titling{Unitary divisors and a reflection identity\\[2pt] for shifted prime correlations}
+\synopsis{For a fixed nonzero even shift $h$ we give an explicit signed function $E$ that vanishes on every integer with an odd number of distinct prime divisors, including all prime powers. We show that its shifted correlation on a smooth dyadic interval differs from the corresponding von Mangoldt correlation by $O_\eps((\log X)^{-2+\eps})$ after division by $X$. Both coordinates use the same function, defined without a scale parameter. The proof combines a unitary divisor decomposition with the fixed-residue theorem of Bombieri, Friedlander and Iwaniec and a bilinear Kloosterman fraction estimate. The error is summable over dyadic scales. The resulting correlation still has signs, and a positive lower bound for shift two remains open.}
+\section{The transfer}
+Write $\omega(m)$ for the number of distinct prime divisors of $m$ and put $\mt(m)=(-1)^{\omega(m)}$. A divisor $d\up m$ is \emph{unitary} if $d\mid m$ and $(d,m/d)=1$. Define
+\begin{equation}\label{eq:E}
+ E(m)=\sum_{d\up m}\mt(d)\left|\tfrac12\log m-\log d\right|.
+\end{equation}
+The summands come in complementary pairs. If $\omega(m)$ is odd their signs are opposite, so $E(m)=0$. For coprime prime powers $a,b>1$ one has $E(ab)=2\log\min(a,b)$. Both signs really occur. For example, $E(210)=-2\log4$ and $E(212)=2\log4$.
+
+Fix a nonzero even integer $h$, a real $W\in C_c^\infty((1,2))$ of integral one, and put $L=\log X$. The subscript $X$ is suppressed in
+\[
+ \av{f}{g}=\frac1X\sum_{m\ge1,\ m+h>0}W(m/X)f(m)g(m+h).
+\]
+Let $\Lambda$ be the usual von Mangoldt function.
+\begin{theorem}\label{thm:transfer}
+For every $\eps>0$, as $X\to\infty$,
+\begin{equation}\label{eq:transfer}
+ \av{E}{E}=\av{\Lambda}{\Lambda}+O_{h,W,\eps}(L^{-2+\eps}).
+\end{equation}
+\end{theorem}
+For $h=2$ and $W\ge0$, a lower bound $\av{E}{E}\ge L^{-2+\delta}$ for any fixed $\delta>0$ on an unbounded sequence of scales would prove the twin prime conjecture. This follows by taking $\eps<\delta$ and removing proper powers. Our argument does not give this lower bound.
+
+\newpage
+\subsection{Context and motivation}
+The starting point is local degree. Give one line to each prime $p\mid m$ with weight $v_p(m)\log p$. This weight is the logarithm of the full local index for multiplication by $m$ on a rank-one lattice, as suggested by the local indices in the adelic filtration model of \cite{Lean}. A subset of the lines has total weight $\log d$ for a unitary divisor $d$. The sign of an exterior power is $(-1)^{\omega(d)}$. Expression \eqref{eq:E} is the alternating sum of distances from the middle of the grading. The use of full powers makes the top degree exactly $\log m$. Only elementary rank-one indices are needed here.
+
+Pouly \cite[Section 5.4]{Pouly} reconstructs the prime-pair defect using Fourier observations on even Liouville parity with a prime weight at the other position. The reflected triangular function in that work is closely related to \eqref{eq:E}. Here we use parity of the number of \emph{distinct} prime factors, perform the transfer at both positions, and use the sharp middle of each grading. The quantitative error in \eqref{eq:transfer} comes from a short range of moduli near the square root. The proof requires no hypothesis on zeros.
+
+\section{Splitting the middle}
+For $m>1$ put
+\[
+ T(m)=\sum_{d\up m}\mt(d)\pos{\log(\sqrt m/d)},\qquad
+ \Lp(m)=\1_{\{\omega(m)=1\}}\log m ,
+\]
+where $x_+=\max(0,x)$. The second function is the unitary von Mangoldt function \cite[(29)]{MT}. The elementary identity
+\[
+ \sum_{d\up m}\mt(d)d^{-z}=\prod_{p\mid m}\big(1-p^{-v_p(m)z}\big)
+\]
+gives a zero constant term and linear coefficient $\Lp(m)$ at $z=0$. Since $|x|=2x_+-x$, this yields the exact relations
+\begin{equation}\label{eq:split}
+ E=2T-\Lp,\qquad T=(\Lp+E)/2,\qquad \Lp(m)E(m)=0 .
+\end{equation}
+One may set all functions to zero at 1. Only $O(\sqrt X)$ proper prime powers occur in the window and its translate. All our weights are bounded by $O(L\tau(m))$ there, where $\tau$ counts divisors. Thus changing $\Lp$ to $\Lambda$ in any pairing costs $O_\eps(X^{-1/2+\eps})$. This argument works for negative shifts too.
+
+Put
+\[
+ \nu_h(p)=\#\{0,-h\bmod p\},\qquad
+ \Sg(h)=\prod_p\frac{1-\nu_h(p)/p}{(1-1/p)^2}.
+\]
+\begin{proposition}\label{prop:three}
+For every $A>0$ and every $\eps>0$ we have
+\begin{align}
+ \av{T}{T}&=\Sg(h)+O_{h,W,A}(L^{-A}), \label{eq:TT}\\
+ \av{T}{\Lambda}&=\Sg(h)+O_{h,W,\eps}(L^{-2+\eps}),\label{eq:TL}\\
+ \av{\Lambda}{T}&=\Sg(h)+O_{h,W,\eps}(L^{-2+\eps}).\label{eq:LT}
+\end{align}
+\end{proposition}
+By \eqref{eq:split}, the difference on the two sides of \eqref{eq:transfer} is
+\[
+ 4\av{T}{T}-2\av{T}{\Lambda}-2\av{\Lambda}{T}
+ + O_\eps(X^{-1/2+\eps}).
+\]
+The main terms cancel. It remains to prove Proposition~\ref{prop:three}.
+
+\section{Opening the unitary conditions}
+M\"obius inversion gives
+\[
+ \1_{d\up m}=\sum_{a\mid d}\mu(a)\1_{ad\mid m}.
+\]
+In every nonzero term write $r=ad$. Then $a^2\mid r$ and $a$ is squarefree, so $a\mid j(r)$ where $j(r)=\prod_{p^2\mid r}p$. Fix a large $B$, depending on the desired saving, and retain only $j(r)\le L^B$. For terms with positive weight we have
+\begin{equation}\label{eq:range}
+ r\le\sqrt{3X}L^B,\qquad
+ \sum_{ad=r,\ a\mid d}|\mu(a)|\le\tau(j(r))=L^{o(1)}.
+\end{equation}
+
+On the integer side a dropped term requires $m$ to have a square divisor $k^2$ with $k>L^B$. There are $O(X L^{-B})$ such integers up to $3X$, by summing $3X/k^2$. This bound applies to either translate. The sum of absolute values in an opened $T(m)$ is $O(L\tau(m)^2)$. By Cauchy--Schwarz twice, the loss in each correlation is $O(L^{130-B/2})$, since
+\[
+ \sum_{m\le3X}\tau(m)^8\le \sum_{m\le3X}\tau_{256}(m)\ll XL^{255}.
+\]
+Here $\tau_k$ counts ordered $k$-fold factorizations. For the pointwise inequality at $p^j$, encode an eight-tuple of integers between 0 and $j$ by the counts of its $256$ possible level sets at heights $1,\ldots,j$. Those counts sum to $j$ and determine the eight-tuple.
+
+In the density computations below, a single modulus contributes at most $1/\ph(r)$, where $\ph$ is Euler's totient. Two moduli contribute at most $|h|/(rs)$. We have
+\[
+ \sum_{r\le3X}\frac{\tau(j(r))j(r)^{1/2}}{\ph(r)}\ll L,
+\]
+by a product with factors $1+1/p+O(p^{-3/2})$. This proves that restoring the omitted moduli after taking densities costs $O_h(L^{4-B/2})$. Before truncation $r=ad\le d^2\le3X$, as required. Choose $B$ sufficiently large in both estimates.
+
+
+\subsection{A common endpoint}
+The sharp cutoff can be handled without solving a different distribution problem for every modulus. On both windows write
+\begin{equation}\label{eq:layer}
+ \pos{\log(\sqrt m/d)}
+  =\int_1^{\sqrt{3X}}\1_{d\le R}\1_{m\ge R^2}\,\frac{dR}{R}.
+\end{equation}
+At fixed $R$ the modulus coefficient is
+\[
+ c_r(R)=\1_{j(r)\le L^B}
+     \sum_{\substack{ad=r,\ a\mid d\\d\le R}}\mu(a)\mt(d).
+\]
+It is bounded by $L^{o(1)}$ uniformly by \eqref{eq:range}. The other indicator in \eqref{eq:layer} is independent of $r$.
+
+\section{The two estimates with a prime weight}
+For \eqref{eq:TL} the modulus condition $r\mid m$ puts $m+h$ in the class $h\bmod r$. For \eqref{eq:LT} it puts $m$ in the class $-h\bmod r$. If $(r,h)>1$ the only possible contributions are powers of primes dividing $h$. Their total can be dropped by the divisor bound. For the remaining moduli we claim that the weighted counts can be replaced by the integral over the real window, including its threshold, divided by $\ph(r)$.
+
+Let $D=\sqrt X/L^C$ for a sufficiently large fixed $C$. For $r\le D$ use the Bombieri--Vinogradov theorem \cite[Theorem 17.1]{Ked} with arbitrary logarithmic saving. This absorbs the factor $L^{o(1)}$ in \eqref{eq:range} and the entire integral in \eqref{eq:layer}, of mass $O(L)$.
+
+For $D<r\le\sqrt{3X}L^B$ we use the fixed-residue estimate of Bombieri, Friedlander and Iwaniec \cite[Theorem 1.1]{Fio}. For fixed $b\ne0$, $t\ge y\ge3$, $Q^2\le ty$, it gives
+\begin{equation}\label{eq:bfi}
+ \sum_{\substack{Q\le r<2Q\\(b,r)=1}}
+ \left|\psi(t;r,b)-\frac{t}{\ph(r)}\right|
+ \ll_b t\left(\frac{\log y}{\log t}\right)^2(\log\log t)^{C_0}
+\end{equation}
+with $C_0$ absolute and $\psi(t;r,b)=\sum_{n\le t,\ n\equiv b\bmod r}\Lambda(n)$. Taking $y$ to be a sufficiently large fixed power of $L$ gives $O_{h,B,C}(XL^{-2}(\log L)^{O(1)})$ for each block, uniformly at common endpoints $t\asymp X$. A subinterval of a block obeys the same bound. By \eqref{eq:layer}, at each fixed $R$ the real window after cutting by the threshold is the same for every modulus. Partial summation against $W$ uses \eqref{eq:bfi} at common endpoints and integrates the bound against a measure of bounded total variation.
+
+The crucial saving is that $r>D$ implies $d=r/a>\sqrt X/L^{B+C}$. The part of \eqref{eq:layer} still needed has mass $O_{B,C}(\log L)$. The number of dyadic blocks is also $O_{B,C}(\log L)$. Consequently the combined normalized error is $O_{h,W,\eps}(L^{-2+\eps})$. This proves both replacements.
+
+\section{The estimate with two truncated weights}
+For fixed $R_1,R_2$ in \eqref{eq:layer}, cut $W(m/X)$ at the single lower threshold $\max(R_1^2,R_2^2-h)$. Smooth the cut over an interval of length $X/L^H$ for an arbitrarily large fixed $H$. The change costs $O_W(L^{130-H/2})$ after integration and normalization, using the divisor moments of Section~3 on this short interval. For clarity, at fixed thresholds bound each opened count absolutely by $\tau(m)^2$, then integrate both $dR_i/R_i$ at total cost $O(L^2)$. The change on the density side costs $O_{h,W}(L^{4-H})$. Write $w$ for the resulting scaled smooth window. Its $i$th derivative is $O_{i,W}(L^{Hi})$ and its support stays in a fixed compact subinterval of $(0,\infty)$.
+
+The conditions $r\mid m$ and $s\mid m+h$ select one progression modulo $[r,s]$ exactly when $g=(r,s)$ divides $h$, with $[r,s]$ the least common multiple. For each $g\mid |h|$ write $r=ga$, $s=gq$, $(a,q)=1$. With $\eph(x)=\exp(2\pi i x)$ and $\widehat w(\xi)=\int w(t)\eph(-t\xi)\,dt$, Poisson summation gives
+\begin{equation}\label{eq:poisson}
+ \frac{X}{gaq}\sum_{k\in\Z}
+   \widehat w\left(\frac{kX}{gaq}\right)
+   \eph\left(-\frac hg k\frac{\bar a}{q}\right).
+\end{equation}
+Here $\bar a$ is an inverse modulo $q$, with the phase taken as 1 when $q=1$. The zero frequency gives the desired density integral.
+
+For the other frequencies we may assume
+\[
+ rs\ge X/L^{H+4},\qquad 1\le |k|\le L^{H+2B+6}.
+\]
+Indeed, $\widehat w(\xi)\ll_{j,W} L^{Hj}|\xi|^{-j}$ for each positive integer $j$. For small $rs$ the argument has modulus at least $|k|L^{H+4}$. Elsewhere use $rs\le3XL^{2B}$ to sum the tail. The prefactors $X/[r,s]$ summed with the absolute coefficients cost $O_{h}(XL^{2+o(1)})$, so either discarded range saves any prescribed power of $L$.
+
+To avoid a joint sharp cut on $rs$, discard only whole dyadic boxes whose upper product endpoint lies below $X/L^{H+4}$. In all retained boxes the two lengths $M,N$ of $a,q$ are $\sqrt X L^{O(1)}$ by \eqref{eq:range}. At fixed $k$ the smooth factor in \eqref{eq:poisson} separates at polylogarithmic cost. Indeed, multiply by smooth cutoffs in $a/M,q/N$ supported on a fixed box and equal to 1 on the intervals of summation. A fixed number of derivatives of
+\[
+ \frac{X}{gaq}\widehat w\left(\frac{kX}{gaq}\right)
+\]
+in the scaled variables have size $L^{O(1)}$. Fourier expansion on a larger fixed box gives an absolutely summable series of separate factors with this total cost. The coefficients $c_{ga}(R_1),c_{gq}(R_2)$ already separate.
+
+Apply Bettin and Chandee \cite[Theorem 1]{BC} with the third variable supported at 1 and integer multiplier $-hk/g$. The two coefficient norms together cost $X^{1/2+o(1)}$. The factor $(1+|hk/g|/(MN))^{1/2}$ is bounded. The remaining bracket is, up to $X^{o(1)}$,
+\[
+ (MN)^{7/20}(M+N)^{1/4}+
+ (MN)^{3/8}(M+N)^{1/8}
+ \ll X^{7/20+1/8+o(1)}+X^{3/8+1/16+o(1)}.
+\]
+The raw sum is $O(X^{39/40+o(1)})$ even after summing all blocks and frequencies and integrating both thresholds. The smoothing and truncation errors may be made $O(XL^{-A})$. This proves the two-modulus replacement.
+
+\section{Computing the densities}
+Restore the omitted terms as justified in Section~3. At a fixed real $x$ in the window let $Y=\sqrt x$ and $Z=\sqrt{x+h}$. The weights in the real integral are $\pos{\log(Y/d)}$ and $\pos{\log(Z/e)}$. The one-modulus model has series
+\begin{align*}
+ H_1(s)&=\sum_{(d,h)=1}\mt(d)d^{-s}
+       \sum_{a\mid d}\frac{\mu(a)}{\ph(ad)}\\
+ &=\prod_{p\nmid h}\left(1-\sum_{j\ge1}p^{-j(1+s)}\right)
+ =\frac{G_1(s)}{\zeta(1+s)} .
+\end{align*}
+This uses $1/\ph(p^j)-1/\ph(p^{j+1})=p^{-j}$ for $j\ge1$. At $s=0$ the local factor of $G_1$ for $p\nmid h$ is $(1-1/(p-1))/(1-1/p)$, and for $p\mid h$ it is $(1-1/p)^{-1}$. Hence $G_1(0)=\Sg(h)$.
+
+The two-modulus model has series
+\[
+ H_2(s,t)=
+ \sum_{d,e\ge1}\frac{\mt(d)\mt(e)}{d^s e^t}
+ \sum_{\substack{a\mid d,\ b\mid e\\(ad,be)\mid h}}
+ \frac{\mu(a)\mu(b)}{[ad,be]} .
+\]
+At each prime $p$ let $N$ be Haar-uniform in $\Z_p$, let $i=v_p(N)$ and $j=v_p(N+h)$. The Euler factor of $H_2$ is
+\[
+ \mathbb E\big[(1-\1_{i\ge1}p^{-is})(1-\1_{j\ge1}p^{-jt})\big].
+\]
+Indeed the inner sums impose exact valuations by inclusion and exclusion, and the simultaneous divisibilities have the stated congruence density. For $p\nmid h$ at most one valuation is positive, so the factor is
+\[
+ 1-(1-1/p)\sum_{\ell\ge1}\big(p^{-\ell(1+s)}+p^{-\ell(1+t)}\big).
+\]
+At every prime the value at zero is the probability that both valuations are zero, namely $1-\nu_h(p)/p$. Thus
+\[
+ H_2(s,t)=\frac{G_2(s,t)}{\zeta(1+s)\zeta(1+t)},\qquad
+ G_2(0,0)=\Sg(h).
+\]
+The series $H_1,H_2$ are first taken in open right half-planes. The coefficients of $G_1,G_2$ are absolutely summable with power weight $1/8$ in each variable. At $p\nmid h$, division by the factors $1-p^{-1-s}$ and, when applicable, $1-p^{-1-t}$ cancels all terms of degree one up to a further $1/p$. The remaining geometric series start at total degree two. At each of the finitely many $p\mid h$ use $\min(i,j)\le v_p(h)$ and the geometric tail of $\max(i,j)$.
+
+Finally, the prime number theorem with its classical zero-free-region remainder implies, for any $A>0$,
+\[
+ B(y)=\sum_{d\le y}\frac{\mu(d)}d\log(y/d)
+      =1+O_A((\log y)^{-A})\qquad(y\ge2).
+\]
+This follows by partial summation of the Mertens function bound and the value and derivative of $1/\zeta(1+s)$ at zero. For $y<2$ the function is bounded, and for $y<1$ it vanishes. In the two-modulus model, if $g_2(i,j)$ are the coefficients of $G_2$, the desired density sum is
+\[
+ \sum_{i,j}g_2(i,j)B(Y/i)B(Z/j)=\Sg(h)+O_{A,h}(L^{-A}).
+\]
+Split at $i,j\le X^{1/4}$ and use the absolute power weight on the complement. The one-variable calculation is the same with a single factor $B$. Integration against $X^{-1}W(x/X)\,dx$ proves Proposition~\ref{prop:three} and hence Theorem~\ref{thm:transfer}. \hfill$\square$
+
+
+\section{Consequences and limitations}
+\subsection{Sharp intervals and a convergent series}
+The proof also works with $W=\1_{(1,c]}$, $1\le c\le2$, uniformly in $c$, taking the main terms in Proposition~\ref{prop:three} to be $(c-1)\Sg(h)$. Indeed Section~4 uses only bounded variation and common endpoints. In Section~5 smooth both ends of the intersection interval over $X/L^H$, for instance by convolution with a smooth probability kernel. The cost is bounded by the same two exceptional intervals even when their lengths exceed that of the intersection. The estimates of Section~6 are uniform throughout the enlarged window.
+
+\newpage
+\begin{corollary}\label{cor:series}
+For each fixed nonzero even $h$ the series
+\[
+ \sum_{\substack{m\ge1\\m+h>0}}
+ \frac{E(m)E(m+h)-\Lambda(m)\Lambda(m+h)}{m}
+\]
+converges in its natural order. Its tail from $x$ onwards is $O_{h,\eps}((\log x)^{-1+\eps})$ for every $0<\eps<1$. The same tail estimate with an extra factor $1+|s|$ holds for the denominator $m^s$ on $\Re s\ge1$.
+\end{corollary}
+\begin{proof}
+The sharp-interval estimate bounds all partial sums on $(Y,2Y]$ by $O_{h,\eps}(Y(\log Y)^{-2+\eps})$. Partial summation against $m^{-s}$ bounds each dyadic block by $O_{h,\eps}((1+|s|)(\log Y)^{-2+\eps})$ on the indicated half-plane. Sum over $Y=2^j x$.
+\end{proof}
+In particular, unboundedness above of the partial sums of $\sum E(m)E(m+2)/m$ would suffice for infinitely many twins. The terms with at least one proper prime power in the von Mangoldt sum are absolutely summable by the elementary counting bound.
+
+\subsection{What positivity would have to control}
+Put $A_X=\av{\Lambda}{\Lambda}$. The full matrix on the two disjointly supported functions has the form
+\begin{equation}\label{eq:matrix}
+ \begin{pmatrix}
+ \av{\Lp}{\Lp}&\av{\Lp}{E}\\
+ \av{E}{\Lp}&\av{E}{E}
+ \end{pmatrix}
+ =
+ \begin{pmatrix}
+ A_X&2\Sg(h)-A_X\\
+ 2\Sg(h)-A_X&A_X
+ \end{pmatrix}
+ +O_{h,W,\eps}(L^{-2+\eps})
+\end{equation}
+entrywise by \eqref{eq:split} and Proposition~\ref{prop:three}. This is a correlation across a translation. It need not be a Gram matrix. Assuming positive semidefiniteness up to $o(1)$ would already give $A_X\ge \Sg(h)-o(1)$ by testing $(1,-1)$. None of the three mean value estimates proves this.
+
+\subsection{The first two nonzero cases}
+Let $a_1\le\cdots\le a_r$ be the logs of the full prime powers dividing $m$ and $H=(\sum a_i)/2$. For $r\ge3$ one has $E(m)=0$ if $a_r\ge H$. In fact, after fixing whether the last power is present, the absolute value in \eqref{eq:E} is affine in the sum of the selected remaining weights. The alternating sum in at least two remaining variables kills it.
+
+For $r=2$ the answer is $2a_1$. For $r=4$ one has
+\[
+ E(m)=-4\min\{a_1,(H-a_4)_+\}.
+\]
+It suffices to consider $a_4<H$. Pair complementary subsets, taking the empty set, the four singletons and the three pairs containing the first weight. The first two pair sums $a_1+a_2,a_1+a_3$ are at most $H$, so
+\[
+ E(m)/2=-H+(H-a_1-a_2)+(H-a_1-a_3)+|H-a_1-a_4|.
+\]
+This is $-2\min(a_1,H-a_4)$ as claimed. Thus a two-factor term paired with a balanced four-factor term contributes negatively.
+
+\newpage
+\subsection{A finite check for shift two}
+The accompanying Python program evaluates \eqref{eq:E} by direct enumeration and independently by \eqref{eq:split} with the inversion of Section~3. Both methods agree to absolute tolerance $10^{-10}$ on $2\le m\le25001$. For the averages the program uses a bump proportional to $\exp(1-1/(1-t^2))$ for $|t|<1$, zero otherwise, where $t=(m/X-1.5)/0.45$, and divides by the sum of the weights. The last two columns are the means of the positive and negative parts of $E(m)E(m+2)$, both recorded as nonnegative numbers.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$X$ & $\mathcal C_2(\Lambda,\Lambda)$ & $\mathcal C_2(E,E)$ & $\mathcal C_2(T,T)$ & Positive & Negative\\
+\midrule
+$10^5$&1.324257&1.830604&1.584312&3.124217&1.293614\\
+$10^6$&1.349671&1.523824&1.413278&3.152508&1.628685\\
+$10^7$&1.321957&1.356191&1.334201&3.184950&1.828758\\
+$10^8$&1.317609&1.291125&1.306331&3.249805&1.958680\\
+$3\cdot10^8$&1.319706&1.285589&1.303162&3.288726&2.003137\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $X=3\cdot10^8$ the part with two distinct factors at both positions contributes $2.760285$. The part with two at exactly one position contributes $-1.703657$ and the rest $0.228960$, up to rounding. The discrepancy between the full reflected and prime averages changes sign in these examples. No extrapolation from the table is used in the proofs.
+\disclosure
+
+\begin{thebibliography}{99}\small
+\bibitem{BC} S. Bettin and V. Chandee, \emph{Trilinear forms with Kloosterman fractions}, Adv. Math. \textbf{328} (2018), 1234--1262. \href{https://arxiv.org/abs/1502.00769}{arXiv:1502.00769}.
+\bibitem{BFI} E. Bombieri, J. B. Friedlander and H. Iwaniec, \emph{Primes in arithmetic progressions to large moduli. II}, Math. Ann. \textbf{277} (1987), 361--393.
+\bibitem{Fio} D. Fiorilli, \emph{On a theorem of Bombieri, Friedlander and Iwaniec}, \href{https://arxiv.org/abs/1108.0439}{arXiv:1108.0439}, Theorem 1.1, stating the estimate of \cite{BFI}.
+\bibitem{Ked} K. S. Kedlaya, \emph{Notes on analytic number theory}, \href{https://kskedlaya.org/ant/chap-bombieri.html}{Chapter 17, Theorem 17.1}.
+\bibitem{MT} P. Moree and L. T\'oth, \emph{Unitary cyclotomic polynomials}, Integers \textbf{20} (2020), A65. \href{https://arxiv.org/abs/1911.01743}{arXiv:1911.01743}.
+\bibitem{Pouly} B. Pouly, \emph{Critical divisor weights and the localisation of parity defects}, \href{https://hexagonmath.org/2611.01206v1}{Hexagon 2611.01206v1} (2026), preprint.
+\bibitem{Lean} L. Sernau, \emph{abc-lean}, simplified Lean development of work of L. Alp\"oge and collaborators, \href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Adelic/Lattices/Defs.lean}{local lattice indices, revision 6b1a33c} (2026).
+\end{thebibliography}
+\end{document}

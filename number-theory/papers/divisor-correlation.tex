@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.06in,bottom=1.00in,left=1.08in,right=1.08in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{1D3043}
+\definecolor{accent}{HTML}{126561}
+\definecolor{smoke}{HTML}{495D6C}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{smoke}\shorttitle}
+\fancyhead[R]{\footnotesize\sffamily\color{smoke}19 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{smoke}Research manuscript \enspace / \enspace Draft for review}
+\fancyfoot[R]{\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.22em}
+\setlength{\emergencystretch}{1.9em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\eph}{\mathrm{e}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\varphi}
+\newcommand{\titling}[1]{\thispagestyle{opening}\noindent{\small\sffamily\bfseries\color{accent} ANALYTIC NUMBER THEORY \hfill 19 DECEMBER 2026}\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries #1\par}\vspace{5pt}
+\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par\vspace{3pt}}
+\newcommand{\synopsis}[1]{\begingroup\small\noindent{\sffamily\bfseries\color{accent}Abstract.}\enspace #1\par\endgroup\medskip}
+\newcommand{\disclosure}{\par\medskip\noindent\textbf{Provenance.} This draft was generated with OpenAI Codex in response to a research question. No human authorship or independent verification is asserted. The arguments require review before submission.\par}
+
+\newcommand{\shorttitle}{Localisation of shifted M\"obius divisor correlations}
+\hypersetup{pdftitle={A spectral estimate for shifted Mobius divisor correlations}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mX}{\mathcal M_X}
+\newcommand{\ux}[1]{\frac{\log #1}{L}}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\begin{document}
+\titling{A spectral estimate for shifted\\[2pt] M\"obius divisor correlations}
+\synopsis{For divisor sums on $n$ and $n+2$, we estimate the error of the congruence-density model in a region beyond the elementary product threshold. In ordered logarithmic coordinates $1/2\le u\le v$, the region is $2u+5v<4$. On the diagonal the upper endpoint is $4/7$, compared with $7/13$ in a preprint of Pouly. We split one M\"obius variable and retain two smooth variables after Cauchy--Schwarz, so that a theorem of Deshouillers and Iwaniec applies. Either divisor may carry an arbitrary bounded coefficient while the other retains its M\"obius weight. As a consequence, the discrepancy in the weighted twin-prime problem can be transferred to a signed sum over pairs of proper divisors of product at most $X^{9/10+\eps}$. These limiting statements also hold for the sharp dyadic interval. A lower bound for the signed sum remains open.}
+
+\section{The estimate}
+Let $W\in C_c^\infty((1,2))$ be real with integral one, let $L=\log X$, and put $x_d=(\log d)/L$. For positive integers $d,e$ define
+\[
+ R_X(d,e)=
+ \sum_{\substack{n\in\Z\\d\mid n,\ e\mid n+2}}W(n/X)
+ -X\frac{\1_{(d,e)\mid2}}{[d,e]},
+\]
+where $[d,e]$ is the least common multiple. The second term is dictated by the Chinese remainder theorem. Write $u=\min(x,y)$ and $v=\max(x,y)$ for two real variables. Let
+\[
+ \mathcal U=\{(x,y): 1/2\le u\le v,\ 2u+5v<4\}.
+\]
+\begin{theorem}\label{thm:local}
+Fix $(x,y)\in\mathcal U$, and put $\Delta=4-2u-5v$. For $\Psi\in C_c^\infty((0,\infty)^2)$ and $\eps>0$ we have
+\begin{equation}\label{eq:dyadic}
+ \sum_e\left|\sum_d\mu(d)\Psi(d/X^x,e/X^y)R_X(d,e)\right|
+ \ll_{W,\Psi,x,y,\eps} X^{1-\Delta/8+\eps}.
+\end{equation}
+The same holds with the two roles interchanged.
+
+Each such point has an open neighbourhood $V$ and a $\delta>0$ such that, for fixed $\psi\in C_c^\infty(V)$,
+\begin{equation}\label{eq:main}
+ \sum_{d,e}\mu(d)\mu(e)\psi(x_d,x_e) R_X(d,e)
+ \ll_{W,\psi,V} X^{1-\delta}.
+\end{equation}
+In \eqref{eq:main} either one of $\mu(d),\mu(e)$ may be replaced by an arbitrary sequence of modulus at most one, uniformly even if it depends on $X$.
+\end{theorem}
+We prove \eqref{eq:dyadic} by allowing a bounded outer coefficient and then choosing it to cancel the phase of each inner sum. The strict inequality in the definition of $\mathcal U$ is essential to the proof. For $x+y<1$ an estimate of the same shape is immediate from the $O_W(1)$ bound for each remainder and the divisor count.
+
+\subsection{Comparison and scope}
+The family motivating this estimate is
+\[
+ J_{n,X}(z)=\prod_{p\mid n}(1-p^{-z/L})
+           =\sum_{d\mid n}\mu(d)e^{-zx_d}.
+\]
+As a function of $n$ it gives the Dirichlet coefficients of $\zeta(s)/\zeta(s+z/L)$ and has derivative $\Lambda(n)/L$ at zero for $n>1$. See Conrey and Keating \cite[Section 2]{CK} for the ratio coefficients. The double derivative of the product at two translated integers is therefore the prime-pair weight divided by $L^2$.
+
+Pouly \cite[Proposition 3.3]{Pouly} studies the same family at $z$ fixed and excludes $7u+6v<7$ in the ordered half-square. We use the shorter-divisor split of that work. Its two estimates treat either an additive fourth moment or a reciprocal sum one modulus at a time after expansion. Our change is to keep the outer modulus and a second variable smooth in the expanded second moment. It gives \eqref{eq:main} from the classical spectral estimate \cite{DI,Maynard}. We give a self-contained reduction to that estimate and the incomplete reciprocal bound. The improvement is in the range of an auxiliary sum. The exponent $4/7$ here measures divisor length. No corresponding level of distribution for primes to arbitrary moduli follows.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Excluded region in $1/2\le u\le v$ & Diagonal endpoint & Edge at $u=1/2$ & Minimum remaining $u+v$\\
+\midrule
+$7u+6v<7$ \cite{Pouly}&$7/13$&$7/12$&$14/13$\\
+$2u+5v<4$ & $4/7$ & $3/5$ & $11/10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the coordinate restrictions $u,v\ge1/2$. To check containment, on $1/2\le u\le7/13$ one has $(4-2u)/5>7(1-u)/6$. The new minimum occurs at $(1/2,3/5)$.
+
+\section{Dyadic reduction}
+Write $\eph(t)=\exp(2\pi i t)$ and $\widehat W(\xi)=\int W(t)\eph(-t\xi)\,dt$. Use smooth dyadic partitions on the two divisors. This costs a bounded number of boxes for \eqref{eq:dyadic} and $O(L^2)$ boxes for \eqref{eq:main}. We first give the proof with the shorter length first, retaining its M\"obius coefficient. Interchanging the two positions translates the scaled window by $2/X$ and reverses the sign of the shift. The new window has the same mass and uniformly bounded smooth norms. We will check the opposite choice separately and then pass to open neighbourhoods.
+
+Suppose first the shorter variable is $d$. Only $g=(d,e)\mid 2$ contributes. Write $d=ga$, $e=gq$, with $(a,q)=1$, and put $\eta=-2/g$. The solutions are $n=ga\ell$ with $\ell\equiv\eta\bar a\bmod q$. Poisson summation leaves precisely
+\begin{equation}\label{eq:PS}
+ R_X(ga,gq)=\frac{X}{gaq}\sum_{k\ne0}
+ \widehat W\left(\frac{kX}{gaq}\right)\eph\left(\eta k\frac{\bar a}{q}\right).
+\end{equation}
+The two cases for $g$ are summed separately. If $g=2$ then $\mu(2a)=-\mu(a)\1_{2\nmid a}$. This imposes only an oddness restriction on the factors of the shorter variable. All remaining restrictions on $q$ belong to its bounded coefficient.
+
+Let $a\asymp Z$, $q\asymp Q$ with $Z\le Q$ up to absolute factors. In the box calculation $u=\log Z/L$, $v=\log Q/L$ and $h=u+v-1$. We first check strict inequalities at the fixed point of $\mathcal U$, where $h\ge0$, and discuss the neighbourhood at the end. Given a small fixed $\eps>0$, split nonzero frequencies into signs and dyadic blocks of length
+\[
+ K\ll X^\eps\max(1,ZQ/X).
+\]
+The total discarded contribution is smaller than any inverse power of $X$ by repeated integration by parts. Each block has a prefactor of order $X/(ZQ)=X^{-h}$.
+
+After this prefactor is removed, all smooth dependence separates at bounded cost. For instance, in the variables $a/Z,q/Q,|k|/K$ every fixed scaled derivative is bounded because $\xi^j\widehat W^{(j)}(\xi)$ is bounded for every $j$. Smooth compact cutoffs and Fourier expansion on a larger fixed box give a sum of products of one-variable factors of modulus at most one with bounded total coefficient mass. The same argument works in four variables when $a=\ell m$ is split below. For the estimate with a free variable we keep the weight intact and use partial summation in that variable.
+
+\section{The split and the free variable}
+At the centre of a box in \eqref{eq:dyadic}, ignoring $O(1/L)$ changes of the exponents from fixed factors, take
+\begin{equation}\label{eq:sigma}
+ \sigma=h+\Delta/4=(2u-v)/4,\qquad U=X^\sigma.
+\end{equation}
+Then $1-3v/2-\sigma=\Delta/4$ and $u/3-\sigma=v/4-u/6>0$. In particular $h<\sigma<\min(1-3v/2,u/3)$.
+With $A=\mu\1_{[1,U]}$, $B=\mu-A$ and $*$ denoting Dirichlet convolution, the identity $\mathbf1*\mu=\delta_1$ gives
+\begin{equation}\label{eq:vaughan}
+ \mu=2A-\mathbf1*A*A+\mathbf1*B*B.
+\end{equation}
+The first term vanishes on $a\asymp Z$. In the second term group the two short variables into $r$. For $r\le U$ the variable $a/r$ is free. For $U<r\le U^2$ both $r$ and $a/r$ exceed $U$ up to constants, by $Z\gg U^3$. In the last convolution group the free factor with one of the two large factors. Thus all terms outside the free case are sums over $a=\ell m$ with both factors $\gg U$ and separate coefficients bounded by $O_\eps(X^\eps)$ by the divisor bound. An oddness restriction on $a$ factors separately.
+
+In the free case fix $q,r,k$ with $(q,r)=1$. Summing the phase of \eqref{eq:PS} in $a/r$ costs at most
+\[
+ \ll X^\eps\big((\eta k,q)(1+Z/(rq))+\sqrt q\big).
+\]
+This is completion with the Ramanujan sum at zero and Weil's bound at nonzero frequencies, as in Irving \cite[Lemma 2.1]{Irving}. If the free factor must be odd and $q$ is odd, subtract the sum over twice an integer. This multiplies the numerator modulo $q$ by the inverse of two and preserves the gcd. When $q$ is even, the coprimality already enforces oddness. Smooth factors cost bounded variation after extracting the prefactor.
+
+Summing $(\eta k,q)$ over $q\asymp Q$ costs $O_\eps(QX^\eps)$ by summing over divisors of $\eta k$. After summing over $r,k,q$ and restoring the prefactor, the bound is
+\begin{equation}\label{eq:free}
+ \ll X^{O(\eps)}(QU+Z+Q^{3/2}U).
+\end{equation}
+This is $O(X^{1-\Delta/4+O(\eps)})$ by \eqref{eq:sigma}, since $u\le4/7$ and $\Delta\le1/2$. The constants implicit in $O(\eps)$ in exponents are absolute. We can decrease $\eps$ after fixing the strict margins.
+
+
+\section{The second moment with two smooth variables}
+For remaining terms localise $\ell\asymp T$, $m\asymp M$, $TM\asymp Z$, with $T\ge M$ up to fixed factors. Set $b=\log M/L$. Thus
+\[
+ \sigma\le b\le u/2+O(1/L)
+\]
+up to endpoint errors $O(1/L)$ on the left as well. In particular $K\ll M$. After separation we have to bound
+\begin{equation}\label{eq:F}
+ F=\sum_{\substack{q\asymp Q,\ \ell\asymp T\\(q,\ell)=1}}
+ \beta_q\alpha_\ell
+ \sum_{\substack{m\asymp M,\ k\asymp K\\(m,q)=1}}
+ \gamma_m\xi_k\,\eph\left(\eta k\frac{\overline{\ell m}}q\right)
+\end{equation}
+before multiplication by $X^{-h}$. A negative frequency block is included by changing the sign of $\eta$.
+
+Apply Cauchy--Schwarz in $(q,\ell)$ jointly. Enlarge the sum of nonnegative squares using $G(q,\ell)$, a product of scaled smooth majorants on the two intervals. This gives
+\begin{equation}\label{eq:CS}
+ |F|^2\ll X^{O(\eps)}QT\sum_{(q,\ell)=1}G(q,\ell)
+ \left|\sum_{\substack{m,k\\(m,q)=1}}\gamma_m\xi_k
+ \eph\left(\eta k\frac{\overline{\ell m}}q\right)\right|^2.
+\end{equation}
+The arithmetic restrictions in $\alpha,\beta$ have now been removed. The condition $(q,\ell)=1$ is retained. Expanding the square produces the phase
+\begin{equation}\label{eq:phase}
+ \eph\left(\eta(k_1m_2-k_2m_1)
+          \frac{\overline{\ell m_1m_2}}q\right),
+ \qquad(q,\ell m_1m_2)=1.
+\end{equation}
+This is valid even when $(m_1,m_2)>1$.
+
+\subsection{Equal fractions}
+The relation $k_1m_2=k_2m_1$ holds for $O_\eps(KM X^\eps)$ quadruples by the divisor bound applied to their common product. Thus after taking square roots and restoring the prefactor the contribution is
+\begin{equation}\label{eq:diag}
+ \ll X^{O(\eps)}X^{-h}QT(KM)^{1/2}
+ \ll X^{1-(b-h)/2+O(\eps)}.
+\end{equation}
+By \eqref{eq:sigma} the last exponent is at most $1-\Delta/8+O(\eps)$.
+
+\subsection{Grouping nonzero differences}
+For each sign of the numerator in \eqref{eq:phase}, group terms by
+\[
+ r=m_1m_2,\qquad n=|\eta|\,|k_1m_2-k_2m_1|>0.
+\]
+Write $B_{n,r}$ for the sum of the corresponding products
+$\gamma_{m_1}\overline{\gamma_{m_2}}\xi_{k_1}\overline{\xi_{k_2}}$ for that sign. There is no dependence on $q,\ell$ because the remaining restrictions are exactly $(q,\ell r)=1$.
+\begin{lemma}\label{lem:mult}
+If $K\ll M$, then $\sum_{n,r}|B_{n,r}|^2\ll X^{O(\eps)}(KM)^2$.
+\end{lemma}
+\begin{proof}
+Each $r$ has $O_\eps(X^\eps)$ factorizations, so we may use Cauchy--Schwarz over them. Fix $m_1,m_2$ and set $j=(m_1,m_2)$. At a given signed difference, the solutions in $k_1,k_2$ lie on a line with step $(m_1/j,m_2/j)$. Their count is $O(1+Kj/M)$, and the sum of counts over differences is $O(K^2)$. Thus the sum of squared counts is $O(K^2(1+Kj/M))$. Finally
+\[
+ \sum_{m_1,m_2\asymp M}(m_1,m_2)
+ \le \sum_{d\ll M}d\,O((M/d)^2)\ll M^2\log(2M).
+\]
+Summing, using $K\ll M$ and the divisor bounds on the coefficients, gives the lemma.
+\end{proof}
+
+\subsection{The spectral input}
+We use the $s=1$ case of the quintilinear estimate of Deshouillers and Iwaniec \cite[Theorem 12]{DI}, in the corrected form recorded in Maynard \cite[Lemma 6.12]{Maynard}. With a smooth scaled weight $G$ on $c\asymp C,d\asymp D$, coefficients supported on $r\asymp R$ and $0<n\le N$, and parameters of polynomial size in $X$, this implies
+\begin{align}
+ &\left|\sum_{r,n} B_{n,r}
+ \sum_{(rd,c)=1}G(c,d)\,\eph\left(n\frac{\overline{rd}}c\right)\right|
+ \ll X^{O(\eps)}\|B\|_2\,J, \label{eq:DI}\\
+ &J^2=C(R+N)(C+DR)+C^2D\sqrt{(R+N)R}+D^2NR .\label{eq:J}
+\end{align}
+All norms here are counting $\ell^2$ norms. One can partition the smooth weights into a bounded number of pieces supported strictly inside overlapping dyadic intervals. Split $n$ and $r$ dyadically where required. In the notation of \cite[Lemma 6.12]{Maynard} take the coefficient supported at $s=1$, using $S=1/2$ for $S<s\le2S$. The lemma is homogeneous in the coefficient norm, so the restriction to 1-bounded coefficients is immaterial. Its final term is $D^2NR$. The estimate does not require the numerator to be a unit. Conjugation handles negative signs.
+
+For \eqref{eq:phase} use $c=q$, $d=\ell$. In particular
+\[
+ C\asymp Q,\quad D\asymp T,\quad R\asymp M^2,\quad N\ll KM.
+\]
+The modulus variable and the inverse variable are both smooth as required in \eqref{eq:DI}. By Lemma~\ref{lem:mult} the nonzero terms inside the sum of squares in \eqref{eq:CS} contribute at most $X^{O(\eps)} KM J$. Since $K\ll M$, \eqref{eq:J} yields
+\[
+ J^2\ll Q^2M^2+QTM^4+Q^2TM^2+T^2KM^3.
+\]
+The first term is absorbed by the third. The exponents of the other three are bounded, up to $O(\eps)$, as follows.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Term & Exponent & Upper bound using $b\le u/2$\\
+\midrule
+$QTM^4$ & $u+v+3b$ & $5u/2+v$\\
+$Q^2TM^2$ & $u+2v+b$ & $3u/2+2v$\\
+$T^2KM^3$ & $2u+h+b$ & $7u/2+v-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry in the final column is at most $u+5v/2=2-\Delta/2$. For the first two use $u\le v$. The third is less than the first by $1-u$. For the nonzero differences in the square of the required estimate we have, including the prefactor,
+\[
+ X^{-2h} X^{O(\eps)}QT\, KM J\ll X^{1+O(\eps)}J.
+\]
+Taking the square root gives $O(X^{1-\Delta/8+O(\eps)})$.
+
+\subsection{Reversing the choice of variable}
+Suppose the shorter variable has the arbitrary coefficient. Use the longer variable as $a$ in \eqref{eq:PS}, interchanging the two positions first if necessary. Now $Z=X^v$, $Q=X^u$ up to constant factors, with $u\le v$ still the ordered exponents. The same $\sigma$ works since
+\[
+ h<\sigma<\min(1-3v/2,u/3)\le\min(1-3u/2,v/3).
+\]
+In particular $Z\gg U^3$. The term $Z$ in \eqref{eq:free} already accounts for complete periods when $Z/r>q$, and $Q^{3/2}U$ still saves a power. The equal-fraction estimate depends only on $h$ and $b$, with $\sigma\le b\le v/2$ up to endpoint errors. The three upper bounds in the table now become
+\[
+ u+5v/2,\qquad 2u+3v/2,\qquad u+7v/2-1.
+\]
+The first equals $2-\Delta/2$, the second is no larger, and the last is smaller by $1-v$. The grouping and spectral estimate require no ordering of $Z,Q$. Since $v<3/5$, the free term also satisfies the same bound. Renaming the arbitrarily small $O(\eps)$ loss proves \eqref{eq:dyadic} in either orientation.
+
+\subsection{Completion of the local estimate}
+For \eqref{eq:main} fix $\sigma$ at its central value. At $u+v=1$ the frequency length exponent used in truncation is really $\max(0,h)+\eps$, while the prefactor is still $X^{-h}$. The exponents obtained from \eqref{eq:free}, \eqref{eq:diag} and \eqref{eq:J} before simplifying $h$ are continuous with this convention. All inequalities are strict at the point, including at $(1/2,1/2)$. Hence they persist in a neighbourhood even if one coordinate dips below $1/2$. The same $\sigma$ can be kept in that neighbourhood. At a diagonal point the two sets of inequalities agree, so both choices work on all nearby boxes. Shrink $V$ so its closure lies inside this neighbourhood, and choose $\eps$ sufficiently small relative to the margins. Logarithmically many boxes per variable are harmless. This proves Theorem~\ref{thm:local}.\hfill$\square$
+
+
+\section{Localisation without a zero hypothesis}
+This section supplies the coordinate restrictions needed for the application. They are also obtained in \cite[Section 3.1]{Pouly} by first restricting to integers without small prime factors. We give an alternative argument for a smooth window using a convolution of $\mu$ and the constant function. The only parity restriction required is oddness.
+
+Define the compactly supported distribution
+\begin{equation}\label{eq:D}
+ \D_X=\frac{L^2}{X}\sum_n W(n/X)
+ \sum_{d\mid n,\ e\mid n+2}\mu(d)\mu(e)\,\delta_{(x_d,x_e)}.
+\end{equation}
+For a test $\psi$ the notation $\br{\D_X,\psi}$ means integration against this finite signed measure. Limits below are in the sense of distributions. Put
+\[
+ \Sg=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),\qquad
+ \mathcal P=\{(x,y)\in[1/2,1]^2:2\min(x,y)+5\max(x,y)\ge4\}.
+\]
+\begin{corollary}\label{cor:supp}
+Every sequence $X\to\infty$ has a subsequence for which $\D_X$ converges. Each limit is of the form
+\begin{equation}\label{eq:dist}
+ \D=\Sg\,\delta'_0\otimes\delta'_0+\E,\qquad \supp\E\subseteq\mathcal P .
+\end{equation}
+Both coordinate projections of $\E$ are zero.
+\end{corollary}
+
+\subsection{A bounded family of tests}
+For real $\xi,\tau$ one has, for large $X$,
+\begin{equation}\label{eq:abs}
+ \frac{L^2}X\sum_{X<n<2X}|J_{n,X}(i\xi)J_{n+2,X}(i\tau)|
+ \ll (1+|\xi|)^2(1+|\tau|)^2 .
+\end{equation}
+Indeed use the nonnegative multiplicative majorant
+$g_\xi(p^j)=\min(2,|\xi|\log p/L)$ for $j\ge1$ and its analogue for $\tau$. Apply the Nair--Tenenbaum estimate in Henriot \cite[Theorem 1]{Henriot} to the fixed polynomials $n,n+2$. The growth hypotheses are uniform since the majorants are bounded by $2^{\omega(m)}\ll_\eps m^\eps$, and the factors of a relatively prime part are bounded by $2^{\Omega(m)}$, where $\Omega$ counts prime factors with multiplicity. The density product is $O(L^{-2})$. The Euler sums are bounded using
+\[
+ \sum_{p\le X}\frac{\min(2,|\xi|\log p/L)}{p-1}
+ \le 2\log(1+|\xi|)+O(1),
+\]
+by splitting at $X^{1/(1+|\xi|)}$ and applying Mertens' estimates. If the splitting point lies below 2, use the bound 2 throughout. On even $n$ extract both factors at 2, each $O((1+|\xi|)/L)$ or $O((1+|\tau|)/L)$ respectively, and set the corresponding majorants at 2 equal to one. The same bound then gains $L^{-2}$ at the cost of one extra power of each frequency.
+
+The supports in \eqref{eq:D} lie in $[0,\log(2X+2)/L]^2$. Fourier inversion against \eqref{eq:abs} gives a uniform finite-order distribution bound on a fixed compact set. By a diagonal extraction on a countable dense set of smooth tests, subsequential limits exist and are supported in $[0,1]^2$. The even $n$ part tends to zero on every smooth test. Both projections vanish identically since $\sum_{d\mid n}\mu(d)=0$ for $n>1$. The same is true of the claimed main term.
+
+\subsection{The density model}
+The series for the density term is
+\[
+ \sum_{(d,e)\mid2}\frac{\mu(d)\mu(e)}{[d,e]d^s e^t}
+ =\frac{G(s,t)}{\zeta(1+s)\zeta(1+t)}\qquad(\Re s,\Re t>0).
+\]
+For $G$ the factor at $p$ is
+\[
+ \frac{1-p^{-1-s}-p^{-1-t}+\1_{p=2}p^{-1-s-t}}
+ {(1-p^{-1-s})(1-p^{-1-t})}.
+\]
+It is $1+O(p^{-2})$ off 2 on the closed right half-planes and $G(0,0)=\Sg$. For a fixed smooth compactly supported $\psi$, Fourier invert $e^{x+y}\psi(x,y)$ using angular frequencies $\xi,\tau$. The multiplier of the density model with normalization $L^2$ is the series above at $s=(1-i\xi)/L,t=(1-i\tau)/L$, multiplied by $L^2$. For $|\xi|+|\tau|\le\sqrt L$ the pole of zeta gives a bound $O((1+|\xi|)(1+|\tau|))$ and the pointwise limit $\Sg(1-i\xi)(1-i\tau)$. Outside this range absolute convergence gives $O(L^4)$, harmless against the rapidly decreasing transform. Hence the model tends to $\Sg\partial_x\partial_y\psi(0,0)$.
+
+In the open triangle $x+y<1$ the model replacement is immediate by the elementary remainder bound. In a neighbourhood of each point of $\mathcal U$ it follows from Theorem~\ref{thm:local}. It remains to address the coordinate strips.
+
+\subsection{A strip by convolution}
+It suffices to treat a tensor test $f(x)g(y)$ with $x$ bounded away from zero and $y\le\theta<1/2$ on its support in the nonnegative quadrant. Near $x=0$ in this strip the open triangle already suffices. Smooth tensor tests are dense on each compact rectangle in the smooth test topology, for instance by smooth cutoff and Fourier expansion. The reversed strip uses the same argument after translation.
+
+Discard even $n$ by \eqref{eq:abs}. For odd $e$ the condition $e\mid n+2$ with $n$ odd is one reduced class $a_e$ modulo $q=2e$. For any sequence $\alpha$ define
+\[
+ \Delta_q(\alpha;a)=\sum_{n\equiv a\bmod q}\alpha(n)
+  -\frac1{\ph(q)}\sum_{(n,q)=1}\alpha(n).
+\]
+We claim that the sequence
+\[
+ H(n)=W(n/X)\sum_{d\mid n}\mu(d)f(x_d)
+\]
+satisfies, for every fixed $A>0$,
+\begin{equation}\label{eq:BVconv}
+ \sum_{q\le2X^\theta}\ \max_{(a,q)=1}|\Delta_q(H;a)|
+ \ll_{A,f,W,\theta} XL^{-A}.
+\end{equation}
+Take $\theta$ positive, increasing it slightly if needed. Write $n=dk$ and localise $d\asymp D$, $k\asymp K$ dyadically. Then $DK\asymp X$ and $D\gg X^{c}$ for a fixed $c>0$. The smooth weights in $d/D,k/K$ have uniformly bounded derivatives of every fixed order. Separate them by Fourier expansion, or by integrating their mixed derivative against rectangular partial sums. The latter costs bounded total mass and introduces only interval restrictions on the two sequences.
+
+Choose $0<\eta<1-2\theta$. For $K\ge X^\eta$ both factors have lengths between fixed positive powers of $X$ and $X^{1-c'}$ for some $c'>0$, after allowing for fixed constants. Apply Motohashi's convolution theorem in \cite[Claim 2.6 and Theorem 2.8]{Polymath} at any fixed level strictly between $\theta$ and $1/2$. The factor in $k$ is an interval indicator. Its required Siegel--Walfisz estimate with auxiliary coprimality $(k,r)=1$ follows by inclusion and exclusion, with error $O(\tau(qr)^2)$ by counting each progression and its unit average. The other factor is bounded by 1. This proves \eqref{eq:BVconv} for these blocks.
+
+When $K<X^\eta$ fix $k$. For $(k,q)>1$ both terms in the discrepancy vanish. Otherwise multiplication by $k$ permutes reduced classes. Use the ordinary Bombieri--Vinogradov estimate for $\mu$ on the $d$ interval. It applies because $D\gg X^{1-\eta}$ and $2X^\theta$ is below $\sqrt D$ by a fixed power. This estimate also follows from Granville and Shao \cite[Theorem 1.1(b)]{GS} for $\mu$ and its convolution inverse $\mathbf1$. Both belong to their class since the logarithmic derivative coefficients have modulus $\Lambda$. On primes $\mu$ equals $-1$, so the prime hypothesis is classical Bombieri--Vinogradov. The Siegel--Walfisz condition for $\mu$ follows by additive orthogonality from Davenport's uniform bound \cite{Dav} on $\sum_{n\le t}\mu(n)\eph(\alpha n)$. This gives the required bound at each endpoint, uniformly for intervals inside a dyadic block. Summing $O_A(D L^{-A})$ over the $k$ interval costs $O_A(XL^{-A})$. Increase $A$ to absorb the dyadic choices in both cases.
+
+Finally, the unit-average term itself is negligible. Uniformly for $q\le 2X^\theta$ and $t\asymp D$, use
+\[
+ \sum_{\substack{d\le t\\(d,q)=1}}\mu(d)=
+ \sum_{\substack{r\le t\\p\mid r\Rightarrow p\mid q}}
+ \sum_{m\le t/r}\mu(m).
+\]
+For $r\le\sqrt t$ the prime number theorem gives $O_A(t L^{-A} q/\ph(q))$. For $r>\sqrt t$ use the trivial bound to get at most
+$t^{3/4}\prod_{p\mid q}(1-p^{-1/2})^{-1}=t^{3/4}X^{o(1)}$.
+The product bound follows by splitting off finitely many primes and bounding each other factor by $p^\eps$ for any fixed $\eps>0$. Since $D$ exceeds a fixed power, summing over $k$, then over $q$ with weight $1/\ph(q)$, is harmless after increasing $A$, using $q/\ph(q)\ll\log(2q)$ and $\sum_{q\le t}1/\ph(q)\ll\log(2t)$. This proves that the normalized pairing vanishes for the strip tests under consideration. A partition of unity proves Corollary~\ref{cor:supp}.\hfill$\square$
+
+
+\section{An estimate for the differentiated weights}
+Let $A_{n,X}(t)=LJ_{n,X}'(t)$. At $t=0$ its Dirichlet series is $-\zeta'/\zeta$, and $A_{n,X}(0)=\Lambda(n)$ for $n>1$. Define
+\[
+ M_X(t,w)=\frac1X\sum_n W(n/X)A_{n,X}(t)A_{n+2,X}(w).
+\]
+The next statement quantifies the gain in the approach to the main term as the two parameters increase \emph{after} taking the large-$X$ limit. The order of limits matters.
+
+\begin{corollary}\label{cor:laplace}
+For every fixed $t,w\ge0$ put $a=\min(t,w)$ and $b=\max(t,w)$. Then
+\begin{equation}\label{eq:decay}
+ \limsup_{X\to\infty}|M_X(t,w)-\Sg|
+ \ll_W (1+t+w)^6\exp\left(-\min\left\{\frac{4(a+b)}7,\frac b2+\frac{3a}5\right\}\right).
+\end{equation}
+In particular the diagonal decay exponent is $11/10$ in place of $14/13$ in the corresponding estimate of \cite[Theorem 1.1]{Pouly}. No saving at $t=w=0$ follows.
+\end{corollary}
+\begin{proof}
+We have $M_X(t,w)=\br{\D_X,xy e^{-tx-wy}}$. For any subsequential limit the main term is $\Sg$. On a fixed box containing all the supports in its interior one has
+\[
+ |\br{\E,\phi}|\ll_W \max_{|\alpha|\le6}\|\partial^\alpha\phi\|_\infty
+\]
+for smooth tests supported there. Indeed \eqref{eq:abs} bounds the Fourier transform by $O_W((1+|\xi|+|\tau|)^4)$, and the distribution subtracted has the same bound. Use Fourier inversion, Cauchy--Schwarz with $(1+|\xi|+|\tau|)^{-2}\in L^2(\R^2)$ and Plancherel.
+
+Put $H=1+t+w$. Multiply the exponential test by a cutoff equal to one near $\mathcal P$, supported within $1/H$ of it and with derivatives of order $j$ bounded by $O_j(H^j)$. Convolving the indicator of a $1/(2H)$ neighbourhood with a smooth probability kernel of radius $1/(4H)$ suffices. On this support $tx+wy$ is at least its minimum over $\mathcal P$ minus one. The minimum is obtained by assigning $b$ to the smaller coordinate and checking the two endpoints $(1/2,3/5),(4/7,4/7)$ of the lower boundary in ordered coordinates. Differentiating the product now gives \eqref{eq:decay} for every limit, uniformly in the choice of limit. Compactness gives the stated limsup.
+\end{proof}
+
+\subsection{The sharp dyadic interval}
+Corollaries~\ref{cor:supp} and \ref{cor:laplace} remain valid for $W=\1_{(1,2]}$. Approximate that indicator by smooth windows $W_\lambda$ of integral one supported in $(1,2)$, bounded by 2, differing by $O(\lambda)$ outside two endpoint intervals of length $\lambda$. For fixed $0<\lambda<1/10$, the proof of \eqref{eq:abs} applies on those intervals with an extra factor $O(\lambda)$, uniformly once $X$ is sufficiently large in terms of $\lambda$. Indeed in \cite[Theorem 1]{Henriot} the short interval length $\lambda X$ exceeds the square root of the starting point, and the density and Euler estimates are unchanged up to absolute constants. A possible single endpoint also costs $O_\eps(X^{-1+\eps})$ after normalization by the divisor bound. Fourier inversion therefore bounds the difference on each fixed test by $O_\phi(\lambda)$ in the limsup. The sharp family itself is bounded by \eqref{eq:abs}. For tests disjoint from $\mathcal P$, take $X\to\infty$ first and then $\lambda\downarrow0$ to obtain the same main term. Both projections still vanish. The proof of Corollary~\ref{cor:laplace} now applies directly. This approximation gives qualitative localisation for the sharp window. The power saving in Theorem~\ref{thm:local} is stated only for smooth windows.
+
+\section{A proper-divisor formula and the remaining obstruction}
+For $0<\eps<1/10$ choose $\kappa\in C_c^\infty(\R)$ equal to 1 on a neighbourhood of $[0,9/10]$ and zero for $t\ge9/10+\eps$. Define
+\[
+ B_X(n)=\sum_{\substack{b\mid n,\ 1<b<n\\ c\mid n+2,\ 1<c<n+2}}
+ \mu(n/b)\mu((n+2)/c)\log b\log c\,
+ \kappa\left(\frac{\log(bc)}L\right).
+\]
+\begin{corollary}\label{cor:proper}
+With the fixed smooth window or the sharp window $W=\1_{(1,2]}$,
+\begin{equation}\label{eq:proper}
+ \frac1X\sum_n W(n/X)\Lambda(n)\Lambda(n+2)
+ =\Sg+\frac1X\sum_n W(n/X) B_X(n)+o(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The left side is $\br{\D_X,xy}$ since $-\sum_{d\mid n}\mu(d)\log d=\Lambda(n)$. Polynomial tests may be multiplied by a fixed smooth cutoff equal to one near all supports. Put $f(t,s)=ts\kappa(t+s)$ with an additional smooth compact cutoff equal to 1 near $[0,2]^2$. For $n$ in the window the omitted endpoints in the definition of $B_X$ have zero weight, by the logarithms and the support of $\kappa$. Taking complementary divisors gives the pairing with the test
+$f(x_n-x,x_{n+2}-y)$ inside the $n$ sum in \eqref{eq:D}.
+
+Replacing $x_n,x_{n+2}$ by 1 costs $O(1/L)$ in the normalized pairing. Indeed Fourier invert $f$ on $\R^2$. The two phases change by at most $O((|\xi|+|\tau|)/L)$ uniformly in $n$. Apply \eqref{eq:abs} and integrate against the rapidly decreasing transform. No assumption about uniform total variation of the divisor measures is necessary.
+
+On every convergent subsequence the resulting test $f(1-x,1-y)$ vanishes near the origin. On a neighbourhood of $\mathcal P$ it equals $(1-x)(1-y)$ since $x+y\ge11/10$. Its pairing with $\E$ therefore equals $\br{\E,xy}$ by the two zero projections. The main term of $\br{\D,xy}$ equals $\Sg$. As this works for each subsequence, compactness proves \eqref{eq:proper} on the full sequence.
+\end{proof}
+The full polygon permits a further fixed smooth restriction near
+\[
+ 0\le t,s\le1/2,\qquad
+ 2\max(t,s)+5\min(t,s)\le3
+\]
+in the variables $t=x_b$, $s=x_c$. This follows from the same proof by multiplying $f$ by a cutoff equal to 1 near this region.
+
+\newpage
+\subsection{Why the last estimate remains a parity problem}
+For $W\ge0$, a lower bound strictly above $-\Sg$ by a fixed margin on the second average in \eqref{eq:proper}, along arbitrarily large scales, would imply infinitely many twins. None of the support bounds supplies that lower bound. We record a test of their limitations using positive measures on possible prime-factor sizes. It is a limiting model, without any assertion of realisation by integers. For the form of a defect concentrated at the corner see also \cite[Theorem 4.2]{Pouly}.
+
+For $r\ge1$, on the simplex $t_i>0$, $\sum_{i=1}^r t_i=1$, use the measure $d\lambda_r=dt_1\cdots dt_{r-1}/(r!\prod_i t_i)$ with unit point mass for $r=1$. Set
+\[
+ U_r(z)=\int\prod_{i=1}^r(1-e^{-zt_i})\,d\lambda_r .
+\]
+The bound $|U_r(z)|\le e^{\max(0,-\Re z)}|z|^r/(r!(r-1)!)$ gives normal convergence on compact sets. We have
+\begin{equation}\label{eq:simp}
+ \sum_{r\ge1} U_r(z)=z,\qquad
+ \sum_{r\ge1}(-1)^r U_r(z)=-ze^{-z}.
+\end{equation}
+To see this, vary the simplex total over $x>0$, retaining the density with $t_r=x-\sum_{j<r}t_j$. Take the Laplace transform in $x$ with parameter $s>0$, first for real $z>0$. A single coordinate contributes $\int_0^\infty e^{-st}(1-e^{-zt})\,dt/t=\log((s+z)/s)$. Exponentiating with the two signs and removing the empty term gives $z/s$ and $-z/(s+z)$. Invert at $x=1$ and use analytic continuation.
+
+On pairs of simplices take the positive measure
+$\Sg(1+\alpha(-1)^{r+s})\,d\lambda_r d\lambda_s$ for $-1\le\alpha\le1$, with $s$ now the second factor count. By \eqref{eq:simp} the corresponding determinant average equals
+\[
+ \Sg zw\,(1+\alpha e^{-z-w}).
+\]
+The defect is the Laplace transform of $\alpha\Sg\,\delta'_1\otimes\delta'_1$, supported entirely at $(1,1)$ and having zero projections. At $\alpha=-1$ there is no mass on the pair of one-factor simplices, and the coefficient of $zw$ vanishes. Even the higher Taylor coefficients after multiplying by $e^{z+w}$ agree with the $\alpha=0$ model in every total degree above two. Thus the support conclusion by itself cannot establish positivity at shift two.
+\disclosure
+
+\newpage
+\begin{thebibliography}{99}\small
+\bibitem{CK} B. Conrey and J. P. Keating, \emph{Pair correlation and twin primes revisited}, \href{https://arxiv.org/abs/1604.06124}{arXiv:1604.06124}.
+\bibitem{Dav} H. Davenport, \emph{On some infinite series involving arithmetical functions. II}, Quart. J. Math. Oxford \textbf{8} (1937), 313--320.
+\bibitem{DI} J.-M. Deshouillers and H. Iwaniec, \emph{Kloosterman sums and Fourier coefficients of cusp forms}, Invent. Math. \textbf{70} (1982), 219--288. The estimate used here is as stated in \cite{Maynard}.
+\bibitem{GS} A. Granville and X. Shao, \emph{When does the Bombieri--Vinogradov theorem hold for a given multiplicative function?}, \href{https://arxiv.org/abs/1706.05710}{arXiv:1706.05710}, Theorem 1.1.
+\bibitem{Henriot} K. Henriot, \emph{Nair--Tenenbaum bounds uniform with respect to the discriminant}, \href{https://arxiv.org/abs/1102.1643}{arXiv:1102.1643}, Theorem 1, the fixed-discriminant estimate.
+\bibitem{Irving} A. J. Irving, \emph{Average bounds for Kloosterman sums over primes}, \href{https://arxiv.org/abs/1301.6372}{arXiv:1301.6372}, Lemma 2.1.
+\bibitem{Maynard} J. Maynard, \emph{Primes in arithmetic progressions to large moduli II: Well-factorable estimates}, \href{https://arxiv.org/pdf/2006.07088\#page=12}{arXiv:2006.07088}, Lemma 6.12.
+\bibitem{Polymath} D. H. J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes}, Res. Math. Sci. \textbf{1} (2014), no. 12. \href{https://arxiv.org/abs/1407.4897}{arXiv:1407.4897}, Theorem 2.8.
+\bibitem{Pouly} B. Pouly, \emph{Critical divisor weights and the localisation of parity defects}, \href{https://hexagonmath.org/2611.01206v1}{Hexagon 2611.01206v1} (2026), preprint, especially Sections 3.1 and 3.2.
+\end{thebibliography}
+\end{document}
