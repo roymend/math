@@ -1,6 +1,22 @@
 # Number theory
 
-[Mathematics](../) · [Spectral estimate (PDF, 12 pages)](papers/divisor-correlation.pdf) · [Reflection identity (PDF, 8 pages)](papers/unitary-reflection.pdf) · [Reproducing the checks](#reproducing-the-checks)
+[Mathematics](../) · [Frobenius intersections (PDF, 33 pages)](papers/weil-intersections-erh.pdf) · [Spectral estimate (PDF, 12 pages)](papers/divisor-correlation.pdf) · [Reflection identity (PDF, 8 pages)](papers/unitary-reflection.pdf) · [Reproducing the checks](#reproducing-the-checks)
+
+## Frobenius intersections and the extended Riemann hypothesis
+
+**[Paper](papers/weil-intersections-erh.pdf)** · [LaTeX](papers/weil-intersections-erh.tex) · [Finite checks](check_weil_intersections.py)
+
+How can the square-root bound in Weil’s proof for curves survive over the integers? The draft replaces the diagonal and a Frobenius graph by an interval of frequencies and its dilation by $X$. After projecting off two degrees, their squared lengths are $G$ and $XG$. Cauchy–Schwarz then bounds the discrepancy in a weighted count of prime powers, including the term at infinity, by $G\sqrt X$. A single interval detects every possible zero off the critical line in the open strip.
+
+**Status.** This is a proposed deduction of ERH for all Dedekind zeta functions from [OpenAI’s independent orders theorem, Theorem 10.2](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex#L16157-L16284). OpenAI Codex generated the draft for independent review. The underlying preprint proof has not been fully checked here. The draft has no Lean formalization. The [scope of the related Lean project](https://github.com/openai/math/blob/main/lean/docs/385.md) covers Beal’s conjecture and its Fermat consequence.
+
+| Pages | Where to start |
+| --- | --- |
+| 4–8 | Compare [Weil’s graph intersections](papers/weil-intersections-erh.tex#L251) with the [numerical arithmetic square](papers/weil-intersections-erh.tex#L317). |
+| 9–15 | [Lemma 4.1](papers/weil-intersections-erh.tex#L501) recovers the Euler factors and discriminant. [Input 5.1](papers/weil-intersections-erh.tex#L582) and [Lemma 5.2](papers/weil-intersections-erh.tex#L608) give the sign after correcting for the two degrees. |
+| 16–17, 22–23 | The [mixed intersection](papers/weil-intersections-erh.tex#L703) gives the count. The [determinant and Mellin argument](papers/weil-intersections-erh.tex#L928) gives the critical line. |
+| 18–21, 24–26 | Optional refinements give the [exact gamma terms](papers/weil-intersections-erh.tex#L791), a [shorter signed test](papers/weil-intersections-erh.tex#L1047) and the [finite-order Hecke consequence](papers/weil-intersections-erh.tex#L1081). |
+| 27–31 | The [method comparison](papers/weil-intersections-erh.tex#L1100) explains how higher orders enter the foundations. The [dependency audit](papers/weil-intersections-erh.tex#L1178) distinguishes those arguments from using RH, GRH or ERH as a premise. |
 
 ## Shifted prime correlations
 
@@ -36,14 +52,17 @@ For a fixed nonzero even shift $h$, [Theorem 1](papers/unitary-reflection.tex#L6
 
 ## Reproducing the checks
 
-Run these commands from this directory with Python 3.10 or later. The spectral check uses the standard library. The reflection check also needs NumPy.
+Run these commands from this directory with Python 3.10 or later. The spectral and intersection checks use the standard library. The reflection check also needs NumPy.
 
 ~~~sh
 python check_spectral.py
 python check_reflection.py --check 25000 100000 1000000
+python check_weil_intersections.py
 ~~~
 
 The first program checks the exponent inequalities with rational arithmetic, the Möbius splitting identity, the congruences and the grouping of the phases. The second compares two evaluations of the reflected weight on $2\le m\le25001$. The checks cover finite calculations. The analytic estimates require separate mathematical review.
+
+The third program reproduces the [prime-power table on page 23](papers/weil-intersections-erh.tex#L996) for $\mathbb Q$ and $\mathbb Q(i)$. It compares two counts using rational prime powers and powers of prime ideal norms. It also checks both archimedean corrections by integration and by series. These examples test the normalization at the displayed values of $X$. They do not establish the spectral-height theorem or the general bounds.
 
 To reproduce the [full table](papers/unitary-reflection.tex#L289), run the longer calculation below.
 
@@ -58,4 +77,5 @@ To rebuild the papers with Tectonic, run the following from the same directory.
 ~~~sh
 tectonic --untrusted papers/divisor-correlation.tex
 tectonic --untrusted papers/unitary-reflection.tex
+tectonic --untrusted papers/weil-intersections-erh.tex
 ~~~

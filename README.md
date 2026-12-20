@@ -2,7 +2,7 @@
 
 [Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/) · [Number theory](number-theory/) · [Lean proofs](lean/)
 
-This repository contains 30 research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other eight manuscripts cover binary 3-SAT, the isotopy of surfaces and surface links, and shifted prime correlations.
+This repository contains 31 research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other nine manuscripts cover binary 3-SAT, the isotopy of surfaces and surface links, shifted prime correlations and Dedekind zeta functions.
 
 ## Tensor Geometry and Classical Complexity
 
@@ -49,7 +49,13 @@ Can a degree-one map between closed orientable three-manifolds increase Heegaard
 
 ## Number theory
 
-How much can divisor sums tell us about pairs of primes two units apart? Two [research drafts on shifted prime correlations](number-theory/) approach this question independently.
+### Dedekind zeta functions
+
+[Frobenius intersections and the extended Riemann hypothesis](number-theory/papers/weil-intersections-erh.pdf) adapts Weil’s argument on the square of a curve to a numerical intersection pairing. This research draft proposes a deduction of Dedekind ERH from Theorem 10.2 of OpenAI’s preprint on spectral heights. The [reading guide](number-theory/#frobenius-intersections-and-the-extended-riemann-hypothesis) links to the input, the dependency analysis, the LaTeX source and the finite checks. The argument awaits independent review.
+
+### Shifted prime correlations
+
+How much can divisor sums tell us about pairs of primes two units apart? Two [research drafts on shifted prime correlations](number-theory/#shifted-prime-correlations) approach this question independently.
 
 - [A spectral estimate for shifted Möbius divisor correlations](number-theory/papers/divisor-correlation.pdf) proposes an estimate for larger divisors of $n$ and $n+2$. For equally sized divisors, the proposed range extends up to exponents strictly below $4/7$.
 - [Unitary divisors and a reflection identity for shifted prime correlations](number-theory/papers/unitary-reflection.pdf) relates the prime-pair average to a signed average over pairs of composites. The sign of that average remains the central difficulty.

@@ -1,0 +1,1315 @@
+% A single-file LaTeX source. Compile twice with pdflatex, or run tectonic.
+% No external figures, fonts, bibliography database or shell escape are required.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.99in,bottom=1.00in,left=1.06in,right=1.06in,
+            headheight=16pt,headsep=17pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{fancyhdr,xcolor,microtype}
+\usepackage[breaklinks=true,bookmarksnumbered=true]{hyperref}
+\definecolor{navy}{HTML}{142F43}
+\definecolor{teal}{HTML}{00645F}
+\definecolor{slate}{HTML}{415C6B}
+\definecolor{seafoam}{HTML}{EDF6F4}
+\definecolor{rulegray}{HTML}{B1CACA}
+\hypersetup{pdftitle={Frobenius intersections and the extended Riemann hypothesis},
+ pdfsubject={A deduction from the independent orders theorem by the method of Weil},
+ pdfauthor={OpenAI Codex (draft for review)},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\let\Re\relax\DeclareMathOperator{\Re}{Re}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Dfr}{\mathfrak D}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\du}{\,\frac{du}{u}}
+\newcommand{\dr}{\,\frac{du}{u^2}}
+\newcommand{\dx}{\,\frac{dX}{X}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\gal}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\qm}{\mathcal Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pair}[2]{\langle #1,#2\rangle_F}
+\newcommand{\isec}[2]{(#1,#2)_F}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Gs}{\mathsf G}
+\newcommand{\ptitle}{Frobenius intersections and the extended Riemann hypothesis}
+\newcommand{\labs}[1]{{\sffamily\color{teal}\bfseries #1}}
+\newcommand{\intro}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\fm}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent
+  \colorbox{seafoam}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\endgroup\par\smallskip}
+\newcommand{\numref}[1]{\textup{(\ref{#1})}}
+\newcommand{\shsrc}[2]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\esrc}[2]{\href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\ssrc}[2]{\href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\wsrc}[2]{\href{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex\#L#1}{#2}}
+% Vector content stream of the interval figure, generated with ReportLab.
+% Coordinates are in PDF points. Keeping the paths here makes the file portable.
+\newcommand{\intervalpaths}{q
+.901961 .952941 .945098 rg
+n 60 23 m 180 83 l 360 23 l h
+f*
+.078431 .184314 .262745 RG
+.7 w
+n 14 23 m 388 23 l S
+[2 2] 0 d
+.529412 .670588 .662745 RG
+.75 w
+n 180 23 m 180 83 l S
+.529412 .670588 .662745 RG
+.75 w
+n 21 83 m 180 83 l S
+[] 0 d
+.078431 .184314 .262745 RG
+.7 w
+n 60 20 m 60 26 l S
+.078431 .184314 .262745 RG
+.7 w
+n 180 20 m 180 26 l S
+.078431 .184314 .262745 RG
+.7 w
+n 360 20 m 360 26 l S
+1 j
+0 .392157 .372549 RG
+1.8 w
+n 14 23 m 60 23 l 180 83 l 360 23 l 388 23 l
+S
+0 .392157 .372549 rg
+n
+182.65 83 m
+182.65 84.46355 181.4636 85.65 180 85.65 c
+178.5364 85.65 177.35 84.46355 177.35 83 c
+177.35 81.53645 178.5364 80.35 180 80.35 c
+181.4636 80.35 182.65 81.53645 182.65 83 c
+f*
+Q}
+\newcommand{\intervaldrawing}{%
+  \ifdefined\XeTeXversion\special{pdf:content \intervalpaths}%
+  \else\ifdefined\pdfextension\pdfextension literal {\intervalpaths}%
+  \else\pdfliteral{\intervalpaths}\fi\fi}
+\newcommand{\proofmap}[2]{\noindent\hyperref[#1]{\textsf{#2}}\enspace\dotfill\enspace\pageref{#1}\par}
+\newtheoremstyle{main}{8pt}{7pt}{\itshape}{}{\color{teal}\sffamily\bfseries}{.}{.52em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheoremstyle{input}{8pt}{7pt}{\normalfont}{}{\color{teal}\sffamily\bfseries}{.}{.5em}{}
+\theoremstyle{input}
+\newtheorem{inputthm}[theorem]{Input}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\proofname}{\sffamily\bfseries Proof}
+\renewcommand{\qedsymbol}{\textcolor{teal}{$\square$}}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.0ex \@plus -.8ex \@minus -.2ex}
+ {1.5ex \@plus .2ex}{\sffamily\Large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex \@plus -.6ex \@minus -.2ex}
+ {.95ex \@plus .2ex}{\sffamily\large\bfseries\color{navy}}}
+\makeatother
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.4pt plus .4pt}
+\setlength{\emergencystretch}{1.55em}
+\renewcommand{\baselinestretch}{1.041}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9500
+\setlength{\headwidth}{\textwidth}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\hyperlink{overview}{ARITHMETIC INTERSECTIONS}}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Dedekind zeta functions\enspace / \enspace The method of Weil}
+\fancyfoot[R]{\sffamily\small\bfseries\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\begin{document}
+\color{navy}
+\thispagestyle{opening}
+\pdfbookmark[1]{Overview}{opening}
+\noindent\hypertarget{overview}{}{\footnotesize\sffamily\bfseries\color{teal}RESEARCH MANUSCRIPT\enspace / \enspace DRAFT FOR REVIEW\hfill 20 DECEMBER 2026}\par
+\vspace{3pt}\noindent{\color{teal}\rule{\linewidth}{1.1pt}}\par\vspace{8pt}
+\noindent{\fontsize{25}{29}\selectfont\sffamily\bfseries Frobenius intersections and the\\extended Riemann hypothesis\par}
+\vspace{4pt}
+\noindent{\large\sffamily\color{teal}A proof from spectral heights by Weil's method for curves\par}
+\vspace{13pt}
+\noindent\textbf{Abstract.}
+We deduce the extended Riemann hypothesis for all Dedekind zeta functions from the independent orders inequality of OpenAI \cite[Theorem~10.2]{SH}. We construct a numerical intersection pairing on real step functions. Its finite terms count Frobenius coincidences, including at ramified primes. Two coordinate lines encode the signs of a divisor. Balancing the lines at one finite place produces precisely the correction for the two fibers. The resulting index inequality gives a square-root estimate by Cauchy--Schwarz, as on the square of a curve. One interval suffices to detect every possible zero off the line. We remove the archimedean error by constructing functions that pair to zero and are dense in a weaker norm. We also give a shorter proof that needs only the initial estimate.
+
+\fm{\textbf{Status and scope.} The proof is a deduction from a theorem in a recent preprint. We state the exact case used, prove the reduction to it and examine its dependencies. We have not independently verified the entire proof of the height theorem. No theorem placing all the zeros on the critical line is assumed. The proof of the input uses arithmetic jets. Section~10 explains the link to Stepanov and the limits of our verification.}
+
+\noindent\labs{Guide to the argument}\par\smallskip
+\begingroup\small\setlength{\parskip}{2.4pt}
+\proofmap{sec:opening}{1\quad The theorem and the count}
+\proofmap{sec:curves}{2\quad Weil's proof on the square of a curve}
+\proofmap{sec:square}{3\quad The numerical arithmetic square}
+\proofmap{sec:local}{4\quad Frobenius contacts at finite places}
+\proofmap{sec:height}{5\quad Positivity from the spectral height inequality}
+\proofmap{sec:pole}{6\quad Mixed intersections and a check at the pole}
+\proofmap{sec:exact}{7\quad The exact contribution at infinity}
+\proofmap{sec:finish}{8\quad The square-root estimate and the critical line}
+\proofmap{sec:variant}{9\quad A signed test and the Hecke consequence}
+\proofmap{sec:method}{10\quad Weil, Stepanov and the logical dependencies}
+\proofmap{sec:bib}{References and source locations}
+\endgroup
+\medskip
+\noindent{\small\color{slate}For the basic proof read \S\S3--5, \S6.1 and \S\S8.1--8.2. Section~6.2 checks the degree calculation. Sections~7 and 8.3 give the exact form. For the short proof take only the zero-weight case of \S5, then read \S6.1 and \S9.1.}
+
+\smallskip
+\noindent{\small\color{slate}\textbf{Provenance.} OpenAI Codex generated this draft for independent review. There is no Lean formalization of this argument.}
+
+
+\clearpage
+\section{The theorem and the count}\label{sec:opening}
+Let $F$ be a number field, $n=[F:\Q]$, and $\Delta_F=|\Disc F|$. For a nonzero prime ideal $\fp$ write $N\fp=|\OO_F/\fp|$. Our convention for ERH is the following.
+\begin{theorem}[Dedekind ERH]\label{th:erh}
+Using the independent orders theorem \cite[Theorem~10.2]{SH}, one has, for every $F$,
+\[
+ \zeta_F(\rho)=0,\quad 0<\Re\rho<1
+ \quad\Longrightarrow\quad \Re\rho=\tfrac12 .
+\]
+\end{theorem}
+\noindent In particular, $F=\Q$ gives ordinary RH in the same argument. Section~\ref{sec:variant} also gives the finite-order Hecke version, including Dirichlet characters. We make no assertion here about arbitrary automorphic $L$-functions.
+
+\subsection{What is being counted?}
+Set $Y_F=\Spec\OO_F$. For a rational prime $p$ write $e_{\fp}$ and $f_{\fp}$ for the ramification index and residue degree of $\fp\mid p$. For each $j\ge1$ put
+\begin{equation}\label{eq:points}
+ a_F(p^j)=\#Y_F(\F_{p^j})
+  =\sum_{\substack{\fp\mid p\\f_{\fp}\mid j}} f_{\fp},
+ \qquad \Lambda_F(p^j)=(\log p)a_F(p^j).
+\end{equation}
+Indeed a homomorphism $\OO_F\to\F_{p^j}$ factors through a residue field, and $\F_{p^f}$ has exactly $f$ embeddings in $\F_{p^j}$ if $f\mid j$, none otherwise. This applies also to a nonreduced fiber, since a field kills nilpotents. Extend $\Lambda_F$ by zero to the remaining positive integers. In particular $0\le a_F(p^j)\le n$.
+
+For $\Re s>1$ the Euler product gives the absolutely convergent series
+\begin{equation}\label{eq:euler}
+ L_F(s):=-\frac{\zeta'_F}{\zeta_F}(s)
+   =\sum_{\fp}\sum_{r\ge1}\frac{\log N\fp}{(N\fp)^{rs}}
+   =\sum_{m\ge2}\frac{\Lambda_F(m)}{m^s}.
+\end{equation}
+At $m=p^j$ the exponent $r$ must satisfy $rf_{\fp}=j$. This explains why the finite terms of the desired intersection pairing must have weight $\log p$ times a point count.
+
+\subsection{Analytic facts used}
+Hecke's continuation theorem gives a meromorphic $\zeta_F$ with a simple pole at $1$ and no other pole. For $r_1$ real places and $r_2$ complex pairs the function
+\[
+ \Xi_F(s)=\Delta_F^{s/2}
+  \big(\pi^{-s/2}\Gamma(s/2)\big)^{r_1}
+  \big((2\pi)^{-s}\Gamma(s)\big)^{r_2}\zeta_F(s)
+\]
+satisfies $\Xi_F(s)=\Xi_F(1-s)$, up to an immaterial choice of constant in the completion. See \cite[Theorem~1.15]{Hindry} and \cite[Ch.~VII, \S5]{Neuk}. The factors outside $\zeta_F$ are holomorphic and nonvanishing in the open strip. In particular
+\begin{equation}\label{eq:polelim}
+ \lim_{\eps\downarrow0}\eps L_F(1+\eps)=1 .
+\end{equation}
+We use this limit in a second derivation of the degree correction. The main index argument uses only the height theorem and local calculations.
+
+\subsection{The shape of the result}
+Take any fixed $1<a<2$. The triangular weight in reciprocal frequency will be
+\begin{equation}\label{eq:explicitk}
+ k_a(y)=
+ \begin{cases}
+  1-(ay)^{-1}, & a^{-1}\le y\le 1,\\
+  y^{-1}-a^{-1},& 1<y\le a,\\
+  0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+With $b=\log a$ and $r=1-a^{-1}$ our geometric argument yields
+\begin{equation}\label{eq:target}
+ \sum_{p,j\ge1}(\log p)\#Y_F(\F_{p^j})\,k_a(p^j/X)
+       = br(X+1)+O_{F,a}(\sqrt X) \qquad (X\to\infty).
+\end{equation}
+Here and throughout $p$ runs over rational primes and $j$ over positive integers. This is an estimate for a smoothed count. The center $br(X+1)$ is forced by the two degrees in the intersection pairing. At the precision of \eqref{eq:target}, its constant term alone would be invisible. The exact geometric inequality in \S\ref{sec:finish} keeps the archimedean contribution as well.
+
+The striking point is that a \emph{single} value of $a$ works for every possible zero in the open strip. The two Mellin factors associated to the interval $[1,a)$ have their zeros on the boundary. Section~\ref{sec:finish} explains the passage from this one estimate to the critical line.
+
+\subsection{Sources of the argument}
+For a predecessor of the two degrees and the scaling action, see Connes, Consani and Marcolli \cite[\S7.1]{CCM}. We return to their work in \S7. The formulation of a synthetic square in the elliptic-curve paper \cite{EC} motivates the construction here. That paper takes Dedekind ERH as input to study different $L$-functions. Using the resulting packet estimates here to recover Dedekind ERH would make \emph{our} reasoning circular. We take our global input from the earlier spectral height paper \cite{SH}. Its local arithmetic evaluations and their contact lengths give a numerical version of the square suited to $\zeta_F$.
+
+Two recent works are especially close. Chen \cite[\S3]{Chen1}, \cite[\S3.1]{Chen2} uses the two rational coordinate lines to turn signed functions into nonnegative orders. Liu \cite[\S\S2--7]{Liu} uses two separated intervals and a one-sided estimate from the filtered volume comparison. The elliptic paper also points to Liu's two intervals \cite[\S1]{EC}. We use Chen's coordinate idea with the labels of one subgroup and the finite flag device of \cite[\shsrc{1597-L1613}{\S3.2}]{SH}. Chen \cite[\S4.5]{Chen2} also identifies the role of weighted flags in the two degrees. We retain the discriminant and bound a reflected kernel by an $L^2$ term. This gives one bilinear pairing on which all dilations act. The resulting two-degree index inequality leads directly to \eqref{eq:target}. For the refinement at infinity, compare the analytic removal of a continuous error in \cite[\S3.2]{Chen2}. We use density in a weighted $L^2$ space to sharpen the form before taking the determinant. We use no theorem locating zeros from these works and claim no priority for the underlying ideas.
+
+
+\clearpage
+\section{Weil's proof on the square of a curve}\label{sec:curves}
+We recall the intersection proof in a form that isolates the calculation we will repeat. The classical sources are Weil \cite{Weil} and the surface treatment in \cite[\S5.2]{Ked}. This section is a comparison. None of its theorems about curves enters the proof over number fields.
+
+\subsection{Removing the two fibers}
+Let $C/\F_q$ be smooth, projective and geometrically connected of genus $g$. Work on $S=C_{\overline{\F}_q}\times C_{\overline{\F}_q}$. For a geometric point $P$ let
+\[
+ U=\{P\}\times C,\qquad V=C\times\{P\}.
+\]
+They satisfy $U^2=V^2=0$ and $U\cdot V=1$. Their sum is ample. For a divisor $D$ write
+\[
+ r(D)=D\cdot U,\qquad b(D)=D\cdot V,\qquad
+ D^\circ=D-b(D)U-r(D)V.
+\]
+Then $D^\circ$ is orthogonal to both fibers. The Hodge index theorem on the smooth projective surface gives
+\begin{equation}\label{eq:hodge}
+ (D^\circ)^2=D^2-2b(D)r(D)\le0.
+\end{equation}
+It follows that the pairing
+\begin{equation}\label{eq:geom}
+ -D^\circ\cdot E^\circ
+ =b(D)r(E)+r(D)b(E)-D\cdot E
+\end{equation}
+is positive semidefinite. For real coefficients this follows from the rational case by continuity. The two summands involving degrees will account for the whole main term in the point count.
+
+\subsection{What the graph intersections measure}
+Let $\phi_i$ be the base change to $\overline{\F}_q$ of the $q^i$-power Frobenius of $C/\F_q$. Write $\Gamma_i$ for its graph, with $\Gamma_0$ the diagonal. Projection onto the first factor is an isomorphism and projection onto the second has degree $q^i$. Thus
+\[
+ r(\Gamma_i)=1,\qquad b(\Gamma_i)=q^i,\qquad
+ \Gamma_i^2=(2-2g)q^i.
+\]
+For the last equality, the normal bundle of the graph is $\phi_i^*T_C$. The quotient map on tangent bundles sends $(v,w)$ to $w-d\phi_i(v)$, and $\deg T_C=2-2g$.
+
+For $i<j$, the equality $\phi_i(P)=\phi_j(P)$ holds exactly at $P\in C(\F_{q^{j-i}})$ because Frobenius is bijective on geometric points. At such a point choose a local parameter at the common image. Its two pullbacks vanish to orders $q^i$ and $q^j$. Their difference has order $q^i$, since these orders differ. Hence
+\begin{equation}\label{eq:graph}
+ \Gamma_i\cdot\Gamma_j=q^i\#C(\F_{q^{j-i}}).
+\end{equation}
+In particular a graph meets the diagonal with multiplicity one at each fixed point. For a pair of later graphs the smaller degree weights the count. The arithmetic intersection will have precisely this latter feature.
+
+\subsection{The source of the exponent}
+Write $Q=q^m$, $m\ge1$, and $N_m=\#C(\F_{q^m})$. In the positive pairing \eqref{eq:geom} the Gram matrix of the diagonal and $\Gamma_m$ is
+\[
+ \begin{pmatrix}
+    2g & 1+Q-N_m\\
+    1+Q-N_m & 2gQ
+ \end{pmatrix}.
+\]
+Its determinant is nonnegative, giving
+\[
+             |N_m-1-Q|\le 2g\sqrt Q .
+\]
+Equivalently, shifting both graph indices by $m$ multiplies their intersection and their squared norms by $Q$. Pairing a fixed class with its shift gives $\sqrt Q$ by Cauchy--Schwarz. This last formulation survives the passage to continuous dilations.
+
+For completeness, the classical rationality and functional equation from Riemann--Roch \cite[Prop.~5.1.1]{Ked} give
+\[
+ Z_C(T)=\frac{P_C(T)}{(1-T)(1-qT)},\qquad
+ \sum_{m\ge1}(N_m-1-q^m)T^m=T\frac{P_C'(T)}{P_C(T)}.
+\]
+The series is holomorphic on $|T|<q^{-1/2}$. A root of $P_C$ there would give a pole, since $P_C(0)=1$. The functional equation pairs roots by $T\mapsto 1/(qT)$ and rules out roots outside the circle. The arithmetic analogue will replace the series by a Mellin integral and the rational function by \eqref{eq:euler} times an entire factor.
+
+\subsection{What must be supplied over the integers?}
+The proof used four facts. There is a symmetric pairing. The mixed intersections count fixed points. A degree correction makes the negative of the primitive intersection positive semidefinite. Finally, Frobenius multiplies the squared norm by its degree.
+
+The demanding step over the integers is the sign. The next three sections define a pairing and deduce the sign from a height inequality. A finite weight chosen to balance one degree is paired by the local volume formula against the other. This gives precisely the cross term in \eqref{eq:hodge}. Section~\ref{sec:pole} explains why the same answer is forced by the pole of the Dedekind zeta function.
+
+
+\clearpage
+\section{The numerical arithmetic square}\label{sec:square}
+\subsection{Which square is meant?}
+The usual fiber product of $\Spec\Z$ with itself over $\Spec\Z$ is just $\Spec\Z$. The geometric analogy asks for a surface with independent directions. The proposal in \cite[\esrc{436-L471}{introduction}]{EC} keeps one arithmetic base and works directly with evaluation maps, the data one would expect after projection from a square. When two evaluations become congruent, their common quotient measures a local intersection.
+
+We work at the numerical level of this proposal. Section~\ref{sec:local} relates the evaluations to the contact calculus of \cite{SH}. We use no assertion that an underlying absolute scheme exists. The pairing below includes an explicit diagonal majorant at infinity. It suffices for the index argument. In \S\ref{sec:exact} we remove the majorant, recovering the precise archimedean form associated with $\zeta_F$. Neither version is asserted to coincide with every pairing in \cite{EC}.
+
+\subsection{Divisors and degrees}
+Let $\cV$ be the real vector space of finite linear combinations of interval indicators on $(0,\infty)$ with compact support there. Ignore endpoints and use a common partition whenever functions are combined. Call $w\in\cV$ a \emph{profile}. Put
+\begin{align}
+ B(w)&=\int_0^\infty w(u)\du,& R(w)&=\int_0^\infty w(u)\dr,\label{eq:mom}\\
+ N(w)&=\int_0^\infty w(u)^2\dr,&
+ (T_Xw)(u)&=Xw(u/X)\quad(X>0).\label{eq:TX}
+\end{align}
+The two degrees are $R$ and $B$ in that order. Substitution gives
+\begin{equation}\label{eq:scale}
+ R(T_Xw)=R(w),\qquad B(T_Xw)=XB(w),\qquad N(T_Xw)=XN(w).
+\end{equation}
+One way to remember the normalization is to write $w(u)=u\,d(u)$. Then
+\[
+ R(w)=\int d(u)\du,\qquad B(w)=\int u\,d(u)\du.
+\]
+Thus $d(u)$ is a density of graphs for logarithmic measure, with degrees $1,u$. The operator $T_X$ translates that density by $\log X$ in log frequency. It composes as $T_XT_Y=T_{XY}$.
+
+\subsection{The finite pairing}
+For $m>1$ let $J_m(w)=\int_0^\infty w(u)w(u/m)\,du/u^2$, and define
+\begin{equation}\label{eq:primeform}
+ \cP_F(w)=\sum_{m\ge2}\Lambda_F(m)J_m(w).
+\end{equation}
+For support in $[c,d]$ only $m\le d/c$ can contribute. The coefficient of a mixed product is particularly transparent. For two profiles $w_i(u)=u\,d_i(u)$, the polarization of $2\cP_F$ is
+\begin{align}
+ &\sum_{p,j\ge1}(\log p)\#Y_F(\F_{p^j})
+    \int_0^\infty \!t
+     \big[d_1(t)d_2(p^jt)+d_2(t)d_1(p^jt)\big]\,\frac{dt}{t}.
+ \label{eq:small}
+\end{align}
+Throughout, the polarization of a quadratic function $q$ means
+$q[w,z]=(q(w+z)-q(w)-q(z))/2$. To check \eqref{eq:small} put $u=p^jt$. The smaller frequency $t$ plays the role of the smaller degree $q^i$ in \eqref{eq:graph}. Only ratios that are prime powers contribute. We will derive this form from local evaluation lengths, including its normalization at the bad primes.
+
+\subsection{The archimedean pairing}
+Use reciprocal frequency $x=1/u$ and write $v_w(x)=w(1/x)$. Then $N(w)=\int_0^\infty v_w(x)^2\,dx$. Suppose $v_w$ takes value $z_i$ on disjoint intervals $D_i=[a_i,b_i]$ of lengths $\ell_i$. Write $L(t)=t\log t$ with $L(0)=0$ and let $\gamma$ be Euler's constant. Set
+\begin{align}
+ 2\cA(w)={}&\sum_i z_i^2\big[(-\gamma-\log(2\pi))\ell_i+
+                       L(b_i)-L(a_i)-L(\ell_i)\big]\notag\\
+   &-\sum_{i<j} z_i z_j
+             \int_{D_i}\!\!\int_{D_j}\frac{dx\,dy}{|x-y|}.
+ \label{eq:arch}
+\end{align}
+This is the single-label part of $A_\Gamma$ in \cite[\S\S5.1 and 8.1]{SH}. In particular, the sum is over \emph{unordered} pairs. The normalization combines $1-\gamma$ from the interval term with $-\log(2\pi\exp(1))$ from the gamma correction.
+
+For $a<b\le c<d$ the integral over $[a,b]\times[c,d]$ is
+\[
+ L(d-a)-L(d-b)-L(c-a)+L(c-b).
+\]
+It stays finite at $b=c$. Splitting an interval into adjacent lengths $\ell,\ell'$ adds $L(\ell+\ell')-L(\ell)-L(\ell')$ to its diagonal bracket. Exactly this integral is subtracted by the new pair. Thus \eqref{eq:arch} is independent of subdivision and is quadratic on a common refinement. The endpoint formula also proves continuity for a fixed number of pieces with convergent endpoints and values.
+
+Since $v_{T_X w}(x)=Xv_w(Xx)$, the pair integrals in \eqref{eq:arch} scale by $X$ after including the coefficients. The same holds on the diagonal since $b_i-a_i-\ell_i=0$ cancels the extra logarithms. In particular
+\begin{equation}\label{eq:homog}
+ \cA(T_X w)=X\cA(w),\qquad \cP_F(T_Xw)=X\cP_F(w).
+\end{equation}
+
+\subsection{The index statement}
+The form we use is determined by its self-intersections
+\begin{equation}\label{eq:inter}
+ \boxed{\displaystyle
+  \isec{w}{w}=2\cP_F(w)-2n\cA(w)
+       -\big(\log\Delta_F+n\pi/2\big)N(w).}
+\end{equation}
+Define $\isec{w}{z}$ by polarization. The discriminant term comes from the different. The simple term $n\pi/2$ comes from bounding a reflected archimedean kernel. For disjoint supports the polarization of both diagonal terms is zero. The majorization leaves the prime count and the difference kernel intact. It omits a reflected term that will be restored in \S\ref{sec:exact}.
+
+\begin{theorem}[Arithmetic index inequality]\label{th:index}
+For all $w\in\cV$ one has
+\[
+                 \isec{w}{w}\le 2B(w)R(w).
+\]
+Consequently the symmetric pairing
+\begin{equation}\label{eq:pair}
+        \pair{w}{z}=B(w)R(z)+R(w)B(z)-\isec{w}{z}
+\end{equation}
+is positive semidefinite, and $\pair{T_X w}{T_X z}=X\pair{w}{z}$.
+\end{theorem}
+\noindent Section~\ref{sec:height} proves the inequality with two coordinate lines of equal mass. The last identity already follows from \eqref{eq:scale} and \eqref{eq:homog}.
+
+\intro{A literal numerical projection.}
+Adjoin two formal vectors $U,V$ to $\cV$, with $U^2=V^2=0$ and $U\cdot V=1$. Extend the symmetric form by $w\cdot U=R(w)$, $w\cdot V=B(w)$. For $w^\circ=w-B(w)U-R(w)V$, the pairing \eqref{eq:pair} is exactly $-w^\circ\cdot z^\circ$. Thus the index theorem is equivalent to negative semidefiniteness on the orthogonal complement of the two fibers in this enlarged space. The dilation extends to this space by $T_XU=XU$, $T_XV=V$. It multiplies every intersection by $X$ and commutes with the projection $w\mapsto w^\circ$. These assertions follow by checking the products with each of $U,V$ using \eqref{eq:scale}.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.26\linewidth}p{.30\linewidth}p{.37\linewidth}@{}}
+\toprule
+ & \labs{Curve square} & \labs{Numerical square}\\\midrule
+Two degrees & $r,b$ & $R,B$\\
+Frobenius shift & $\Gamma_i\mapsto\Gamma_{i+m}$ & $w\mapsto T_Xw$, $X=q^m$ in the analogy\\
+Local coincidence & $q^i\#C(\F_{q^{j-i}})$ & $t\,\#Y_F(\F_{p^j})$ at $t,p^jt$, with weight $\log p$\\
+Squared norm & $2br-D^2$ & $2BR-\isec{w}{w}$\\
+Consequence & Point count at one degree & Weighted prime-power count\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\subsection{How evaluation maps detect an intersection}\label{sec:example}
+Here is the basic local reason that it is possible to work on one factor. In a commutative ring $A$, two equations $f,g$ give an exact sequence
+\[
+ A \xrightarrow{\ z\mapsto(z,z)\ } A/(f)\oplus A/(g)
+      \xrightarrow{\ (x,y)\mapsto x-y\ } A/(f,g)\longrightarrow0 .
+\]
+The middle map is onto the last quotient. If lifts of $x,y$ differ by $af+bg$, subtract $af$ from the first lift and add $bg$ to the second to obtain a common lift. Thus the failure to prescribe two independent values has precisely the size of the intersection. The argument also works with powers $f^m,g^\ell$.
+
+For a concrete model take $A=\Z_p[T]_{(p,T)}$, $f=p-T$ and $g=p-T^{p^j}$ for $j\ge1$. These are the two equations appearing in the local calculation of \cite[\esrc{22857-L22902}{\S3.6.11}]{EC}. Here
+\[
+             \operatorname{length}_A A/(f^m,g^\ell)=m\ell .
+\]
+Indeed $f$ is prime, and does not divide $g$ because $g(p)=p(1-p^{p^j-1})$ is nonzero. Hence $f$ is regular modulo $g^\ell$ by unique factorization. Filtering by powers of $f$ gives $m$ copies of $A/(f,g^\ell)$, each of length $\ell$ since $1-p^{p^j-1}$ is a unit.
+
+To see the same equations in the rational local model of \S4, choose compatible $p$-power roots $p^\flat$ of $p$. In $W(\OO_{\C_p^\flat})$ put $T=[(p^\flat)^{p^{-s}}]$, with brackets denoting the Teichm\"uller lift. Then $f,g$ generate the kernels at exponents $s,s-j$, respectively. Evaluating $g$ at exponent $s$ gives $p-p^{p^j}$, of valuation $\log p$ before the normalization by $p^{-s}$ \cite[\shsrc{6126-L6199}{\S6.2}]{SH}.
+
+One can already see the two numerical features that will matter. The Frobenius power $p^j$ determines which two graphs meet, while the two orders multiply. In the valuation rings used in \S\ref{sec:local}, ordinary length is replaced by valuation length. The alignment of frequencies supplies its normalization. The elementary calculation here serves as an example. No global estimate from \cite{EC} is used.
+
+\clearpage
+\section{Frobenius contacts at finite places}\label{sec:local}
+We now justify the finite part of \eqref{eq:inter}. The local calculation has two outputs. Contacts at \emph{different} frequencies give the point counts in \eqref{eq:points}. Contacts at \emph{equal} frequencies replace the discriminant of an auxiliary field by that of $F$.
+
+\subsection{Labels, places and evaluations}
+Choose a totally imaginary finite Galois extension $E/\Q$ containing $F$, for example the normal closure of $F(\sqrt{-1})$. Put
+\[
+ G=\gal(E/\Q),\qquad H=\gal(E/F),\qquad d=|G|,\quad h=|H|,\quad d=nh .
+\]
+A label is an element $g\in G$. A frequency $u>0$ together with a label specifies an evaluation. We use weights
+\[
+          f_g(u)=\one_H(g)w(u).
+\]
+Taking the whole subgroup $H$ means taking all lifts to $E$ of the chosen inclusion $F\hookrightarrow E$. Normality of $F/\Q$ is unnecessary.
+
+For a finite place $v\mid p$ of $E$ choose an embedding $\iota_v:E\hookrightarrow\C_p$ inducing it. Let $D_v$ and $I_v$ be the decomposition and inertia groups, and let $\phi_v\in D_v$ lift $x\mapsto x^p$ on the residue field. Put
+\[
+  n_v=\frac{[E_v:\Q_p]}{d},\qquad
+  \nu_v(p)=\log p,\qquad \delta_v=\nu_v(\Dfr_{E_v/\Q_p}),
+\]
+where $\nu_v$ is additive and $\Dfr$ denotes the different. In a local field we evaluate an ideal on any generator. In particular $\sum_{v\mid p} n_v=1$.
+
+For each $u_0\in[1,p)$ the aligned frequencies are $p^s u_0$, $s\in\Z$. An aligned slot $\tau=(g,s)$ has weight $f_\tau=f_g(p^s u_0)$. We recall the local construction to make explicit why powers of $p$ occur. The rest of the proof needs only the contact rules below.
+
+In \cite[\shsrc{6056-L6199}{\S6.2}]{SH} the common local ring is
+\[
+ S=W(\OO_{\C_p^\flat})\otimes_{\Z}\OO_E .
+\]
+Here $\C_p$ is the completed algebraic closure of $\Q_p$, the superscript $\flat$ denotes its tilt, $W$ denotes $p$-typical Witt vectors, $\varphi$ is Witt Frobenius and $\theta:W(\OO_{\C_p^\flat})\to\OO_{\C_p}$ is Fontaine's map. The evaluations are
+\begin{equation}\label{eq:slot}
+ \theta_\tau(a\otimes b)=\theta(\varphi^s a)\,\iota_v(gb),
+ \qquad \nu_\tau=p^{-s}\nu_v\circ\theta_\tau,
+\end{equation}
+using the extension of $\nu_v$ to $\C_p$. The source proves that the kernel is generated by a non-zero-divisor $\xi_\tau$. Thus powers $\xi_\tau^m$ represent thickened evaluations. If $\tau\ne\tau'$ the normalized valuation length of the intersection is
+\[
+ c_v(\tau,\tau')=\nu_\tau(\xi_{\tau'})=\nu_{\tau'}(\xi_\tau).
+\]
+Indeed, imposing the first evaluation and then the second amounts to dividing the first target by the image of the second generator. A unit gives length zero. In this valuation ring, length here means the valuation of a principal generator in the indicated units.
+
+\subsection{The two contact rules}
+Define $a_v(\sigma)=\nu_v(\varpi-\sigma\varpi)$ for $\sigma\in I_v\setminus\{1\}$ and a uniformizer $\varpi$ of $E_v$. The following is the content of \cite[(6.3), (6.17)]{SH}, in the orientation of \shsrc{14804-L14843}{its calculation in \S9.2}.
+\begin{enumerate}
+\item For the higher slot $(g',s)$ and lower slot $(g,s-j)$, $j\ge1$, the contact vanishes unless $g'g^{-1}\in\phi_v^j I_v$. If this holds, its value is
+\[
+                p^{-s}\frac{\log p}{|I_v|}.
+\]
+\item At equal exponents $s$ and distinct labels the contact vanishes unless $\sigma=g'g^{-1}\in I_v$. Its value in that case is $p^{-s}a_v(\sigma)$.
+\end{enumerate}
+To see the component condition, write $\bar g$ for the residue embedding at $g^{-1}v$ induced by $\iota_v g$. The component selected by $(g,s)$ is $(g^{-1}v,\Frob^{-s}\bar g)$ with $\Frob(x)=x^p$. Equality of the two components says exactly that $g'g^{-1}$ fixes $v$ and induces $\Frob^j$ on residues. On a common component the parameter has the form of a uniformizer minus a Teichm\"uller lift. At unequal exponents its evaluation is a difference of two elements with distinct valuations. Taking the smaller valuation in the aligned units gives the first rule. At equal exponents the uniformizer difference gives the second. The individual $a_v(\sigma)$ are independent of the uniformizer by the usual inertia valuation formula. For example, expand any other uniformizer in powers of $\varpi$ with Teichm\"uller coefficients fixed by inertia. Its linear coefficient is a unit and all higher differences are divisible by $\varpi-\sigma\varpi$ with strictly positive extra valuation.
+
+The scalar contact of a labeled real profile is
+\begin{equation}\label{eq:contacts}
+ C_v(f)=\int_1^p\sum_{\{\tau,\tau'\}} f_\tau f_{\tau'}c_v(\tau,\tau')
+                         \,\frac{du_0}{u_0^2},
+ \qquad C(f)=\sum_{v\ {\rm finite}}n_v C_v(f).
+\end{equation}
+The inner sum uses unordered pairs of distinct slots. For nonnegative integral orders each pair of evaluations contributes once for every choice of one layer from each. This is the product of the two multiplicities. For general real data the same formula defines a quadratic form. Only finitely many primes can appear, by compact support and the finiteness of ramification.
+
+\subsection{Descending the contacts to the field being counted}
+For $\fp=v|_F$ write $K=F_\fp\subset E_v$ and $\delta_\fp=\nu_v(\Dfr_{K/\Q_p})$. The extension $E_v/K$ is Galois, with group $D_v\cap H$ and inertia $I_v\cap H$. In the cyclic group $D_v/I_v$ generated by $\bar\phi_v$, the image of $D_v\cap H$ is the subgroup generated by $\bar\phi_v^{\,f_\fp}$. Indeed it fixes the residue field of $K$, and the map onto the Galois group of the residue extension is surjective. The ramification indices multiply in the tower, giving
+\begin{equation}\label{eq:coset}
+ \frac{|H\cap\phi_v^j I_v|}{|I_v|}
+       =\frac{\one_{f_\fp\mid j}}{e_\fp}.
+\end{equation}
+When the intersection is nonempty it is a coset of $H\cap I_v$. These are the usual decomposition and inertia facts, for example \cite[Ch.~I, \S9 and Ch.~II]{Neuk} and \cite[Lecture~7, Cor.~7.11 and Prop.~7.13]{Suth}.
+
+\begin{lemma}[Exact finite formula]\label{lem:finite}
+For $f_g=\one_H(g)w$ and $D_E=d^{-1}\log\Delta_E$ one has
+\begin{equation}\label{eq:exactcontact}
+ \boxed{\displaystyle
+  \frac{C(f)}h=
+   \frac1n\cP_F(w)+
+   \frac12\left(D_E-\frac{\log\Delta_F}{n}\right)N(w).}
+\end{equation}
+\end{lemma}
+\begin{proof}
+At unequal exponents put $u=p^s u_0$ at the higher slot. The measure changes according to
+\[
+             p^{-s}\frac{du_0}{u_0^2}=\frac{du}{u^2}.
+\]
+As $s$ varies, the intervals $[p^s,p^{s+1})$ cover the positive axis once. For a given $\sigma=g'g^{-1}$ the number of active ordered label choices is $\sum_g\one_H(g)\one_H(\sigma g)=h\one_H(\sigma)$. The ordering by frequency has already counted each unordered pair once. Consequently the unequal part of $C_v(f)/h$ equals
+\begin{equation}\label{eq:unequal}
+ \frac{\log p}{e_\fp}\sum_{j\ge1,\ f_\fp\mid j}J_{p^j}(w)
+\end{equation}
+by \eqref{eq:coset}. Now
+\[
+  \sum_{v\mid\fp}n_v=\frac{h[K:\Q_p]}d=\frac{e_\fp f_\fp}{n}.
+\]
+This follows by decomposing $E\otimes_F K$ into the product of the $E_v$. Multiplying by the place weights cancels $e_\fp$ in \eqref{eq:unequal}. The result summed over all $\fp$ is exactly $\cP_F(w)/n$.
+
+At equal exponents both orientations occur, so we divide by two. The second rule gives the remaining part of $C_v(f)/h$ as
+\[
+        \frac12 N(w)
+             \sum_{\sigma\in H\cap I_v,\ \sigma\ne1} a_v(\sigma)
+      = \frac12 N(w)\,\nu_v(\Dfr_{E_v/K})
+      = \frac12 N(w)(\delta_v-\delta_\fp).
+\]
+For the first equality with the different, pass to the maximal unramified subextension of $E_v/K$. The remaining extension is totally ramified with group $I_v\cap H$. A uniformizer generates the ring of integers over that subextension. The derivative of its Eisenstein polynomial at $\varpi$ is the product of the differences $\varpi-\sigma\varpi$ over the indicated nonidentity elements. It generates the different. The last equality uses transitivity of differents. These facts also cover wild ramification \cite[Ch.~III, \S2]{Neuk}, \cite[Lectures~10 and 12, Props.~12.23 and 12.27]{Suth}.
+
+Finally $\sum_v n_v\delta_v=D_E$ and $\sum_v n_v\delta_{v|_F}=(\log\Delta_F)/n$. For the second identity the contribution of $\fp$ with different exponent $b_\fp$ is $(e_\fp f_\fp/n)b_\fp(\log p)/e_\fp$. Sum and use that the norm of the different is the discriminant \cite[Lecture~12, Thm.~12.17]{Suth}. The first identity is the same calculation for $E$. This proves \eqref{eq:exactcontact}.
+\end{proof}
+
+\begin{example}[A ramified rational prime]
+In $F=\Q(i)$, the prime $2$ has one prime above it with $(e_\fp,f_\fp)=(2,1)$. Thus $a_F(2^j)=1$ for all $j\ge1$. At a split prime the coefficient is $2$ for every $j$. At an inert prime it is $2$ for even $j$ and zero for odd $j$. In each case the local formula gives the corresponding Euler factor after division by $n=2$ in \eqref{eq:exactcontact}. The ramification factor does not double the point count.
+\end{example}
+
+
+\clearpage
+\section{Positivity from the spectral height inequality}\label{sec:height}
+We now use the one substantial new input. Its force is a global bound on the total local overlap. The challenge is to obtain a \emph{single quadratic form} that works for every real linear combination of profiles. Estimating a nonnegative test and its translate separately would not give Cauchy--Schwarz.
+
+\subsection{The exact instance of the external theorem}
+Keep $E,G,d$ as in \S\ref{sec:local}. Mark each piece of each label either by one of the two coordinate lines of $E^2$, with positive integral order $a_g(u)$, or leave it unmarked with order zero. Use the standard Hermitian norm at every embedding. At the finite places take signed numbers $\lambda_v\in\R$, zero except at finitely many $v$. This is shorthand for the following allowed flags. Give the flag weight $|\lambda_v|$ to the first coordinate line for $\lambda_v\ge0$ and the second for $\lambda_v<0$. Put that coordinate first in the flag basis. The shifts written in the original coordinate order are therefore $(\lambda_v/2,-\lambda_v/2)$.
+
+Use $V_v(\lambda_v)$ for the local volume of these requests, defined by \cite[\shsrc{7670-L7692}{(6.18)--(6.19)}, \shsrc{16194-L16209}{(10.2)}]{SH}. We compute it in \S5.2. Put
+\[
+ R_G(a^2)=\sum_g\int_0^\infty a_g(u)^2\dr .
+\]
+For $i=1,2$ the mass of the $i$th coordinate line is
+\[
+  M_i=\frac1d\sum_g\int_{\text{marked by line }i} a_g(u)\dr
+       +\sum_v n_v\max\{(-1)^{i+1}\lambda_v,0\}.
+\]
+All other masses are zero. The stability condition is $M_1=M_2$, since each may equal half the total.
+
+Here are the archimedean rules needed to state the input. Use one common nonnegative step function $b\ge\max_g a_g$ as an envelope on every label. Refine the reciprocal intervals so all data are constant. Within each label group the pieces carrying the same line into one class. Keep different labels in different classes, and each unmarked piece by itself. This choice is allowed by \cite[Def.~9.13]{SH}, since each marked class uses just one label. A common envelope satisfies the invariance requirement of \cite[(10.3)]{SH}.
+
+At an embedding $\iota:E\hookrightarrow\C$, let $c$ satisfy $\iota c=\overline\iota$. It is a fixed-point-free involution by left multiplication on $G$, since $E$ is totally imaginary. For pieces $s=(g,D_s)$ and $t=(g',D_t)$ in reciprocal coordinates define
+\begin{equation}\label{eq:kapp}
+ \kappa_{st}=\frac12\int_{D_s}\!\!\int_{D_t}
+ \begin{cases}
+ |x-y|^{-1},&g'=g,\\
+ (x+y)^{-1},&g'=cg,\\
+ 0,&\text{otherwise}
+ \end{cases}\,dx\,dy \qquad(s\ne t).
+\end{equation}
+Use the diagonal contributions of $\cA$ from \eqref{eq:arch} for each label, with values $a_s$. In particular these contributions include the factor $1/2$. For each unordered pair of distinct pieces use
+\begin{equation}\label{eq:repl}
+ \begin{cases}
+   -\kappa_{st}a_s a_t,&\text{same class},\\
+   \tfrac12\kappa_{st} b_s b_t(\eta_s^2+\eta_t^2),&\text{different classes},
+ \end{cases}
+ \qquad
+ \eta_s=\begin{cases} a_s/b_s,&b_s>0,\\0,&b_s=0.\end{cases}
+\end{equation}
+Average the sum over embeddings. Call the resulting quantity $A_{*,b}(a)$. Equations \eqref{eq:kapp}--\eqref{eq:repl} specify \cite[(5.2), \S8.1, (10.4)]{SH} for our choices.
+
+\begin{inputthm}[Independent orders, coordinate case]\label{inp:sh}
+For equal masses and the above data one has
+\begin{equation}\label{eq:SH}
+ \sum_v n_v\left(V_v(\lambda_v)-\frac12 C_v(a)-\frac{\delta_v}4 R_G(a^2)\right)
+      \ \le\ \frac12 A_{*,b}(a).
+\end{equation}
+This is \shsrc{16157-L16284}{Theorem~10.2} of \cite{SH}, with both coordinate heights zero, after multiplying (10.5) by $d$ and substituting (10.2).
+\end{inputthm}
+\noindent The coordinates are primitive everywhere, their norms are one, and all field automorphisms fix the corresponding lines. The term involving the height of each flag is zero even for nonzero flag weight. The weights do still affect the local volumes and the masses.
+
+\subsection{Signs, local volumes and the two degrees}\label{sec:flag}
+Let $w$ be an arbitrary integer-valued profile and put $f_g=\one_H(g)w$. Write $f_g^\pm=\max(\pm f_g,0)$. Request the first coordinate at positive values and the second at negative values. Use
+\[
+                   a_g=|f_g|,\qquad b=|w|
+\]
+even at labels outside $H$, where $a_g=0$. With zero weights this is the signed coordinate construction of \cite[Prop.~3.1]{Chen1}, \cite[(3.1)--(3.4)]{Chen2}. We allow a nonzero flag as in the scalar calculation of \cite[\shsrc{1597-L1613}{\S3.2}]{SH}. Since $h/d=1/n$, the difference of masses is
+\begin{equation}\label{eq:mass}
+ M_1-M_2=\frac{R(w)}{n}+\sum_v n_v\lambda_v.
+\end{equation}
+We may therefore impose stability by choosing \emph{any} one finite place $v_*$ and taking
+\[
+      \lambda_{v_*}=-\frac{R(w)}{n\,n_{v_*}},\qquad
+      \lambda_v=0\quad(v\ne v_*).
+\]
+If $R(w)>0$, the second line receives the missing mass. If $R(w)=0$, no flag weight is needed.
+
+\begin{lemma}[The cost of balancing]\label{lem:shift}
+For these coordinate requests and arbitrary signed weights one has
+\begin{equation}\label{eq:shift}
+ V_v(\lambda_v)=C_v(f^+)+C_v(f^-)
+                      +\frac{h\lambda_v}{2}B(w).
+\end{equation}
+In particular, whenever the two masses agree,
+\begin{equation}\label{eq:price}
+ \sum_v n_v\big(2V_v(\lambda_v)-C_v(a)\big)
+            = C(f)-\frac hn B(w)R(w).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $v\mid p$ and a base frequency $u_0\in[1,p)$. With zero shifts the volume integrand is the normalized length of the cokernel of a map. It sends two scalar inputs in $S$ to their requested coordinates modulo the powers $\xi_\tau^{a_\tau}$ at the marked slots. It is the direct sum of the two scalar maps. For a scalar input of orders $q_\tau$, the map is
+\[
+ S\longrightarrow\bigoplus_{\tau:q_\tau>0} S/(\xi_\tau^{q_\tau}),
+       \qquad z\longmapsto(z\bmod \xi_\tau^{q_\tau})_\tau .
+\]
+The scalar pivot formula \cite[\shsrc{7699-L7722}{Lemma~6.18(a)}]{SH} gives $C_v(q)$ after integration. To see the pair count, add one layer at a time. The kernel after the previous requests is generated by the product of their parameters. Indeed dividing by the earlier factors at the current slot and evaluating there leaves a product of nonzero elements from the other slots. To kill the next layer the remaining input must be divisible by the current parameter. Its increment in cokernel length is the sum of contacts with the earlier layers at other slots. This counts each unordered pair of layers once.
+
+For one scalar coordinate a shift of $z$ at the base frequency adds $z\sum_\tau q_\tau$ to the integrand. For $z\ge0$ in the value group this follows by multiplying the scalar image by a bracket of valuation $z$. Each layer gains colength $z$. The \shsrc{7827-L7839}{common shift rule} of \cite{SH} extends it by continuity and translation to all real $z$. We may apply it separately on each of the two summands.
+
+Here the shifts in the integrand are $u_0\lambda_v/2$ and $-u_0\lambda_v/2$ by (6.19) of \cite{SH}. Their total contribution is
+\[
+ \frac{\lambda_v}{2}\int_1^p\sum_{g,s} f_g(p^s u_0)\,\frac{du_0}{u_0}
+ =\frac{\lambda_v}{2}\sum_g\int_0^\infty f_g(u)\du
+ =\frac{h\lambda_v}{2}B(w).
+\]
+The equality uses the partition by the shells $p^s[1,p)$. This proves \eqref{eq:shift}. Finally $2C_v(f^+)+2C_v(f^-)-C_v(|f|)=C_v(f)$ by the parallelogram identity. Sum over $v$ and apply \eqref{eq:mass} to get \eqref{eq:price}.
+\end{proof}
+
+\noindent Thus $R$ is the measure of the imbalance and $B$ is its cost per unit, because the extra factor of $u_0$ converts $du_0/u_0^2$ into $du_0/u_0$. The place used to balance the two lines has disappeared. Since $R_G(a^2)=hN(w)$, multiplying \eqref{eq:SH} by two now gives
+\begin{equation}\label{eq:signed}
+       C(f)-\frac hn B(w)R(w)
+          \le A_{*,b}(a)+\tfrac h2 D_E N(w).
+\end{equation}
+
+\subsection{A quadratic bound for the reflected integral}
+At a label in $H$ the nonzero ratios $\eta_s$ equal one. The rule in \eqref{eq:repl} gives a negative contribution for equal signs and a positive one for opposite signs. Hence the same-label terms including the diagonal sum to $h\cA(w)$. Labels outside $H$ contribute zero to these terms.
+
+Consider a conjugate pair of labels $\{g,cg\}$ at one embedding. The classes are distinct. A piece at the first label and a piece at the second contribute the factor
+\[
+             \frac{\one_H(g)+\one_H(cg)}4
+\]
+times their part of the integral
+\[
+     J_\infty(w)=\int_0^\infty\!\!\int_0^\infty
+             \frac{|v_w(x)v_w(y)|}{x+y}\,dx\,dy.
+\]
+This counts interactions even when one label is unused. The pairs $\{g,cg\}$ partition $G$, so the factors sum to $h/4$. At each embedding the result is the same, giving the exact identity
+\begin{equation}\label{eq:reflected}
+              A_{*,b}(a)=h\cA(w)+\frac h4 J_\infty(w).
+\end{equation}
+The absolute values can spoil quadraticity. To remove them set $p_0(x)=x^{-1/2}$. For $U=|v_w|$,
+\[
+ 2U(x)U(y)\le U(x)^2\frac{p_0(y)}{p_0(x)}
+                     +U(y)^2\frac{p_0(x)}{p_0(y)},\qquad
+ \int_0^\infty\frac{p_0(y)}{x+y}\,dy=\pi p_0(x).
+\]
+The integral follows by $y=xt^2$. Divide the inequality by $x+y$, integrate and use symmetry. We obtain $J_\infty(w)\le\pi N(w)$ with an absolute constant, independent of the signs and of all support intervals.
+
+\subsection{Proof of the index theorem}
+\begin{proof}[Proof of Theorem~\ref{th:index}]
+For integral $w$, substitute \eqref{eq:exactcontact} and \eqref{eq:reflected} in \eqref{eq:signed} and divide by $h$. The terms in $D_E$ cancel. The result is
+\[
+     \frac{\cP_F(w)-B(w)R(w)}n
+        \le\cA(w)+\frac{\log\Delta_F}{2n}N(w)+\frac14J_\infty(w).
+\]
+Use $J_\infty(w)\le\pi N(w)$, multiply by $2n$ and rearrange. The left side of \eqref{eq:inter} now satisfies $\isec{w}{w}\le2B(w)R(w)$.
+
+Multiplication by a common denominator gives the rational case by homogeneity. For real $w$, fix its finite partition and approximate the values by rationals. The desired inequality is between quadratic polynomials in these values. Only finitely many $J_m$ occur for this partition. Continuity proves the real case. The assertion about the projected form is immediate from \eqref{eq:pair}, \eqref{eq:scale} and \eqref{eq:homog}.
+\end{proof}
+
+\begin{cor}[The zero-weight case]\label{prop:balanced}
+If $R(w)=0$ then $\isec{w}{w}\le0$. This conclusion follows using only Input~\ref{inp:sh} with every $\lambda_v=0$.
+\end{cor}
+\begin{proof}
+For integral $w$ use the proof above with all weights zero. For the rational approximation with all weights zero, the constraint must be preserved. Take a partition in reciprocal frequency, including any zero pieces in its compact range. The zero profile needs no argument. Otherwise approximate the endpoints by positive rationals in strict order, and approximate all but one step value by rationals. Choose the last value to make the sum of width times value zero. It is rational and tends to the desired value since its interval has limiting width $>0$. In a common compact frequency range only finitely many $m$ occur. The $J_m$ converge by dominated convergence, and \eqref{eq:arch} is continuous by the endpoint formula.
+\end{proof}
+
+\noindent We have eliminated the auxiliary field. The main proof needs no further input from the arithmetic geometry of \cite{SH}. We can proceed with the numerical pairing and the classical analytic properties of $\zeta_F$.
+
+
+\clearpage
+\section{Mixed intersections and a check at the pole}\label{sec:pole}
+The index theorem is now available. We next compute the intersection of a profile with a distant dilate and take its Mellin transform. These two calculations suffice for \S\ref{sec:finish}. In \S6.2 we use them to recover the index theorem a second way, starting with the zero-weight case alone.
+
+\subsection{The mixed intersection and its Mellin transform}
+For $w\in\cV$ define
+\begin{equation}\label{eq:kw}
+ k_w(y)=\frac1y\int_0^\infty w(t)w(yt)\,\frac{dt}{t^2},\qquad
+ S_w(X)=\sum_{m\ge2}\Lambda_F(m)\,k_w(m/X).
+\end{equation}
+If $\supp w\subset[c,d']$ with $0<c<d'$, then $k_w$ is bounded and supported in $[c/d',d'/c]$. Thus $S_w$ is locally bounded, and vanishes near $X=0$. In the next lemma all constants may depend on $F,w$.
+
+\begin{lemma}[Mixed intersections]\label{lem:mixed}
+For $X>2d'/c$ one has
+\begin{equation}\label{eq:mixed}
+ \isec{w}{T_X w}
+   = S_w(X)+E_w(X),\qquad
+ E_w(X)=\frac n2\iint_{\supp v_w\times\supp v_w}
+            \frac{v_w(x)v_w(z)}{x-z/X}\,dx\,dz.
+\end{equation}
+In particular $E_w(X)=\tfrac n2 B(w)R(w)+O_{F,w}(X^{-1})$.
+\end{lemma}
+\begin{proof}
+The two profiles have disjoint supports, with $T_Xw$ at higher frequency. The polarization of $2J_m$ therefore has only one term. It is
+\[
+ \int_0^\infty Xw(u/X)w(u/m)\dr
+        =\frac Xm\int_0^\infty w(mt/X)w(t)\,\frac{dt}{t^2}=k_w(m/X).
+\]
+This uses $u=mt$. The polarization of $N$ vanishes. In \eqref{eq:arch} only the pair integral survives in the cross term $\cA(w+T_Xw)-\cA(w)-\cA(T_Xw)$. Its coefficient is $-1/2$. Multiplying by $-n$ and putting $z=Xy$ gives $E_w(X)$ with the indicated positive sign. Here $x\ge1/d'$ and $z/X\le 1/(cX)<1/(2d')$. Thus $(x-z/X)^{-1}=x^{-1}+O_w(X^{-1})$ uniformly. Integration gives the stated formula since $\int v_w(x)\,dx/x=B(w)$ and $\int v_w(z)\,dz=R(w)$.
+\end{proof}
+
+\begin{lemma}[Mellin factorization]\label{lem:mellin}
+For $W(s)=\int_0^\infty w(u)u^{-s}\,du/u$ and $K_w(s)=\int_0^\infty k_w(y)y^s\,dy/y$ both transforms are entire and
+\begin{align}
+ K_w(s)&=W(s)W(1-s),\qquad K_w(1)=R(w)B(w),\label{eq:kernel}\\
+ \int_0^\infty S_w(X)X^{-s}\dx&=K_w(s)L_F(s)\qquad(\Re s>1).
+ \label{eq:Mellinsum}
+\end{align}
+\end{lemma}
+\begin{proof}
+Compact support away from zero gives entireness. In $K_w$ the inner integral after $u=yt$ is
+\[
+ \int_0^\infty w(yt)y^{s-1}\frac{dy}{y}=t^{1-s}W(1-s).
+\]
+Integrating against $w(t)\,dt/t^2$ gives $W(s)W(1-s)$. For $\sigma=\Re s>1$ absolute convergence of \eqref{eq:euler} bounds the absolute integral of the sum by
+\[
+ L_F(\sigma)\int_0^\infty |k_w(y)|\,y^\sigma\,\frac{dy}{y}<\infty.
+\]
+We may therefore interchange sum and integral. The change $y=m/X$ yields $m^{-s}K_w(s)$, proving \eqref{eq:Mellinsum}.
+\end{proof}
+
+\subsection{An independent derivation of the degree correction}
+The local calculation of Lemma~\ref{lem:shift} gave $2B(w)R(w)$ before any use of the Euler product. With the finite flag weights set to zero, we have the sign only for $R(w)=0$. Here is why the behavior of $\zeta_F$ near $1$ then gives the same correction.
+\begin{proof}[Second proof of Theorem~\ref{th:index}]
+For all $X>0$, $R(T_Xw-w)=0$. Corollary~\ref{prop:balanced}, homogeneity and bilinearity give
+\begin{equation}\label{eq:against}
+       (1+X)\isec{w}{w}\le 2\isec{w}{T_Xw}.
+\end{equation}
+Fix $M>\max(1,2d'/c)$ and integrate against the positive measure $\eps X^{-1-\eps}\,dX/X$ on $[M,\infty)$. The multiplier of $\isec{w}{w}$ tends to one, since
+\[
+ \eps\int_M^\infty(1+X)X^{-1-\eps}\dx
+     =\frac{\eps M^{-1-\eps}}{1+\eps}+M^{-\eps}.
+\]
+On the right, the bounded $E_w$ contributes $O_{F,w,M}(\eps)$. Extending the integral of $S_w$ back down to zero costs $O_{F,w,M}(\eps)$ since it vanishes near zero. Thus \eqref{eq:Mellinsum} and \eqref{eq:polelim} give
+\begin{align*}
+ \lim_{\eps\downarrow0}\eps\int_M^\infty
+              \isec{w}{T_Xw}\,X^{-1-\eps}\dx
+ &=\lim_{\eps\downarrow0}\eps\,K_w(1+\eps)L_F(1+\eps)\\
+ &=R(w)B(w).
+\end{align*}
+Taking limits in \eqref{eq:against} proves $\isec{w}{w}\le 2B(w)R(w)$. This also works for signed $w$ and for $R(w)B(w)<0$, since the integrated inequality is pointwise and the integrals converge absolutely for each $\eps>0$. Equation~\eqref{eq:pair} and the scaling identities finish the proof.
+\end{proof}
+
+\fm{\textbf{Where the main term entered.}
+The finite weight in \S5 accounts for the product $BR$ by a change of measure. The average here gives the same product as $K_w(1)$. It uses the simple pole from the right. No estimate of the error in a prime sum enters either derivation of positivity.}
+
+\intro{The interval weight.}
+The case $w=\one_{[1,3/2)}$ illustrates both the count and its main term. In \eqref{eq:kw} set $y=m/X$ and use $z=1/y$. Then $k_w(1/z)$ is the smaller of $z-2/3$ and $1-2z/3$ when both are positive, and zero otherwise. A prime power $m$ receives its largest weight when $m=X$.
+\begin{center}
+\setlength{\unitlength}{1bp}\small
+\begin{picture}(420,107)
+\put(0,0){\intervaldrawing}
+\put(60,10){\makebox(0,0){$2/3$}}
+\put(180,10){\makebox(0,0){$1$}}
+\put(360,10){\makebox(0,0){$3/2$}}
+\put(394,23){\makebox(0,0)[l]{$z$}}
+\put(15,83){\makebox(0,0)[r]{$1/3$}}
+\put(180,98){\makebox(0,0){\color{teal}$k_{3/2}(1/z)$}}
+\put(99,61){\makebox(0,0)[r]{$z-2/3$}}
+\put(272,67){\makebox(0,0)[l]{$1-2z/3$}}
+\end{picture}
+\end{center}
+\noindent The mass relevant to the pole is measured in $y$, so the change of variables introduces a factor $z^{-2}$. Indeed \eqref{eq:kernel} gives
+\[
+  \int_{2/3}^{3/2} k_{3/2}(1/z)\,\frac{dz}{z^2}
+       =K_w(1)=\tfrac13\log(3/2).
+\]
+
+
+\clearpage
+\section{The exact contribution at infinity}\label{sec:exact}
+The uniform index theorem already suffices for ERH. We now remove the loss from the reflected kernel. This gives a pairing with exactly the real and complex contributions of the completed zeta function. The reader who wants to keep the proof entirely on the prime side until the last Mellin transform may go straight to the unstarred argument in \S\ref{sec:finish}.
+
+\subsection{The two forms}
+Put
+\[
+ J(w)=\int_0^\infty\!\!\int_0^\infty
+             \frac{v_w(x)v_w(y)}{x+y}\,dx\,dy .
+\]
+This time the signs are retained. Define the exact intersection and the associated projected form by polarization from
+\begin{align}
+ (w,w)_{F,*}&=2\cP_F(w)-2n\cA(w)-\log\Delta_F\,N(w)
+                         +\frac{r_1}2 J(w),\label{eq:exactI}\\
+ Q_F(w)&=\langle w,w\rangle_{F,*}=2B(w)R(w)-(w,w)_{F,*}.\label{eq:exactQ}
+\end{align}
+The same change of variables as in \eqref{eq:homog} gives $J(T_Xw)=XJ(w)$. All projection and scaling formulas therefore hold for this form as well.
+
+\begin{theorem}[Exact arithmetic index inequality]\label{th:exact}
+For every real profile $w$ one has
+\[
+               (w,w)_{F,*}\le 2B(w)R(w).
+\]
+In particular the projected form with the exact archimedean kernel is positive semidefinite.
+\end{theorem}
+
+Theorem~\ref{th:index} and $|J(w)|\le J_\infty(w)\le\pi N(w)$ give the preliminary estimate
+\begin{equation}\label{eq:loss}
+ Q_F(w)=\pair{w}{w}-\frac{n\pi}2N(w)-\frac{r_1}2J(w)
+       \ \ge\ -\frac{\pi(n+r_1)}2N(w).
+\end{equation}
+A bound by a negative multiple of a norm does not usually give positivity. What is special here is that, on a slightly larger space, $Q_F$ pairs a dense family to zero. We can change a profile by a member of this family without changing $Q_F$, while making $N$ arbitrarily small.
+
+We give the details, since using a positivity criterion based on zeros at this stage could obscure the logic. The proof requires only the completed function on vertical lines, its functional equation and its order of growth. We will not shift a contour through unknown poles. The integrand used for that shift will already be entire.
+
+\subsection{An identity on a line of absolute convergence}
+Write $\int_{(c)}g(s)\,d^\times s=(2\pi i)^{-1}\int_{c-i\infty}^{c+i\infty}g(s)\,ds$ and $D(s)=\Xi_F'(s)/\Xi_F(s)$ for the completion in \S1.2. The factor $s(s-1)$ is \emph{not} included in $\Xi_F$.
+\begin{lemma}\label{lem:line}
+For real step profiles,
+\begin{equation}\label{eq:line}
+ Q_F(w)=2W(0)W(1)+2\int_{(2)} W(s)W(1-s)D(s)\,d^\times s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $K(s)=W(s)W(1-s)$ and $k=k_w$. The function $k$ is continuous by dominated convergence, ignoring finitely many endpoints. On each fixed vertical strip $W(s)=O_w((1+|\Im s|)^{-1})$, by integration on its steps. Hence by Mellin inversion in \eqref{eq:kernel},
+\[
+             \int_{(2)}K(s)y^{-s}\,d^\times s=k(y)=J_y(w),
+             \qquad k(1)=N(w).
+\]
+Here the integral defining $J_y$ is used also for $0<y\le1$. The discriminant and Euler product in $2D$ therefore give $\log\Delta_F\,N(w)-2\cP_F(w)$ by absolute convergence.
+
+For the gamma terms we spell out the calculation, following the single-character computation in \cite[\shsrc{14918-L14984}{\S9.2}]{SH}. Put $\psi=\Gamma'/\Gamma$. For $\Re s>0$,
+\begin{align*}
+ \psi(s)&=-\gamma+\int_0^\infty
+       \frac{e^{-t}-e^{-st}}{1-e^{-t}}\,dt,\\
+ \psi(s/2)-\log\pi
+      &=\psi(s)-\log(2\pi)
+               -\int_0^\infty\frac{e^{-st}}{1+e^{-t}}\,dt .
+\end{align*}
+The first formula follows by integrating each reciprocal in the digamma expansion and summing the geometric series. For the second, apply the first formula to $\psi(s/2)-\psi((s+1)/2)$ and use gamma duplication for the sum \cite[(5.5.5), (5.7.6)]{DLMF}. Thus in $2D$ one gets $n$ copies of $\psi(s)-\log(2\pi)$ and the last integral with coefficient $-r_1$. For $\Re s=2$ the absolute integral in the first identity is $O(\log(2+|s|))$. Split at $1/|s|$ and $1$, using $O(|s|t)$ for the numerator at small $t$. This also proves $D(2+iT)=O_F(\log(2+|T|))$. The decay of $K$ justifies the exchanges of integration.
+
+The contribution of one copy of $\psi(s)-\log(2\pi)$ is
+\[
+ (-\gamma-\log(2\pi))N(w)+
+ \int_0^\infty\frac{e^{-t}N(w)-k(e^t)}{1-e^{-t}}\,dt.
+\]
+Since $k(e^t)=\int v_w(x)v_w(e^t x)\,dx$, setting $y=e^t x$ gives $dx\,dy/(y-x)$ for the correlation measure on $x<y$. Each pair of distinct intervals contributes exactly the pair term of \eqref{eq:arch}. On one interval $[\alpha,\beta]$ of length $\ell$ the self-correlation, omitting its squared coefficient, is $(\beta e^{-t}-\alpha)_+$. Putting $T=\log(\beta/\alpha)$, the diagonal integral is
+\[
+  \alpha T+\ell\int_T^\infty\frac{e^{-t}}{1-e^{-t}}\,dt
+          =L(\beta)-L(\alpha)-L(\ell).
+\]
+This proves that each copy gives $2\cA(w)$. In the reflected integral the same substitution gives $dx\,dy/(x+y)$ on $x<y$, half the full symmetric integral. Its contribution is $-r_1J(w)/2$. Finally $W(0)=B(w)$ and $W(1)=R(w)$. Combining the terms gives \eqref{eq:line}.
+\end{proof}
+
+\clearpage
+\subsection{Functions that pair to zero}
+Let $\mathcal D$ consist of real functions $z$ for which $Z_0(y)=z(e^y)$ is smooth and, for each $A>0$, $|Z_0(y)|+|Z_0'(y)|\ll_A e^{-A|y|}$. On the space $\cV+\mathcal D$ use \eqref{eq:line} as the definition of $Q_F$. All transforms in it are entire, are bounded on fixed vertical strips, and decay there at least as $O((1+|\Im s|)^{-1})$ by integration by parts. Hence the formula is well defined.
+
+\begin{lemma}\label{lem:extend}
+The bound \eqref{eq:loss} continues to hold on $\cV+\mathcal D$.
+\end{lemma}
+\begin{proof}
+Keep the step part fixed. Approximate $Z_0$ on $[-j,j]$ by its left endpoint values on a mesh $1/j$, and put zero outside. These approximations converge pointwise and in $L^2(e^{-y}dy)$ by the rapid decay. For $\sigma=-1,2$ their products with $e^{-\sigma y}$ have bounded $L^1$ norms and total variations uniformly in $j$. Indeed the interior jump at a mesh point $y_k$ is bounded after weighting by
+\[
+ e^{|\sigma|}\int_{y_k-1/j}^{y_k} e^{-\sigma y}|Z_0'(y)|\,dy .
+\]
+The two endpoint jumps are bounded by decay, and variation between jumps is at most $|\sigma|$ times the weighted $L^1$ norm. Fourier integration by parts therefore gives a common $O((1+|t|)^{-1})$ bound on the two transform lines. Pointwise convergence of the transforms there and at $0,1$ follows by domination. Now use the integrable bound $O(\log(2+|t|)/(1+|t|)^2)$ in \eqref{eq:line}. Both sides of \eqref{eq:loss} pass to the limit.
+\end{proof}
+
+\begin{lemma}\label{lem:dense}
+There is a real subspace $\mathcal Z\subset\mathcal D$, dense for the norm $N^{1/2}$ in $L^2((0,\infty),du/u^2)$, such that $Q_F[z,w]=0$ for all $z\in\mathcal Z$ and $w\in\cV+\mathcal D$. Here brackets denote polarization.
+\end{lemma}
+\begin{proof}
+Put $\xi_F(s)=s(s-1)\Xi_F(s)$. By classical theory $\xi_F$ is entire of order one, real on the real axis, and invariant under $s\mapsto1-s$ \cite[\S2.1, (2.1)--(2.2)]{HSW}. The gamma duplication formula accounts for a possible constant in that reference. Define
+\[
+ \Phi(s)=e^{(s-1/2)^2}\,s(s-1)\xi_F(s),\qquad
+ z_0(u)=\int_{(1/2)}\Phi(s)u^s\,d^\times s .
+\]
+The two extra factors $s,s-1$ make $\Phi(0)=\Phi(1)=0$. More importantly,
+\begin{equation}\label{eq:entire}
+ \Phi(s)D(s)=e^{(s-1/2)^2}
+       \big[s(s-1)\xi_F'(s)-(2s-1)\xi_F(s)\big]
+\end{equation}
+is entire. This algebraic cancellation makes no assertion about where the zeros are or what their multiplicities might be.
+
+On each fixed vertical strip $\Phi$ and \eqref{eq:entire} decay faster than every inverse power. Indeed order one bounds $\xi_F$ by $\exp(O_F((1+|s|)^{3/2}))$, and Cauchy's estimate does the same for its derivative. The Gaussian contributes $\exp(-|\Im s|^2+O(1))$. We may shift the defining integral to any fixed vertical line, also after applying $u\,d/du$. Large positive real parts give arbitrary power decay at zero, and large negative real parts give it at infinity. Hence $z_0\in\mathcal D$, real by conjugation. Fourier inversion on $\Re s=1/2$ in $\log u$, followed by the identity theorem, gives Mellin transform $\Phi$.
+
+\par\noindent\textit{Orthogonality.} Take $\mathcal Z$ to be the real span of $z_0(u/X)$ for $X>0$. Its transforms $Z(s)$ are finite linear combinations of $X^{-s}\Phi(s)$. Thus $Z(0)=Z(1)=0$, and the polarized integral in \eqref{eq:line} has integrand
+\[
+        \big[Z(s)W(1-s)+W(s)Z(1-s)\big]D(s).
+\]
+This is entire by \eqref{eq:entire} and $D(1-s)=-D(s)$. It decays rapidly on $-1\le\Re s\le2$ and changes sign under $s\mapsto1-s$. Its integral on the line $2$ equals that on $-1$ by a contour shift and is its negative by reflection. Thus it is zero. The polarized degree term vanishes as well.
+
+\par\noindent\textit{Density.} Use the isometry $z\mapsto e^{-y/2}z(e^y)$ onto $L^2(\R,dy)$. Dilates become nonzero constants times all translates of the image of $z_0$. Its Fourier transform is $\Phi(1/2+it)$, nonzero almost everywhere since $\Phi$ is entire and not identically zero. If a function is orthogonal to all the translates, Plancherel says that the product of its Fourier transform with $\overline{\Phi(1/2+it)}$ has zero inverse Fourier transform. The product is in $L^1$ by Cauchy--Schwarz. Uniqueness gives zero almost everywhere, forcing the original function to vanish. This proves density, also over the reals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+For $w\in\cV$ choose $z_j\in\mathcal Z$ with $N(w-z_j)\to0$. Since $Q_F[z_j,w]=Q_F[z_j,z_j]=0$ by Lemma~\ref{lem:dense}, Lemma~\ref{lem:extend} gives
+\[
+             Q_F(w)=Q_F(w-z_j)
+                \ge -\frac{\pi(n+r_1)}2N(w-z_j)\qquad (j\ge1).
+\]
+The lower bounds tend to zero. Thus $Q_F(w)\ge0$.
+\end{proof}
+
+\fm{\textbf{Why density is enough.}
+We never pass to a limit in $Q_F$ using $L^2$ convergence alone. Its value is exactly unchanged for each subtraction. Only the error on the right of \eqref{eq:loss} needs to tend to zero. In particular a dense radical for this larger domain does not imply that the form vanishes everywhere.}
+
+\intro{Relation to the adelic formulation.}
+The mechanism in Lemma~\ref{lem:dense} has a precise precedent. Connes, Consani and Marcolli \cite[Prop.~6.4]{CCM} exhibit a subspace in the radical of an adelic trace pairing and use it to make a weighted norm arbitrarily small. Their \S7.1 assigns a degree and a codegree to an integral of scaling correspondences. In our one-variable notation their two integrals take the form
+\[
+       \int_0^\infty d(u)\,u\du=B(w),
+       \qquad \int_0^\infty d(u)\du=R(w),
+       \qquad d(u)=w(u)/u.
+\]
+The norm to be reduced then has square $\int|d(u)|^2 u\,du/u=N(w)$. The new input needed here is a lower bound independent of the support and the number of steps, namely \eqref{eq:loss}. The contact and height calculation in \S\S4--5 supplies exactly that bound. We have given a one-variable proof of the approximation, and we use no positivity assertion or converse criterion from \cite{CCM}.
+
+\clearpage
+\section{The square-root estimate and the critical line}\label{sec:finish}
+\subsection{Cauchy--Schwarz on two graphs}
+Fix $1<a<2$ and put $w=\one_{[1,a)}$. This is a band of graphs playing the role of the diagonal. As in \S\ref{sec:opening}, $B(w)=b=\log a$ and $R(w)=N(w)=r=1-1/a$. The choice $a<2$ ensures $\cP_F(w)=0$ since no two frequencies in this band have ratio an integer $m\ge2$. On the reciprocal interval $[1/a,1]$, \eqref{eq:arch} gives
+\[
+     2\cA(w)=(-\gamma-\log(2\pi))r-L(1/a)-L(r).
+\]
+Consequently the analogue of $2g$ is the following nonnegative number.
+\begin{equation}\label{eq:genus}
+ \begin{split}
+  G_{F,a}:=\pair{w}{w}
+      ={}&2br+r\log\Delta_F\\
+         &+n\big[(\pi/2-\gamma-\log(2\pi))r-L(1/a)-L(r)\big].
+ \end{split}
+\end{equation}
+It depends on the bandwidth. We do not assign an intrinsic genus to $\Spec\Z$.
+
+The product $w(t)w(yt)$ in \eqref{eq:kw} restricts $t$ to $[1,a)\cap[1/y,a/y)$. Integration gives exactly $k_w=k_a$ in \eqref{eq:explicitk}. Let $S_a=S_w$. For $X>2a$ the Gram matrix in the pairing \eqref{eq:pair} is
+\[
+ \begin{pmatrix}
+ G_{F,a} & br(X+1)-S_a(X)-E_w(X)\\
+ br(X+1)-S_a(X)-E_w(X) & XG_{F,a}
+ \end{pmatrix}.
+\]
+Indeed $\pair{T_Xw}{T_Xw}=XG_{F,a}$ and the mixed term follows from Lemma~\ref{lem:mixed}. Its nonnegative determinant gives
+\begin{equation}\label{eq:CS}
+ \boxed{\displaystyle
+  \left|S_a(X)+E_w(X)-br(X+1)\right|\le G_{F,a}\sqrt X.}
+\end{equation}
+This is the precise form of the arithmetic point estimate. The archimedean term satisfies $0\le E_w(X)\le nbr$ for $X>2a$ by $(x-z/X)^{-1}\le 2/x$ on the support. This proves \eqref{eq:target}.
+
+\intro{The role of the exponent.}
+No parameter was chosen of size $\sqrt X$. The exponent comes from the two diagonal entries of the Gram matrix, just as $2g$ and $2gq^m$ gave $2g\sqrt{q^m}$ on the curve. Even if the form has a nontrivial radical, the determinant argument applies without division by a squared norm.
+
+\subsection{A single interval sees the whole strip}
+\begin{proof}[Proof of Theorem~\ref{th:erh}]
+The transform for our interval is
+\begin{equation}\label{eq:Kint}
+ W(s)=\frac{1-a^{-s}}s,\qquad
+ K_w(s)=\frac{1-a^{-s}}s\,\frac{1-a^{s-1}}{1-s}.
+\end{equation}
+The apparent poles at $0,1$ are removable. Both powers in the numerators have modulus strictly less than one in $0<\Re s<1$. Hence $K_w$ never vanishes in this open strip and $K_w(1)=br$.
+
+Consider
+\begin{equation}\label{eq:subtracted}
+ \mathcal M(s)=\int_0^1 S_a(X)X^{-s}\dx
+       +\int_1^\infty \big(S_a(X)-brX\big)X^{-s}\dx .
+\end{equation}
+The first integral is entire, since $S_a$ is locally bounded and zero near zero. In fact it is zero here since $a<2$. The second integral is holomorphic on $\Re s>1/2$. Indeed on a compact subset with $\Re s\ge1/2+\delta$ the tail is dominated by a constant times $X^{-\delta}\,dX/X$, by \eqref{eq:CS}. Differentiation under the integral on compact subsets is justified by the same estimate with an extra logarithm.
+
+For $\Re s>1$, Lemma~\ref{lem:mellin} gives
+\begin{equation}\label{eq:continue}
+ \mathcal M(s)= K_w(s)L_F(s)-\frac{br}{s-1}.
+\end{equation}
+The right side is meromorphic on $\Re s>1/2$ by Hecke's theorem. The identity theorem for meromorphic functions extends \eqref{eq:continue} across this connected half-plane. The pole of $L_F$ at $1$ cancels since $K_w(1)=br$. A zero $\rho$ of order $l\ge1$ in $1/2<\Re\rho<1$ would give the right side a pole with residue $-lK_w(\rho)\ne0$. This is impossible because $\mathcal M$ is holomorphic there. This argument includes real zeros.
+
+The completed functional equation reflects each zero in $0<\Re s<1/2$ to one in the excluded region. The only remaining possibility is $\Re s=1/2$.
+\end{proof}
+
+\begin{example}[The rational field]
+Take $F=\Q$, $E=\Q(i)$, $H=G$ and $a=3/2$. Thus $n=\Delta_F=1$ and $a_F(p^j)=1$ at all primes. The inertia part of \eqref{eq:exactcontact} cancels the entire auxiliary discriminant term, including the contribution at $2$. With $b=\log(3/2)$ and $r=1/3$, \eqref{eq:CS} gives for $X>3$
+\[
+ \left|\sum_{p,j\ge1}(\log p)k_{3/2}(p^j/X)-\frac b3(X+1)\right|
+       \le G_{\Q,3/2}\sqrt X+\frac b3.
+\]
+Here \eqref{eq:genus} gives $G_{\Q,3/2}=0.625392\ldots$. This is the estimate used to deduce ordinary RH in this case. No result about the critical zeros of $\zeta_{\Q(i)}$ has entered it.
+\end{example}
+
+
+\intro{A check with prime powers.}
+Denote the signed difference on the left of \eqref{eq:CS}, before taking absolute values, divided by $\sqrt X$, by $D_F(X)$. Here are values for $a=3/2$. Subscripts on $S$ indicate the field. The last two columns are to be compared in absolute value with $0.625392\ldots$ and $1.442572\ldots$, respectively.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}r@{\qquad}r@{\qquad}r@{\qquad}r@{\qquad}r@{}}
+\toprule
+$X$ & $S_{\Q}(X)$ & $S_{\Q(i)}(X)$ & $D_{\Q}(X)$ & $D_{\Q(i)}(X)$\\
+\midrule
+$10$ & $1.337392$ & $1.211319$ & $-0.023391$ & $-0.039433$\\
+$10^2$ & $13.646615$ & $15.591369$ & $0.006424$ & $0.207727$\\
+$10^3$ & $135.181526$ & $139.632422$ & $-0.001297$ & $0.141592$\\
+$10^4$ & $1350.978637$ & $1337.738056$ & $-0.006393$ & $-0.138123$\\
+$10^5$ & $13514.976116$ & $13467.451739$ & $-0.001882$ & $-0.151953$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent To reproduce the table, sum \eqref{eq:explicitk} with weights \eqref{eq:points} over $2X/3<p^j<3X/2$. For $\Q(i)$ use $p\equiv1\bmod 4$ for split odd primes and $p\equiv3\bmod 4$ for inert ones. With $c=2/3$, integrate the inner variable of \eqref{eq:mixed} to get
+\[
+             E_w(X)=\frac n2\int_c^1\log\frac{1-z/X}{c-z/X}\,dz .
+\]
+The table illustrates the normalization. It plays no role in the proof.
+
+\clearpage
+\subsection{The estimate with the exact archimedean term}
+One may instead carry out the same two-by-two argument with Theorem~\ref{th:exact}. In this version the constant and the correction are
+\begin{align*}
+ G^*_{F,a}&=G_{F,a}-\frac{n\pi}2r-\frac{r_1}2 J(w),\\
+ E^*_w(X)&=E_w(X)+\frac{r_1}2\int_{1/a}^1\!\!\int_{1/a}^1\frac{dx\,dz}{x+z/X}.
+\end{align*}
+Indeed \eqref{eq:exactI} adds a multiple of $N$ to the intersection and adds the reflected integral with the indicated coefficient. The first change has zero mixed term. In the second put $z=Xy$ exactly as in Lemma~\ref{lem:mixed}. By homogeneity the two squared norms are $G^*_{F,a}$ and $XG^*_{F,a}$. The determinant gives
+\begin{equation}\label{eq:sharp}
+   |S_a(X)+E^*_w(X)-br(X+1)|\le G^*_{F,a}\sqrt X .
+\end{equation}
+Here $E^*_w(X)=\tfrac12(n+r_1)br+O_{F,a}(X^{-1})$. Thus \eqref{eq:sharp} supplies the very same holomorphic continuation in \eqref{eq:subtracted}--\eqref{eq:continue}, with no appeal to \eqref{eq:CS}.
+
+For example, at $a=3/2$ one has
+\[
+   J(w)=L(2)-2L(5/3)+L(4/3)=0.067118\ldots .
+\]
+It follows that $G^*_{\Q,3/2}=0.068234\ldots$ and $G^*_{\Q(i),3/2}=0.395374\ldots$. For the rational field the infinite-place contribution to the mixed intersection now involves \emph{both} $1/(x-z/X)$ and $1/(x+z/X)$. For the imaginary quadratic field only the first kernel occurs. This reflects precisely the difference between a real and a complex gamma factor.
+
+\intro{Which argument is needed?}
+The estimate \eqref{eq:CS} uses only the index theorem of \S5. The sharper estimate \eqref{eq:sharp} uses the unconditional analytic identity and density argument of \S\ref{sec:exact} as well. Each estimate suffices by itself. In particular we have not used a conclusion about zeros to improve the pairing.
+
+\intro{A direct check for totally real and CM fields.}
+In these two cases one can obtain \eqref{eq:exactI} directly from the height inequality. Use the full rule for \shsrc{16222-L16290}{envelopes and classes} in \cite[Theorem~10.2]{SH}. Join $g$ to $cg$ for every complex conjugation $c$ of $E$. The envelope may vary between labels if it is invariant under left multiplication by products of two conjugations. A marked class may include a whole component for a fixed sign if the signed data are identical throughout it \cite[\shsrc{15602-L15612}{Def.~9.13}]{SH}.
+
+For totally real $F$, every $c$ belongs to $H$. Thus $H$ consists of whole components. Choose $b_g=a_g=\one_H(g)|w|$ and group by sign within each component. Each of the $h/2$ active conjugate pairs at an embedding now gives $-J(w)/2$ in \eqref{eq:repl}, since equal signs are in the same class. Hence $A_{*,b}=h\cA(w)-hJ(w)/4$. For a CM field every $c$ restricts on $F$ to the same nontrivial involution. Products of two lie in $H$, so the same envelope is allowed. Keep the classes separate by label. No pair has both labels in $H$ and the envelope vanishes at the inactive label, giving $A_{*,b}=h\cA(w)$. In either case substitution in \eqref{eq:signed} gives $Q_F(w)\ge0$ with $r_1=n$ or $0$, first for integral profiles and then by continuity and homogeneity.
+
+\clearpage
+\section{A signed test and the Hecke consequence}\label{sec:variant}
+\subsection{A shorter proof using only the sign on one kernel}
+There is a direct way to finish from Corollary~\ref{prop:balanced}. It makes clear how little of the index theorem is necessary. Use the notation $J=[1,3/2)$, $cJ=\{ct:t\in J\}$ and put
+\[
+           w=\one_J-3\one_{2J}+2\one_{4J}.
+\]
+The two moments vanish. For $B$ the coefficients sum to $1-3+2=0$. For $R$ the corresponding sum is $1-3/2+2/4=0$. The two-dimensional span of $w,T_Xw$ lies in $\ker R$, so its negative intersection matrix is positive semidefinite by Corollary~\ref{prop:balanced}. Scaling gives
+\[
+        |\isec{w}{T_Xw}|\le -\isec{w}{w}\sqrt X .
+\]
+For $X>12$, formula \eqref{eq:mixed} of Lemma~\ref{lem:mixed} gives $E_w(X)=O_F(X^{-1})$, whence $S_w(X)=O_F(\sqrt X)$. There is no main term to subtract.
+
+The transform of this test is
+\[
+ W(s)=\frac{1-(3/2)^{-s}}{s}
+             (1-2^{-s})(1-2^{1-s}).
+\]
+The polynomial $1-3z+2z^2=(1-z)(1-2z)$ has its two roots at the moduli reached on the boundary when $z=2^{-s}$. Both moments are zero, and neither $W(s)$ nor $W(1-s)$ vanishes in the open strip. By Lemma~\ref{lem:mellin},
+\[
+       \int_0^\infty S_w(X)X^{-s}\dx=W(s)W(1-s)L_F(s)
+       \qquad(\Re s>1).
+\]
+The left side extends holomorphically to $\Re s>1/2$ by the bound and compact behavior at zero. The same residue and reflection argument as in \S\ref{sec:finish} proves ERH. This route uses the two lemmas on mixed intersections and Mellin transforms, with no degree-recovery limit.
+
+\intro{Reading the cancellation in terms of ordinary intervals.}
+Let $S(X)$ denote the sum for the single interval $J$ and put $(c_0,c_1,c_2)=(1,-3,2)$. Expanding both factors of the signed test in \eqref{eq:kw} gives
+\[
+ S_w(X)=\sum_{i,j=0}^2 c_i c_j\,2^{-j}S(2^{j-i}X).
+\]
+Indeed in the $(i,j)$ term substitute $t=2^i u$. The new kernel has argument $2^{i-j}y$, with coefficient $2^{-j}$. The formula kills any main term $A X+B$, since $\sum c_i=\sum 2^{-i}c_i=0$. The signed argument obtains its bound for this linear combination directly from the degree-zero index inequality. It does not estimate the individual terms first.
+
+In fact the shorter profile $\one_J-2\one_{2J}$ also works. Its $R$-degree alone vanishes and its transform is the first factor above times $1-2^{1-s}$. The test with three intervals makes orthogonality to both fibers visible before projection.
+
+\clearpage
+\subsection{Finite-order characters}
+\begin{cor}[Finite-order Hecke ERH]\label{cor:hecke}
+For every finite-order Hecke character $\chi$ of a number field $K$, all zeros of its $L$-function in $0<\Re s<1$ have real part $1/2$. This includes Dirichlet characters.
+\end{cor}
+\begin{proof}
+By global class field theory a finite-order id\`ele class character factors through the Galois group $A$ of a finite abelian extension $M/K$ \cite[Ch.~V, Thms.~5.3 and 5.5]{Milne}. For each $\psi\in\widehat A$ let $L_K(s,\psi)$ be the corresponding primitive Hecke $L$-function. The classical Hecke continuation theorem gives holomorphy in the open strip, including for the trivial character \cite[Ch.~VII, \S8, Cor.~8.6 and \S10]{Neuk}.
+
+Here is the factorization needed for the argument. Omit the finite set of primes $\fp$ ramifying in $M/K$, together with any primes of imprimitive factors. At a remaining prime put $x=(N\fp)^{-s}$ and let $\phi\in A$ be its Frobenius of order $f$. The values $\psi(\phi)$ run over the $f$th roots of unity, each $|A|/f$ times. This follows by restricting characters to the cyclic subgroup generated by $\phi$, or by diagonalizing its permutation on the regular representation. Thus
+\[
+       \prod_{\psi\in\widehat A}(1-\psi(\phi)x)^{-1}
+                     =(1-x^f)^{-|A|/f}.
+\]
+The right side is the product over the $|A|/f$ primes above $\fp$ in $M$. Reciprocity identifies the factors on the left with the corresponding Hecke factors, with inversion of all characters harmless under the alternate convention for Frobenius. Multiplying for $\Re s>1$ and continuing gives the identity between $\zeta_M$ and $\prod_\psi L_K(s,\psi)$ up to the omitted local factors. These factors and their inverses are holomorphic and nonzero for $\Re s>0$, since $|x|<1$ there. The same holds for factors removed from an imprimitive character.
+
+Every open-strip zero of the given $L$-function is therefore a zero of $\zeta_M$, as no other factor has a pole there. Apply Theorem~\ref{th:erh} with $F=M$.
+\end{proof}
+\noindent This last implication uses the Dedekind theorem just proved in this paper. No result asserting the critical-line property for characters is fed back into its proof.
+
+
+\clearpage
+\section{Weil, Stepanov and the logical dependencies}\label{sec:method}
+\subsection{What makes this a Weil argument?}
+Weil's surface method starts with the coincidence of graphs, subtracts degrees by projecting off the two fibers, and bounds the remaining pairing with the index theorem. In the present proof, \eqref{eq:small} counts coincidences with the smaller degree as multiplicity. The sign in Theorem~\ref{th:index} comes from a global comparison of local lengths with an archimedean form. Balancing the coordinate lines in \eqref{eq:mass} and computing \eqref{eq:price} give the correction $2BR$. The pole furnishes a second derivation. After the numerical projection in \S\ref{sec:square}, the Frobenius operation $T_X$ has multiplier $X$ on squared norms. This is all the structure used to pass from the matrix to \eqref{eq:CS}.
+
+There is a precise limitation to the analogy. We work with bands of positive real frequencies. A single zero-width graph has zero mass in our step-function space. A band of fixed width suffices because the Mellin transform \eqref{eq:Kint} is nonzero in the open strip. The bound at infinity in \S5 changes the diagonal and discards a reflected integral. In \S7 we show how to retain the exact gamma terms. There is no assertion of an intersection product on all algebraic cycles, a cohomology theory, or a Frobenius endomorphism of a scheme over an absolute base.
+
+\subsection{Where the resemblance to Stepanov stops}
+In the Stepanov--Bombieri method one seeks a nonzero function on a curve with high vanishing at many rational points, and with limited poles. If it vanishes to order at least $m$ at $N$ such points, the basic inequality is
+\[
+                mN\le \deg\operatorname{div}_\infty(f).
+\]
+The proof must obtain vanishing, nonvanishing of the function itself, and a good relation between the cost in poles and the multiplicity. See \cite{Step}, \cite{Bombieri} and \cite[\S5.1]{Ked}. In our argument the object giving the bound is the positive two-by-two matrix in \S\ref{sec:finish}. Its entries are computed by bilinearity. The two test profiles are fixed up to dilation. We never convert an order of vanishing at the counted points into a lower bound for the degree of a principal divisor.
+
+The arithmetic input has a genuine connection with multiplicity. Near a slot let $\xi$ generate the evaluation kernel from \eqref{eq:slot}. The order-$j$ jet of \cite[\shsrc{6703-L6748}{\S6.4}]{SH} permits an input to be read after a correction by a multiple of $\xi^j$. Schematically, if $x_i=z_i+\xi^{j_i}y_i$ and the required reading is available on $z_i$, then
+\[
+ x_1x_2=z_1z_2+\xi^{j_1}y_1z_2+\xi^{j_2}z_1y_2
+                         +\xi^{j_1+j_2}y_1y_2 .
+\]
+Under the frequency and precision hypotheses of the \shsrc{6829-L6852}{product rule}, all of the first three terms supply the requested output reading. The last term is a permissible error at order $j_1+j_2$. This is stronger than ordinary multiplication of two truncated Taylor series. Two values known only modulo $\xi$ would in general give no product modulo $\xi^2$. Control of the mixed terms is essential.
+
+The arithmetic construction \shsrc{9324-L9345}{iterates this rule} on a tree of products to supply higher layers. The earlier papers explicitly draw a parallel to Stepanov \cite[\ssrc{8580-L8603}{discussion of products}]{SA}, \cite[\wsrc{5493-L5527}{local jets}]{WM}. Neither source uses Stepanov's theorem on the number of points as an input here. The shared idea is the addition of orders when auxiliary quantities are multiplied. It matters for the height theorem, so we trace the connection more precisely below.
+
+\clearpage
+\subsection{How much of the argument uses higher orders?}
+The distinction can be made precise at three stages.
+
+\intro{Intersection lengths.}
+Section~\ref{sec:example} used the common quotient of two equations to count coincidences. Their multiplicities enter algebraically as a product $m\ell$. Already at $m=\ell=1$ there is a nonzero intersection. Neither high orders nor a special auxiliary function are needed to \emph{define} the contact of two slots. The discriminant computation in \S4 is independent of the global positivity assertion.
+
+\intro{The height inequality.}
+Here the orders matter even for tests as simple as interval indicators. A product with $q$ marked factors supplies a jet with $q$ layers, subject to the conditions in \cite[\shsrc{6780-L6854}{\S6.4}]{SH}. A linear form $L_i y$ is read by introducing a product $x_i$ and measuring the difference $x_i-L_i y$ accurately enough for subtraction to transfer the jet \cite[\shsrc{8422-L8488}{\S7.1}]{SH}. The filtration at layer $j$ then consists of the span of all rows with order at least $j$. Its successive colengths give the volume terms in \cite[Thm.~8.4]{SH}.
+
+At a large unramified prime the argument allows an auxiliary row to have a denominator $p^q$. At frequency $u$ the additional precision this requires is $q\log p/u$. The Frobenius rule in \cite[(6.12)]{SH} transfers information from the jet of order $q$ at $u/p$ to the ordinary window at $u$. Its available precision multiplied by $u$ is $q\log p$, exactly what is needed. See \shsrc{12184-L12225}{the allowed poles} and \shsrc{12812-L12903}{the transfer in \S8.3}. This use of orders and poles is a real similarity to Stepanov's construction.
+
+The symmetric power argument also explains why a computation with just two coordinates does not eliminate high orders at the source. With degree $N$ even, the centered order list at a piece of order $a$ has squared length
+\[
+       \sum_{i=0}^N \big(a(i-N/2)\big)^2
+                       =a^2\,\frac{N(N+1)(N+2)}{12}.
+\]
+This grows cubically. The total order at bounded mean profile grows quadratically. Dividing by the cubic factor makes the lower order losses disappear \cite[\shsrc{500-L528}{introduction}, \shsrc{16544-L16643}{\S10.3}]{SH}. Thus a description that ruled out multiplicity arguments in all the foundations would overstate the result.
+
+\intro{The prime estimate.}
+After the height inequality the deduction never constructs an auxiliary function with prescribed vanishing at the points of $Y_F$. The interval $[1,a)$ is fixed as $X$ grows. Equation~\eqref{eq:CS} is a consequence of an index inequality applied to a real two-dimensional span. The transforms in \S7 cancel poles algebraically, and even this optional refinement can be omitted. This is the precise sense in which the proof follows Weil's method.
+
+\clearpage
+\subsection{What one layer already gives}\label{sec:one}
+One special case of the sign follows directly from the volume comparison. The calculation also identifies our exact form in \S7 with the energy in \cite{SH}. The following observation is independent of the proof of Theorem~\ref{th:erh}.
+
+\begin{prop}[Indicators]\label{prop:one}
+Suppose $w$ only takes the values $0,1$. The restricted case of \cite[Theorem~8.4]{SH} with one scalar row and at most one marked leaf at each slot gives $Q_F(w)\ge0$, with $Q_F$ as in \eqref{eq:exactQ}.
+\end{prop}
+\begin{proof}
+For a labeled real profile $f$ write $B_G(f)=\sum_g B(f_g)$ and likewise for $R_G$. Recall the energy of \cite[\shsrc{12076-L12101}{\S8.1}]{SH},
+\[
+ \cW(f)=A_\Gamma(f)+\tfrac12 D_E R_G(f^2)
+                          +B_G(f)R_G(f)/d-C(f).
+\]
+For $f_g=\one_H(g)w$, the same-label terms of $A_\Gamma$ sum to $h\cA(w)$. At embedding $\iota$ a reflected pair contributes only if $g,cg\in H$. This means $c\in H$, which says exactly that $\iota|_F$ is real. In that event there are $h/2$ pairs, each contributing $-J(w)/2$. A fraction $r_1/n$ of the embeddings have real restriction. Thus Lemma~\ref{lem:finite} gives, for any $w$,
+\begin{equation}\label{eq:exactW}
+         A_\Gamma(f)=h\cA(w)-\frac{hr_1}{4n}J(w),
+            \qquad \frac{2n}h\cW(f)=Q_F(w).
+\end{equation}
+
+For our binary $w$, the entire labeled profile $f$ is an indicator. Use \shsrc{11933-L11968}{Definition~8.1} of \cite{SH} with one row $1$, one scalar block, two leaves of shares $1/2,1/2$, and indicators $f,0$. The packet order is $q=f\le1$ everywhere. Use the unit metric, zero weights, and no change of row. A scalar block is admissible. Its local volume is $C_v(q)$ by Lemma~6.18(a) of that paper. Its first global contribution is $B_G(q)R_G(q)/d$. The determinant and row norm terms vanish. The right side of \shsrc{12103-L12122}{(8.3)} of \cite{SH} therefore reduces to
+\[
+ \frac{B_G(q)R_G(q)}d+C(q)-\frac{B_G(q)R_G(q)}d
+                                   +2\cW(f).
+\]
+The left side equals $C(q)$. Canceling gives $0\le2\cW(f)$, as required by \eqref{eq:exactW}.
+\end{proof}
+
+\noindent For two disjoint indicators $w_1,w_2$ we can use this assertion on $w_1+w_2$. The result is
+\[
+      2Q_F[w_1,w_2]\ge -Q_F(w_1)-Q_F(w_2).
+\]
+This supplies only one side, with an arithmetic mean of the diagonal terms. Allowing the two disjoint indicator pieces on different leaves gives only the sum of the two individual energies. To get the geometric mean and both signs by the determinant argument, one needs the sign on the whole span. That step is supplied here by \S5. This observation by itself does not rule out a different approach with first layers alone.
+
+\clearpage
+\subsection{Dependency audit}
+\label{sec:audit}
+The following records the use of results on zeros and the status of the external input. The version of \cite{SH} used here is the December 14 release, Git revision \texttt{d8a83e95f2}. The links below point to the source of the indicated steps.
+
+\intro{The one new input.}
+The independent orders theorem \cite[Thm.~10.2]{SH} enters through Input~\ref{inp:sh}. We also use its definitions and the elementary local calculation, including Lemma~6.18(a). The main arithmetic argument of this manuscript is the chain
+\[
+ \begin{gathered}
+   \text{local lengths and independent orders}\\
+   \Downarrow\\[-2pt]
+   \text{balancing at one place}
+       \ \xrightarrow{\ \text{cost }BR\ }\quad
+       \text{index inequality on }\cV\\
+   \Downarrow\\[-2pt]
+   \text{two-by-two determinant}
+       \ \longrightarrow\ \text{Mellin continuation}
+       \ \longrightarrow\ \text{Dedekind ERH}.
+ \end{gathered}
+\]
+For the basic argument we skip \S7. The only inputs about $\zeta_F$ after Theorem~\ref{th:index} in this route are \eqref{eq:euler}, classical meromorphic continuation, the simple pole, and the functional equation. The sharper route also uses the classical order-one bound. Equation~\eqref{eq:entire} verifies the analytic cancellation without locating any zeros. Neither route assumes any form of RH or a prime ideal theorem with a power saving.
+
+\intro{What proves the input in the cited source?}
+In the \shsrc{16496-L16647}{proof of Theorem~10.2}, the authors pass to a symmetric power, with integral orders of the form $Nt+a_g(i-N/2)$, $0\le i\le N$, for a large even $N$. They apply the \shsrc{12103-L12151}{filtered jet comparison of Theorem~8.4 and Corollary~8.5}, together with the construction in \S9. The volume bound rests on the simultaneous adelic comparison \cite[\ssrc{215-L246}{simultaneous comparison theorem}]{SA}, the measurement product formula \cite[Thm.~6.6]{WM}, and the local and archimedean calculations in \cite[\S\S4--8]{SH}. The adelic comparison uses \cite[Thm.~A.1]{AT}. These comparisons concern tensors, valuations and measurement costs.
+
+There is shared mathematics with earlier work on ERH. For instance, \cite[\shsrc{2720-L2734}{\S4}]{SH} points to the earlier paper for the name and interpretation of the planar measure, while sourcing the estimate from \cite{SA}. The simultaneous comparison paper discusses earlier variants of its \ssrc{246-L255}{comparison} and \ssrc{7343-L7356}{Frobenius argument}. The window paper makes a similar \wsrc{561-L571}{comparison for jets}. These are references to constructions also used in an ERH proof. They do not license any zero-location assertion. Our claim of independence concerns premises. The argument shares techniques with earlier proofs of ERH and uses none of their conclusions about zeros.
+
+\clearpage
+\intro{Which prime distribution theorem is used in the input?}
+The construction of auxiliary rows in \cite[\shsrc{12266-L12285}{\S8.2}]{SH} and the summation over primes in \shsrc{13227-L13245}{its \S8.5} use fixed-field Chebotarev. For $S\subset G$ let $a_S(p)$ be the sum of $n_v$ over $v\mid p$ with $\phi_v\in S$ at unramified primes, and zero at ramified primes. The estimate in \cite[\wsrc{8406-L8453}{Lemma~9.6}]{WM} is
+\[
+ \sum_{p\le x}a_S(p)\log p
+        =\frac{|S|}{|G|}x+O_E\big(x\exp(-c_E\sqrt{\log x})\big).
+\]
+It follows from the \emph{unconditional} theorem of Lagarias and Odlyzko \cite[Thm.~1.3]{LO}. The weights above each unramified prime give the uniform distribution on its Frobenius class, and partial summation supplies the logarithmic weight. For fixed $E$ an exceptional term $\operatorname{Li}(x^\beta)$ with $\beta<1$ can be absorbed in the error since $(1-\beta)\log x$ eventually exceeds $c_E\sqrt{\log x}$. The error displayed here is larger asymptotically than $x^{1-\delta}$ for every fixed $\delta>0$. It does not supply the exponent in \eqref{eq:CS}.
+
+\intro{The explicit formula inside the input.}
+An analytic point deserves scrutiny. In \cite[\shsrc{14512-L14613}{\S9.2}]{SH}, sums of carries of the form
+\[
+       \lfloor(U+V)u\rfloor-\lfloor Uu\rfloor-\lfloor Vu\rfloor
+\]
+and shifted versions construct profiles that absorb unwanted orders at small quadratic cost. For $U=V=1$ the untruncated Mellin transform is $(2^s-2)\zeta(s)/s$. This follows for $\Re s>1$ by integrating the jumps and extends to $\Re s>0$ because the carry is bounded and zero near $0$. It vanishes at any strip zero of $\zeta$, regardless of real part. The shifted versions supply Dirichlet factors.
+
+The full truncation estimates are in \cite[Lemma~9.6]{SH}. The \shsrc{14989-L15053}{proof of that lemma} pairs $\omega$ with $\omega^\dagger=1-\overline{\omega}$, retaining the two arguments separately. For example the product of the decay factors $Y^{-\Re\omega}$ and $Y^{-\Re\omega^\dagger}$ is $Y^{-1}$. No equality of the two real parts is needed. The proof also uses the classical zero-free region at fixed conductor. For a fixed finite family of characters it allows
+\[
+ \min(\Re\omega,1-\Re\omega)\ge
+                 \frac{c}{\log(2+|\Im\omega|)}
+\]
+with a sufficiently small family-dependent $c>0$. A possible exceptional real zero can be included by reducing $c$ \cite[Chs.~13--14]{Dav}. This estimate is not uniform in the modulus. One cannot replace those paired factors by absolute squares on the assumption that all zeros lie on the line.
+
+\intro{Which direction does the implication run?}
+The \esrc{1438-L1444}{introduction} of \cite{EC} explains that its packet interpolation uses Dedekind ERH, stated in \esrc{10226-L10248}{Lemma~3.20}, and its scalar prime sum uses the rational case. These are inputs to a theorem about elliptic curves and their symmetric powers. There is no circularity in that direction. A circle would arise if we used those dependent estimates to prove their own premise, Dedekind ERH. We cite the \esrc{22857-L22902}{local example of \S3.6.11} for comparison, prove it directly, and take the contact rules from \cite{SH}. We use no global result of \cite{EC}.
+
+\intro{Scope of verification.}
+OpenAI describes the manuscripts in its \href{https://github.com/openai/math/blob/main/README.md}{repository} as research at several stages of verification. Its \href{https://github.com/openai/math/blob/main/lean/docs/385.md}{Lean scope statement} covers Beal and Fermat and explicitly excludes the main results of the companion papers, including \cite{SH}. The proof above gives an implication from the preprint statement of the spectral inequality and the named classical inputs. A gap in the required spectral inequality would affect this proof. The dependency check addresses which results on zeros the argument uses.
+
+
+\clearpage
+\phantomsection\label{sec:bib}
+\pdfbookmark[1]{References and source locations}{biblio}
+\markboth{References and source locations}{}
+\renewcommand{\refname}{References and source locations}
+\begingroup
+\renewcommand{\baselinestretch}{1.04}\normalsize\raggedright
+\begin{thebibliography}{HSW}
+\setlength{\itemsep}{.60em}\setlength{\parsep}{0pt}
+\bibitem[SH]{SH} OpenAI.
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}{\emph{Absolute spectral height inequalities on the projective line}}.
+OpenAI Math Release, 14 December 2026. The main input is \shsrc{16157-L16284}{Theorem~10.2, p.~196}, with the data in \S10.1. The following links go directly to the source in this version.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{1pt}
+\item \shsrc{3240-L3287}{Archimedean kernel and subdivision, (5.2)} and \shsrc{12076-L12101}{the gamma correction in \S8.1}.
+\item \shsrc{6056-L6199}{Slot evaluations and contacts, \S6.2}, \shsrc{7551-L7566}{scalar pair count, (6.17)}, \shsrc{7699-L7722}{scalar local volume, Lemma~6.18(a)}, and \shsrc{14804-L14843}{Frobenius cosets and inertia, \S9.2}.
+\item \shsrc{12103-L12151}{Theorem~8.4 and Corollary~8.5}, \shsrc{14579-L14613}{Lemma~9.6 and the trace profile}, \shsrc{14989-L15053}{truncation at paired zeros}, \shsrc{15602-L15612}{classes of pieces}, and \shsrc{16496-L16647}{proof of the independent orders theorem}.
+\end{itemize}
+\bibitem[SA]{SA} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}.
+OpenAI Math Release, 14 December 2026. Theorem~1.3, Lemma~7.15, Theorem~15.5 and \S15.5.
+\bibitem[WM]{WM} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026}{\emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}}.
+OpenAI Math Release, 14 December 2026. Theorem~6.6 and the opening of \S8, including Proposition~8.8.
+\bibitem[AT]{AT} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{\emph{Adelic comparison for tensors and Hodge filtrations}}.
+OpenAI Math Release, 11 December 2026 edition. Theorem~A.1.
+\bibitem[EC]{EC} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}{\emph{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers}}.
+OpenAI Math Release, 19 December 2026. Introduction, Lemma~3.20 and \S3.6.11. Geometric comparison and identification of dependencies only.
+\bibitem[C1]{Chen1} W.~Chen.
+\href{https://hexagonmath.org/2612.02619v1}{\emph{Artin holomorphy from a spectral height inequality}}.
+Hexagon 2612.02619v1, 16 December 2026. \S3, especially Proposition~3.1.
+\bibitem[C2]{Chen2} W.~Chen.
+\href{https://hexagonmath.org/2612.03294v1}{\emph{Spectral height inequalities equivalent to Artin holomorphy and the generalized Riemann hypothesis}}.
+Hexagon 2612.03294v1, 17 December 2026. \href{https://hexagonmath.org/pdf/2612.03294v1\#page=7}{\S2} and \href{https://hexagonmath.org/pdf/2612.03294v1\#page=9}{\S3.1}. See also \href{https://hexagonmath.org/pdf/2612.03294v1\#page=19}{\S4.5, (4.8)--(4.9)} on weights and degrees, and \S3.2 on continuous errors.
+\bibitem[L]{Liu} B.~Liu.
+\href{https://hexagonmath.org/2612.02752v1}{\emph{An alternative proof of the extended Riemann hypothesis via Frobenius correlations}}.
+Hexagon 2612.02752v1, 16 December 2026. \S\S2--4 on separated intervals and characters, \S\S5--7 on the volume comparison.
+\clearpage
+\item[]\hspace*{-\leftmargin}{\sffamily\Large\bfseries Classical references and analytic tools}\par\vspace{5pt}
+\bibitem[W]{Weil} A.~Weil.
+\href{https://bibli.cirm-math.fr/Record.htm?idlist=1\&record=19205779124910239519}{\emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en d\'eduisent}}.
+Hermann, Paris, 1948. Historical source for the theory of correspondences.
+\bibitem[K]{Ked} K.~S.~Kedlaya.
+\href{https://kskedlaya.org/weil-cohom/chapter-5.html}{\emph{Weil cohomology in practice}, Chapter~5, Two approaches to RH for curves}.
+Lecture notes, 2019. Proposition~5.1.1 and \S5.2, including Theorem~5.2.2.
+\bibitem[B]{Bombieri} E.~Bombieri.
+\href{https://numdam.org/item/SB_1972-1973__15__234_0/}{\emph{Counting points on curves over finite fields}}.
+S\'eminaire Bourbaki 1972/73, expos\'e 430, vol.~15 (1974), 234--241.
+\bibitem[H]{Hindry} M.~Hindry.
+\href{https://webusers.imj-prg.fr/~marc.hindry/Notes_rev_Brasilia.pdf\#page=10}{\emph{Introduction to zeta and $L$-functions from arithmetic geometry and some applications}}.
+Lecture notes, Theorem~1.15, p.~10.
+\bibitem[N]{Neuk} J.~Neukirch.
+\href{https://doi.org/10.1007/978-3-662-03983-0}{\emph{Algebraic Number Theory}}.
+Translated by N.~Schappacher. Springer, 1999. Chapters I--III on local fields and the different, Chapters VI--VII on reciprocity and zeta and Hecke functions.
+\bibitem[S]{Suth} A.~V.~Sutherland.
+\emph{Number Theory I}, MIT 18.785, Fall 2019.
+\href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes7.pdf}{Lecture~7} on decomposition and inertia, \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes10.pdf}{Lecture~10} on unramified and totally ramified extensions, \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes12.pdf}{Lecture~12} on the different and discriminant.
+\bibitem[M]{Milne} J.~S.~Milne.
+\href{https://www.jmilne.org/math/CourseNotes/CFT.pdf\#page=188}{\emph{Class Field Theory}}.
+Version 4.03. Chapter~V, \S5 and Chapter~VII.
+\bibitem[D]{Dav} H.~Davenport.
+\href{https://doi.org/10.1007/978-1-4757-5927-3}{\emph{Multiplicative Number Theory}}.
+Second edition, revised by H.~L.~Montgomery. Springer, 1980. Chapters~13--14.
+\bibitem[CCM]{CCM} A.~Connes, C.~Consani and M.~Marcolli.
+\href{https://arxiv.org/abs/math/0703392}{\emph{The Weil proof and the geometry of the adeles class space}}.
+arXiv:math/0703392 (2007). \href{https://arxiv.org/pdf/math/0703392\#page=29}{Proposition~6.4} and \href{https://arxiv.org/pdf/math/0703392\#page=30}{\S7.1, Definition~7.1 and Proposition~7.2}.
+\bibitem[St]{Step} S.~A.~Stepanov.
+\href{https://doi.org/10.1070/IM1969v003n05ABEH000834}{\emph{On the number of points of a hyperelliptic curve over a finite prime field}}.
+Mathematics of the USSR-Izvestiya \textbf{3} (1969), 1103--1114.
+\bibitem[LO]{LO} J.~C.~Lagarias and A.~M.~Odlyzko.
+\href{https://websites.umich.edu/lagarias/PUBLICATIONS/papers.html}{\emph{Effective versions of the Chebotarev density theorem}}.
+In A.~Fr\"ohlich, ed., \emph{Algebraic Number Fields}, Academic Press, 1977, 409--464.
+\href{https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko-dyslexic.pdf\#page=5}{Theorem~1.3, (1.6)--(1.7), accessible transcription}.
+\bibitem[HSW]{HSW} E.~Hasanalizade, Q.~Shen and P.-J.~Wong.
+\href{https://doi.org/10.1090/mcom/3665}{\emph{Counting zeros of Dedekind zeta functions}}.
+Mathematics of Computation \textbf{91} (2022), 277--293. \href{https://www-math.nsysu.edu.tw/~pjwong/stuff/DedekindZeros.pdf\#page=3}{\S2.1, p.~279} for the classical order and completion.
+\bibitem[DL]{DLMF} F.~W.~J.~Olver et al., eds.
+\emph{NIST Digital Library of Mathematical Functions}. \href{https://dlmf.nist.gov/5.5.E5}{Gamma duplication, (5.5.5)}, and \href{https://dlmf.nist.gov/5.7.E6}{digamma expansion, (5.7.6)}.
+\end{thebibliography}
+\endgroup
+\end{document}
