@@ -105,26 +105,28 @@ a linear system of equations\par}
 \renewenvironment{abstract}{\par\vspace{13pt}\noindent
 {\sffamily\small\bfseries\color{sea}ABSTRACT}\par\smallskip\noindent}{\par\medskip}
 \begin{abstract}
-We study the arithmetic cost of solving $Ax=b$ for a generic dense
-$n\times n$ matrix $A$ and a single right-hand side $b$. Circuits may use
-division and must be correct as identities of rational functions.
-Counting all arithmetic gates, the exponent in characteristic zero is
-$9/4$, even for computing one prescribed coordinate of $x$. The same exponent
-holds for circuits required to work over all
-fields. We give two proofs of the lower bound. One applies a theorem of
-Robert Andrews to the denominator of a rational circuit. The other
-isolates a weighted product of Gaussian pivots and extracts the matrix
-multiplication tensor from a cyclic arrangement of three blocks.
+We study the complexity of solving $Ax=b$ for a general $n\times n$ matrix
+$A$ and a single right-hand side $b$, in the arithmetic circuit model of
+computation. We fully settle the problem over any field of characteristic
+$0$, and obtain a nontrivial lower bound in characteristic $p$, but not
+a full solution. We allow division and require equality as rational functions.
 
-Over every field, even when the circuit is chosen separately for that field,
-one coordinate requires
-$\Omega(n^2\log n/(\log\log n)^{3/2})$ multiplications and divisions.
-This bound allows free linear combinations even with coefficients
-annihilated by all first partial derivatives. In characteristic $p>0$ this permits arbitrary
-$p$-th powers for free. We differentiate the circuit in directions chosen
-according to the order in which it uses its weights. The resulting ordered
-matrix product admits a restricted tensor decomposition, whose cost we
-bound by placing its indices on several Euclidean sheets in a spectral space.
+In characteristic $0$ the arithmetic exponent is $9/4$, even for one
+prescribed coordinate of $x$. The same holds for circuits uniform across
+all fields. Both proofs of the characteristic-zero lower bound use
+OpenAI's geometric border rank bound for matrix multiplication~\cite[Corollary~1.2]{mm}.
+One applies Robert Andrews's theorem on determinantal
+ideals~\cite[Theorem~3.4]{A} to a circuit denominator. The other extracts
+the matrix multiplication tensor from a weighted product of Gaussian
+pivots using three blocks.
+
+Over every field, computing one coordinate takes
+$\Omega(n^2\log n/(\log\log n)^{3/2})$ multiplications and divisions,
+even with free linear combinations whose coefficients have vanishing
+first partial derivatives. In characteristic $p$ these include all
+$p$-th powers. We extract an ordered matrix product by mixed differentiation
+and bound its cost using OpenAI's Euclidean geometry in the asymptotic
+spectrum of tensors~\cite{E,L}.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
