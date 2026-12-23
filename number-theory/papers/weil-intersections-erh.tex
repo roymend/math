@@ -148,20 +148,20 @@ Q}
 \color{navy}
 \thispagestyle{opening}
 \pdfbookmark[1]{Overview}{opening}
-\noindent\hypertarget{overview}{}{\footnotesize\sffamily\bfseries\color{teal}RESEARCH MANUSCRIPT\enspace / \enspace DRAFT FOR REVIEW\hfill 20 DECEMBER 2026}\par
+\noindent\hypertarget{overview}{}{\footnotesize\sffamily\bfseries\color{teal}RESEARCH MANUSCRIPT\enspace / \enspace DRAFT FOR REVIEW\hfill REVISED 23 DECEMBER 2026}\par
 \vspace{3pt}\noindent{\color{teal}\rule{\linewidth}{1.1pt}}\par\vspace{8pt}
 \noindent{\fontsize{25}{29}\selectfont\sffamily\bfseries Frobenius intersections and the\\extended Riemann hypothesis\par}
 \vspace{4pt}
-\noindent{\large\sffamily\color{teal}A proof from spectral heights by Weil's method for curves\par}
+\noindent{\large\sffamily\color{teal}Weil's method for curves on a numerical arithmetic square\par}
 \vspace{13pt}
 \noindent\textbf{Abstract.}
-We deduce the extended Riemann hypothesis for all Dedekind zeta functions from the independent orders inequality of OpenAI \cite[Theorem~10.2]{SH}. We construct a numerical intersection pairing on real step functions. Its finite terms count Frobenius coincidences, including at ramified primes. Two coordinate lines encode the signs of a divisor. Balancing the lines at one finite place produces precisely the correction for the two fibers. The resulting index inequality gives a square-root estimate by Cauchy--Schwarz, as on the square of a curve. One interval suffices to detect every possible zero off the line. We remove the archimedean error by constructing functions that pair to zero and are dense in a weaker norm. We also give a shorter proof that needs only the initial estimate.
+We give a Weil-type proof of the extended Riemann hypothesis for Dedekind zeta functions. Our aim is to recover over the integers the intersection argument on the square of a curve, without assuming ERH, GRH or even the ordinary Riemann hypothesis. We construct a numerical model of intersection theory on the arithmetic square. An interval of frequencies plays the role of the diagonal, and its dilate plays the role of a Frobenius graph. The finite part of their intersection counts prime powers with an explicit weight. The crucial step is to derive the analogue of the Hodge index inequality from Theorem~10.2 of OpenAI's preprint \emph{Absolute spectral height inequalities on the projective line}. After projection off the two fibers, dilation by $X$ multiplies squared lengths by $X$. Cauchy--Schwarz gives the square-root error, and a single band detects every possible zero off the critical line in the open strip.
 
-\fm{\textbf{Status and scope.} The proof is a deduction from a theorem in a recent preprint. We state the exact case used, prove the reduction to it and examine its dependencies. We have not independently verified the entire proof of the height theorem. No theorem placing all the zeros on the critical line is assumed. The proof of the input uses arithmetic jets. Section~10 explains the link to Stepanov and the limits of our verification.}
+\fm{\textbf{Status and scope.} This deduction relies on the cited height theorem \cite{SH}. We state the case used and examine its dependencies. We have not independently verified its entire proof. Section~10 explains where arithmetic jets enter that proof and how the argument here differs from Stepanov's method.}
 
 \noindent\labs{Guide to the argument}\par\smallskip
 \begingroup\small\setlength{\parskip}{2.4pt}
-\proofmap{sec:opening}{1\quad The theorem and the count}
+\proofmap{sec:opening}{1\quad Weil's method over the integers}
 \proofmap{sec:curves}{2\quad Weil's proof on the square of a curve}
 \proofmap{sec:square}{3\quad The numerical arithmetic square}
 \proofmap{sec:local}{4\quad Frobenius contacts at finite places}
@@ -181,7 +181,35 @@ We deduce the extended Riemann hypothesis for all Dedekind zeta functions from t
 
 
 \clearpage
-\section{The theorem and the count}\label{sec:opening}
+\section{Weil's method over the integers}\label{sec:opening}
+Can one prove the extended Riemann hypothesis (ERH) for number fields by intersecting a Frobenius graph with the diagonal, as Weil did for curves? The purpose of this paper is to give an affirmative answer at the level of \emph{numerical intersections}. The decisive issue is whether one can prove the required sign for intersections before knowing where the zeros lie.
+
+\intro{What the square must do.}
+On a curve $C$ over $\F_q$, a point lies on both the diagonal and the graph of the $m$th Frobenius iterate precisely when it is rational over $\F_{q^m}$. Thus an intersection on $C\times C$ counts points. Removing the two fiber directions subtracts the expected count $1+q^m$. The Hodge index theorem gives a positive pairing after reversing the sign. The diagonal has squared length $2g$, and the graph has squared length $2gq^m$, where $g$ is the genus. Their pairing therefore bounds the error by $2gq^{m/2}$.
+
+What could play these roles on the conjectural arithmetic square, often written informally as $\Spec\Z\times\Spec\Z$? We construct the part of its intersection theory used in this calculation. We need no underlying surface. A real step function $w$ describes a weighted band of graphs. At a finite place, two evaluations can coincide to positive precision. The length of their common quotient measures that precision. Two distinct frequencies can contribute at $p$ only when their ratio is a power of $p$. Summing the lengths gives the prime-power count, including the correct weights at ramified primes. The pairing also has a term at infinity.
+
+\intro{Where the square root comes from.}
+Write $I(w,z)$ for the intersection and $B,R$ for the two degrees. The central assertion, Theorem~\ref{th:index}, is
+\[
+                  I(w,w)\le 2B(w)R(w)
+                    \qquad\text{for every signed band }w .
+\]
+We derive it from the independent orders theorem \cite[Theorem~10.2]{SH}. Two coordinate lines record the positive and negative parts of $w$. Balancing their masses at one finite place produces the term $2BR$ after normalization. Applying it to every linear combination of two bands gives Cauchy--Schwarz for the projected pairing
+\[
+       P(w,z)=B(w)R(z)+R(w)B(z)-I(w,z).
+\]
+Take $w$ to be the indicator of $[1,a)$ with $1<a<2$. Its dilate $T_Xw(u)=Xw(u/X)$ occupies $[X,aX)$. This normalization leaves one degree fixed and multiplies the other by $X$, just as a Frobenius graph has degrees $1,q^m$. With $G=P(w,w)$ we obtain
+\[
+        P(T_Xw,T_Xw)=XG,\qquad |P(w,T_Xw)|\le G\sqrt X .
+\]
+For large $X$, the intersection $I(w,T_Xw)$ counts prime powers near $X$ with a correction at infinity. The two degree terms give $B(w)R(w)(1+X)$, the counterpart of $1+q^m$. This is the same determinant calculation as for the curve. A Mellin transform turns the bound into the assertion about zeros.
+
+\intro{Independence from RH.}
+We assume no critical-line theorem, even for the rational field alone. The argument for $F=\Q$ then gives ordinary RH as a consequence. Section~\ref{sec:audit} distinguishes the unconditional zero-free regions used in the height paper from the critical-line assertion proved here.
+
+\clearpage
+\noindent\labs{The precise assertion}\par\smallskip
 Let $F$ be a number field, $n=[F:\Q]$, and $\Delta_F=|\Disc F|$. For a nonzero prime ideal $\fp$ write $N\fp=|\OO_F/\fp|$. Our convention for ERH is the following.
 \begin{theorem}[Dedekind ERH]\label{th:erh}
 Using the independent orders theorem \cite[Theorem~10.2]{SH}, one has, for every $F$,
@@ -241,8 +269,8 @@ Here and throughout $p$ runs over rational primes and $j$ over positive integers
 
 The striking point is that a \emph{single} value of $a$ works for every possible zero in the open strip. The two Mellin factors associated to the interval $[1,a)$ have their zeros on the boundary. Section~\ref{sec:finish} explains the passage from this one estimate to the critical line.
 
-\subsection{Sources of the argument}
-For a predecessor of the two degrees and the scaling action, see Connes, Consani and Marcolli \cite[\S7.1]{CCM}. We return to their work in \S7. The formulation of a synthetic square in the elliptic-curve paper \cite{EC} motivates the construction here. That paper takes Dedekind ERH as input to study different $L$-functions. Using the resulting packet estimates here to recover Dedekind ERH would make \emph{our} reasoning circular. We take our global input from the earlier spectral height paper \cite{SH}. Its local arithmetic evaluations and their contact lengths give a numerical version of the square suited to $\zeta_F$.
+\subsection{Which results supply the intersection inequality?}
+For a predecessor of the two degrees and the scaling action, see Connes, Consani and Marcolli \cite[\S7.1]{CCM}. We return to their work in \S7. The formulation of a synthetic square in the elliptic-curve paper \cite{EC} motivates the construction here. That paper takes Dedekind ERH as input to study different $L$-functions. This is a valid direction of implication. Using those packet estimates here to recover their own premise would make \emph{our} reasoning circular. We therefore use the elliptic paper only for motivation and a local example proved directly in \S3.6. We take our global input from the earlier spectral height paper \cite{SH}. Its local arithmetic evaluations and their contact lengths give a numerical version of the square suited to $\zeta_F$.
 
 Two recent works are especially close. Chen \cite[\S3]{Chen1}, \cite[\S3.1]{Chen2} uses the two rational coordinate lines to turn signed functions into nonnegative orders. Liu \cite[\S\S2--7]{Liu} uses two separated intervals and a one-sided estimate from the filtered volume comparison. The elliptic paper also points to Liu's two intervals \cite[\S1]{EC}. We use Chen's coordinate idea with the labels of one subgroup and the finite flag device of \cite[\shsrc{1597-L1613}{\S3.2}]{SH}. Chen \cite[\S4.5]{Chen2} also identifies the role of weighted flags in the two degrees. We retain the discriminant and bound a reflected kernel by an $L^2$ term. This gives one bilinear pairing on which all dilations act. The resulting two-degree index inequality leads directly to \eqref{eq:target}. For the refinement at infinity, compare the analytic removal of a continuous error in \cite[\S3.2]{Chen2}. We use density in a weighted $L^2$ space to sharpen the form before taking the determinant. We use no theorem locating zeros from these works and claim no priority for the underlying ideas.
 

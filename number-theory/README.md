@@ -1,10 +1,10 @@
 # Number theory
 
-[Mathematics](../) · [Frobenius intersections (PDF, 33 pages)](papers/weil-intersections-erh.pdf) · [Spectral estimate (PDF, 12 pages)](papers/divisor-correlation.pdf) · [Reflection identity (PDF, 8 pages)](papers/unitary-reflection.pdf) · [Reproducing the checks](#reproducing-the-checks)
+[Mathematics](../) · [Frobenius intersections (PDF, 34 pages)](papers/weil-intersections-erh.pdf) · [Spectral estimate (PDF, 12 pages)](papers/divisor-correlation.pdf) · [Reflection identity (PDF, 8 pages)](papers/unitary-reflection.pdf) · [Reproducing the checks](#reproducing-the-checks)
 
 ## Frobenius intersections and the extended Riemann hypothesis
 
-**[Paper](papers/weil-intersections-erh.pdf)** · [LaTeX](papers/weil-intersections-erh.tex) · [Finite checks](check_weil_intersections.py)
+**[Paper](papers/weil-intersections-erh.pdf)** · [Hexagon 2612.06634](https://hexagonmath.org/2612.06634) · [LaTeX](papers/weil-intersections-erh.tex) · [Finite checks](check_weil_intersections.py)
 
 How can the square-root bound in Weil’s proof for curves survive over the integers? The draft replaces the diagonal and a Frobenius graph by an interval of frequencies and its dilation by $X$. After projecting off two degrees, their squared lengths are $G$ and $XG$. Cauchy–Schwarz then bounds the discrepancy in a weighted count of prime powers, including the term at infinity, by $G\sqrt X$. A single interval detects every possible zero off the critical line in the open strip.
 
@@ -12,11 +12,12 @@ How can the square-root bound in Weil’s proof for curves survive over the inte
 
 | Pages | Where to start |
 | --- | --- |
-| 4–8 | Compare [Weil’s graph intersections](papers/weil-intersections-erh.tex#L251) with the [numerical arithmetic square](papers/weil-intersections-erh.tex#L317). |
-| 9–15 | [Lemma 4.1](papers/weil-intersections-erh.tex#L501) recovers the Euler factors and discriminant. [Input 5.1](papers/weil-intersections-erh.tex#L582) and [Lemma 5.2](papers/weil-intersections-erh.tex#L608) give the sign after correcting for the two degrees. |
-| 16–17, 22–23 | The [mixed intersection](papers/weil-intersections-erh.tex#L703) gives the count. The [determinant and Mellin argument](papers/weil-intersections-erh.tex#L928) gives the critical line. |
-| 18–21, 24–26 | Optional refinements give the [exact gamma terms](papers/weil-intersections-erh.tex#L791), a [shorter signed test](papers/weil-intersections-erh.tex#L1047) and the [finite-order Hecke consequence](papers/weil-intersections-erh.tex#L1081). |
-| 27–31 | The [method comparison](papers/weil-intersections-erh.tex#L1100) explains how higher orders enter the foundations. The [dependency audit](papers/weil-intersections-erh.tex#L1178) distinguishes those arguments from using RH, GRH or ERH as a premise. |
+| 2–4 | [Weil’s method over the integers](papers/weil-intersections-erh.tex#L184) explains the role of the arithmetic square and why the argument assumes no form of RH. |
+| 5–9 | Compare [Weil’s graph intersections](papers/weil-intersections-erh.tex#L279) with the [numerical arithmetic square](papers/weil-intersections-erh.tex#L345). |
+| 10–16 | [Lemma 4.1](papers/weil-intersections-erh.tex#L529) recovers the Euler factors and discriminant. [Input 5.1](papers/weil-intersections-erh.tex#L610) and [Lemma 5.2](papers/weil-intersections-erh.tex#L636) give the sign after correcting for the two degrees. |
+| 17–18, 23–24 | The [mixed intersection](papers/weil-intersections-erh.tex#L731) gives the count. The [determinant and Mellin argument](papers/weil-intersections-erh.tex#L956) gives the critical line. |
+| 19–22, 25–27 | Optional refinements give the [exact gamma terms](papers/weil-intersections-erh.tex#L819), a [shorter signed test](papers/weil-intersections-erh.tex#L1075) and the [finite-order Hecke consequence](papers/weil-intersections-erh.tex#L1109). |
+| 28–32 | The [method comparison](papers/weil-intersections-erh.tex#L1128) explains how higher orders enter the foundations. The [dependency audit](papers/weil-intersections-erh.tex#L1206) distinguishes those arguments from using RH, GRH or ERH as a premise. |
 
 ## Shifted prime correlations
 
@@ -62,7 +63,7 @@ python check_weil_intersections.py
 
 The first program checks the exponent inequalities with rational arithmetic, the Möbius splitting identity, the congruences and the grouping of the phases. The second compares two evaluations of the reflected weight on $2\le m\le25001$. The checks cover finite calculations. The analytic estimates require separate mathematical review.
 
-The third program reproduces the [prime-power table on page 23](papers/weil-intersections-erh.tex#L996) for $\mathbb Q$ and $\mathbb Q(i)$. It compares two counts using rational prime powers and powers of prime ideal norms. It also checks both archimedean corrections by integration and by series. These examples test the normalization at the displayed values of $X$. They do not establish the spectral-height theorem or the general bounds.
+The third program reproduces the [prime-power table on page 24](papers/weil-intersections-erh.tex#L1024) for $\mathbb Q$ and $\mathbb Q(i)$. It compares two counts using rational prime powers and powers of prime ideal norms. It also checks both archimedean corrections by integration and by series. These examples test the normalization at the displayed values of $X$. They do not establish the spectral-height theorem or the general bounds.
 
 To reproduce the [full table](papers/unitary-reflection.tex#L289), run the longer calculation below.
 

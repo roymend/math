@@ -51,7 +51,7 @@ Can a degree-one map between closed orientable three-manifolds increase Heegaard
 
 ### Dedekind zeta functions
 
-[Frobenius intersections and the extended Riemann hypothesis](number-theory/papers/weil-intersections-erh.pdf) adapts Weil’s argument on the square of a curve to a numerical intersection pairing. This research draft proposes a deduction of Dedekind ERH from Theorem 10.2 of OpenAI’s preprint on spectral heights. The [reading guide](number-theory/#frobenius-intersections-and-the-extended-riemann-hypothesis) links to the input, the dependency analysis, the LaTeX source and the finite checks. The argument awaits independent review.
+[Frobenius intersections and the extended Riemann hypothesis](number-theory/papers/weil-intersections-erh.pdf) ([Hexagon 2612.06634](https://hexagonmath.org/2612.06634)) adapts Weil’s argument on the square of a curve to a numerical intersection pairing. This research draft proposes a deduction of Dedekind ERH from Theorem 10.2 of OpenAI’s preprint on spectral heights. The [reading guide](number-theory/#frobenius-intersections-and-the-extended-riemann-hypothesis) links to the input, the dependency analysis, the LaTeX source and the finite checks. The argument awaits independent review.
 
 ### Shifted prime correlations
 
