@@ -2,7 +2,7 @@
 
 [Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/) · [Number theory](number-theory/) · [Lean proofs](lean/)
 
-This repository contains 31 individual research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other nine manuscripts cover binary 3-SAT, the isotopy of surfaces and surface links, shifted prime correlations and Dedekind zeta functions. The [collections](collections/) include a unified paper on the five surface isotopy results.
+This repository contains 31 individual research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other nine manuscripts cover binary 3-SAT, the isotopy of surfaces and surface links, shifted prime correlations and Dedekind zeta functions. The [collections](collections/) include unified papers on [solving linear systems](collections/dense-linear-solve/) and [the five surface isotopy results](collections/surface-isotopy/).
 
 ## Tensor Geometry and Classical Complexity
 

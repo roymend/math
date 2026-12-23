@@ -16,6 +16,10 @@ All three papers concern **identities of rational functions** in independent inp
 
 ## One dense linear solve
 
+**[The arithmetic complexity of solving a linear system of equations](../../collections/dense-linear-solve/dense-linear-solve.pdf)** · [Reading guide and Lean proofs](../../collections/dense-linear-solve/) · [Standalone source ZIP](../../collections/dense-linear-solve/dense-linear-solve-source.zip)
+
+The combined paper gives both characteristic-zero arguments, through Robert Andrews's theorem and by direct extraction from three blocks. It also develops the lower bound over every field, including the geometric construction used in its proof.
+
 Let $A$ be a generic $n \times n$ matrix and let $b$ be a single right-hand side. Both lower bounds apply even to one prescribed coordinate of $A^{-1}b$. The coordinate may depend on $n$.
 
 ### Characteristic zero and algorithms uniform across fields

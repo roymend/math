@@ -2,6 +2,12 @@
 
 [Mathematics](../) · [Geometric topology](../geometric-topology/) · [Complexity theory](../complexity-theory/) · [Tensor geometry](../tensor-geometry/)
 
+## Linear systems
+
+**[The arithmetic complexity of solving a linear system of equations](dense-linear-solve/dense-linear-solve.pdf)** · [Guide and sources](dense-linear-solve/) · [Standalone source ZIP](dense-linear-solve/dense-linear-solve-source.zip)
+
+How hard is it to solve $Ax=b$ for a single right-hand side? The paper gives two proofs of the exponent $9/4$ in characteristic zero, establishes the same exponent for algorithms uniform across fields, and proves a superquadratic lower bound over every field. Both bounds hold even for one prescribed coordinate.
+
 ## Isotopy of surfaces
 
 **[Deciding isotopy of surfaces and surface links in three-space and the three-sphere](surface-isotopy/surface-isotopy.pdf)** · [Guide and sources](surface-isotopy/) · [Standalone source ZIP](surface-isotopy/surface-isotopy-source.zip)
