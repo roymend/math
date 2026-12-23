@@ -1,5 +1,7 @@
 # Links of surfaces
 
+The [unified paper on surface isotopy](../../collections/surface-isotopy/) develops the connected algorithm first and incorporates these four results as Chapters 18–21. The links below use the original numbering.
+
 [Mathematics](../../) · [Geometric topology](../) · **[Collected PDF](../../collections/surface-links/Links-of-Surfaces.pdf)** · [Proof guide and checks](CHECKS.md) · [Connected surfaces](../surface-isotopy/)
 
 Can several embedded surfaces in three dimensions reach their targets through a single motion? All components, including their boundaries, must stay disjoint at every time. The components may be linked or nested. The [three-band example](source/03-simultaneous-isotopy.tex#L36) shows why even all the pairwise comparisons can give the wrong answer for the full system.

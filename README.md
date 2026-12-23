@@ -2,7 +2,7 @@
 
 [Tensor geometry](tensor-geometry/) · [Complexity theory](complexity-theory/) · [Geometric topology](geometric-topology/) · [Number theory](number-theory/) · [Lean proofs](lean/)
 
-This repository contains 31 research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other nine manuscripts cover binary 3-SAT, the isotopy of surfaces and surface links, shifted prime correlations and Dedekind zeta functions.
+This repository contains 31 individual research manuscripts with PDFs and LaTeX sources. Four Lean 4 projects accompany 22 papers, including a conditional formalization in geometric topology. The other nine manuscripts cover binary 3-SAT, the isotopy of surfaces and surface links, shifted prime correlations and Dedekind zeta functions. The [collections](collections/) include a unified paper on the five surface isotopy results.
 
 ## Tensor Geometry and Classical Complexity
 
@@ -33,7 +33,7 @@ The [complexity guide](complexity-theory/) groups 17 papers by the objects being
 
 ### Isotopy of surfaces
 
-**[Isotopy of connected surfaces in three-space and the three-sphere](geometric-topology/surface-isotopy/isotopy.pdf)** · [Reading guide](geometric-topology/surface-isotopy/) · [Algorithm](geometric-topology/surface-isotopy/source/chapter17.tex#L5) · [Main theorem](geometric-topology/surface-isotopy/source/chapter17.tex#L181)
+**[Deciding isotopy of surfaces and surface links in three-space and the three-sphere](collections/surface-isotopy/surface-isotopy.pdf)** · [Guide to the five results](collections/surface-isotopy/) · [Introduction](collections/surface-isotopy/source/opening.tex) · [Connected decision algorithm](collections/surface-isotopy/source/chapter17.tex) · [Source ZIP](collections/surface-isotopy/surface-isotopy-source.zip)
 
 **When are two embeddings of a surface isotopic?** The main manuscript proposes a decision algorithm for compact connected tame surfaces of arbitrary genus in $\mathbb{R}^3$ and $S^3$, given finite piecewise linear models. It covers closed surfaces and surfaces with boundary, including nonorientable ones. It treats both ambient and ordinary isotopy, whether we compare the images alone or prescribe where each point must go.
 

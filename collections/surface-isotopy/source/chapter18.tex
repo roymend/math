@@ -1,0 +1,178 @@
+\chapter{Prescribed maps of surface links}\label{ch:18}
+
+A prescribed map on a union poses a new extension problem even if each component has a simple neighborhood. A single complementary region can have many boundary components and can admit a reducing sphere. We keep its full boundary marked during decomposition and reassembly.
+
+\fig{annuli}{.87}{Two unknotted annuli of framing zero can have linked or split cores. A comparison of the individual annuli misses the obstruction.}
+
+\topic{The example.} An annulus homeomorphism carries a core to a curve isotopic to a core, up to orientation. Indeed the curve is essential and cuts the band into two annuli. Thus the absolute linking number of the two cores is an invariant even if components can be exchanged. One can take the absolute value of the class of one core in the infinite cyclic first homology of the complement of the other \cite[Cor.~3.45]{AT}. For either order this is $1$ in the coordinate-circle model of the Hopf link in $S^3$, by projecting to the phase of the nonvanishing coordinate. It is $0$ for the split pair, by a spanning disk in its own ball. In \sect{c18:examples} we see how the extension test detects the difference without computing linking numbers.
+
+\topic{Reading guide.} The main criterion is \hit{c18:criterion}{Theorem~18.3}. The relative decomposition in \hit{c18:factors}{Theorem~18.5} is useful also for free endpoint maps. The decision procedure and its proof appear in \sect{c18:algorithm}.
+
+\section{The endpoint problem}\label{c18:input}\label{sc:18.1}
+
+Write $X=S^3$ or $\R^3$, with an orientation. A \emph{surface link} here is a finite disjoint union $S=\bigsqcup_{i=1}^n S_i$ of compact connected tame surfaces embedded in $X$. This is a codimension-one problem. Surfaces are disjoint up to and including their boundary circles, which we call rims. We use no assumption of separation by balls. Consider a second link $S'$ and a homeomorphism
+\[
+       f=\bigsqcup_i f_i:S\longrightarrow S',\qquad f_i:S_i\longrightarrow S'_{\sigma(i)} .
+\]
+If the data are two embeddings $e_0,e_1$ of the same source, take $f=e_1 e_0^{-1}$ on their images.
+
+An \emph{ordinary isotopy} realizing $f$ is a continuous map $S\times[0,1]\to X$ whose slices are embeddings, beginning with the inclusion and ending with $f$ followed by inclusion. An \emph{ambient isotopy} is an isotopy $H_t$ of $X$ by homeomorphisms, starting at the identity, with $H_1|_S=f$. Both evaluation and inverse evaluation are continuous. The prescription is imposed only at the endpoint. For the image problem one may choose $f$ freely, subject to any component labels. A label specifies where a component goes, leaving the point correspondence open.
+
+\claim{Theorem~18.1.}\label{st:18.1}\label{c18:main} There is a uniform algorithm for both prescribed endpoint problems. Their answers agree. It permits unbounded genus, number of rims and number of components. For a finite list of candidate maps it can return the sublist of all realizable ones.
+
+\topic{Input convention.} Use finite oriented PL three-spheres with the surfaces as subcomplexes. Here PL means piecewise linear. For three-space use the one-point compactification with an additional marked point $\infty$ outside the surfaces. Give $f$ as a simplicial isomorphism on specified subdivisions. Coordinates when needed are real algebraic. A pair of abstract ambient models is identified with the common ambient space by oriented charts of the entire spheres, respecting the marked points. The choice does not matter by \sect{c18:motion}. We assume valid input. The empty link matches just the empty link, provided the empty assignment is admitted. Below $n>0$.
+
+A finite model is needed for a decision problem. The assertion about tame surfaces means that one can pass to such representatives without changing the topological question. It does not ask for a triangulation algorithm on an arbitrary continuous function. The prescribed PL data must model the markings too.
+
+\topic{Relation to other problems.} A free map amounts to a quantifier over all surface homeomorphisms. The test below handles a single choice at a time. Enumerating such choices and waiting for success would give no stopping rule on a negative instance. This distinction persists even for one torus.
+
+\topic{Background.} The connected cutting constructions and the rigid extension test are given in \sref{sc:0.3}{\S\S0.3}--\sref{sc:0.5}{0.5} and \sref{sc:1.1}{\S1.1}. We give the full argument for a union here. The proof uses the pattern methods of Friedl, Munser, Quintanilha and Santos Rego \cite{FMQR} and the Haken--Matveev recognition theorem they state. The additional issue for a union is that one piece can be reducible and can carry many old boundary components.
+
+\section{Which endpoints are possible?}\label{c18:motion}\label{sc:18.2}
+
+\claim{Lemma~18.2.}\label{st:18.2}\label{c18:endpoint} For a PL input the following are equivalent.
+\begin{enumerate}
+\item There is an ordinary isotopy with endpoint $f$.
+\item There is an ambient isotopy with endpoint $f$ on $S$.
+\item There is an oriented homeomorphism of the compactified pairs restricting to $f$. In three-space it must carry the region containing the source mark to the region containing the target mark.
+\end{enumerate}
+In the third condition one can require a PL homeomorphism and exact agreement at the marks.
+
+\pf An ambient motion gives an ordinary one. It preserves orientation, and its last map in three-space is proper, so extends across infinity.
+
+For the implication from ordinary to ambient motion use Craggs's theorem \cite[Thm.~2]{CraA}, applied to the entire source. It is a compact polyhedron without local cut points. A disk or half-disk neighborhood remains connected on deletion of its center. Hence the two PL embeddings are related by a PL ambient isotopy. The theorem replaces the path and preserves the parametrized ends.
+
+Here is the ambient implication using the local form \cite[Thm.~1.1(a)]{CraI}. Each embedding, possibly wild, has a uniform neighborhood in which any two embeddings with tame images are related by an ambient isotopy. Subdivide time so each closed interval of the path lies in one such neighborhood, possible by uniform continuity and the Lebesgue number lemma. At each shared endpoint choose an embedding with tame image in both neighborhoods by Bing's approximation theorem for finite two-complexes \cite[Thm.~5]{BingC}. This version allows the rims to lie in the ambient interior. For the relation between the two approximation results see \cite[\S4.2, after Thm.~4.9]{Par}. Keep the two given ends. Concatenate the successive motions, composing each with the preceding endpoint. This uses only approximation at finitely many times.
+
+Suppose now there is a homeomorphism as in 3. Move the image mark to the target mark along a path in its open region by homeomorphisms supported in finitely many coordinate balls. The whole link stays fixed. Every oriented homeomorphism of the sphere is isotopic to the identity. Indeed, isotope to a PL map by uniqueness of the PL structure applied to the transported structure \cite[Thm.~2(2)]{Ham}. Use the Disc Theorem \cite[Thm.~3.1]{FMQR} to correct the map on one parametrized ball, then the Alexander trick on the complementary ball \cite[Prop.~3.22(i)]{RS}. If the endpoint fixes a mark, identify the mark with the unit quaternion $1$ and replace the isotopy $h_t$ from the identity by $x\mapsto h_t(1)^{-1}h_t(x)$. This fixes the mark at every time with the same endpoints.
+
+For the PL conclusion in three-space one may apply Craggs in the sphere to the ordinary path just obtained. The new oriented endpoint still has the same correspondence of regions, by the side rule proved in \sect{c18:tree}. Move the mark by PL maps along a polygonal path as above. In a ball moving one interior point to another is done by coning a boundary triangulation from the two points.\finish
+
+\section{The incidence tree and the exterior}\label{c18:tree}\label{sc:18.3}
+
+Let $c$ count the closed components. Alexander duality \cite[Cor.~3.45]{AT} gives
+\[
+ \dim_{\F_2}\widetilde H_0(S^3\setminus S;\F_2)
+       =\dim_{\F_2} H^2(S;\F_2)=c .
+\]
+Indeed over $\F_2$ the sum of the triangles is the only nonzero top cycle on each closed component. On a component with boundary a cycle must have zero coefficient along every boundary triangle and hence everywhere. The complement has $c+1$ open connected regions.
+
+First use only the closed components. Each by itself separates, with two distinct local sides by the PL disk charts. For detail, the sides along a connected component locally continue along every path. The two open regions must both meet this collar since each has nonempty frontier. Thus they label its two sheets globally. The resulting coorientation makes the surface orientable. With several closed components, the same two sides still meet distinct regions, each along the whole component.
+
+Join the two incident regions by an edge for each closed surface. A polygonal path transverse to these surfaces gives a walk, so the graph is connected. It has $c$ edges and $c+1$ vertices and is a tree. Adding the bordered components leaves the number of regions unchanged. Each old region retains open points, so none can split. Attach each bordered component as a label to its containing vertex. In three-space root this tree at the region containing $\infty$.
+
+\fig{root}{.75}{The underlying path is the same. The rust dot records the region of infinity, an end vertex for concentric spheres and the middle vertex for side-by-side spheres.}
+
+\topic{The side rule.} An orientation of a closed component selects the side inducing that orientation as its boundary. An oriented ambient match must take it to the side inducing the transported orientation. Consequently a given surface map determines the vertex match if it exists. Each vertex is incident to an edge unless the tree has just one vertex. This proves the assertion used in \sect{c18:motion}. In the example the unrooted sphere pairs do match. Choose the point at infinity in the shell of the concentric pair and use stereographic projection from there. The two spheres then bound disjoint round balls, which can be moved to any specified two separate round balls by the Disc Theorem \cite[Thm.~3.1]{FMQR}. Choose the chart to preserve orientation. The rooted trees preclude an image match in the original three-space.
+
+\section{A simultaneous extension criterion}\label{c18:cut}\label{sc:18.4}
+
+Delete the face gluings across all surface triangles, retaining only the identifications forced by the other face gluings. Subdivide to obtain a compact oriented PL three-manifold $M$ and a quotient $q:M\to S^3$. Locally at a surface point the construction cones the cut in the link sphere. For an interior point cut along a polygonal circle to get two disks. At a rim cut along a polygonal arc to get one disk. Indeed, after straightening the arc on the sphere its complement is connected and the cut has one boundary circle and Euler characteristic $2-1=1$. Endpoints of the arc stay single while its interior is doubled. These descriptions apply after subdivision at any point. Away from $S$ the quotient is unchanged, so $\operatorname{int}M\cong S^3\setminus S$. There is one compact piece $M_v$ per vertex.
+
+Let $\widetilde S_i$ denote the cover of local orientations with involution $\tau$. At a rim extend local orientations by half-disk charts. The indicated part of $\partial M$ and its projection are
+\begin{equation}\label{c18:double}
+  \Sigma(S_i)=\widetilde S_i/
+  (z\sim\tau z\ \text{for }z\in\partial\widetilde S_i),
+             \qquad \rho_i:\Sigma(S_i)\longrightarrow S_i .
+\end{equation}
+The boundary orientation on a side labels the local orientation downstairs. At a rim the two sides meet in a single circle, the \emph{seam}. Thus a closed component gives two copies on different pieces. A bordered component gives one connected closed oriented surface, even when the cover itself is disconnected. Its genus is $1-\chi(S_i)$ since gluing circles does not change Euler characteristic. The unique orientation-preserving lift of a homeomorphism $f_i$ is
+\begin{equation}\label{c18:lift}
+  L(f_i)[x,o]=[f_i(x),(f_i)_*o].
+\end{equation}
+This follows by choosing sides on open faces and then taking limits at seams. The construction respects compositions and isotopies, including permutations of the rims. Write $L(f)$ for the union of the component lifts.
+
+\claim{Theorem~18.3.}\label{st:18.3}\label{c18:criterion} A chosen $f$ is realizable precisely if there is a tree matching $\lambda$ respecting its components, the root when present and the sides in \eqref{c18:lift}, for which
+\[
+ p_v=L(f)|_{\partial M_v}:
+       \partial M_v\longrightarrow\partial M'_{\lambda(v)}
+\]
+extends over an oriented homeomorphism of pieces for every $v$.
+
+\pf An ambient match lifts on the interiors. Half-ball charts show that approaching from a chosen side forces its image side. Over a rim the target fiber is a singleton, forcing convergence by compactness. The same works for the inverse. Conversely the extensions and their inverses preserve the quotient fibers by \eqref{c18:lift}. They descend to inverse homeomorphisms, oriented on the open regions. Apply \hit{c18:endpoint}{Lemma~18.2}.\finish
+
+\section{Keeping the original boundary}\label{c18:decompose}\label{sc:18.5}
+
+\topic{Isotopy on the boundary.} If an extension has boundary value $p$ and $p_t$ is an isotopy starting at $p$, compose in a target collar by $p_t p^{-1}$, with time decreasing from $1$ to $0$ as one goes in. Collars exist by \cite[Cor.~2.26]{RS}. Therefore the entire boundary class suffices. For a PL isotopy use a PL taper. If the initial prescription is PL, existence of a topological match also gives a PL match by \hit{c18:endpoint}{Lemma~18.2}. Cutting that match gives actual PL extensions in \hit{c18:criterion}{Theorem~18.3}.
+
+\topic{Tame representatives.} A finite disjoint union of compact tame images is closed and locally tame, hence tame by \cite{BingL}. Work in the sphere, keeping any mark away from the link. Carry each input to a PL image by a homeomorphism, correcting orientation by reflection and the mark by a local motion or an oriented choice of chart. By \sect{c18:motion} these oriented changes preserve the question. With PL images, each marking is isotopic within its image to a PL marking by surface classification and \cite[Appendix, Thm.~A4]{Eps}, applied after one PL identification. This adjustment is realized ambiently. Lift the isotopy of the image starting at the identity by \eqref{c18:lift}, taper in the cut collars, and descend as in \sect{c18:cut}. The collars can avoid any marked interior point. This proves the claim about finite representatives and permits free endpoint maps to be taken PL.
+
+\topic{Separating spheres.} An interior sphere in a piece is called reducing if it does not bound a ball there. A manifold is irreducible if there is no such sphere. We use PL spheres. In an inward collar with parameter in $[0,2]$, rescale this interval onto $[1,2]$. This embeds $M_v$ into its own interior, with the boundary at height $1$. Applying $q$ embeds this copy in $S^3$.
+
+Find a reducing sphere or certify irreducibility by \cite[Thm.~7.12]{FMQR}. An interior sphere separates its piece into exactly two parts. It separates the ambient sphere and both sides meet the piece. A path on either side can be obtained by replacing excursions across the sphere by paths in a thin parallel copy. Cut and cap with a ball on each side. Doing so simultaneously to the enclosing sphere gives spheres again by PL Schoenflies \cite[\S3.2]{FMQR}. Repeat on each new piece.
+
+\claim{Lemma~18.4.}\label{st:18.4}\label{c18:bound} At most $n-1$ cuts occur. Every final factor has original boundary. A factor with a sphere boundary is a ball.
+
+\pf If a side has no old boundary it fills its entire ambient ball, since its interior there is nonempty, open and closed. That contradicts reduction. Each cut therefore partitions a nonempty set of old boundary components into two nonempty sets. There are $n+c$ such components and $c+1$ initial pieces. Each cut increases the number of pieces by one. Finally an interior sphere parallel to a sphere boundary in an irreducible factor bounds a ball on the side away from that boundary. Adding its collar gives a ball.\finish
+
+\section{Reassembling the factors}\label{c18:sums}\label{sc:18.6}
+
+Carry a separate label on each original boundary component, including sphere boundaries. A factor remembers its parent vertex. We need uniqueness under homeomorphisms with \emph{specified restrictions} on the old boundary.
+
+\claim{Theorem~18.5.}\label{st:18.5}\label{c18:factors} Let $p:\partial M_v\to\partial M'_w$ be an oriented PL homeomorphism. Decompose both pieces by \sect{c18:decompose}, with arbitrary choices of reducing spheres. Then $p$ extends by an oriented PL homeomorphism if and only if it takes the partition into factors to the target partition and its restrictions extend on the corresponding factors.
+
+\pf We give the relative details of the sphere surgery proof of prime decomposition \cite[Thm.~1.5 and proof]{Hat}. Record a system of disjoint interior spheres before capping. Successive cuts can be recorded this way. In a capped piece first move the old capping balls off the next sphere by an interior isotopy, using the parametrized Disc Theorem \cite[Thm.~3.1]{FMQR}. Pull the sphere back instead. More explicitly, shrink the balls and move them into disjoint coordinate balls away from the sphere. One can place finitely many balls in sequence, fixing those already placed by applying the theorem in their connected complement. Other balls move along with the isotopy.
+
+For the comparison allow additional capped factors homeomorphic to $S^3$ with no old boundary. Adding any disjoint sphere preserves the capped factors with their old boundary pointwise, up to an oriented identification, and adds just such an unmarked factor. In fact the sphere lies in one punctured factor. After restoring its caps it bounds a ball on a side with no old boundary by irreducibility, or by Schoenflies in $S^3$. Cutting off this ball and capping replaces the ball by another, with its attaching identification extendible by coning. The old punctures have no effect since one can cap in either order.
+
+Suppose an extension exists. Transport the source system by it and compare with the target system. Put them in transverse position by an interior PL perturbation. If they meet, take an intersection circle innermost on a sphere of the second system. Its disk has interior disjoint from the first system. Surger the first sphere along this disk to give two spheres, pushed slightly off the old sphere on the disk side, using parallel copies of the disk. They are disjoint from the entire first system. The old sphere and these two bound a punctured sphere with three boundary spheres, disjoint from the other first-system spheres and the old boundary. This is the collar of the sphere with a thickened disk attached along the surgery circle.
+
+Add the two new spheres and then delete the old one. The addition changes no marked factor. On deletion, the intervening punctured sphere capped on the two new faces is just a ball in place of the old cap. Thus the deletion too preserves the marked factors with their boundary parametrizations.
+
+The surgery decreases the number of intersection circles. The copies of the disk miss the second system after pushing to opposite sides of the disk, and the remaining parts retain just the other intersection circles. At disjointness, adjoining both systems gives a common refinement. Its identifications on the original boundary are the identity in the target. Composing with the transported map proves necessity.
+
+Conversely the sum graph of each piece is a tree, since every cutting sphere separates. If there is a single factor there is nothing to restore. Otherwise move all summing balls in each factor inside one larger interior ball. The portions of these large balls outside the summing balls are punctured spheres. Gluing them according to the sum tree gives a central sphere with one ball removed per factor. To see this, join two punctured spheres along a sphere. Filling their other holes gives two balls glued to a sphere, by coning the gluing map. Retain the other holes and iterate along the tree.
+
+Thus each piece may be obtained by attaching the factors, each punctured once, to a central punctured sphere. Choose an oriented map of the central parts matching the holes by the factor bijection, using the Disc Theorem on the filled spheres. Its restrictions and the attaching maps prescribe maps on the puncture spheres in the factors. These prescriptions preserve boundary orientations because both attaching maps reverse them. Extend across the puncture balls by coning. By the parametrized Disc Theorem adjust each given factor map in the interior so it has exactly the resulting restriction on the ball. The adjusted maps glue to the central one without changing $p$.\finish
+
+\topic{Consequences.} The partition into groups of old boundary components is intrinsic. Apply \hit{c18:factors}{Theorem~18.5} to the identity with the two decompositions. In particular the proof does not require a homeomorphism to take the actual cutting spheres onto one another. Nor is there any extra condition on the order of connected sums or on the positions of capping balls. Retaining just the unmarked prime types could lose the prescribed boundary correspondence.
+
+\topic{An extreme case.} With $n$ disjoint spheres, every capped factor is a ball. The $2n$ boundary copies give exactly $2n$ factors, so there are $n-1$ cuts, attaining the bound. For prescribed comparisons the decorated tree with the side rule completely decides these links. For image comparisons each sphere permits either side assignment by choosing the corresponding orientation sign. Thus the tree, rooted in three-space, together with any labels suffices. The distinction in Figure~18.2 is an instance.
+
+\topic{Simultaneous use.} In applying the theorem to a link, the boundary maps on different vertices do have relations with one another. One retains the same $f_i$ on both copies of a closed component and the entire map \eqref{c18:lift} on the double of a bordered component. The theorem removes the artificial sphere identifications only.
+
+\section{A boundary pattern that forces a map}\label{c18:patterns}\label{sc:18.7}
+
+\claim{Proposition~18.6.}\label{st:18.6}\label{c18:pattern} For two matched irreducible factors $P,P'$ of \sect{c18:decompose} and an oriented PL map $p:\partial P\to\partial P'$ that is a homeomorphism, there is an algorithm to decide whether $p$ extends to an oriented PL homeomorphism.
+
+\pf If either boundary contains a sphere, both factors are balls by \hit{c18:bound}{Lemma~18.4} and coning works. Otherwise choose an honest simplicial triangulation of the whole target boundary. Use its one-skeleton, with short pendant edges added in triangle corners. Give the old vertices distinct valences all greater than the maximum old valence and at least four, using one distinct number per vertex over \emph{all} components. The new edges end at distinct leaves and meet only at their common starting vertex when in the same corner. Call the resulting graph $G'$. Use $G=p^{-1}G'$ on the source.
+
+Any PL extension gives a map of these patterned manifolds. Conversely a pattern match gives a boundary homeomorphism $h$ for which $hp^{-1}$ preserves $G'$. This self-map fixes the original vertices by valence. It preserves each original edge setwise since there is just one between its two endpoints and no pendant edge joins two original vertices. Here one ignores auxiliary bivalent vertices of the PL realization. On each vertex link it preserves cyclic order, since reversal cannot fix three distinct original germs. Each triangular face is carried to itself, as its three vertices determine the simplex. Forget the pendant edges from this point onward.
+
+Straighten the restrictions on edges by isotopies rel endpoints, using increasing maps of intervals. These give isotopies of the surface by extending the changing boundary maps over the triangles. For instance use a collar on each triangular disk, tapering to the identity, and compose with the old map. One can use PL edge isotopies by triangulating the time strip between two increasing edge maps on a common subdivision. The affine interpolation on each triangle has positive slope in the edge coordinate. The Alexander trick rel boundary on each triangular disk now gives a PL isotopy to the identity. Thus $h$ is isotopic to $p$. The match is oriented, since its boundary map is and the manifold is connected. A collar adjustment realizes $p$ exactly.
+
+Finally, $G'$ and $G$ are one-dimensional polyhedra without isolated vertices. Their complementary components are open disks, including triangles slit from corners. Indeed cutting a triangle along an arc from the boundary to an interior leaf again gives a disk, with the two sides of the slit in its boundary. The same argument works one slit at a time, even at a common corner. A simple closed curve missing the pattern bounds a disk missing it in the same open disk. Hence no clean properly embedded disk reduces the patterned boundary. Both manifolds are irreducible with nonempty boundary, so they are sufficiently large or handlebodies. In the latter case the genus is positive and the pattern nonempty. These are exactly the required Haken hypotheses in \cite[Defs.~6.4, 6.8, 7.1--7.2, Prop.~7.3]{FMQR}. Apply Haken--Matveev recognition \cite[Thm.~7.4]{FMQR}.\finish
+
+\section{The decision procedure}\label{c18:algorithm}\label{sc:18.8}
+
+\begin{procedure}{PrescribedMatch$(S,S',f)$}
+\step{0}{Handle the empty case. Check the supplied component and surface maps.}
+\step{0}{Cut both systems and record the incidence trees, rooted if applicable.}
+\step{0}{Compute all lifted maps $L(f_i)$ from oriented faces.}
+\step{0}{For each tree match respecting the component maps, sides and any root}
+\step{2}{split and cap each piece, keeping its original boundary components.}
+\step{2}{Discard this match if the induced factor partitions disagree.}
+\step{2}{For each corresponding pair of factors}
+\step{4}{test the entire induced boundary map by Proposition~18.6.}
+\step{2}{If all tests succeed, return yes.}
+\step{0}{Return no.}
+\end{procedure}
+
+\claim{Proof of Theorem~18.1.} An affirmative endpoint gives a PL match by \hit{c18:endpoint}{Lemma~18.2}. It induces one of the tree matches. By \hit{c18:criterion}{Theorem~18.3} and the necessity part of \hit{c18:factors}{Theorem~18.5} the partitions agree and all the factor tests pass. Conversely on any successful branch \hit{c18:pattern}{Proposition~18.6} gives actual extensions on the factors. \hit{c18:factors}{Theorem~18.5} restores extensions over the pieces. These descend by \hit{c18:criterion}{Theorem~18.3} and give both kinds of motion by \hit{c18:endpoint}{Lemma~18.2}.
+
+The cuts, labels and lifts use finite face incidences. There are finitely many tree matches and at most one for a given $f$ by the side rule. The reducing-sphere algorithm terminates at each call and \hit{c18:bound}{Lemma~18.4} bounds the number of successful cuts. Each pattern test halts. A finite list is handled by repeating the procedure.\finish
+
+\topic{Finding a witness.} After a positive answer one can find an oriented PL sphere map by search. Enumerate finite subdivisions on both sides and simplicial isomorphisms, checking the orientation, restriction and any marks. Such searches can also recover a PL chart, collar or product once existence has been proved \cite[\S1.3]{Bar}. For precision, enumerate the abstract subdivisions with carriers in the old simplices. At a fixed size use barycentric coordinates for all new vertices. Nondegeneracy, intersections in specified faces, covering every old simplex and equality of affine restrictions are first-order real conditions. Covering, for example, quantifies over all barycentric coordinates of a point of an old simplex and tests membership in a finite union of new simplices. Real closed field quantifier elimination decides these conditions \cite[Thms.~2.77, 14.16]{BPR}. A nonempty solution set over the given algebraic data has a real algebraic point by the same theorem, obtainable by enumeration. This avoids a rational placement assumption. No such unbounded search supplies a negative decision.
+
+\section{What the test sees}\label{c18:examples}\label{sc:18.9}
+
+\topic{Two bands.} Consider a narrow annulus about a core in a product tube $S^1\times D^2$. In tube coordinates the band is a product with a short segment strictly inside the transverse disk. Cutting this disk along the segment gives an annulus. Its outer boundary is the old circle and the inner boundary traverses both sides of the slit. Thus the cut in the tube adds just a collar to the exterior. This calculation applies to each band of Figure~18.1 in its own tube.
+
+For the Hopf link use the coordinate circles in the unit sphere in $\mathbb C^2$. Leaving $|z_1|$ in a closed interval strictly between $0$ and $1$ gives $T^2\times I$, with angles of $z_1,z_2$ and the radius as coordinates. This exterior is irreducible. Indeed an interior sphere separating the two boundary tori would make the angular projection of one boundary torus null on second homology, since the separating sphere projects nullhomotopically to $T^2$. This contradicts projection of degree one. A sphere separating off no boundary bounds a ball by \sect{c18:decompose}. For two split unknots a separating sphere gives two factors, each the exterior of one unknot in a sphere, a solid torus by the same coordinates. A solid torus is irreducible by the one-boundary case of \hit{c18:bound}{Lemma~18.4}. The factor partitions therefore disagree under every component match.
+
+\topic{One surface, two side conditions.} On the torus $|z_1|=|z_2|$ the two sides are solid tori. Let $a,b$ be the angle classes. The kernels of the two inclusion maps on first homology are $\Z a$ and $\Z b$. Consider the torus automorphism with columns
+\[
+                     \begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Its determinant is positive, so it must preserve the sides. It extends over the side with meridian $a$ by rotating the disk once as the other angle goes around. It fails on the other side, since $b$ is sent to $a+b$. Thus even when the two images coincide there can be a negative prescribed answer.
+
+\topic{Scope.} The construction addresses disjoint images and lets rims move throughout the motion. It does not test isotopy relative to an external link fixed at every time. All simultaneous restrictions used in the proof concern the endpoint. In particular one does not extend the original path across the surrounding space.

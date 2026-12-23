@@ -1,5 +1,7 @@
 # Links of surfaces
 
+For a single paper with the connected result first, a common introduction and one bibliography, see [Deciding isotopy of surfaces and surface links](../surface-isotopy/). This earlier edition retains the five original manuscripts and their numbering.
+
 [Mathematics](../../) · [Geometric topology](../../geometric-topology/) · [Four standalone papers](../../geometric-topology/surface-links/) · [Proof guide and checks](../../geometric-topology/surface-links/CHECKS.md)
 
 **[Read the collected edition (PDF, 313 pages)](Links-of-Surfaces.pdf)**

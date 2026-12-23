@@ -1,0 +1,250 @@
+\chapter{Torus equations and finite choices}\label{ch:19}
+
+Sometimes we can remove every free choice before testing the complementary regions. A closed torus has two homological slopes in the original sphere. They restrict its mapping class even when the adjacent regions in the simultaneous cut give no such information. For abstract gluings along a forest we give a second calculation, in which infinitely many matrices can survive.
+
+\fig{paths}{.92}{Three parallel tori in a genus-one splitting of the sphere. Each torus has two distinguished slopes. In the second procedure the six boundary copies form a path of five matrix transports.}
+
+The finite decision for links ends in \sect{c19:direct}. The more general torus problem begins in \sect{c19:assembly}. Both proofs are independent of the relative splitting argument.
+
+\section{The image problem}\label{c19:statement}\label{sc:19.1}
+
+Use the finite links $S=\bigsqcup S_i$ and $S'=\bigsqcup S'_j$ of
+\sref{sc:18.1}{\S18.1}. We now allow any finite list of component
+bijections $\sigma$, and in each bijection we may prescribe the PL
+maps $f_i:S_i\to S'_{\sigma(i)}$ on just some of the components.
+The others are free. We ask whether one motion realizes any allowed
+assignment. By \sref{st:18.2}{Lemma~18.2} and \sref{sc:18.5}{\S18.5},
+ordinary and ambient motion give the same endpoint test.
+
+\claim{Theorem~19.1.}\label{st:19.1}\label{c19:thm} Suppose each component without a prescribed map is a sphere, a torus, a disk, an annulus, a M\"obius band or a pair of pants. There is a decision algorithm for both motions with any number of components of these types and arbitrary prescribed components. For each permitted component and side assignment it computes the finite set of all simultaneous isotopy classes on the cut boundary that occur in matches.
+
+A side assignment records which copy of each closed surface goes where. The boundary of the cut is defined in \sect{c19:cut}. We count classes on its whole closed components. These may forget distinctions on a surface with rims, but suffice for extension. In particular the matrices returned on tori describe all possibilities up to isotopy.
+
+\claim{Corollary~19.2.}\label{st:19.2}\label{c19:finite} The simultaneous image problem is decidable if every component has nonnegative Euler characteristic.
+
+\pf By classification the connected possibilities with boundary are a disk, an annulus and a M\"obius band. The closed components are orientable, since each separates the sphere and has a global coorientation. They are therefore spheres or tori. Apply \hit{c19:thm}{Theorem~19.1}.\finish
+
+\topic{Why a torus is different.} The two homology kernels refer to the two full sides of a torus in the sphere. They need not be kernels of the two inclusion maps after cutting all the other surfaces. For instance, each product in Figure~19.1 has injective torus inclusions. We recover the full sides simply by ignoring the other surfaces for this preliminary computation. We restore all the simultaneous constraints in the final test.
+
+\section{The cut and its variables}\label{c19:cut}\label{sc:19.2}
+
+We recall the exact conclusions used from \sref{st:18.3}{Theorems 18.3} and \sref{st:18.5}{18.5}. A closed surface is an edge of the incidence tree, between the two regions it meets. A bordered surface belongs to the vertex of the region in which it lies after the closed surfaces alone have been cut. This follows from Alexander duality, which counts one more region than closed components, and from connectedness of the adjacency graph. In three-space mark the vertex of infinity.
+
+Cut all components at once by removing gluings across their triangles. The boundary over $S_i$ is the orientation double cover with the two lifts of each rim identified pointwise over that rim. Denote it by $\Sigma(S_i)$. A closed component gives two copies of opposite induced orientations. A bordered one gives a single closed surface of genus $1-\chi(S_i)$. In particular a disk contributes a sphere, and an annulus or M\"obius band contributes one torus. The uniquely forced lift is
+\[
+                   L(f_i)[x,o]=[f_i(x),(f_i)_*o]
+\]
+in local orientation coordinates. Lifts of an isotopy give an isotopy on this whole boundary, even if the boundary circles move.
+
+Split each region on reducing spheres and cap. This gives irreducible factors embedded in spheres, each carrying a nonempty set of the original boundary components. A factor having a sphere boundary is a ball. Try the finitely many type, component and tree matches, keeping the root when present and checking the prescribed maps. Branch over the side assignments and require the resulting bijection of boundary components to respect the partitions into factors at each vertex. These tests occur before considering the infinite variables.
+
+\claim{Extension criterion.} In one fixed branch there must be a choice of the $f_i$ inducing the selected sides such that, at every factor $P$, the restrictions of all $L(f_i)$ on $P$ extend by \emph{one} oriented homeomorphism to the matched factor $P'$. This is necessary and sufficient.
+
+\pf Necessity follows by cutting a match and transporting the marked factors. For sufficiency, the factor maps restore the piece maps by \sref{st:18.5}{Theorem~18.5}. Gluing according to the lifts descends to an oriented sphere map by \sref{st:18.3}{Theorem~18.3}. It realizes the endpoint since the exterior was respected. An isotopy on the whole boundary of any factor can be corrected in a collar before gluing. Consequently it suffices to realize the classes of the restrictions simultaneously. For clarity, if we have only topological factor maps, isotope them to PL maps as in \sref{sc:18.2}{\S18.2}. Apply the relative sum theorem to their new PL boundary restrictions. Now correct the resulting piece maps in collars to the original lifts, before descent. This only uses isotopy on the whole boundary, and avoids requiring a PL isotopy between arbitrary representatives.\finish
+
+If all factors and chosen lifts have been matched exactly, no further matching of auxiliary summing balls is required. The grouping of the matrices below comes from the \emph{original} boundary components on those factors.
+
+\section{Finite choices on the doubles}\label{c19:low}\label{sc:19.3}
+
+Take fixed standard models of the component types. They and identifications with the input can be found by classification and positive PL search \cite[\S1.3]{Bar}, \sref{sc:18.8}{\S18.8}. Compute a reference map between matched components. The difference of two maps is a self-map of a single model. It suffices to give lists of actual maps realizing all possible isotopy classes of their lifts.
+
+For a sphere both signs occur and the sign specifies its class. It selects which side goes to which. For a disk a lift on its sphere always preserves orientation, so one representative suffices for the free comparison. We use here the elementary mapping class group of the sphere \cite[\S2.2]{FM}.
+
+\claim{Lemma~19.3.}\label{st:19.3}\label{c19:lowtor} For an annulus or a M\"obius band $F$, the induced automorphisms of $H_1(\Sigma(F);\Z)$ of all lifts of self-homeomorphisms are exactly $I$ and $-I$.
+
+\pf The sheet exchange $J$ on the torus $\Sigma(F)$ is an orientation-reversing involution. Its fixed set consists of the seams, the circles lying over the rims. Every lift commutes with $J$. Over $\mathbb Q$, $J_*$ has two distinct eigenlines with eigenvalues $1,-1$. A commuting integral automorphism preserves the primitive lattice on each line, hence acts by a sign on each. Orientation of the lift makes the signs equal.
+
+The identity gives $I$. The reflection $(x,y)\mapsto(-x,y)$ works both for the cylinder and for the strip with $(x,y)\sim(x+1,-y)$, using $-1\le y\le1$. It reverses the direction of a preserved rim. The corresponding seam is homologically nonzero. For an annulus its projection maps once around a generator, and for a M\"obius band twice. Hence the action is $-I$.\finish
+
+These matrices determine isotopy classes on the torus \cite[Thm.~2.5]{FM}. For a pair of pants take the six rim permutations and both orientation signs, realized on a sphere with three symmetric holes by rotations and reflections. For fixed permutation and sign a difference first becomes the identity on the rims by circle isotopies extended in collars. The relative mapping class group is generated by three boundary twists by \cite[Prop.~2.3, Prop.~3.19 and \S3.6]{FM}. Each twist disappears when its rim can move, using $(x,t)\mapsto(x+s t,t)$ for $x\in\R/\Z$, time $s\in[0,1]$ and collar coordinate $t$ from the inner circle to the rim. Thus these maps exhaust the lifted classes as well.
+
+\section{Two distinguished slopes on a torus}\label{c19:slopes}\label{sc:19.4}
+
+Fix one closed torus $T$ of the link. Ignore all other components for the moment. Let $A,B$ be the closures of the complementary regions of $T$ in $S^3$. If the original space was $\R^3$ include the point at infinity in this calculation. Record the marking separately. Put
+\[
+       K_A=\ker\big(H_1(T)\to H_1(A)\big),\qquad
+       K_B=\ker\big(H_1(T)\to H_1(B)\big)
+\]
+using integer coefficients. A slope here is a primitive homology class up to sign.
+
+\claim{Lemma~19.4.}\label{st:19.4}\label{c19:twok} The two kernels are infinite cyclic and
+\[
+                           H_1(T)=K_A\oplus K_B .
+\]
+Their primitive generators are computable from the input.
+
+\pf The Mayer--Vietoris sequence for $S^3=A\cup_T B$ gives an isomorphism
+\[
+                      H_1(T)\xrightarrow{\;\cong\;}H_1(A)\oplus H_1(B)
+\]
+because $H_2(S^3)=H_1(S^3)=0$ \cite[\S2.2]{AT}. The sign in one coordinate is immaterial. Both summands are free abelian. Each has rank at least one. Indeed, doubling $A$ gives a closed oriented three-manifold of Euler characteristic zero by Poincar\'e duality \cite[Thm.~3.30]{AT}. Thus $2\chi(A)=\chi(T)=0$. Since $A$ is connected with nonempty boundary, $b_3(A)=0$ and $b_1(A)=1+b_2(A)$. The same holds for $B$. The total rank is two, so both ranks are one. The kernels are the inverse images of the complementary coordinate summands. Simplicial boundary matrices for the two sides and their common torus give both kernels by integral row and column operations.\finish
+
+\claim{Corollary~19.5.}\label{st:19.5}\label{c19:two} Fix a matched torus $T'$ and its sides $A',B'$ in the order assigned to $A,B$. At most two isotopy classes $T\to T'$ can occur in a match of the links.
+
+\pf Any match still carries the two full sides to their assigned mates upon forgetting the other components. The assignment is determined locally by the side copies. Naturality sends each kernel to its mate. Choose primitive generators in the order $K_A,K_B$, making the basis positive for the boundary orientation from $A$. Do the same for $T'$ with $A'$ first. The matrix must be diagonal with unit entries. It has determinant one because the match is oriented with these assigned sides. Thus the only candidates are $I$ and $-I$ in these bases. This reasoning includes a side exchange, since the target was ordered after the assignment. Linear maps in torus charts realize both candidates on the abstract surface, and their matrices determine their isotopy classes \cite[Thm.~2.5]{FM}.\finish
+
+\section{The finite algorithm for links}\label{c19:direct}\label{sc:19.5}
+
+\begin{procedure}{FiniteChoices$(S,S',\text{assignments})$}
+\step{0}{Check the assignments and types. Handle empty links, then build the incidence trees with their marks.}
+\step{0}{For every compatible component, region and side assignment}
+\step{2}{use the exact prescribed maps, rejecting incompatible sides.}
+\step{2}{For each free closed torus compute the two bases of Corollary~19.5.}
+\step{2}{List the two maps per torus. For each other free component use \sect{c19:low}.}
+\step{2}{For each tuple of maps run PrescribedMatch of \sref{sc:18.8}{\S18.8} on the whole link.}
+\step{2}{Keep the lifted classes of every successful tuple.}
+\step{0}{Return the recorded classes and accept if any tuple succeeded.}
+\end{procedure}
+
+\claim{Proof of Theorem~19.1.} Every match gives one of the finite assignments. For each free torus its matrix agrees with one of the two candidates by \hit{c19:two}{Corollary~19.5}. Its restrictions on the two cut copies are the lifts of this same map up to isotopy. Every other free component gives a lifted class in the corresponding list by \sect{c19:low}. Replace the maps by those representatives simultaneously. The changes of the lifts are isotopies on disjoint whole boundary components, so the collar argument of \sect{c19:cut} preserves extension over each region. This proves that the test for that tuple succeeds.
+
+Conversely every success is a match on the original link with all the proposed maps, by \sref{st:18.1}{Theorem~18.1}. Therefore the returned tuples of lifted classes are exact. The loops are finite. At a fixed assignment, $t$ free closed tori contribute at most $2^t$ tuples. Each annulus or M\"obius band gives two choices, a pair of pants at most twelve and a sphere or disk just one once the sides are fixed. Duplicates can be discarded by the surface isotopy test \cite[Thm.~1.2]{Bar}. For two empty links the one empty tuple succeeds. All tests halt.\finish
+
+\topic{A limit of the argument.} For a closed surface of genus $g$ the two full sides still give complementary homology kernels, now of rank $g$ by the same calculation. If $g>1$, preserving two complementary rank-$g$ summands and the intersection form need not give a finite list. For example in a symplectic basis with those coordinate summands, all block matrices
+\[
+            \begin{pmatrix} U&0\\0&(U^{-1})^{\mathsf T}\end{pmatrix},
+                    \qquad U\in\GL(g,\Z),
+\]
+preserve the summands and the form. Such a basis occurs at the standard genus-$g$ splitting of $S^3$, by summing the standard genus-one examples. The finite test above uses a special feature of rank one.
+
+\section{A second problem for torus gluings}\label{c19:assembly}\label{sc:19.6}
+
+We give a second procedure which also applies without a common ambient sphere. On each side of a comparison take a finite collection of oriented, connected, irreducible, compact PL three-manifolds, each with nonempty boundary consisting of tori. Call them factors. Each factor separately is assumed embeddable in $S^3$. Pair some boundary tori by specified orientation-reversing PL identifications. The graph with one vertex per factor and one edge per pair is a forest. All unpaired tori have prescribed oriented maps to their targets.
+
+Fix a matching of the two collections, including the boundary components and the pairs. We ask for one oriented homeomorphism per factor inducing that matching, agreeing with the prescriptions and compatible with the identifications. For paired tori $D_0,D_1$ write $c:D_0\to D_1$ and $c':D'_0\to D'_1$ for the identifications in corresponding orders. Compatibility of restrictions is
+\[
+                         f_1 c=c' f_0 .
+\]
+Matching concerns this specified decomposition. Homeomorphisms of the glued manifolds that do not respect the decomposition have no bearing on the test.
+
+\claim{Theorem~19.6.}\label{st:19.6}\label{c19:forestthm} In this problem the simultaneous matrices on all boundary tori form a computable finite union of translates of subgroups of the additive group of lists of integral $2$-by-$2$ matrices. In particular one can decide existence.
+
+\topic{Why this is a different computation.} Glue two solid tori by the matrix $C=\operatorname{diag}(1,-1)$ in oriented meridian-longitude coordinates. In a self-comparison preserving the factors, for every integer $k$ the maps
+\[
+          X=\begin{pmatrix}1&k\\0&1\end{pmatrix},\qquad
+          Y=C X C^{-1}=\begin{pmatrix}1&-k\\0&1\end{pmatrix}
+\]
+extend on their solid tori and respect the pairing in class, hence exactly by collars. The two meridian kernels agree after transport. This cannot happen in \sect{c19:slopes}.
+
+\topic{How links fit.} For links of nonnegative Euler characteristic use \sect{c19:cut} and \sect{c19:low}. After the sphere factors have been handled by coning, the tori over free closed components supply pairings via their projections. All other torus maps are fixed in a branch. The resulting graph is a forest. Any cycle would project, by sending each factor back to its original region, to a closed walk through distinct edges of the incidence tree. No such walk exists. Thus \hit{c19:forestthm}{Theorem~19.6} gives another proof of the decision in \hit{c19:finite}{Corollary~19.2}. In that application \hit{c19:two}{Corollary~19.5} already implies the resulting list is finite.
+
+\section{Three kinds of torus piece}\label{c19:pieces}\label{sc:19.7}
+
+Fix a matching as in \sect{c19:assembly}. On each use an integral basis of first homology oriented by the boundary of its factor. We write matrices on column vectors. A map of a torus to its assigned target preserving the boundary orientation has matrix $X\in\SL(2,\Z)$. Every such $X$ occurs and determines the entire isotopy class, by taking linear representatives in charts and using \cite[Thm.~2.5]{FM}. Bases and induced maps are computable by simplicial homology or by PL charts to standard tori.
+
+Every factor $P$ is irreducible with nonempty torus boundary, possibly with several components. We distinguish the following cases.
+\begin{enumerate}
+\item A solid torus.
+\item A product $T^2\times I$.
+\item An irreducible manifold with incompressible torus boundary, excluding $T^2\times I$.
+\end{enumerate}
+If a boundary torus compresses, add a neighborhood of a compressing disk to an inward collar of that torus. This attaches a two-handle along an essential simple curve on the inner torus. Its frontier is a sphere, which bounds a ball on the side away from the old boundary by irreducibility. This is a solid torus, since reversing the construction adds a single one-handle to a ball. In particular there can be no further boundary.
+
+Use the handlebody algorithm \cite[Thm.~1.3(4)]{Bar} to recognize the first case. In the other cases the oriented homeomorphism algorithm \cite[Thm.~1.4]{Bar} applies with empty curve systems, since the entire boundary is incompressible. Use it to recognize the product and compare remaining factors. The standard product satisfies the hypotheses, for it is the Hopf exterior of \sref{sc:18.9}{\S18.9} and the boundary inclusions are homotopy equivalences. Reject incompatible types. On success obtain charts or a reference oriented homeomorphism by the positive search of \sref{sc:18.8}{\S18.8}. Its boundary permutation may still need to be changed.
+
+\topic{Solid tori.} Use oriented meridian-longitude bases transported from standard solid tori by these charts. The entire list of possible matrices is
+\begin{equation}\label{c19:solid}
+    X=\begin{pmatrix}\epsilon& k\\0&\epsilon\end{pmatrix},
+          \qquad \epsilon\in\{1,-1\},\quad k\in\Z .
+\end{equation}
+The meridian kernel forces the first column and the determinant forces the other diagonal entry. Conversely a meridian match extends. Isotope the meridian curve to the desired one, map a meridian disk by extending its boundary value and cone the resulting sphere map after cutting to balls. Use the same disk map on both copies and then undo the boundary correction by a collar.
+
+\section{The nonproduct boundary action}\label{c19:action}\label{sc:19.8}
+
+Let $P,P'$ be matched factors of the third kind and $u:P\to P'$ a reference map. Every oriented match is $h u$ for a self-homeomorphism $h$ of $P'$. We require the full image of restriction to $\partial P'$, up to isotopy.
+
+\claim{Proposition~19.7.}\label{st:19.7}\label{c19:affine} For each prescribed boundary permutation the possible simultaneous matrices for a third-kind pair are effectively a finite union of families
+\begin{equation}\label{c19:aff}
+     X_j=\left(I+\sum_{r=1}^{m} m_{jr} k_r N_j\right) A_j,\qquad
+     (k_1,\dots,k_m)\in\Z^m,\qquad N_j^2=0 .
+\end{equation}
+The fixed data $A_j,N_j,m_{jr}$ are integral and $A_j\in\SL(2,\Z)$. The same integers $k_r$ occur at all boundary components of the factor.
+
+\pf Use Baroni's theorem \cite[Thm.~2.23, p.~4749]{Bar} for $(P',R)$ with $R=\partial P'$. Here irreducibility of the pair includes incompressibility of $R$. A torus parallel to a boundary component supplies a closed two-sided incompressible surface of positive genus, so the manifold is sufficiently large. No component of $R$ is a disk, and the part outside $R$ is empty.
+
+We check the extra hypothesis for mutually disjoint twisting curves. In the pair decomposition \cite[Defs.~2.3, 2.5 and \S2.7]{Bar}, the cutting annuli are incompressible. Their boundary curves are essential on the boundary tori, since a core is homotopic to either boundary curve and is nontrivial by the loop theorem \cite[Cor.~3.3]{Hat}. Hence cutting $R$ gives only annuli and entire tori. An interval bundle piece has these parts of $R$ as its horizontal boundary and its frontier in the decomposition as its vertical boundary. An annular horizontal component forces a base annulus or M\"obius band by the orientation cover and surface classification. A torus horizontal component gives a closed base and empty vertical boundary. Connectedness then makes the piece the whole manifold. The only possibilities are the product already excluded and an orientable twisted bundle over a Klein bottle. The latter would embed its zero section in a sphere, impossible by separation. Thus every interval bundle piece meets the disjointness clause.
+
+The theorem returns finitely many representatives $h_\ell$ on $\partial P'$ and paired twists $T_{a_r}T_{b_r}^{-1}$, whose subgroup times those representatives is exactly the restriction image. Keep the $h_\ell u|_{\partial P}$ inducing the chosen permutation. Paired twists preserve each boundary component. On a target torus all essential returned curves are parallel by disjointness. Inessential twists act trivially. In a positive basis beginning with their primitive slope, a positive twist acts by a unit shear, so in the chosen basis it is $I+N_j$ with $N_j^2=0$. Take $N_j=0$ if none occurs.
+
+Consequently $(I+N_j)^a=I+aN_j$ for every integer $a$, including negative $a$. Put $m_{jr}$ equal to the signed number of curves of pair $r$ acting on that target torus, ignoring trivial curves. Compute the sign of the chosen twist convention in the given basis, or compute the action of the returned twist directly. Put $A_j$ equal to the corresponding matrix of $h_\ell u|_{\partial P}$. The product of all paired twists has exactly the form \eqref{c19:aff}. Since these twists commute and Baroni gives equality of images, every integer choice occurs simultaneously. This proves both directions.\finish
+
+\topic{A possible loss of information.} A generator acting by a twist on one torus and an inverse twist on another gives just one integer. Replacing it by two independent integers would in general change the subgroup computed by the theorem. We retain every shared variable even when the boundary components lie on different paths in the construction below.
+
+\section{Transports with known coefficients}\label{c19:move}\label{sc:19.9}
+
+Suppose an oriented product factor is matched to another, with either permutation of the ends. Let $D_0,D_1$ be the source ends and $D'_0,D'_1$ their assigned targets in that order. The product identifies $D_0$ with $D_1$ by an orientation-reversing map in boundary coordinates. Write $C$ for its matrix and $C'$ for the corresponding target identification, following the chosen assignment. The matrices $X,Y$ on the two ends must satisfy
+\begin{equation}\label{c19:transport}
+              Y C=C' X,\qquad\text{or}\qquad Y=C' X C^{-1}.
+\end{equation}
+Indeed both ends include by homotopy equivalences and the two inclusions agree up to the product homotopy after identification. Conversely use the map of the first end in bundle coordinates, constant along the interval, reflecting the interval if the ends are exchanged. Its orientation is positive because it preserves the induced boundary orientation at the assigned end and takes inward to inward. Equation \eqref{c19:transport} gives the required class at the other end. Collar correction allows arbitrary representatives in these classes.
+
+For a paired set of tori let $C,C'$ instead be the homology matrices of $c,c'$ from \sect{c19:assembly}. Again these both reverse boundary orientation. Equation \eqref{c19:transport} is exactly compatibility of the two restrictions in class. To get exact agreement choose any representative $f_0$ at one end and set $f_1=c' f_0 c^{-1}$ at the other. This is in the right class. These changes are made in disjoint collars. In the link application a chosen map on the first copy projects to an actual original torus map. Its lift uses the assigned sheets because that first map preserves boundary orientation. The second restriction then has the right class. For a prescribed closed torus compute both matrices from its given map instead.
+
+Both kinds of transport are invertible integral linear maps of the four matrix entries. They preserve determinant because $\det C=\det C'=-1$. This remains true for an exchanged pair of ends.
+
+\section{Why the matrices lie on paths}\label{c19:paths}\label{sc:19.10}
+
+Form a finite graph with one vertex for each source boundary torus, its target already specified. Join the ends of every product factor by a product edge. Join every paired set of tori by a gluing edge. An unpaired torus contributes one vertex with a prescribed matrix and no gluing edge.
+
+\claim{Lemma~19.8.}\label{st:19.8}\label{c19:forests} Every component is a path, possibly a single vertex. At either endpoint its matrix has an affine prescription. An isolated vertex has two such prescriptions.
+
+\pf Each vertex lies on at most one edge of either kind. A cycle would have to alternate and contain a gluing edge. Project the boundary tori to their factors. A product edge stays at the same factor, and a gluing edge goes across the corresponding edge of the forest of \sect{c19:assembly}. Different gluing edges go across different forest edges. Thus a cycle gives a nonempty closed walk in a tree using no edge twice. Removing the first traversed tree edge separates its ends, so a return requires a second traversal. This is impossible.
+
+Absence of a product edge gives \eqref{c19:solid} or \eqref{c19:aff}. Absence of a gluing edge gives a fixed matrix from a prescription. This accounts for each missing edge.\finish
+
+\topic{Elimination.} Choose the signs in \eqref{c19:solid} and the representatives in \eqref{c19:aff} for all factors. Introduce distinct integer variables for distinct generators of the factor descriptions. Keep all repetitions of one generator tied to a single variable. On a nontrivial path choose one endpoint and substitute its affine prescription. Use \eqref{c19:transport} or its inverse at each step to express every matrix on the path in terms of these same variables. At the last endpoint equate this expression to its own prescription, entry by entry. At an isolated vertex equate its two prescriptions and use either one as its expression.
+
+All entries are affine over $\Z$. Every expression has determinant one for \emph{all} integer values, by \eqref{c19:solid}, \eqref{c19:aff} and determinant preservation under transport. No simultaneous determinant tests are left over. The equations from all paths together form one system
+\[
+                    D z=d,\qquad z\in\Z^r.
+\]
+We include zero rows and allow $r=0$. Find a Smith form $U D V=\Delta$ by integral row and column operations with unimodular $U,V$. For $w=V^{-1}z$ the nonzero diagonal entries of $\Delta$ must divide the corresponding entries of $Ud$, and the remaining rows of $Ud$ must vanish. On success solve those coordinates and leave all other coordinates free. This gives a particular solution and generators of the integral kernel after multiplication by $V$.
+
+For completeness the diagonal reduction only needs Euclidean division. Move a nonzero entry to the first position and make it positive. Clear its column and row by taking remainders, exchanging any smaller nonzero remainder into the pivot position and repeating. After clearing, if an entry of the remaining block is not divisible by the pivot, add its row to the pivot row and obtain a smaller nonzero remainder by a column operation. Each restart lowers the positive pivot. Once it divides the entire remaining block, recurse there. These unimodular operations give the claimed diagonal form.
+
+\section{The algorithm and its proof}\label{c19:algorithm}\label{sc:19.11}
+
+\begin{procedure}{TorusEquations$(\text{matched factors, pairings, prescriptions})$}
+\step{0}{Recognize the factor types and compare each matched pair.}
+\step{0}{Reject an incompatible pair or a failed homeomorphism test.}
+\step{0}{Compute the product charts and the nonproduct matrix families.}
+\step{0}{For each finite choice of signs and family representatives}
+\step{2}{build the graph on the boundary tori.}
+\step{2}{Substitute along every path and solve all endpoint equations together.}
+\step{2}{For a consistent system, record the affine image of its solution set.}
+\step{0}{Return the union of the recorded sets and accept exactly when it is nonempty.}
+\end{procedure}
+
+\claim{Proof of Theorem~19.6.} Suppose there is a match. Its nonproduct restrictions occur in \eqref{c19:solid} or \eqref{c19:aff}, with the requisite shared parameters. The product maps and gluing compatibilities imply all equations \eqref{c19:transport}. These parameters therefore survive elimination, and the corresponding tuple is recorded.
+
+In the other direction take any solution. Equations \eqref{c19:solid} and \eqref{c19:aff} give whole tuples realized by one map per nonproduct factor. The product argument gives maps of the remaining factors. For each gluing choose two exactly compatible representatives as in \sect{c19:move}. On unpaired tori use the actual prescribed maps. The full set of choices has the indicated classes on every factor. Correct to the exact representatives in disjoint target collars. The maps satisfy every condition and yield exactly the recorded matrices.
+
+All initial tests are finite algorithms by \sect{c19:pieces} and \hit{c19:affine}{Proposition~19.7}. The branches over signs and representatives are finite. The graph is finite and the integer calculation halts. Substituting the solution coset into the list of affine matrix expressions gives a translate of the subgroup generated by the linear images of the kernel generators. This proves the stated description. An empty collection gives one empty tuple.\finish
+
+\claim{Corollary~19.9.}\label{st:19.9} One may additionally impose any finite system of linear equations and congruences on the boundary entries.
+
+\pf Add those equations after substitution. A congruence modulo $m>0$ becomes an equality by introducing a new variable for the integer multiple of $m$.\finish
+
+\topic{Relation to the finite algorithm.} On the torus problem coming from a full link of \hit{c19:finite}{Corollary~19.2}, every transport across a free surface is a pairing by projection. Realize the compatible representatives by the lift of one map downstairs, keeping the other prescriptions. The criterion of \sect{c19:cut} produces the ambient match. The finite algorithm therefore implies that all the output subgroups for such a problem have rank zero. Internal parameter solutions can still be infinite if some generators have redundant boundary action.
+
+\section{Two calculations}\label{c19:examples}\label{sc:19.12}
+
+\topic{Nested tori.} Take three levels $|z_1|=r_i$ in $S^3\subset\mathbb C^2$ with $0<r_1<r_2<r_3<1$. Compare the link with itself preserving all regions. The pieces from left to right in Figure~19.1 are the solid torus with meridian the first angle, two products, and the solid torus with meridian the second angle.
+
+Use oriented coordinates at one end and propagate the angular coordinates along the products and across the original tori. The total identification between the end homologies interchanges the meridian and longitude. In more detail, order the angles at the left end as meridian and longitude with the boundary orientation. Use the two same signed angles in the opposite order at the right end. This is positively oriented there because five transports reverse the boundary orientation five times. Thus the total matrix in both systems is
+\[
+     P=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+With $X_1,X_6$ denoting the end variables, the remaining equation is
+\[
+ \begin{pmatrix}\eta&l\\0&\eta\end{pmatrix}
+   =X_6=P X_1 P^{-1}
+   =\begin{pmatrix}\epsilon&0\\k&\epsilon\end{pmatrix}.
+\]
+It follows that $\eta=\epsilon$ and $k=l=0$. Both signs occur. The identity gives one, and simultaneous complex conjugation gives the other, preserving the orientation of $S^3$ and all the levels. The calculation works for any positive number of parallel levels, since the identified angle coordinates remain the same along them. The individual solid tori allow unlimited shear, all of which disappears when the two conditions are coupled.
+
+\topic{A product with no free closed torus.} For annuli around the Hopf link the cut factor is $T^2\times I$ by \sref{sc:18.9}{\S18.9}. Its two ends give a path consisting of a single product edge. For a fixed assignment choose reference lifts with matrices $A_1,A_2$. By \hit{c19:lowtor}{Lemma~19.3} the four possibilities are $(\delta_1 A_1,\delta_2 A_2)$ with independent initial signs. The product test keeps just those satisfying
+\[
+               \delta_2 A_2 C=C'\delta_1 A_1 .
+\]
+For a self-comparison with the identity assignment and identity references one gets $\delta_1=\delta_2$. Reversing only one oriented core is impossible. Both can be reversed together. This also follows from invariance of their nonzero linking number, and illustrates why a free twist at a seam would be an erroneous extra variable.

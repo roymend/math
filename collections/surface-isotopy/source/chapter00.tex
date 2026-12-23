@@ -1,0 +1,381 @@
+\chapter{Connected surfaces and their cuts}\label{ch:0}
+
+Can one embedded surface be moved onto another? One can move the whole ambient space, or one can ask only for a continuous family of embeddings of the surface. In either formulation, there is a second choice. For images we can choose which points correspond at the end. For parametrized embeddings the correspondence is part of the question.
+
+Here is the common constraint. Cut the ambient space open along the surface. Over an interior point there are two local sides, even when one can walk from one to the other without crossing the surface. A map of the surface determines what must happen on \emph{both} sides. Does the resulting boundary map extend across the cut manifold? When the point correspondence is free, we have to decide whether \emph{some} surface map passes this test. Trying maps one at a time gives no stopping rule for a negative answer.
+
+A torus and an annulus illustrate two different difficulties. For a torus we may find a match on each complementary piece and still have to reconcile their boundary maps. For an annulus there is only one complementary piece. Even an unknotted solid torus can contain annuli with different numbers of full twists. The boundary of the solid torus alone forgets this distinction. We will keep track of the two faces of the cut and the circles where they meet.
+
+\section{Statement, input and scope}\label{sc:0.1}
+
+Let $X$ be oriented $\mathbb R^3$ or oriented $S^3$. Write $F$ for a compact connected surface and $S$ for its image. We give $F$ no orientation marking. We allow any number $b$ of boundary circles. For $b=0$ write $F_g$ for the closed orientable surface of genus $g$, including the sphere.
+
+\assertion{Connected case of Theorem A.} Given finite piecewise linear presentations of two tame embeddings in $X$, there is a uniform decision procedure for ambient isotopy and for ordinary isotopy, both for images and for parametrized embeddings. It applies to closed surfaces and to surfaces with nonempty boundary, orientable or nonorientable in the latter case. There is no fixed bound on genus or on $b$.
+
+\noindent The four geometric inputs below each admit both isotopy questions. The same extension conditions apply whether the surface map is prescribed or has to be found.
+
+\par\addvspace{.45\baselineskip}\noindent{\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.14}%
+\begin{tabular}{@{}p{.215\linewidth}@{\hspace{.02\linewidth}}p{.105\linewidth}@{\hspace{.02\linewidth}}p{.64\linewidth}@{}}\toprule
+\textbf{\color{ink}Surface} & \textbf{\color{ink}Space} & \textbf{\color{ink}Extension required after cutting} \\[2pt]
+\midrule
+Closed & $S^3$ & \raggedright On both pieces, trying both matchings of pieces. \tabularnewline[3pt]
+Closed & $\mathbb R^3$ & \raggedright On both pieces, matching the pieces at infinity. \tabularnewline[3pt]
+$\partial S\ne\varnothing$ & $S^3$ & \raggedright On the one piece, using the joined local sides. \tabularnewline[3pt]
+$\partial S\ne\varnothing$ & $\mathbb R^3$ & \raggedright The same one-piece test. The point at infinity can move within the connected complement. \tabularnewline[2pt]
+\bottomrule\end{tabular}\par}\addvspace{.6\baselineskip}
+
+The boundary of the surface is allowed to move throughout. In the image problem even the matching between its components is free. In the parametrized problem the pointwise correspondence is imposed at the \emph{end}, including on the boundary. We make no assertion here about isotopy relative to a fixed link throughout the motion.
+
+The closed three-space case is a proposed solution for connected surfaces to the question recorded by Lackenby in~\cite[Problem 3.32]{K3}. That question concerns closed surfaces. The main new claim used in the general image problem is the relative splitting assertion in \sref{sc:0.8}{\S{}0.8}. The reductions to the extension problem, the criteria for prescribed maps and the completeness statements about invariants can be read independently of that assertion. \sref{ch:17}{Chapter~17} gives the order of the calls.
+
+\topic{Finite models.} A presentation consists of an oriented triangulated three-sphere and a surface subcomplex. In three-space mark a point off the surface, say the barycenter of a complementary tetrahedron. This point represents infinity. Starting with rational triangles in a box, use an arrangement of rational planes containing their faces and cutting out their edges, subdivide compatibly, and cone the boundary of the box to an exterior vertex. For parametrized inputs give the two piecewise linear (PL) maps from the same triangulated source, with subdivisions. Equivalently give the identification of the images. The ambient orientations fix the identifications with the standard spaces up to the isotopies of \sref{st:0.1}{Lemma~0.1}.
+
+Tameness means that an ambient homeomorphism carries the image to a polyhedron. If it reverses ambient orientation, compose with a reflection and take the reflected model. We assume a finite model is supplied. In particular we do not extract one from an approximation oracle for a topological embedding. For a parametrization it suffices to retain a PL representative of the induced marking up to surface isotopy, as shown below.
+
+The numbers $b$ and $\chi(S)$ and the orientability of $S$ are computable from the triangulation. Count components of the boundary graph, take the alternating simplex count and propagate orientations across edges. By the classification of compact surfaces~\cite[Theorem 6.1]{GX}, these data determine the type. One can also find a PL identification with a fixed model of the same type by subdivision search as in \sref{sc:0.9}{\S{}0.9}. The first test rejects unequal types. In particular a surface with boundary never has to be compared to a closed one.
+
+\topic{Components of the cut.} We always cut in the compactified sphere. With $\mathbb F_2$ coefficients, Alexander duality~\cite[Corollary 3.45]{AT} gives
+\[
+ \widetilde H_0(S^3\setminus S;\mathbb F_2)\cong H^2(S;\mathbb F_2).
+\]
+For a closed surface this group has dimension one. The two component closures $A,B$ are PL manifolds with common boundary $S$. Indeed a PL surface is locally flat at its interior points by cutting the link sphere along the polygonal link circle, which gives two disks by surface classification. The pair of incident components is locally constant, allowing an exchange of local sides. Both components meet the surface in their closures, so each point has one side in each component. Thus $S$ is orientable. Orient it as $\partial A$ with outward normal first, so $S=-\partial B$ as well. In three-space put infinity in $\operatorname{int} B$.
+
+For $b>0$ the group vanishes, so the open complement is connected. In a transverse disk at a boundary circle the surface ends in a radius. The two sides communicate around the tip of this slit. A path in the interior of the surface may itself exchange the two sides if the surface is nonorientable. In \sref{sc:0.4}{\S{}0.4} we construct the one compact cut manifold in this case.
+
+Each closed side, and likewise the cut piece for $b>0$, is irreducible. A PL sphere in its interior is a sphere disjoint from $S$ in the ambient sphere. Of the two balls it bounds, the one away from the connected $S$ lies in the same open component as the sphere. We use the PL Schoenflies theorem~\cite{Alex},~\cite[\S{}3.2]{FMQR}. See also~\cite[Theorem 1.1]{Hat} for the smooth version.
+
+\section{Ordinary and ambient isotopy}\label{sc:0.2}
+
+For embeddings $e_i:F\to X$ an \emph{ordinary isotopy} is a continuous map $e:F\times[0,1]\to X$ with the given ends and each $e_t$ an embedding. An \emph{ambient isotopy} is a family of homeomorphisms $H_t$ of $X$ starting at the identity, with jointly continuous evaluation and inverse evaluation. The parametrized endpoint condition is $H_1e_0=e_1$. For images it is $H_1(S_0)=S_1$. Ordinary isotopy of images means that some parametrizations satisfy the ordinary condition. No smoothness or uniform local flatness of a path of embeddings is assumed.
+
+\assertion{\sref{st:0.1}{Lemma~0.1} (the ambient endpoint).\label{st:0.1}} In $S^3$ an ambient match is equivalent to an orientation-preserving homeomorphism carrying one surface to the other. In $\mathbb R^3$ require such a sphere homeomorphism to carry the complementary component containing the source point at infinity to the one containing the target point at infinity. For $b>0$ this last requirement is automatic. A prescribed surface map must be the restriction of the homeomorphism.
+
+\pf An ambient motion preserves orientation. Its final homeomorphism in three-space is proper and extends to the compactification fixing infinity. Conversely, given the component condition, move the image of the marked point to the required point along a path in the target open component. Use successive homeomorphisms supported inside a chain of coordinate balls. This leaves the entire surface fixed, rims included.
+
+Every orientation-preserving homeomorphism of $S^3$ is isotopic to the identity. In the PL category first make it the identity on a small closed ball by the Disc Theorem~\cite[Theorem 3.34]{RS}, in the form~\cite[Theorem 3.1]{FMQR} for parametrized balls. Use the Alexander trick~\cite[Proposition 3.22(i)]{RS} on the other ball. In the topological category first isotope the map to a PL homeomorphism by~\cite[Theorem 2(2)]{Ham}, applied to the transported PL structure. If both endpoints fix a specified point, identify $S^3$ with the unit quaternions and the point with $1$. Replacing a path $h_t$ by $x\mapsto h_t(1)^{-1}h_t(x)$ fixes the point throughout and changes neither endpoint. Restrict to its complement.\qend
+
+\assertion{\sref{st:0.2}{Lemma~0.2} (ordinary isotopy).\label{st:0.2}} For the tame endpoints in \sref{sc:0.1}{\S{}0.1}, ordinary and ambient isotopy have the same endpoint pairs, for images and for parametrized embeddings. This remains true when wild intermediate embeddings are allowed.
+
+\pf Evaluation gives one implication. For the other, a compact triangulated surface, with or without boundary, is a finite polyhedron without local cut points. Disk and half-disk neighborhoods remain connected after removal of the central point. The ambient three-manifold has no boundary. Thus Craggs's small ambient isotopy theorem applies to the \emph{whole} source, including its boundary circles. For PL endpoints the conclusion is also the direct statement of~\cite[Theorem 2]{CraA}.
+
+Here is the argument for tame endpoints. For every embedding $u$ there is a uniform neighborhood $U_u$ in which any two embeddings with tame image are carried one to the other, as maps, by an ambient isotopy starting at the identity. The center $u$ can be wild. We use the explicit form~\cite[Theorem 1.1(a)]{CraI}. See also~\cite[Theorem 8.2]{Cra}. By Bing's approximation theorem~\cite[Theorems 7 and 8]{Bing},~\cite[Theorem 5]{BingC}, embeddings with tame image are dense. The finite two-complex version applies even when the boundary circles lie in the interior of the ambient manifold. See~\cite[Theorems 4.9 and 4.10 and \S{}4.5]{Par} for the surface case.
+
+By compactness of $F$ the given path is continuous in the uniform topology. Subdivide its parameter interval so that each subinterval maps into some $U_u$. At a shared endpoint choose a tame approximation in the intersection of the two neighborhoods. Keep the original two endpoints. Consecutive chosen embeddings now admit ambient isotopies. Concatenate them, at each join composing the next motion with the homeomorphism already reached. This carries the initial embedding to the final embedding. The image statement follows by choosing parametrizations.\qend
+
+The construction may replace the given path. It does not extend every intermediate embedding by the same ambient motion. The argument would fail for a circle alone, which has local cut points.
+
+\topic{Passage to PL maps.} By \sref{st:0.1}{Lemma~0.1} we can first take the images to be PL. By~\cite[Appendix, Theorem A4]{Eps} a surface marking is isotopic to a PL marking, also for surfaces with boundary. Apply the theorem after choosing one PL identification of source and target. Changing a marking by such an isotopy gives an ordinary path with constant image, so \sref{st:0.2}{Lemma~0.2} applies. Between PL parametrized endpoints Craggs gives a PL ambient match~\cite[Theorem 2]{CraA}. In the image problem start with a PL parametrization, follow the motion and then adjust the last parametrization in its image. For a three-space match one can work in the sphere at this step. In the closed case the orientation induced by the bounded component determines its local side, so an orientation-preserving match with this same surface map still matches the components at infinity. For $b>0$ there is only one component. Then move the marked point by PL maps in its component. Thus PL tests suffice for the topological questions.
+
+We will also use a collar adjustment. If a boundary homeomorphism extends and is then changed by isotopy on the whole boundary, its new representative extends. Compose in a target collar with the isotopy of the identity given by the new maps times the inverse old map. Run that isotopy fully at the boundary and taper its time to zero on the inside. For a PL isotopy choose the time as a PL function of collar height. Collars exist by~\cite[Corollary 2.26]{RS}.
+
+\section{Closed surfaces and a common map}\label{sc:0.3}
+
+Suppose first that $S$ is closed. Let $M_S=A\sqcup B$ denote the manifold obtained by cutting, and let $\rho_S:\partial M_S\to S$ project its two boundary copies to the surface. A map $f:S_1\to S_2$ has a unique lift $L(f)$ on the two copies preserving the induced boundary orientations. The two copies of any point correspond to the two local orientations there. One transports a local orientation by $f$ and takes the copy so labeled. This determines which components must correspond for a prescribed $f$.
+
+For an image comparison choose a matching of sides and name it $A_1\mapsto A_2$, $B_1\mapsto B_2$. For the three-space problem this is fixed. For the three-sphere problem make two runs, retaining a success in either run. In the second run reverse the names on the second input and recompute the surface orientation. Throughout, a map of three-manifolds must preserve orientation.
+
+Write $\operatorname{Mod}(S)$ for orientation-preserving surface homeomorphisms modulo isotopy. Let $G_A,G_B\le\operatorname{Mod}(S_2)$ be the images of restriction from self-homeomorphisms of $A_2,B_2$. Changing the convention on both domain and range from the boundary orientation of $B$ to that of $A$ has no effect on whether the map preserves orientation. In a calculation with twists the same change reverses the sign assigned to a positive twist.
+
+\assertion{\sref{st:0.3}{Proposition~0.3} (the matching criterion).\label{st:0.3}} Suppose we have found maps of the individual sides. Let $p,q:S_1\to S_2$ be the boundary classes of one map on each side, respectively. The selected matching occurs if and only if
+\begin{equation}
+  G_A p\cap G_B q\ne\varnothing
+  \quad\Longleftrightarrow\quad p q^{-1}\in G_A G_B . \tag{0.1}\label{eq:0.1}
+\end{equation}
+Here products mean composition, with the rightmost factor acting first. If either side has no map, the chosen matching fails.
+
+\pf All boundary classes from the first comparison are $G_Ap$, since one can compose with the inverse of the reference map on that side. The same holds for the other comparison. A pair of maps in the same boundary class can be made to agree on the nose by a collar adjustment. They then glue, and \sref{st:0.1}{Lemma~0.1} applies. Conversely the restrictions of an ambient match give the same map. Finally $up=vq$ implies $pq^{-1}=u^{-1}v$. From $pq^{-1}=st$ with $s\in G_A$ and $t\in G_B$ take $u=s^{-1}$ and $v=t$.\qend
+
+There is no group closure in $G_AG_B$. For instance, take the standard genus-one splitting of $S^3$ and use the two meridians as a basis of the torus. The two groups in $\mathrm{SL}(2,\mathbb Z)$ consist of the upper and lower triangular matrices respectively. Their product has lower right entry $1$ or $-1$. In the other order one obtains, for example,
+\[
+  \begin{pmatrix}1&0\\1&1\end{pmatrix}
+  \begin{pmatrix}1&1\\0&1\end{pmatrix}
+  =\begin{pmatrix}1&1\\1&2\end{pmatrix}.
+\]
+Replacing the product by the subgroup generated by its factors can change an answer.
+
+\assertion{\sref{st:0.4}{Corollary~0.4} (specified identification).\label{st:0.4}} For two maps $e_i:F_g\to X$ with a prescribed parametrization, use $f=e_2 e_1^{-1}$ on the two images. In each allowed matching check the orientation of $f$ for the induced orientations. If it is correct, test whether that prescribed map extends over each of the two sides, by \sref{st:1.1}{Lemma~1.1} with no annuli. Accept exactly if both tests succeed in one matching.
+
+\pf A solution has the specified restriction, up to a collar adjustment. Conversely realized restrictions glue as in \sref{st:0.3}{Proposition~0.3}. The correction at infinity, when needed, is disjoint from the image. \sref{st:0.2}{Lemma~0.2} gives the ordinary version.\qend
+
+This decision procedure for parametrized embeddings does not use any splitting calculation. In particular, allowing a different parametrization of the source at the end is a substantive change of problem.
+
+\section{Cutting along a surface with boundary}\label{sc:0.4}
+
+Suppose now that $b>0$. There is still a natural lift $L(f)$ of a surface map. To describe its domain we first make a construction on the abstract surface. Let $\widetilde S$ denote its orientation double cover, with deck transformation $\tau$. A point upstairs specifies a local orientation downstairs. At a boundary point use the orientation of the interior of a half-disk chart, compatible under restriction. Give the cover its tautological orientation. Form the closed surface
+\[
+ \Sigma(S)=\widetilde S\,/\,(z\sim\tau z\text{ for }z\in\partial\widetilde S).
+\]
+The two boundary lifts of each circle are identified point by point over that circle. We call their common image a \emph{seam}. The gluing reverses the induced circle orientations, so $\Sigma(S)$ is oriented. Write $\rho_S:\Sigma(S)\to S$ for the projection. There are two points over each interior point and one over each boundary point.
+
+If $S$ is orientable, two oppositely oriented copies of $S$ meet at the seams. If $S$ is nonorientable, the surface before the gluing is connected. In either case $\Sigma(S)$ is connected, and
+\[
+ \chi(\Sigma(S))=2\chi(S),\qquad g(\Sigma(S))=1-\chi(S).
+\]
+The same definition with empty seam set in the closed case gives the two components of $\partial M_S$ in \sref{sc:0.3}{\S{}0.3}.
+
+\assertion{\sref{st:0.5}{Lemma~0.5} (the cut manifold).\label{st:0.5}} For a PL $S\subset S^3$ with $b>0$ one can construct a compact connected oriented PL three-manifold $M_S$ with $\partial M_S=\Sigma(S)$ and a quotient map $q_S:M_S\to S^3$. It is a homeomorphism of the interior onto $S^3\setminus S$ and restricts to $\rho_S$ over $S$. To restore the sphere identify just the pairs of boundary points over the same interior point of $S$.
+
+\pf Take separate copies of the tetrahedra of a compatible triangulation. Make all face identifications except those across triangles in $S$, imposing only the lower-dimensional identifications forced by these gluings. Subdivide the resulting face complex as needed. Away from $S$ this gives the old manifold. At an interior vertex of $S$ the link sphere is cut along a simple polygonal circle, giving the two disk links for the two preimages. At a boundary vertex the link sphere is cut along a simple polygonal arc, giving one disk. Indeed the link complement of the arc is connected by duality. Cutting replaces the arc by two copies joined at the endpoints. It duplicates each edge and each interior vertex of the arc. The result has one boundary circle and Euler characteristic $2-1=1$, hence is a disk. These link checks apply at arbitrary points by subdivision. In particular the end of the slit produces an ordinary boundary point of $M_S$.
+
+Give the interior the ambient orientation. At each interior point of $S$ label the two preimages by pushing their induced boundary orientations down to the surface. The two labels are opposite and are transported by the local charts. At a rim, a transverse disk cut along a radius shows that these two faces join at their endpoints. This is exactly $\Sigma(S)$ with its stated orientation. The tetrahedron maps give $q_S$ and show that the indicated quotient restores $S^3$. Connectivity and irreducibility follow as in \sref{sc:0.1}{\S{}0.1}.\qend
+
+For a homeomorphism $f:S_1\to S_2$ define
+\begin{equation}
+ L(f)[x,o]=[f(x),f_*o],\qquad
+ \rho_{S_2} L(f)= f\,\rho_{S_1}.
+ \tag{0.2}\label{eq:0.2}
+\end{equation}
+Here $o$ is a local orientation and the brackets indicate the seam identification. Both choices of $o$ give the same value on a rim. This is the unique orientation-preserving lift. Indeed on the open faces the orientation specifies the sheet and continuity determines the values on the seams. The lift commutes with composition. An isotopy of $f$ lifts to an isotopy of $L(f)$, by lifting on the orientation covers and passing to the quotients. In local oriented disks or half disks the sign of a homeomorphism is locally constant during the isotopy. These constructions are PL on PL data.
+
+\assertion{\sref{st:0.6}{Proposition~0.6} (one extension).\label{st:0.6}} With nonempty surface boundary, a given $f:S_1\to S_2$ is the restriction of an orientation-preserving sphere homeomorphism if and only if $L(f)$ extends over $M_{S_1}\to M_{S_2}$. The answer is unchanged in three-space. In particular the prescribed-map problem needs just a single boundary extension test.
+
+\pf Write $M_i=M_{S_i}$ and $\rho_i=\rho_{S_i}$. A match induces a homeomorphism of the interiors of $M_1$ and $M_2$ through their identifications with the open complements. At an interior point of the surface it takes each local side to a local side, inducing exactly the map in \sref{eq:0.2}{(0.2)} by the boundary orientations. This extends the complement map continuously there by the two half-ball charts. At a rim there is just one point over the image point. Any limit in the compact cut manifold must project to that image, so the extension is continuous there too. Apply the same argument to the inverse.
+
+Conversely an extension of $L(f)$ preserves the fibers of the quotient in the sense that it bijects each fiber onto its corresponding fiber. It descends, as does its inverse, to a homeomorphism carrying $S_1$ to $S_2$ by $f$. An extension is orientation preserving since it preserves the induced boundary orientation. The descended map therefore preserves orientation on the open complement. If we only realize the class of $L(f)$ on the whole boundary, use the collar adjustment of \sref{sc:0.2}{\S{}0.2} \emph{before} descending. No seam has to be preserved at intermediate times of this adjustment. \sref{st:0.1}{Lemma~0.1} deals with infinity, and \sref{st:0.2}{Lemma~0.2} deals with ordinary isotopy.
+
+For the algorithm compute the lift simplicially on subdivisions. Use \sref{st:1.1}{Lemma~1.1} with no variable annuli, since the entire boundary map is specified. The hypotheses hold by \sref{st:0.5}{Lemma~0.5} and irreducibility. For a disk the boundary of the cut is a sphere and the cut manifold is a ball. Indeed an interior parallel sphere bounds a ball on the side away from the boundary by irreducibility. Restore its collar and extend the sphere map by coning.\qend
+
+\section{The interval bundle and the seams}\label{sc:0.5}
+
+It remains to allow $f$ to vary. This requires two checks. The two faces must be coupled by a bundle actually embedded in the sphere, a hypothesis used in \sref{ch:2}{Chapter~2}. Also the map between their rims must encode exactly the lift in \sref{eq:0.2}{(0.2)}. An arbitrary twist inserted at a seam would change the test.
+
+\topic{The configuration.} Choose disjoint PL collars $C\times[0,2]$ of the boundary circles $C$ in $S$, with inward parameter $u$ and $u=0$ at $C$. Write $R$ for the surface left after deleting $u<1$. Over the original collar the cut boundary has coordinates $(x,s)\in C\times[-2,2]$, with $u=|s|$. Orient each $C$ for coordinates only. The sheet with $s>0$ is the one whose local orientation of $S$ induces this direction on $C$ by outward normal first. The other sheet has $s<0$. Thus the part over $R$ is its orientation cover, and the intervening annuli are $Q_C=C\times[-1,1]$.
+
+Take an inward collar $\Sigma(S)\times[0,1]$ in $M_S$, with height $t=0$ at the boundary. Use a longer collar initially so that trimming this one gives a copy $P$ of $M_S$ by a linear change of height near the boundary. The copy of $\Sigma(S)$ at $t=1$ is $\partial P$. Identify $P$ with its embedded image under $q_S$. The image of the collar over $R$ is the embedded bundle
+\[
+ E_R=(\widetilde R\times[0,1])\,/\,
+             ((z,0)\sim(\tau z,0)).
+\]
+In a disk chart two half intervals join to one interval. Changing the local orientation interchanges its ends. Thus $E_R$ is a product for orientable $R$ and the orientable twisted interval bundle otherwise. It meets $P$ precisely in its horizontal boundary $\widetilde R$ at $t=1$. The two ends of a product now lie on the \emph{same} piece. In the twisted case there is a single horizontal surface. The construction works with arbitrarily small collars, in particular away from the marked point.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/seam.pdf}
+  \caption{A section transverse to one rim. On the left the two bottom segments at $t=0$ are to be identified by $s\mapsto-s$. On the right they form the slit radius in the restored sphere. The interval bundle begins at $u=1$. Its vertical side and the annulus $Q_C$ at $t=1$ bound the unused part of the collar over this rim.}\label{fig:seam}
+\end{figure}
+
+In detail, the remaining part of the collar over $Q_C$ has cross section
+\[
+ ([-1,1]\times[0,1])\,/\,((s,0)\sim(-s,0)).
+\]
+This is a disk. Split the rectangle at $s=0$. The two halves glue along a single boundary arc of each, consisting of the edge $s=0$ followed by the half of $t=0$ in that rectangle. Its boundary consists of the top interval and the two outer edges joined at the fold. Thus the unused region is a solid torus, one for each rim. There is no request in \sref{sc:2.1}{\S{}2.1} to match an arbitrary filling of this torus. We will recover the ambient map by the exact quotient of \sref{st:0.6}{Proposition~0.6}. In particular we have not assumed that an arbitrary equivalence of surfaces preserves any chosen bundle coordinates.
+
+\topic{Circle data.} Try all bijections of rims and both directions on each matched pair. For a choice fix one PL circle identification $r_C:C\to C'$ of the chosen degree $\epsilon_C=\pm1$ in the chosen coordinates. On $Q_C$ prescribe the map
+\begin{equation}
+       (x,s)\longmapsto (r_C(x),\epsilon_C s).
+       \tag{0.3}\label{eq:0.3}
+\end{equation}
+The sign is forced. Transporting a local orientation transports its induced boundary direction. On $\widetilde R$ take the orientation-preserving lift of \emph{one} unknown map $g:R_1\to R_2$ with the indicated rim values at $u=1$. In the product case try both global end matchings, requiring the lift to induce the chosen one. In the twisted case use the lift rule, with no determinant sign prescribed. Demand agreement with \sref{eq:0.3}{(0.3)} on the rims. This prevents independent choices of the signs of the two sheets. The annular powers in \sref{eq:0.3}{(0.3)} relative to these references are fixed to zero. All relative mapping classes of $g$ with those rim values are still allowed, including twists in its own rim collars.
+
+\topic{Feasibility on the base.} One can decide the rim data on the abstract surface before testing any extension in space. For orientable surfaces, measure directions using boundary orientations from a choice of orientation on each base. Either all are preserved or all are reversed, as required by the chosen end matching. Both global signs are possible, by reflection of a symmetric surface model. On either type of surface any permutation is possible. Cap the rims and interchange two cap disks in a disk neighborhood of the pair and a joining arc missing the others.
+
+On a nonorientable surface one can also reverse just one rim. In the capped surface join its disk to an orientation-reversing simple loop by an arc missing the other disks. A neighborhood of their union is a M\"obius band. Take the selected disk to be a small symmetric rectangle centered on the core, by a change of coordinates using the Disc Theorem~\cite[Theorem 3.34]{RS}. In coordinates
+$(x,y)\sim(x+1,-y)$ on $\mathbb R\times[-1,1]$ use
+\[
+                  [x,y]\longmapsto[x+a(y),y],
+\]
+where $a$ is even, PL, one near the rectangle and zero near the outer boundary. This is a homeomorphism with inverse given by $-a$. It reflects the small rectangle and fixes the outside. Removing the disks gives the claimed change. Thus all independent directions are possible on a nonorientable base. Finally any discrepancy of circle maps of the same degree can be removed in rim collars. These are tests on the base alone. The extension over $P$ remains to be tested.
+
+\assertion{\sref{st:0.7}{Proposition~0.7} (exactness of the configuration).\label{st:0.7}} The free image problem with $b>0$ is equivalent to solvability of one of these finitely many configurations of \sref{sc:2.1}{\S{}2.1}. The construction is effective for both types of bundle.
+
+\pf Suppose first that an ambient match induces $f$. Select its rim permutation and directions. Change $f$ by isotopy to have the values $r_C$ on its rims. In fact two circle maps of the same degree are isotopic by interpolation of lifts to the real line. Extend the correcting circle isotopies into disjoint target collars by tapering their time. For PL circle data take a PL correction on the collar. In lifted coordinates take a common subdivision for the two increasing endpoint maps. Divide each resulting rectangle of the strip by a diagonal and interpolate affinely on triangles, periodically under unit translation. Each level is increasing, since on each triangle the horizontal slope is positive. Throughout this change $L(f)$ stays in its class on the whole boundary, so extendibility is preserved.
+
+For $0\le d\le1$ let $j_{i,d}:S_i\to R_{i,d}$ push each collar $[0,2]$ linearly onto $[d,2]$ and be the identity elsewhere. Here $R_{i,d}$ is obtained by deleting $u<d$. On $R_{1,d}$ use $j_{2,d} f j_{1,d}^{-1}$ and on each strip $0\le u\le d$ use $(x,u)\mapsto(r_C(x),u)$. The formulas agree at $d$ and give an isotopy starting at $f$. Continuity at $d=0$ follows from the agreement on the old rim and the uniform convergence of the rescalings to the identity on their domains. At $d=1$ the first formula gives the required $g$. The lift of the second formula is exactly \sref{eq:0.3}{(0.3)}. The lift extends over $P$ after identifying $P$ with $M_S$ by the collar. We can take $f$ PL initially. The final map is PL, so if a PL witness is needed after the isotopy, descend the corrected extension and apply the PL endpoint conclusion of \sref{sc:0.2}{\S{}0.2} to this final parametrized match, then cut it open. All of the original twisting of $f$ near its boundary can remain in $g$.
+
+Conversely take a solution. On $R_1$ use its base map $g$ and adjoin the strips by $(x,u)\mapsto(r_C(x),u)$. This defines $f$ on the whole surface. If the solution specified only relative classes on the horizontal parts, use the actual lifts of this representative. The relative isotopies fix the rims and glue to the prescribed annular maps, giving the same class on the whole cut boundary. The assembled map there is $L(f)$. Transfer the extension from $P$ to $M_S$, correct its restriction by a collar and apply \sref{st:0.6}{Proposition~0.6}. There is no further choice of slope or framing.
+
+All collars can be found by PL search using~\cite[Corollary 2.26]{RS} and \sref{sc:0.9}{\S{}0.9}. The cover is obtained by propagating both orientation choices on the triangulated faces. The cuts, lifts, circle maps and bundle identifications therefore use finite data. There are at most $2^b b!$ rim assignments before trying the end matchings. Incompatible assignments give no solutions. In each trial the horizontal regions and intervening annuli and the actual embedded $E_R$ meet exactly the requirements of \sref{sc:2.1}{\S{}2.1}.\qend
+
+\topic{Small cases.} A disk uses the ball test of \sref{st:0.6}{Proposition~0.6}. An annulus gives two horizontal annuli. Their twists must come from the same base map. A M\"obius band gives one horizontal annulus with its rims exchanged by the deck transformation, joined by just one $Q_C$. After a reference is fixed there is no relative twist freedom on the horizontal annulus. The difference commutes with the deck transformation, which inverts a twist, and the relative twist group is infinite cyclic. These are the elementary rules of \sref{sc:2.2}{\S{}2.2}. A concrete test of the zero power in \sref{eq:0.3}{(0.3)} appears in \sref{sc:0.7}{\S{}0.7}.
+
+\section{Group invariants of the cut}\label{sc:0.6}
+
+\topic{Closed surfaces.} For a closed surface with ordered sides let $D(S)$ be the diagram
+\begin{equation}
+  \pi_1(A)\ \xleftarrow{\ i_A\ }\ \pi_1(S)\
+            \xrightarrow{\ i_B\ }\ \pi_1(B),
+  \qquad \omega_S:H_1(S;\mathbb Z)^2\longrightarrow\mathbb Z . \tag{0.4}\label{eq:0.4}
+\end{equation}
+The homomorphisms come from inclusion. The form $\omega_S$ is algebraic intersection with the orientation of $\partial A$ on the abelianization of the middle group. Choose a base point on $S$ and paths to base points in the sides. Changing these choices conjugates homomorphisms and leaves the following equivalence relation unchanged.
+
+An isomorphism has one middle isomorphism $\phi$ and two side isomorphisms $\alpha,\beta$ satisfying
+\begin{equation}
+ \alpha i_{A_1}\sim i_{A_2}\phi,\qquad
+ \beta i_{B_1}\sim i_{B_2}\phi,\qquad
+ \phi_{\mathrm{ab}}^*\omega_{S_2}=\omega_{S_1}. \tag{0.5}\label{eq:0.5}
+\end{equation}
+Here each $\sim$ allows one conjugation in the corresponding target group, the same conjugation on every generator of that square. Neither arrow is required to be injective. A meridian that bounds a disk in one side gives a typical kernel element. In the unbased sphere allow the further change
+\[
+ (A,B,i_A,i_B,\omega_S)\longmapsto(B,A,i_B,i_A,-\omega_S).
+\]
+The minus sign is forced by the outward-normal convention. It does not permit an orientation reversal of the ambient three-sphere.
+
+\assertion{\sref{st:0.8}{Theorem~0.8} (Bellettini, Paolini and Wang).\label{st:0.8}} For connected closed surfaces with ordered sides, isomorphism of \sref{eq:0.4}{(0.4)} is equivalent to ambient isotopy respecting the chosen sides. In the unbased sphere take the two conventions above. For positive genus the middle isomorphism of a given algebraic match can be realized up to inner automorphism.
+
+The classification by this diagram is due to Bellettini, Paolini and Wang~\cite{BPW1}. In their more general fundamental tree~\cite[Theorem 1.1, Corollary 1.4 and \S{}5, Case 1]{BPW}, a connected surface contributes a single edge with its middle vertex. Here is the connected argument, to identify precisely the role of the boundary data.
+
+\pf An oriented match gives the three isomorphisms by functoriality. Conversely the common genus follows from twice the genus being the rank of the middle abelianization. For genus zero the balls on either side of a sphere give the result, with no marking detected by $\pi_1$. For a torus the unimodular matrix of $\phi$ is realized by its linear map $f$, with determinant $+1$ by the form condition. For genus at least two the Dehn-Nielsen-Baer theorem~\cite[Theorem 8.1]{FM} gives a homeomorphism $f$ inducing $\phi$ up to conjugacy, unique up to isotopy. The form condition selects the orientation-preserving choice. Take a PL representative.
+
+For either side $M\to M'$ the corresponding square supplies a group isomorphism whose composite with boundary inclusion agrees with the map induced by $f$ followed by inclusion, after a change of connecting path. These compact orientable irreducible manifolds with nonempty boundary are aspherical. Indeed the sphere theorem~\cite[Theorem 3.8]{Hat} gives $\pi_2=0$. The simply connected universal cover has vanishing $H_2$ by Hurewicz and vanishing $H_3$ since it is noncompact or has boundary. Higher homology vanishes by dimension, so it is contractible by Hurewicz and Whitehead~\cite[Theorems 4.32 and 4.5]{AT}. Thus a map realizing the group isomorphism exists, is a homotopy equivalence, and restricts on the boundary to a map homotopic to $f$. This is the mapping property of a $K(\pi,1)$~\cite[Proposition 1B.9]{AT}. Use the homotopy extension property~\cite[Proposition 0.16]{AT} to make the restriction equal to $f$. Push the remaining image into the interior off a boundary collar, using the product map on a thinner collar. More explicitly, insert a source collar and map it by $f$ times the identity onto the target collar, mapping the old source into the trimmed target by collar shrinking. Relative PL approximation gives a proper PL map with that restriction.
+
+If the target is sufficiently large, Waldhausen's relative homeomorphism theorem in the form~\cite[Lemma 3]{Ham} replaces this map by a PL homeomorphism rel boundary. By~\cite[Proposition 7.3]{FMQR} the only other case to consider is a handlebody. Here the closed two-sided incompressible surface supplied in the sufficiently large case can be used in Hamilton's formulation, by the loop theorem~\cite[Corollary 3.3]{Hat}. For a handlebody take disjoint meridians in the target cutting it into a ball. The inverse boundary images are nullhomotopic in the source by the isomorphism and the square. By Dehn's lemma~\cite[Corollary 3.2]{Hat} they bound disks there, which can be made disjoint by innermost-circle surgery. Cutting gives connected sphere boundary by the same surface surgery as in the target. Each cut component has boundary and is irreducible, so the result is a single ball. Extend the disk maps and then the map on the ball, choosing the same disk map on both copies of each cut. This produces the required extension. The two extensions agree on $S_1$ and glue.\qend
+
+Thus the possible common middle classes in \sref{eq:0.5}{(0.5)} are precisely the elements of the intersection in \sref{eq:0.1}{(0.1)} when the genus is positive. The geometric algorithm seeks such a class by controlling boundary restrictions. It need not solve isomorphism of arbitrary finitely presented groups.
+
+\topic{Surfaces with boundary.} There is a related description with one inclusion. It is important to specify the allowed changes of marking on its domain. In particular there is no appeal to a nondegenerate intersection form on $H_1(S)$ for a surface with boundary.
+
+Fix once and for all a triangulated model $F$ for each surface type with $b>0$. With $\Sigma(F)$ as in \sref{sc:0.4}{\S{}0.4}, put
+\[
+ \Pi_F=\pi_1\Sigma(F),\qquad
+ \Gamma_F=\{[L(h)_*]\mid h:F\longrightarrow F\text{ a homeomorphism}\}
+               \ \le\operatorname{Out}(\Pi_F).
+\]
+Here square brackets mean outer class. We allow all induced rim permutations. This group is intrinsic to $F$. In \sref{st:21.2}{Theorem~21.2} we identify it algebraically by the intersection form and the sheet exchange. For an identification $a:F\to S$, the inclusion $\iota_S:\Sigma(S)\to M_S$ gives the marked homomorphism
+\[
+       k_a=(\iota_S L(a))_*:\Pi_F\longrightarrow G_S=\pi_1(M_S).
+\]
+Keep the type of $F$. Compare two such homomorphisms by the rule
+\begin{equation}
+     \alpha k_{a_1}\sim k_{a_2}\gamma,\qquad
+     \alpha:G_{S_1}\xrightarrow{\ \cong\ }G_{S_2},\quad
+     [\gamma]\in\Gamma_F.
+     \tag{0.6}\label{eq:0.6}
+\end{equation}
+As above, $\sim$ allows a single conjugation for the entire homomorphism. Thus the condition is independent of the lift of the outer class to an automorphism. Replacing either marking precomposes its arrow by an allowed automorphism. For parametrized embeddings take the supplied markings and require $[\gamma]=1$.
+
+\assertion{\sref{st:0.9}{Corollary~0.9} (the marked inclusion).\label{st:0.9}} For connected surfaces with nonempty boundary, equality of type and \sref{eq:0.6}{(0.6)} characterize the respective image and parametrized equivalences in both ambient spaces.
+
+\pf A match with surface map $f$ gives the square with $h=a_2^{-1}fa_1$ by cutting. Conversely realize the chosen $[\gamma]$ by $h$ in the definition of $\Gamma_F$, taking $h=1$ for fixed parametrizations. Use $f=a_2 h a_1^{-1}$. Condition \sref{eq:0.6}{(0.6)} gives precisely the fundamental group square for the boundary map $L(f)$ of the cut manifolds. It preserves orientation by construction. Use PL representatives up to isotopy. For positive genus of $\Sigma(F)$ apply the single-manifold argument in the proof of \sref{st:0.8}{Theorem~0.8}. Each cut manifold is compact, connected, orientable and irreducible with its entire boundary marked. That argument used only these properties and the square, so it realizes the required boundary class. If $\Sigma(F)$ is a sphere then $F$ is a disk and coning suffices. Apply \sref{st:0.6}{Proposition~0.6}, adjusting the boundary representative if necessary.\qend
+
+This last criterion is a consequence of the cut construction and the relative extension argument. We use the theorem of Bellettini, Paolini and Wang for the closed diagram only. In \sref{eq:0.6}{(0.6)} allowing an arbitrary automorphism of the group of the closed surface $\Sigma(F)$ would discard the condition that the two local sides come from the same map of $F$.
+
+\section{Computation and examples}\label{sc:0.7}
+
+\topic{Computing the diagrams.} In the closed case cut the triangulation open along $S$. Choose maximal trees in the one-skeleta of the surface and sides. Use oriented edges outside the tree as generators and boundaries of triangles as relators, collapsing the tree edges in the attaching words. Higher simplices add no relations to $\pi_1$. Express a based generator of the surface as an edge loop using the tree paths and read its image in each side by the same prescription. This gives all three finite presentations and the two homomorphisms. See~\cite[\S{}1.2, Proposition 1.26]{AT} for the cellular presentation.
+
+One can obtain the form by integral row and column operations and simplicial cup product~\cite[\S{}3.2]{AT}. Namely, choose a basis of $H_1(S)$ and dual integral cocycles on a common ordered triangulation. If $u,v$ are such cocycles, sum $u([a,b])v([b,c])$ over ordered triangles $[a,b,c]$, weighted by their signs in the fundamental cycle. This is the matrix of the cup form on the dual group. Equivalently to preserving homological intersection, require that the dual of the proposed map preserve this cup form in the opposite direction. For a homological intersection matrix with the convention $a_i\cdot b_i=1$ in a symplectic basis, the matrix is the negative inverse of the dual cup matrix. This last formula follows in a symplectic basis, where both matrices are the same standard skew matrix, and hence in every dual pair of bases.
+
+For a surface with boundary, form $\Sigma(F)$ from the fixed triangulation of its type and identify it with $\partial M_S$ by the lift of the chosen marking. Compute $k_a$ by the same edge and tree procedure. The input format here consists of the type, a finite presentation of $G_S$, and the images of the fixed generators of $\Pi_F$ in this presentation. We keep $\Pi_F$ in its standard presentation.
+
+\topic{What completeness gives algorithmically.} Dovetail all finite words describing three maps, inverse maps and conjugators for \sref{eq:0.5}{(0.5)}. For every required word equality in a presented group enumerate expressions for the difference as a finite product of conjugates of relators and inverse relators in the free group. Check all defining relations, both compositions on generators, both squares and the integral form. This is a positive semidecision procedure. An isomorphism has a finite certificate of this kind. A timeout has no negative meaning.
+
+For closed images the geometric decision problem and isomorphism of the realized diagrams reduce to one another, with the corresponding convention on sides. In the converse direction suppose finite presentations, arrows and a form are given with the promise that they represent such a diagram. Enumerate finite subdivisions of the standard triangulated sphere and connected closed embedded surface subcomplexes with a distinguished complementary component. Form their diagrams and run all isomorphism searches in parallel against the given diagram. A PL presentation occurs up to common subdivision, so some search succeeds. Do this for both inputs and apply any geometric decision procedure to the two recovered models. \sref{st:0.8}{Theorem~0.8} makes the answer independent of the chosen realizations. This argument asserts nothing about recognizing the promise. It also explains why a geometric proof of termination supplies a decision result for the algebraic invariant.
+
+For \sref{eq:0.6}{(0.6)} enumerate PL self-homeomorphisms of the fixed $F$ by subdivision, computing their lifts and induced automorphisms up to inner automorphism. By surface triangulation and isotopy this covers $\Gamma_F$. For marked inputs use only the identity. In parallel try group isomorphisms on the target groups with inverses, checking the square as above. Thus no membership test for an independently given element of $\operatorname{Out}(\Pi_F)$ is needed. Under the realization promise enumerate surface subcomplexes of the required type \emph{with} PL markings from $F$ and dovetail these certificate searches. For a marked input the marking is essential even when two enumerated images coincide. After recovering the models compare them by the appropriate geometric test. This uses \sref{st:0.9}{Corollary~0.9}. Neither realization search decides whether arbitrary proposed data are realizable.
+
+\topic{The first three closed genera.} An embedded sphere gives two balls. For a torus, the loop theorem supplies a compression disk since $\pi_1(S^3)=1$~\cite[Corollary 3.3]{Hat}. Compression gives a sphere. On the compressed side the torus collar with the 2-handle attached is a solid torus minus a ball. By irreducibility the spherical frontier caps in that side, so at least one side is a solid torus. Recognize solid tori by~\cite[Theorem 1.3(4)]{Bar}. If both sides are solid tori, their meridians have algebraic intersection of absolute value one by the homology of $S^3$. Choose their signs to give an oriented basis. The basis match carries each meridian to a meridian and extends over the two solid tori, including for the reversed choice of labeling.
+
+If there is just one solid torus, record which side it occupies in the ordered problem. The complementary manifold with the meridional slope marked is the exterior of its core knot. A match preserving this slope extends across the solid torus by cutting along a disk. Conversely a match of solid tori preserves meridians. The resulting unoriented-knot test is the classical application of Haken, Hemion and Matveev~\cite{Hak},~\cite{Hem},~\cite[Theorem 6.1.6]{Mat}. It can alternatively be run using the marked-boundary argument of \sref{sc:1.1}{\S{}1.1}. A knot orientation is immaterial here, but the ambient orientation remains fixed. In genus two use~\cite[Theorem 4.1 and Remark 4.2]{Bar}, taking the boundary orientation of $A$ for the ordered version.
+
+\topic{Two diagrams in genus one.} Take the standard splitting and choose the oriented basis $a,b$ of the middle group $\mathbb Z^2$ given by the meridians of $A,B$ with $a\cdot b=1$. Choose the generators of the two side groups by the images of the other meridians. In these bases we have
+\[
+ \mathbb Z\ \xleftarrow{\ (x,y)\mapsto y\ }\ \mathbb Z^2\
+ \xrightarrow{\ (x,y)\mapsto x\ }\ \mathbb Z,\qquad
+ [\omega_S]=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+An ordered automorphism of this diagram preserves both coordinate kernels. The only such middle matrices preserving the form are $I$ and $-I$. Thus the two infinite triangular groups of \sref{sc:0.3}{\S{}0.3} have just two common elements. If the ends are exchanged, exchanging the two basis vectors is allowed because the target form has also changed sign.
+
+To see the effect of the ambient space, put a trefoil in $S^3$ and use the boundary of a small tube as the surface. Take the $(2,3)$ curve on a standard splitting torus and remove an open tube about the curve. The two solid tori with a shallow groove removed are again solid tori. Their intersection is the annulus left on the splitting torus. Its core winds twice around one solid torus and three times around the other. Van Kampen's theorem~\cite[Theorem 1.20]{AT} therefore gives the exterior group
+\[
+          \langle u,v\mid u^2=v^3\rangle .
+\]
+It surjects onto the permutation group on three letters by sending $u$ to a transposition and $v$ to a three-cycle. The other side of the tube boundary has infinite cyclic group. Delete a point on one side or on the other and identify the punctured spheres with oriented three-space. The original surface in $S^3$ is the same in both constructions. In $\mathbb R^3$, moving infinity from one side to the other changes even the isomorphism type at the first vertex of the ordered diagram. Both vertex groups have infinite cyclic abelianization, so that simpler test would miss the difference.
+
+\topic{Markings.} Return to the standard torus. Precompose its parametrization by a single Dehn twist about the meridian of $A$. The image has not moved. The meridian of $B$ is sent to a slope meeting the original meridian of $B$ once, so this new parametrization cannot be reached by an ambient isotopy preserving the sides. In the unbased sphere that particular twist cannot interchange the meridians either.
+
+\topic{Annuli and the seam condition.} Fix a standard unknotted solid torus $V=S^1\times D^2$ with zero longitude $\lambda$ and meridian $\mu$. Let $A_n$ consist of short diameters about the core, rotating through $n$ full turns in this framing. In coordinates it is the image of
+\[
+      (\theta,v)\longmapsto (e^{i\theta},v e^{in\theta}),\qquad
+           -\tfrac12\le v\le\tfrac12.
+\]
+Use the compatible smooth and PL models of \sref{sc:0.9}{\S{}0.9}, or draw the full turns in a polygonal band. Orient their two boundary circles in the same core direction. Reversing the common generator reverses both orientations, so their linking number is an invariant even for unparametrized annuli. Push one boundary curve to the core inside its half band, disjoint from the other. The latter has slope $\lambda+n\mu$ on a parallel torus, so the linking number is $n$ with the positive meridian convention. Thus $A_1$ and $A_{-1}$ differ in both ambient spaces.
+
+Here is what an extra annular power would do. Use the rotating coordinates of the band. In each meridional disk cutting along the short segment gives an annulus, with inner circle the two sides of the segment joined at their ends. Taking the product around the core identifies this part of the cut with a torus collar. On the inner torus use $\ell$ along a seam and $m$ around the slit. Transported to $\partial V$ these are $\lambda+n\mu$ and $\mu$, respectively. The outside solid torus therefore kills precisely the subgroup generated by $\ell-nm$.
+
+There is a direct check using the lift. Use the same meridional disk orientation in all rotating frames. A map of the bands takes a seam to a seam, so its lift sends $\ell$ to $\pm\ell$. A representative of $m$ goes out along a transverse segment in one sheet and returns along the same segment in the other. After applying the lift its longitudinal displacement is still zero, since the projected paths cancel. Orientation of the torus and invertibility therefore give the \emph{same} sign on $m$ and $\ell$. The kernel slopes can match only for equal $n$.
+
+Now take $n=1$ and $n=-1$. The reference identification by band coordinates identifies $\ell,m$ in the two inputs. If an independent twist about a seam were allowed, we could follow that identification by the square of a twist with $m\mapsto m+\ell$. It would send
+\[
+       \ell-m\ \longmapsto\ \ell-(m+2\ell)=-(\ell+m),
+\]
+so the modified torus map would extend over the cut solid torus. This would give a false positive. The product rule on the faces together with \sref{eq:0.3}{(0.3)} excludes exactly this extra freedom.
+
+\topic{A triangulated one-sided example.} Let $a_i$ run round a four-cycle and $b_j$ round an eight-cycle, with indices modulo four and eight respectively. Their join is a PL three-sphere. Indeed the eight-cycle subdivides a four-cycle, and the join of two four-cycles is the boundary of the four-dimensional cross-polytope. Take the sixteen triangles
+\[
+           a_j a_{j+1} b_j,\qquad
+           a_{j+1} b_j b_{j+1}\qquad (0\le j<8).
+\]
+The link in this surface of $b_j$ is the path $b_{j-1},a_j,a_{j+1},b_{j+1}$. The link of $a_i$ is the cycle obtained by joining $a_{i-1}$ to $a_{i+1}$ through $b_{i-1},b_i$ and back through $b_{i+4},b_{i+3}$. Thus the boundary is the single eight-cycle. There are twelve vertices, twenty-eight edges and sixteen faces. The surface is connected with Euler characteristic zero and one rim, hence is a M\"obius band.
+
+To see the reversal, follow the two halves of the band on either side of its oriented core. Along $a_i a_{i+1}$ the incident triangles have third vertices $b_i,b_{i+4}$. The connecting triangles continue each index by one, so the two transverse directions in the band trade places after one circuit. This reverses the surface orientation and therefore exchanges the local sides in the oriented three-sphere. Cutting the sphere gives one piece with a torus boundary. Cutting this torus at its single seam gives one annulus, the orientation cover of the band. In the preceding annulus example the cut boundary was also a torus, but cutting it at the two seams gave two annuli. This is why the algorithm keeps the projection as well as the cut manifold.
+
+\section{How to read the algorithm}\label{sc:0.8}
+
+For a closed input, put a copy of $S\times[0,1]$ between the two sides. The common map in \sref{eq:0.1}{(0.1)} is a single base map seen at the two ends. For an input with boundary start instead with the piece $P$ and the bundle $E_R$ in \sref{sc:0.5}{\S{}0.5}. Both constructions give one surface variable with constraints on its lifts. These are already instances of the same problem. When pieces are cut apart there may be several variables. Some maps are prescribed, others differ by integral twists, and some are still unrestricted on smaller surfaces. \sref{ch:2}{Chapter~2} specifies the equations and the order in which to eliminate these last variables.
+
+If a free surface compresses at both ends, take maximal compression bodies at those ends. Joining them through the product produces a region with an ordered Heegaard splitting. One also meets a twisted interval bundle with a single horizontal surface. A compression body on that surface gives a splitting with a one-sided central surface. The calculation in \sref{ch:5}{Chapter~5} reduces the required actions on the remaining boundary to the following assertion.
+
+\assertion{Relative splitting assertion.\label{relative}} Let $C$ be a compact connected oriented irreducible three-manifold embedded in $S^3$, with nonempty boundary divided into incompressible horizontal surfaces and intervening vertical annuli. Use the disk and sphere conventions of \sref{ch:6}{Chapter~6}. Fix a bound on Euler genus. There is a finite algorithm to list, without repetition, the ordered ordinary and determinant-marked one-sided splitting classes under orientation-preserving homeomorphisms fixed on the entire boundary. The algorithm locates a given splitting in the resulting list.
+
+Each central surface is connected and has one boundary circle at the prescribed middle circle of each vertical annulus. Ordinary means that it has a compression body on each side with a specified order. In the one-sided case it has a twisted interval neighborhood and the complement of that neighborhood is a compression body. A determinant marking is an orientation of the determinant line of real first homology after capping the boundary circles. \sref{ch:4}{Chapter~4} gives the transport rule. Here one compares splittings up to homeomorphism of a region. Even though the final question is isotopy in the ambient sphere, replacing these regional comparisons by an isotopy requirement would change the problem.
+
+\topic{The reason for two finite graphs.} The same splitting has many decompositions into simpler levels. A move can lower a decomposition without changing the final splitting. Even a finite list meeting every class leaves a difficulty. A search for a map between two entries in that list need never finish if they represent different classes. To recover a decision we have to impose enough finite relations to identify every repetition.
+
+Here is the principle behind both constructions. It is useful for checking the logic of the longer arguments. Fix the ambient data, target type, genus and markings, including the permitted group of maps. A \emph{presentation} is an auxiliary description of an actual output splitting. Write $o(U)$ for its true class. A reading of $U$ ends at a vertex $x$ of a finite graph. Each vertex has its own actual output $o(x)$. The true classes are used in the proof only.
+
+\assertion{\sref{st:0.10}{Lemma~0.10} (finite comparison).\label{st:0.10}} Suppose the following hold.
+
+\begin{enumerate}
+  \item Every output has a presentation. Every presentation has a reading that can be found by search.
+  \item Every edge preserves the output. A reading $U\leadsto x$ satisfies $o(U)=o(x)$.
+  \item All readings of a presentation end in the same component. Any two presentations of the same output class are connected by a finite sequence of elementary changes, inverse changes and transports. Each step preserves the component.
+  \item For each vertex $x$ some presentation of its output reads into the component of $x$.
+\end{enumerate}
+
+Then graph components and true classes are in bijection. Given a presentation, reading it identifies its class.
+
+\pf Send a component to the output of any vertex in it, using 2. Conversely take any presentation of a class and read it, using 1 and 3. Going from a class to a component and back gives the class by 2. Going the other way gives the component by 4.\qend
+
+In particular, coverage of the true outputs does not alone prove that two vertices with the same output have been connected. The fourth condition matters for auxiliary vertices introduced to keep the list computable. \sref{ch:12}{Chapters 12} and \sref{ch:16}{16} give the two comparisons, according to the type of a distinguished piece of the torus decomposition. The descending induction that proves uniqueness ranges over infinitely many presentations. The program only builds a finite graph.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/route.pdf}
+  \caption{Order of reduction. Both lower branches use the induction in \sref{ch:6}{Chapters 6} and \sref{ch:7}{7}. \sref{ch:17}{Chapter~17} gives the order of the calls, including the independent use of \sref{ch:2}{Chapter~2} on incompressible data.}\label{fig:route}
+\end{figure}
+
+\topic{An example of a reduction.} Consider a single ordinary splitting. Draw it as the high level of a handle description, with the handles from the first side below it and those from the second side above it. Suppose two compressing disks on opposite sides have disjoint boundaries. We can work with handles dual to these disks next to the high level. Interchange their heights. Locally a surface of genus $h$ can then be replaced by two high levels of genus $h-1$ with a low level of genus $h-2$ between them. These numbers apply when the surfaces are closed and the two compressions together leave a connected surface. Putting the handles back in their original order recovers genus
+\[
+            (h-1)+(h-1)-(h-2)=h.
+\]
+There is no need to recognize the original splitting to perform the interchange. This is the prototype of the reductions in \sref{ch:3}{Chapter~3}. The high levels are called thick and the separating low levels thin. We keep a multiset of complexities of the thick levels. A reduction decreases it, even in this example where the sum of the thick genera can increase.
+
+Now give the original level a second pair of disks. If all the operations are independent, doing both in either order leads to the same lower description. When they interfere, one needs a comparison. The aim of the local arguments is quite specific. Assuming the lower descriptions already have unambiguous values, we must force agreement for two first moves out of the same description. Outside the part where they interfere, a third independent reduction would settle the question by two comparisons lower down. This accounts for the special role of systems in which every other part admits no simplification. The incompressibility results of \sref{ch:4}{Chapter~4} and the lists of \sref{ch:6}{Chapter~6} can then be used on the intervening thin levels. We also need comparisons in a double cover when a level is one-sided. In that case an operation and its reflection must fit together.
+
+\topic{Where induction enters.} The calculation on a single remaining thick level asks which compressions are available in a small part of the manifold. Cut that part out and compress a sheet from its two sides as far as possible. Between the resulting surfaces the sheet itself specifies a splitting. To compare two such configurations one has to do a relative splitting calculation again. Genus alone would give no evident induction. Instead, for the original relative problem we attach drilled complements once, keeping the old region marked. This gives a manifold with torus boundary to which we apply the Jaco-Shalen-Johannson decomposition. The block at a chosen torus determines cuts into smaller ambient manifolds. The number and types of blocks give a decreasing weight (\sref{sc:6.2}{\S{}6.2}). \sref{ch:7}{Chapter~7} carries out the sheet comparison in these smaller manifolds. Repeating the drilling before each such call would lose the decrease.
+
+\topic{What can still be unbounded?} Even with a bound on the topology of the levels, their intersections with the chosen cuts need not have an evident bound. The two constructions treat different ways in which intersection data can grow.
+
+\begin{itemize}
+  \item At a hyperbolic block we use a decomposition into cells and keep track of arcs in the region. After the bounded part of a normal trace has been removed, many parallel layers can remain around the distinguished end. We analyze the order of these layers and where they can be opened. A shortening can record the required output by operations at the boundary and a calculation with fewer sutures, that is, fewer prescribed vertical annuli. One has to compare the different choices of opening. Otherwise the large configurations might impose new identifications on the bounded ones.
+  \item In the Seifert case a test annulus cuts a block over an arc in its base. Even two disjoint arcs running from one end of the annulus to the other can wind together arbitrarily many times. Discarding this integer would change slopes on the cut pieces. At large winding a move across a disk can reduce the number of passages across a core circle. There is also a two-strand case in which winding itself enters the decrease. The comparisons must be consistent when the disk or the test annulus is changed. The simpler ambient manifolds at the bottom of the induction have analogous tests.
+\end{itemize}
+
+Thus in neither construction do we enumerate all possible intermediates between two splittings. We build a finite set of relations, each justified on actual splittings, and prove that the omitted comparisons follow from those relations. The distinction is useful in reading the searches of \sref{sc:12.4}{\S{}\S{}12.4} and \sref{sc:16.5}{16.5}. To insert a relation we can follow a prescribed first move and search for \emph{one} continuation to a listed representative. To justify the decision we must show that \emph{every} allowable continuation gives the same component.
+
+The \sref{proofroute}{guide in the introduction} describes both branches.
+For the order of calls and the termination argument see \sref{sc:17.3}{\S\S17.3}--\sref{sc:17.4}{17.4}.
+
+\section{Effectivity conventions}\label{sc:0.9}
+
+All comparisons use finite triangulations, finite labels and representatives of all gluing maps. The input is promised to have the indicated topology. We use compatible smooth structures on compact PL manifolds in dimensions at most three~\cite[Theorems 3.4(2) and 3.5(2)]{FNOP}. To round finitely many disjoint proper surfaces first cut along them, use product collars at their copies, and smooth the pieces with matching boundary data. The relative isotopy conventions for the resulting motions are explained in \sref{sc:3.5}{\S{}3.5}. We count twists in integers, solving linear equations and congruences by integral diagonal reduction. A congruence can use an extra unknown for the multiple of its modulus. To intersect cosets equate their two generator expressions and project the solution lattice. We do not assume an oracle for determining whether an enumerated search will ever return an answer.
+
+We will also use finite additive generating sets, called Hilbert bases when chosen minimal, for the nonnegative integral solutions of homogeneous integral equations. To find one, intersect the real cone with the hyperplane where the sum of coordinates is one. Unless the cone is zero this is a bounded rational polytope. Enumerate its vertices by linear algebra and triangulate it, for instance by successively coning a face from its barycenter. Clear denominators on the rays of each simplex to obtain integral vectors $v_i$. Every integral point of the resulting cone is the sum of nonnegative integral multiples of the $v_i$ and an integral point of the bounded set $\{\sum_i t_i v_i:0\le t_i<1\}$. Subtract integer parts of the coefficients to see this. Enumerate the bounded sets and take the union with the rays, removing zero and redundant generators by the sum of the coordinates. Inhomogeneous equations can be treated by an extra homogenizing coordinate which is required to be one at the end.
+
+We use the normal form theorem for graphs of groups and the associated action on a tree~\cite[Chapter I, \S{}\S{}4--5]{Tree}. In particular, after gluing along connected surfaces whose two inclusions induce injections, all vertex and edge groups inject. A nontrivial element of a group acting on a tree which fixes two vertices fixes the path between them. We use the same statement for a subgroup, by applying it to each of its elements. Boundary surfaces with more than one component give one edge per component, with paths to base points chosen along a maximal tree.
+
+A positive PL search can enumerate subdivisions, simplicial maps, traces of elementary isotopies, finite disk systems and finite sequences of the indicated moves~\cite[\S{}1.3]{Bar}. Here is a precise way to treat realization of the subdivisions. At a fixed combinatorial size specify the simplex carrying each new vertex and use barycentric coordinates for that vertex. Containment, intersection in a prescribed face and covering an old simplex are first-order conditions over the ordered real field. For example, covering says that every nonnegative barycentric tuple of sum one represents a point of at least one of finitely many specified new simplices, again using barycentric coordinates. Include the face identifications on both sides. Disjointness, distinguished subcomplexes and affine agreement on common faces have analogous tests. Quantifier elimination~\cite[Theorems 2.77 and 14.16]{BPR} decides these finite conditions, and a nonempty realization over real algebraic data has real algebraic witnesses, obtainable by enumeration. Alternatively many of the searches can use combinatorial subdivisions alone. This argument avoids a rational realizability assumption for a system of exact incidences.
+
+For a PL ambient isotopy one can use a subdivision of the time cylinder and a level-preserving simplicial homeomorphism with the required ends. Its inverse also preserves the time coordinate. Smooth local models below are used to specify elementary moves, with regular collars at the unchanged boundary. A search uses their PL versions on small balls and products, retaining the specified order and any disjointness of compact sets. The local description of each singular change specifies the two adjacent regular positions. The program need not sample a given path of smooth functions.
+
+Finally write $b$ for the number of boundary circles, called rims, and $a$ for Euler genus, twice the genus for an orientable surface and the number of crosscaps otherwise. For a connected surface $\chi=2-a-b$. On an orientable thick level $H$ the usual complexity below is $2g(H)+b(H)+k(H)$, with $k$ counting auxiliary crossings when present. In the one-sided calculation count in the double cover. Compare finite multisets at the largest entry where multiplicities differ, with smaller multiplicity smaller. Replacing one entry by any finite collection of strictly smaller nonnegative entries decreases this order. The ordinal sum of the corresponding powers of $\omega$ in decreasing order proves well-foundedness.

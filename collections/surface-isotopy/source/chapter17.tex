@@ -1,0 +1,238 @@
+\chapter{The connected decision algorithm}\label{ch:17}
+
+The input consists of finite PL models as in \sref{sc:0.1}{\S{}0.1}. We first separate the choices that change the geometric calculation from those that change its interpretation. Cutting depends on whether the surface has boundary. The ambient space determines which complementary components can correspond. A prescribed identification removes the search for a surface map. The choice of isotopy changes the requested motion but leaves the endpoint test unchanged.
+
+\section{From the surface to the boundary equations}\label{sc:17.1}
+
+Write \texttt{FREE} for an image comparison. Otherwise let $f:S_1\to S_2$ be the given PL identification, so $f=e_2e_1^{-1}$ for two parametrized embeddings with common source. In three-space compactify and retain infinity as a marked complementary point. In the sphere there is no marked point. Throughout, homeomorphisms between the oriented three-dimensional pieces preserve orientation.
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}MatchSurfaces(first, second, space, motion, identification)}\par
+\hangindent=4.16em\hspace*{2.16em}Compare orientability, Euler characteristic and number of rims\par
+\hangindent=4.16em\hspace*{2.16em}If any differ, return NO\par
+\hangindent=4.16em\hspace*{2.16em}For either motion use the endpoint criterion of \sref{sc:0.2}{\S{}0.2}\par
+\hangindent=4.16em\hspace*{2.16em}Cut each sphere at its surface, retaining the boundary projections\par
+\hangindent=4.16em\hspace*{2.16em}If there are no rims\par
+\hangindent=6.32em\hspace*{4.32em}return Closed(cuts, space, identification)\par
+\hangindent=4.16em\hspace*{2.16em}Otherwise return WithBoundary(cuts, identification)\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+\texttt{motion} is ordinary or ambient isotopy. By \sref{st:0.2}{Lemma~0.2} the two values give the same answer. The choice of motion requires no additional subroutine. In both branches we decide the existence of a single homeomorphism at the endpoint.
+
+\topic{Closed surfaces.} The two components of the cut carry opposite boundary orientations on the surface. With a fixed naming on the source, try both namings on the target in $S^3$. In $\mathbb R^3$ name the component at infinity $B$ on each input. An extension on a ball with a prescribed sphere map is tested by the orientation condition and coning.
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}Closed(cuts, space, identification)}\par
+\hangindent=4.16em\hspace*{2.16em}For each allowed matching of the two components\par
+\hangindent=6.32em\hspace*{4.32em}label corresponding pieces A and B\par
+\hangindent=6.32em\hspace*{4.32em}use the surface orientations induced by A\par
+\hangindent=6.32em\hspace*{4.32em}if a map f is prescribed\par
+\hangindent=8.48em\hspace*{6.48em}if f reverses these orientations, continue\par
+\hangindent=8.48em\hspace*{6.48em}if f extends on A and on B, return YES\par
+\hangindent=6.32em\hspace*{4.32em}otherwise\par
+\hangindent=8.48em\hspace*{6.48em}if the surface is a sphere, return YES\par
+\hangindent=8.48em\hspace*{6.48em}insert a product between A and B on each input\par
+\hangindent=8.48em\hspace*{6.48em}require one common base map at the two ends\par
+\hangindent=8.48em\hspace*{6.48em}if SolveConfiguration succeeds, return YES\par
+\hangindent=4.16em\hspace*{2.16em}Return NO\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+Use \sref{st:1.1}{Lemma~1.1} with no variable annuli for prescribed extension on either side of positive genus. In particular a prescribed map of a sphere still goes through the orientation check. A reversal can be realized by exchanging the two balls in $S^3$ but would exchange the components at infinity and away from infinity in three-space. The supplementary low-genus tests in \sref{sc:0.7}{\S{}0.7} are optional. No separate knot-isotopy algorithm is required.
+
+\topic{Surfaces with boundary.} Here the cut has one component and its boundary has seams. Retain the projection $\rho_S$ of \sref{sc:0.4}{\S{}0.4}, including the local orientation on each face. Since the open complement is connected there is no remaining dependence on the ambient space. In particular both faces of an orientable surface lie on the boundary of the same piece, wherever infinity is placed.
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}WithBoundary(cuts, identification)}\par
+\hangindent=4.16em\hspace*{2.16em}If a map f is prescribed\par
+\hangindent=6.32em\hspace*{4.32em}compute L(f) on the entire cut boundary by \sref{eq:0.2}{(0.2)}\par
+\hangindent=6.32em\hspace*{4.32em}return whether L(f) extends on the one piece\par
+\hangindent=4.16em\hspace*{2.16em}If the surface is a disk, return YES\par
+\hangindent=4.16em\hspace*{2.16em}Construct P, the trimmed base R and the embedded bundle on each input\par
+\hangindent=4.16em\hspace*{2.16em}For each bijection of rims and each choice of their directions\par
+\hangindent=6.32em\hspace*{4.32em}fix the circle maps and prescribe the annuli by \sref{eq:0.3}{(0.3)}\par
+\hangindent=6.32em\hspace*{4.32em}discard assignments impossible on the base by \sref{sc:0.5}{\S{}0.5}\par
+\hangindent=6.32em\hspace*{4.32em}if R is orientable\par
+\hangindent=8.48em\hspace*{6.48em}retain the product end matching determined by the directions\par
+\hangindent=6.32em\hspace*{4.32em}otherwise\par
+\hangindent=8.48em\hspace*{6.48em}use the orientation lift on the single twisted horizontal face\par
+\hangindent=6.32em\hspace*{4.32em}for each of these trials compatible with the rim maps\par
+\hangindent=8.48em\hspace*{6.48em}if SolveConfiguration succeeds, return YES\par
+\hangindent=4.16em\hspace*{2.16em}Return NO\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+In the first branch use the prescribed test of \sref{st:0.6}{Proposition~0.6}, including the disk convention. In the free branch a trial specifies where the horizontal faces and each of their rims go. Check the induced directions and incidences, and require the base map to have the specified values at $u=1$. The map across each $Q_C$ is prescribed with zero additional power. The rim directions of an orientable base with nonempty boundary determine a global sign once checked for compatibility. Use one base map on both product ends. For a twisted bundle we accept either determinant sign. There is no independent choice of the lift after the base map is known.
+
+\topic{The common solver.} The two initial configurations differ in how the ends of the bundle meet the pieces. All later calls use the same rules. A recursive instruction to solve the resulting configurations succeeds if any allowed branch succeeds. Run positive searches in parallel when existence of at least one witness has been proved. Negative answers must follow from a decision procedure or exhaustion of a finite list.
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}SolveConfiguration(source, target, constraints)}\par
+\hangindent=4.16em\hspace*{2.16em}Try each permissible finite incidence match\par
+\hangindent=6.32em\hspace*{4.32em}normalize the elementary surfaces and the disjoint powers\par
+\hangindent=6.32em\hspace*{4.32em}if no free region remains\par
+\hangindent=8.48em\hspace*{6.48em}solve the extension lattices and the remaining integer equations\par
+\hangindent=6.32em\hspace*{4.32em}else if a facing product compresses at both ends,\par
+\hangindent=9.02em\hspace*{7.02em}or a twisted end compresses\par
+\hangindent=8.48em\hspace*{6.48em}extract its relative compression bodies\par
+\hangindent=8.48em\hspace*{6.48em}build the splitting region with its actual suture data\par
+\hangindent=8.48em\hspace*{6.48em}replace it by the output of DecoratedActions\par
+\hangindent=8.48em\hspace*{6.48em}solve the resulting configurations\par
+\hangindent=6.32em\hspace*{4.32em}else\par
+\hangindent=8.48em\hspace*{6.48em}compute the one-piece boundary descriptions\par
+\hangindent=8.48em\hspace*{6.48em}if a nonperipheral refinement is available\par
+\hangindent=10.64em\hspace*{8.64em}refine at the finite possible matches and solve again\par
+\hangindent=8.48em\hspace*{6.48em}else\par
+\hangindent=10.64em\hspace*{8.64em}transmit whole products through intervening ends\par
+\hangindent=10.64em\hspace*{8.64em}solve closed product cycles and transport all boundary powers\par
+\hangindent=10.64em\hspace*{8.64em}consume remaining relations of maximum weight as in \sref{sc:2.6}{\S{}2.6}\par
+\hangindent=10.64em\hspace*{8.64em}solve the resulting configurations\par
+\hangindent=4.16em\hspace*{2.16em}Return YES if any branch succeeds, and NO otherwise\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+All comparisons on pieces without free ends use the actual boundary maps, with the powers recorded on the indicated copies. Once the reductions leave the product of disjoint twists and linear equations, \sref{st:1.1}{Lemma~1.1} supplies the lattice cosets, including any required rejection. The cycle test is \sref{sc:2.4}{\S{}\S{}2.4}--\sref{sc:2.5}{2.5}. The multiset of \sref{sc:2.6}{\S{}2.6} decreases for each recursive step, taking the indicated grouped operation as a single step. In the independent incompressible case this routine makes no call to the splitting algorithm. This distinction is essential in the calls for matching incompressible cuts and for recognizing terms.
+
+\section{The splitting calls}\label{sc:17.2}
+
+The arguments for the next routine are two actual marked splittings of oriented sphere submanifolds, with the orders or determinant data in question. It returns a finite description of possible boundary maps as in \sref{sc:2.1}{\S{}2.1}. A finite union may have no member.
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}DecoratedActions(source, target)}\par
+\hangindent=4.16em\hspace*{2.16em}Use sphere decomposition and horizontal maximal bodies in each input\par
+\hangindent=4.16em\hspace*{2.16em}For each irreducible core with injective horizontal boundary\par
+\hangindent=6.32em\hspace*{4.32em}use the disk and ball conventions if applicable\par
+\hangindent=6.32em\hspace*{4.32em}otherwise make the ambient problem once by \sref{sc:6.1}{\S{}6.1}\par
+\hangindent=6.32em\hspace*{4.32em}compute its relative lists through the required genus\par
+\hangindent=6.32em\hspace*{4.32em}compute the finite reference comparisons of \sref{sc:5.4}{\S{}5.4}\par
+\hangindent=4.16em\hspace*{2.16em}Make the record graphs with orders, signs and final stabilizations\par
+\hangindent=4.16em\hspace*{2.16em}Locate the two input records under their own exterior prescriptions\par
+\hangindent=4.16em\hspace*{2.16em}Match records across all allowed summand and incidence choices\par
+\hangindent=4.16em\hspace*{2.16em}Return the boundary constraints on the plain pieces,\par
+\hangindent=7.94em\hspace*{5.94em}product or twisted regions, rigid maps and disjoint powers\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+The justification is \sref{st:5.1}{Proposition~5.1}. In particular \sref{sc:5.4}{\S{}5.4} on a region with injective horizontal boundary needs only the relative calculation on that same region, followed by boundary action computations. When this call concerns a listed splitting \textbf{already in a smaller cell}, pass that smaller ambient description instead of invoking \sref{sc:6.1}{\S{}6.1}. The use of the boundary action at such a splitting introduces no new general configuration problem. The remaining free surfaces in the marked match are incompressible.
+
+The relative input consists of the ambient manifold, the prescribed cuts and chosen region, the marked boundary and the target type and genus. We want all the equivalence classes under maps fixed on the boundary of this region. Include the ordered ordinary case and the determinant-marked one-sided case as required. Retain actual representatives throughout.
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}RelativeList(X, F, C, boundary, type, genus)}\par
+\hangindent=4.16em\hspace*{2.16em}Dispose of the elementary cases and boundary parallelisms of \sref{sc:6.2}{\S{}6.2}\par
+\hangindent=4.16em\hspace*{2.16em}Choose the distinguished end and compute the JSJ data\par
+\hangindent=4.16em\hspace*{2.16em}If it meets a hyperbolic block\par
+\hangindent=6.32em\hspace*{4.32em}form the partial cells, strands and fixed cuts of \sref{ch:8}{Chapter~8}\par
+\hangindent=6.32em\hspace*{4.32em}compute the relative kernel list by HyperbolicGraph\par
+\hangindent=6.32em\hspace*{4.32em}recognize images under the finite coset representatives\par
+\hangindent=6.32em\hspace*{4.32em}take orbits on this list\par
+\hangindent=4.16em\hspace*{2.16em}Otherwise\par
+\hangindent=6.32em\hspace*{4.32em}use the Seifert, product or solid torus tests\par
+\hangindent=6.32em\hspace*{4.32em}compute the relative list by AnnularGraph\par
+\hangindent=4.16em\hspace*{2.16em}Return one genuine splitting per component or orbit\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}HyperbolicGraph(problem, distinguished end)}\par
+\hangindent=4.16em\hspace*{2.16em}Obtain the shorter lists for the same kernel when required\par
+\hangindent=4.16em\hspace*{2.16em}Use \sref{ch:10}{Chapters 10}--\sref{ch:12}{12} for the level and collar bounds\par
+\hangindent=4.16em\hspace*{2.16em}Make the bounded tuples and shorter names of \sref{sc:12.3}{\S{}12.3}\par
+\hangindent=4.16em\hspace*{2.16em}Use the smaller cell lists and the expansion comparisons of \sref{ch:7}{Chapter~7}\par
+\hangindent=4.16em\hspace*{2.16em}Add all the edges of \sref{sc:12.3}{\S{}12.3}, using the searches of \sref{sc:12.4}{\S{}12.4}\par
+\hangindent=4.16em\hspace*{2.16em}Return the components and their actual outputs\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}AnnularGraph(problem)}\par
+\hangindent=4.16em\hspace*{2.16em}List the thin arrangements with their orders and lifts\par
+\hangindent=4.16em\hspace*{2.16em}Make the finite tests and changes of \sref{ch:13}{Chapter~13}\par
+\hangindent=4.16em\hspace*{2.16em}Compute the thresholds of \sref{ch:15}{Chapter~15} and the bounded drawings of \sref{ch:14}{Chapter~14}\par
+\hangindent=4.16em\hspace*{2.16em}Make the marked tuples and compare them by \sref{sc:16.1}{\S{}\S{}16.1}--\sref{sc:16.2}{16.2}\par
+\hangindent=4.16em\hspace*{2.16em}Impose the local and incidence relations of \sref{sc:16.3}{\S{}16.3}\par
+\hangindent=4.16em\hspace*{2.16em}For each vertex add the individual and simultaneous edges of \sref{sc:16.4}{\S{}16.4}\par
+\hangindent=4.16em\hspace*{2.16em}Use the searches of \sref{sc:16.5}{\S{}16.5} whenever an actual lower term is required\par
+\hangindent=4.16em\hspace*{2.16em}Return the components and their actual outputs\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+Each run needs only finitely many smaller requests. No uniform bound over higher targets is needed. First transfer a region with a specified target to it by a patterned homeomorphism. \sref{ch:7}{Chapter~7} bounds the genera needed for insertions from the topology after the bounded cuts. Test an order reversal against the oppositely ordered entry. Carry the determinant sign through the actual identifications and stabilization. Locate an input by parallel search for maps of marked pairs to the finite representatives. At the kernel stage include the certificate of \sref{sc:8.5}{\S{}8.5} or use adaptation and descent as in \sref{sc:12.6}{\S{}12.6}.
+
+\section{Why the procedure halts}\label{sc:17.3}
+
+The preliminary tests are finite. In the closed case there are at most two component matchings. With nonempty boundary there are at most $2^b b!$ rim assignments, with at most two product end matchings for each. Constructing the cut, the collars and the lift terminates by \sref{sc:0.4}{\S{}0.4} and \sref{sc:0.5}{\S{}0.5}. A prescribed map leaves only the finite extension tests of \sref{sc:1.1}{\S{}1.1} and the ball convention. These bounds concern the initial choices only.
+
+For the free map there are three nested arguments. We solve equations for unknown boundary maps, we classify splittings in successively smaller ambient manifolds, and we form a finite graph at a fixed ambient input. Within the last argument an auxiliary search can pass through configurations of unbounded size. Its termination follows from existence of a successful finite path and fair enumeration. The orders that enter these arguments are different.
+
+\par\addvspace{.5\baselineskip}\noindent{\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabular}{@{}p{.36\linewidth}@{\hspace{.035\linewidth}}p{.605\linewidth}@{}}\toprule
+\textbf{\color{ink}Operation} & \textbf{\color{ink}Reason given for termination} \\[2pt]
+\midrule
+\raggedright Replacements at a free surface & \raggedright The multiset of surface weights in \sref{sc:2.6}{\S{}2.6}, independent of the complexity of the plain pieces \tabularnewline[3pt]
+\raggedright Making a core list & \raggedright One drilling per new core, followed by the ambient induction in \sref{sc:6.2}{\S{}6.2} \tabularnewline[3pt]
+\raggedright Splittings used at sheet fronts, expansions and marked matches & \raggedright Strictly smaller ambient weight, even if genus or boundary data there change \tabularnewline[3pt]
+\raggedright Shorter boundary calculation at a hyperbolic end & \raggedright Same root and kernel, with fewer sutures \tabularnewline[3pt]
+\raggedright Lowering at one or two annular tests & \raggedright Lexicographic width and winding, using incidence dimension last, \sref{sc:15.1}{\S{}\S{}15.1} and \sref{sc:15.9}{15.9} \tabularnewline[3pt]
+\raggedright Search for a representative after a prescribed first move & \raggedright Existence of some finite descending path, \sref{sc:12.4}{\S{}\S{}12.4} and \sref{sc:16.5}{16.5} \tabularnewline[3pt]
+\raggedright Finding a map once existence is decided & \raggedright Enumeration of finite PL witnesses \tabularnewline[3pt]
+\bottomrule\end{tabular}\par}\addvspace{.65\baselineskip}
+
+A sphere sum, an erasure, a recorded descent or an auxiliary expansion does not require solving the full equivalence problem on an arbitrary lower \textbf{system} by a recursive call. Where an actual lower term is needed, search for one successful representative path. The multiset induction on global systems proves that any such path gives the right answer. The finite graph uses neither an oracle for genuine terminality nor a decision that an arbitrary pair of disk sets has no disjoint representatives. It is important that the coverage steps of \sref{sc:12.4}{\S{}\S{}12.4} and \sref{sc:16.5}{16.5} precede the uniqueness arguments and do not use them.
+
+A further distinction concerns soundness. The construction must give an identification for every edge by the checked moves starting on a common system, by a listed match with an actual map, or by an already completed smaller comparison. In particular an instruction to identify generators in a rational relation in \sref{sc:16.4}{\S{}16.4} uses the correspondences of \sref{sc:16.3}{\S{}16.3}. It would be circular to submit pairs of arbitrary outputs at the current type and genus for an equality decision. The graph components are computed only after the finite edges have been made.
+
+\clearpage
+\section{Proof of the decision theorem}\label{sc:17.4}
+
+\assertion{\sref{st:17.1}{Theorem~17.1} (decision theorem).\label{st:17.1}} Let $X$ be $\mathbb R^3$ or $S^3$. For finite PL models of compact connected tame surfaces in $X$, \texttt{MatchSurfaces} terminates and decides each of the following questions.
+\begin{enumerate}
+  \item Does an ambient isotopy carry the first image onto the second?
+  \item Can some parametrizations of the two images be joined by an ordinary isotopy?
+  \item For given embeddings $e_1,e_2$, can an ambient isotopy realize $H_1e_1=e_2$?
+  \item Are those given embeddings ordinarily isotopic?
+\end{enumerate}
+The conclusions apply uniformly to closed surfaces and to surfaces with nonempty boundary, including one-sided surfaces. Genus and the number of boundary components are unrestricted. Ordinary paths may include wild embeddings. Boundary circles are free to move during the isotopy.
+
+\pf\textit{Recognition of splittings.}\phantomsection\label{induction} First establish the relative splitting assertion of \sref{sc:0.8}{\S{}0.8}. Use induction on the ambient weight of \sref{sc:6.2}{\S{}6.2}, for all cut systems, orders, genus bounds and labels at once. A new irreducible core can be put into this class once by \sref{sc:6.1}{\S{}6.1}. Thereafter every call concerning splittings of local pieces uses the inherited ambient description. In each hyperbolic case take the subsidiary induction over the number of sutures on the distinguished torus, keeping the kernel fixed. The ball and elementary cases of \sref{ch:5}{Chapters 5} and \sref{ch:6}{6} start the inductions. For the other inputs the block at the distinguished torus or the exception for a product or solid torus chooses one of the two finite graphs.
+
+In each graph the following implications are needed. They also describe where termination alone would fall short of a decision.
+
+\begin{enumerate}
+  \item Every graph edge compares two outputs related by the permitted maps. This uses actual realizations of the moves, smaller comparisons and marked terms, including the tested redundant terms.
+  \item Immediate lower readings at a common system agree. In a possible discrepancy all unaffected chambers are already terminal for the local operations and can be represented on the indicated lists. The localization and finite local relations then rule out the discrepancy. For the two constructions use \sref{sc:12.5}{\S{}\S{}12.5} and \sref{sc:16.6}{16.6} respectively.
+  \item At a terminal the assignment is independent of the choices of positions and marks and invariant under the required maps. Any extra vertex receives just the value of its actual output. This includes the collar and translation identifications in \sref{sc:12.5}{\S{}12.5} and the simultaneous comparison \sref{eq:16.1}{(16.1)}.
+  \item Connectivity of the presentations of the same marked output, \sref{st:3.2}{Proposition~3.2} with the conventions of \sref{ch:4}{Chapter~4}, makes these assignments invariant on the whole output, including the prescribed stabilizations. Conversely step 1 prevents any false identification. Hence the two lists have the required recognition property by \sref{st:12.2}{Propositions 12.2} and \sref{st:16.2}{16.2}.
+\end{enumerate}
+
+Thus the induction computes the relative classes with recognition. At a hyperbolic block the final finite quotient is part of \sref{st:12.2}{Proposition~12.2}. Each graph calculation has finite scope by \sref{sc:12.3}{\S{}\S{}12.3}--\sref{sc:12.4}{12.4} or \sref{sc:16.1}{\S{}\S{}16.1}--\sref{sc:16.5}{16.5}. The one-piece relative calculations in \sref{st:5.1}{Proposition~5.1} now supply the required boundary actions for splittings. In making these calculations on smaller regions we have only used the independent, incompressible case of \sref{st:2.1}{Proposition~2.1} in addition to the smaller solvers. No invocation of the general configuration decision at the original weight has been made.
+
+\topic{The simultaneous boundary calculation.}\phantomsection\label{joint} At this point \sref{st:2.1}{Proposition~2.1} applies in full by the multiset induction of \sref{sc:2.6}{\S{}2.6}. This finishes the general configuration calculation. Its input can contain any finite number of free bases, since the induction in \sref{sc:2.6}{\S2.6} is on finite multisets. In particular, the algorithm keeps a shared twist variable through every restriction and solves the resulting integer equations jointly. This is the conclusion used in \sref{st:20.4}{Proposition~20.4}. We verify that the two initial calls ask exactly for the desired endpoint. For prescribed identifications we can omit the preceding splitting argument altogether.
+
+\topic{Closed input.} Every match determines one of the allowed component matchings by \sref{st:0.1}{Lemma~0.1}. For such a permutation the two product ends must carry a common base map. This condition is necessary and sufficient by \sref{st:0.3}{Proposition~0.3}. A solution gives matching restrictions after a collar adjustment, hence a sphere homeomorphism. Conversely a sphere match gives such a solution by restriction, including when it exchanges the two sides. The sphere shortcut uses two balls. For a prescribed identification \sref{st:0.4}{Corollary~0.4} tests the two extensions of that very map. The orientation check prevents an exchange incompatible with the chosen permutation.
+
+\topic{Input with boundary.} The cut of \sref{st:0.5}{Lemma~0.5} is connected. With a prescribed identification the necessity and sufficiency of extending $L(f)$ are \sref{st:0.6}{Proposition~0.6}. For an image match the issue is whether there exists any such $f$. By \sref{st:0.7}{Proposition~0.7} every match survives one of the rim assignments, with an actual product or twisted bundle embedded next to $P$. Hence the call to the configuration solver lies in its stated domain. In the other direction read a base map from a solution, restore the strips by the chosen circle maps, and transfer the extension to the original cut. Its boundary restriction is isotopic to $L(f)$ for the reconstructed $f$. Realize that representative by a collar adjustment. Descent under the quotient gives an ambient match. The disk shortcut uses the same test on a ball. These implications use neither a classification of unmarked thickenings nor an assumption that the complement has two components.
+
+\topic{The ambient space and the motion.} In $S^3$ the oriented match is the required ambient endpoint. In three-space the necessity of the component condition follows by compactification. Its sufficiency follows by moving the marked point within the target complement component and then taking an isotopy fixing that point, as in \sref{st:0.1}{Lemma~0.1}. This works for all the matches just obtained, since the closed branch imposes that condition and in the other branch it is automatic. Finally \sref{st:0.2}{Lemma~0.2} identifies questions 1 and 2 and questions 3 and 4 without changing the prescribed point correspondence. The finite preliminary choices and \sref{sc:17.3}{\S{}17.3} ensure termination in every case.\qend
+
+\topic{Recovering a map.} After a positive answer one may search directly for an oriented PL match of the input pairs, including the marked point at infinity where present. For prescribed PL maps require the exact restriction. Subdivide compatibly and enumerate simplicial witnesses as in \sref{sc:0.9}{\S{}0.9}. Existence of such a witness follows from \sref{sc:0.2}{\S{}0.2}. The proof gives no practical running-time bound.
+
+\section{Using the invariants as input}\label{sc:17.5}
+
+\assertion{\sref{st:17.2}{Corollary~17.2}.\label{st:17.2}} Equivalence of the closed diagrams of \sref{eq:0.4}{(0.4)}, with sides ordered or allowing exchange, is decidable under the promise that both are realizable. The same holds for the marked inclusions of \sref{eq:0.6}{(0.6)}, with changes of marking in $\Gamma_F$ or with the marking fixed, under the corresponding realization promise.
+
+\pf The input convention and the two positive searches are given in \sref{sc:0.7}{\S{}0.7}. The promise concerns all the data, including the form for closed surfaces and the prescribed domain and marking convention for surfaces with boundary.
+
+\par\addvspace{.8\baselineskip}\noindent\begin{minipage}{\linewidth}\small\ttfamily\raggedright\setlength{\parindent}{0pt}
+\hangindent=2.00em\hspace*{0.00em}{\bfseries\color{sea}CompareInvariants(first, second, convention)}\par
+\hangindent=4.16em\hspace*{2.16em}Reject different types when a model type is specified\par
+\hangindent=4.16em\hspace*{2.16em}For each input\par
+\hangindent=6.32em\hspace*{4.32em}enumerate embedded models with the relevant side or surface marking\par
+\hangindent=6.32em\hspace*{4.32em}search in parallel for isomorphisms to the computed data\par
+\hangindent=6.32em\hspace*{4.32em}retain a successful model with its isomorphism\par
+\hangindent=4.16em\hspace*{2.16em}For closed diagrams\par
+\hangindent=6.32em\hspace*{4.32em}use FREE in three-space for ordered sides, marking B exterior\par
+\hangindent=6.32em\hspace*{4.32em}use FREE in the sphere when exchange is allowed\par
+\hangindent=4.16em\hspace*{2.16em}For inclusions with boundary\par
+\hangindent=6.32em\hspace*{4.32em}use the sphere, with FREE if changes of marking are allowed\par
+\hangindent=6.32em\hspace*{4.32em}otherwise use the identification given by the two retained markings\par
+\hangindent=4.16em\hspace*{2.16em}Return MatchSurfaces on the retained models with these choices\par
+\hangindent=6.32em\hspace*{4.32em}and ambient motion\par
+\end{minipage}\par\addvspace{.8\baselineskip}
+
+Each search succeeds by realizability, including for the fixed marking convention because we enumerate the parametrizations as well. In the closed case \sref{st:0.8}{Theorem~0.8} makes the answer independent of the recovered models, with the sign change of the form in a side exchange. In the boundary case this is \sref{st:0.9}{Corollary~0.9}. Thus \sref{st:17.1}{Theorem~17.1} gives the desired decisions. On success one can compose the first retained isomorphism, the isomorphism induced by a geometric match and the inverse of the second retained isomorphism to obtain a witness.\qend
+
+In both settings the restriction on the middle or domain map is essential. Completeness turns a geometric match into an algebraic certificate and conversely. The decision on negative inputs comes from the extension problem with that restriction imposed. We have made no test for realizability of arbitrary finite group data.

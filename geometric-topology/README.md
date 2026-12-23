@@ -2,7 +2,11 @@
 
 [Mathematics](../) · [Surface isotopy](surface-isotopy/) · [Links of surfaces](surface-links/) · [Degree-one maps](degree-one-maps/) · [Lean project](../lean/kirby-3-33/)
 
-The six manuscripts address two questions in the Kirby problem list. The first five study when embedded surfaces can be moved onto one another (Problem 3.32 and extensions). The sixth studies what a degree-one map can do to Heegaard genus (Problem 3.33). The two arguments are independent.
+The six individual manuscripts address two questions in the Kirby problem list. The first five study when embedded surfaces can be moved onto one another (Problem 3.32 and extensions). The sixth studies what a degree-one map can do to Heegaard genus (Problem 3.33). The two arguments are independent.
+
+**[Read the unified isotopy paper (PDF, 304 pages)](../collections/surface-isotopy/surface-isotopy.pdf)** · [Theorems A–E and reading guide](../collections/surface-isotopy/) · [Introduction](../collections/surface-isotopy/source/opening.tex) · [Source ZIP](../collections/surface-isotopy/surface-isotopy-source.zip)
+
+The unified paper starts with the connected decision problem. Its introduction explains the five results and their dependencies. Chapters 0–17 give the connected argument. Chapters 18–21 develop the direct tests, the extension to links and the marked group diagram. The links below also give access to each earlier manuscript separately.
 
 ## Isotopy of connected surfaces in three-space and the three-sphere
 
@@ -46,11 +50,11 @@ Each component can have a prescribed endpoint map or be left free, allowing the 
 | Arbitrary genus and any mixture of free and prescribed maps | [III · Simultaneous isotopy of surface links](surface-links/papers/03-simultaneous-isotopy.pdf) | Reduce the problem to simultaneous boundary equations and apply the algorithm developed for connected surfaces. |
 | Algebraic classification | [IV · A complete group invariant for surface links](surface-links/papers/04-marked-diagrams.pdf) | Use one group per complementary region and record how the groups of the cut boundaries enter it. |
 
-### Status and collected edition of the isotopy papers
+### Proof status and editions
 
 The connected-surface proof and its extension in Paper III rely on the relative splitting argument. The prescribed-map test, the special cases in Paper II and the completeness proof for the invariant in Paper IV are independent of that argument. The [proof guide](surface-links/CHECKS.md) traces these dependencies and explains the [finite example checks](surface-links/check_examples.py). The five isotopy manuscripts provide mathematical algorithms and pseudocode. The repository contains no full implementation or Lean formalization of the isotopy algorithms.
 
-The [collected edition (PDF, 313 pages)](../collections/surface-links/Links-of-Surfaces.pdf) includes all five isotopy manuscripts. The connected-surface manuscript begins on PDF page 61. See the [contents and build instructions](../collections/surface-links/) for page ranges and sources.
+The [unified paper](../collections/surface-isotopy/) uses one set of references and continuous page numbers. The [earlier collection (PDF, 313 pages)](../collections/surface-links/Links-of-Surfaces.pdf) keeps the five original manuscripts and their numbering. In that edition the connected-surface manuscript begins on PDF page 61. See the [original contents and build instructions](../collections/surface-links/) for page ranges and sources.
 
 ## Degree-one maps that increase Heegaard genus
 

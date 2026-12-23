@@ -2,6 +2,8 @@
 
 *Boundary maps and relative Heegaard splittings* · December 2026
 
+For the full argument and all four extensions, see the [unified paper](../../collections/surface-isotopy/). Its Theorem A is the connected result. Page numbers below refer to the standalone manuscript.
+
 [Mathematics](../../) · [Geometric topology](../) · **[Read the manuscript (PDF, 253 pages)](isotopy.pdf)** · [LaTeX source](source/) · [References](source/references.tex)
 
 When do two embeddings of a surface differ by a motion of the surrounding space? What changes if only the surface has to move through embeddings? The manuscript proposes a uniform decision procedure for both questions, given finite piecewise linear models of **compact connected tame surfaces**. Genus and the number of boundary circles are unrestricted.

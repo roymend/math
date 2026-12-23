@@ -1,0 +1,389 @@
+\thispagestyle{plain}
+\pdfbookmark[0]{Title and abstract}{title}
+\begingroup
+\parindent=0pt
+{\sffamily\small\bfseries\color{sea}GEOMETRIC TOPOLOGY\hfill RESEARCH PREPRINT\par}
+\vspace{6pt}{\color{ruleblue}\hrule}\vspace{20pt}
+{\fontsize{25}{29}\selectfont\bfseries\color{ink}\raggedright
+Deciding isotopy of surfaces and\\
+surface links in three-space and\\
+the three-sphere\par}
+\vspace{15pt}
+{\sffamily\small\bfseries\color{sea}ABSTRACT\par}\nobreak\smallskip
+\endgroup
+\noindent
+We propose a uniform algorithm to decide whether two compact connected
+tame surfaces in $\mathbb R^3$ or $S^3$, given by finite PL models, are
+ambient isotopic. The surfaces may have arbitrary genus and any number
+of boundary circles. We also treat ordinary isotopy and prescribed
+endpoint maps. The closed case in three-space addresses Problem 3.32 of the Kirby list \emph{K3}.
+
+The main difficulty is to choose a single surface map that extends over
+the cut manifold. We reduce the simultaneous extension equations to
+integer conditions, surface maps of lower complexity and a relative
+Heegaard splitting problem. The central argument constructs finite
+lists of splittings with a procedure to recognize the class of a given
+splitting. It treats ordered splittings and a marked one-sided version.
+
+We extend the algorithm to finite disjoint unions, allowing arbitrary
+linking, nesting and mixtures of free and prescribed maps. We give
+independent algorithms for prescribed maps and for six types of free
+component, including tori. For torus gluings along a forest we compute
+the entire set of boundary matrices. Finally we extend the fundamental
+tree of Bellettini, Paolini and Wang to include surfaces with boundary.
+The completeness proof for the resulting marked group diagram is
+independent of splitting recognition.
+
+\par\medskip
+{\noindent\small\color{slate}\textsc{MSC 2020}\enspace 57K35, 57K30, 57K10
+\hfill\textit{Keywords}\enspace Isotopy, boundary maps, Heegaard splittings\par}
+\medskip{\color{ruleblue}\hrule}
+\par\bigskip
+\phantomsection\label{introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+\markboth{Introduction}{}
+{\noindent\Large\bfseries\color{ink}Introduction\par}\nobreak\medskip
+\noindent
+Cut the three-sphere along a closed connected surface and compare the
+two resulting manifolds with those obtained from a second surface.
+Suppose we can match the pieces in pairs. Can we choose the matches to
+agree on their common boundary? This is the obstruction singled out by
+Lackenby in \cite[Problem 3.32]{K3}. A piece may admit infinitely many
+boundary actions. Checking the restrictions of one pair of matches can
+miss a solution, while trying pairs in succession need never certify
+failure.
+
+We address this issue by keeping the maps on the common surface
+as variables until their restrictions on both sides have been
+imposed. The same point of view works when the surface has a
+boundary and the two local sides belong to a single region.
+
+\vfill
+\noindent{\small\sffamily\color{slate}%
+\sref{result:A}{A\enspace Connected surfaces}\hfill
+\sref{result:B}{B\enspace Prescribed maps}\hfill
+\sref{result:C}{C\enspace Finite choices}\par}
+\smallskip
+\noindent{\small\sffamily\color{slate}%
+\sref{result:D}{D\enspace Simultaneous isotopy}\hfill
+\sref{result:E}{E\enspace Marked group diagrams}\hfill
+\sref{proofroute}{Guide to the proof}\par}
+\clearpage
+\introtitle{What the algorithm decides}
+An input surface is a subcomplex of a finite triangulated oriented
+three-sphere. For three-space we also mark a point of the complement,
+representing infinity. We use the term \emph{tame} for an embedding
+carried to a polyhedral one by an ambient homeomorphism. The finite
+model is supplied, including the marking of the surface up to isotopy
+when required. We make no algorithmic assertion about converting
+arbitrary topological presentations to finite models.
+
+There are two independent choices. In the \emph{image} problem we
+may choose the final correspondence of points. For embeddings
+$e_0,e_1$ of the same source we can instead require the correspondence
+$e_1e_0^{-1}$, given by a PL map on subdivisions. An \emph{ambient}
+isotopy moves the entire space starting at the identity. An
+\emph{ordinary} isotopy is a continuous path of embeddings, with no
+local flatness assumption on intermediate images. We impose all
+correspondences at the endpoint only. In particular, the boundary
+circles can move during the isotopy.
+
+\result{A}{Connected surfaces}
+For compact connected tame surfaces with these data, there is a
+uniform decision procedure for both endpoint problems and both
+notions of isotopy in $\mathbb R^3$ and $S^3$. The surface can be
+closed or have nonempty boundary, including the nonorientable case
+with boundary. There is no genus bound in the input convention.
+For each endpoint problem the two notions of isotopy give the same
+answer.
+
+This is \sref{st:17.1}{Theorem~17.1}. In genus zero the closed
+problem uses Schoenflies. In genus one the meridian of a solid torus
+relates it to marked knot exteriors and classical recognition
+\cite{Hak,Hem,Mat}. Baroni treats genus two in the sphere, including
+the oriented comparison \cite[Theorem 4.1 and Remark 4.2]{Bar}.
+The argument here uses his results on boundary actions. It does not
+need a knot isotopy decision as an oracle. The equivalence of endpoint
+questions uses Craggs's small ambient isotopies \cite{Cra,CraI} and
+Bing's approximation theorems \cite{Bing,BingC}. It asserts nothing
+about extending a particular path through wild embeddings.
+
+For a \emph{surface link} take a finite disjoint union of such
+surfaces, disjoint also at their boundaries. We allow any specified
+finite list of component bijections, for instance those respecting
+labels. In each bijection a component may have a prescribed endpoint
+map or be left free. Every intermediate embedding is an embedding of
+the whole union. This simultaneous requirement already matters for
+two thin annuli whose cores form a Hopf link. Each annulus can look
+exactly like its counterpart in a split pair.
+
+\result{B}{Prescribed maps on a link}
+If every component map is given, realizability is decidable without
+a splitting calculation. From a finite list of candidate maps the
+procedure returns precisely those that occur.
+
+See \sref{st:18.1}{Theorem~18.1}. The point is that the complementary
+regions may be reducible and that disjoint boundary components of one
+region impose conditions on the \emph{same} homeomorphism.
+
+\result{C}{Finite choices and torus equations}
+Suppose every free component is a sphere, torus, disk, annulus,
+M\"obius band or pair of pants. Prescribed components are unrestricted.
+For each matching of components and sides the algorithm computes the
+finite set of tuples of isotopy classes on the entire cut boundary
+that can occur. In particular it decides simultaneous isotopy.
+
+For the separate gluing problem of \sref{sc:19.6}{\S19.6}, take
+oriented irreducible pieces with nonempty torus boundary, each
+individually embeddable in $S^3$. Pair boundary components along a
+forest and prescribe the maps on unpaired components. For a fixed
+matching respecting this decomposition, the tuples of compatible
+boundary matrices form an effectively computable finite union of
+translates of integer lattices. Here the set can be infinite.
+
+These statements are \sref{st:19.1}{Theorem~19.1} and
+\sref{st:19.6}{Theorem~19.6}. They use different properties of tori.
+In the sphere a torus considered alone has two homology kernels
+forming a basis up to signs. In a forest of abstract gluings,
+propagation from the ends of paths replaces that basis argument.
+Neither procedure invokes the relative splitting assertion.
+
+\result{D}{Simultaneous isotopy in arbitrary genus}
+With no restriction on the types of the free components, simultaneous
+isotopy is decidable in either ambient space, for ordinary and ambient
+isotopy. On a positive input one can recover an orientation-preserving
+PL homeomorphism realizing the requested endpoint.
+
+The reduction in \sref{st:20.1}{Theorem~20.1} and the algorithm in
+\sref{st:20.2}{Theorem~20.2} distinguish two issues. One can place
+all the boundary conditions simultaneously in the sphere without
+using splitting recognition. Solving the resulting equations in
+general uses the intermediate configuration calculation in the proof
+of Theorem~A. Applying the connected decision separately to the
+components would lose the linking information. In \sref{sc:20.2}{\S20.2}
+even the three pairwise answers miss a nontrivial word in a free group.
+
+\result{E}{A marked group diagram}
+There is a computable complete invariant with one fundamental group
+for each complementary region, peripheral homomorphisms from the
+cut boundary, and the incidence and marking data of
+\sref{sc:21.2}{\S\S21.2}--\sref{sc:21.3}{21.3}. Completeness means equivalence of the two existence questions. We need not realize each given regional group isomorphism. The isomorphism rules allow the same choices of assignments and prescribed maps as
+in Theorem~D. Isomorphism is decidable under the promise that the
+inputs are realizable.
+
+For a closed union this recovers the fundamental tree of Bellettini,
+Paolini and Wang \cite{BPW1,BPW}, with the corresponding conventions
+on the exterior and on labels. A bordered component contributes the
+group of its closed double and the action of its sheet involution.
+Even a disk, whose double has trivial fundamental group, retains an
+incidence. Completeness (\sref{st:21.1}{Theorem~21.1}) uses no
+splitting recognition. The decision in \sref{st:21.8}{Corollary~21.8}
+uses a geometric decision after recovering realizations. We do not
+decide which abstract diagrams arise from embeddings.
+
+\introtitle{From a motion to equations on the cut}
+Consider a fixed matching of sides of closed connected surfaces.
+Choose reference matches, with boundary classes $p,q$ from the
+source surface to the target. Let $G_A,G_B$ be the respective
+restriction images of the target pieces in the mapping class group
+of the target surface. The problem becomes
+\[
+             G_Ap\cap G_Bq\ne\varnothing
+       \quad\Longleftrightarrow\quad
+             pq^{-1}\in G_A G_B .
+\]
+Here $G_A G_B$ is a set of products, one factor from each group. The order matters. In the standard genus-one
+splitting the two pieces preserve different primitive slopes. The
+matrix example in \sref{sc:0.3}{\S0.3} shows why searching the
+subgroup generated by their actions would give the wrong test.
+In $S^3$ we can try both matchings of sides. In $\mathbb R^3$ we
+have to match the sides containing the marked points. Moving one
+point inside the matched open region then suffices.
+
+With boundary there is a single cut piece for a connected surface.
+Transporting a local orientation labels the two approaches to an
+interior point. At a boundary circle, or \emph{rim}, the approaches
+join. If $\rho,\rho'$ are the projections of the cut boundaries to
+the two surfaces, a proposed homeomorphism $f$ has a forced
+orientation-preserving lift $L(f)$ with
+\[
+                        \rho' L(f)=f\rho .
+\]
+A seam is the circle where the two approaches join. To impose the
+lift we remove a narrow strip from each rim and use the horizontal
+boundary of an interval bundle over the remaining surface. The
+bundle can be twisted. On the intervening annuli the map is fixed
+by the rim data. Twists of the base can remain in the trimmed
+surface, but an extra free twist at a seam would change the
+extension problem. The framed annuli in \sref{sc:0.7}{\S0.7}
+illustrate the error.
+
+For a union, cut along every surface at once. The closed components
+form the edges of a tree of complementary regions. Each bordered
+component contributes its double at one vertex. Mark the vertex at
+infinity in three-space. For any fixed assignment, let $E_v$ mean
+extension across region $v$, and let $x$ list the free maps.
+The order of quantifiers is
+\[
+                \exists x\quad \bigwedge_v E_v(x).
+\]
+We can separate reducing spheres inside the regions while retaining
+all boundary restrictions. Each cut creates one more piece with
+old boundary. There are $n+c$ old boundary components for $n>0$
+surfaces of which $c$ are closed, and $c+1$ initial regions.
+Consequently at most $n-1$ cuts occur. Reassembly relative to those
+old boundaries and realization of all bundles in the cut spheres
+are the steps that let the same equations handle linked surfaces.
+
+\introtitle{How the algorithm disposes of infinite choices}
+Chapters~\sref{ch:1}{1} and \sref{ch:2}{2} isolate the calculation.
+When the maps are fixed except on disjoint annuli, the remaining
+unknowns are integers. Extendible powers form the empty set or a
+coset of a computable lattice. If two twists are paired, the same
+integer occurs at both places. Solving separately for each boundary
+component would discard that equality.
+
+A free map on a more complicated surface is kept as a surface map.
+A forced curve system allows us to cut the surface and record the
+remaining twist powers. Product regions can identify unknowns, and a
+closed chain of such identifications calls for a separate argument.
+When both ends of a product compress, take their maximal relative
+compression bodies. Joining them across the product gives an ordered
+Heegaard splitting. A compressible horizontal boundary of a twisted
+bundle gives the one-sided analogue. We must compute which boundary
+actions survive when a homeomorphism has to preserve this splitting.
+
+Here is where the main proof is concentrated. For the irreducible
+regions specified in \sref{relative}{the relative splitting assertion}
+we fix the whole boundary, bound the Euler genus and ask for a
+finite list of classes under homeomorphisms, with a procedure to
+locate each given splitting in the list. The ordinary sides are
+ordered. In the one-sided case we retain an orientation of the
+determinant line of first homology of the capped surface. These
+regional equivalences are used to solve a global isotopy problem.
+
+The starting points are thin position \cite{ST} and amalgamation
+\cite{Sch,Lac}. For methods using auxiliary arcs and paths of
+surfaces, see Bachman \cite{Bac} and Johnson \cite{Joh}. Here a
+comparison has to preserve boundary values and, in the one-sided
+case, the covering symmetry and the homological marking.
+
+A list meeting every class would leave open whether two entries
+represent the same class. Our procedure describes a splitting by
+systems of levels and lowers those systems by elementary changes.
+The finite comparison graphs serve two purposes. Every edge must
+preserve the actual output, and all ways of reading a presentation
+must reach a single graph component. The latter requirement includes
+presentations introduced solely to implement a local comparison.
+Together with connectivity of presentations this gives recognition
+by \sref{st:0.10}{Lemma~0.10}.
+
+There are two inductions to keep apart. For the boundary equations
+we decrease a multiset of complexities of free surfaces, grouping a
+product substitution with the compressions it enables. For splitting
+recognition the principal parameter is the weight of an enclosing
+manifold cut into geometric blocks. At a hyperbolic block some
+operations instead shorten the list of sutures at fixed weight.
+The incompressible case of the boundary equations is available
+\emph{before} the splitting calculation and is used inside it.
+This order is essential to avoid calling the original decision
+problem on itself.
+
+\introtitle{What the algebra records}
+For a region $v$ let $G_v$ be its fundamental group. Each incident
+cut boundary component $D$ gives a homomorphism
+$k_D:\pi_1D\to G_v$ up to conjugation. Send the oriented class of $D$
+to $H_2(G_v;\mathbb Z)$ by the classifying map followed by $k_D$,
+and denote its image by $z_D$. A sphere contributes zero. Consider
+\[
+      \mathcal R_v=\ker\!\left(
+        \mathbb Z^{\{D\text{ at }v\}}\longrightarrow H_2(G_v;\mathbb Z),
+        \quad (a_D)_D\longmapsto\sum_D a_D z_D\right).
+\]
+Two boundary components belong to the same irreducible factor
+precisely when their coordinates agree on every vector of
+$\mathcal R_v$. Each factor contributes a relation from its relative
+fundamental class. Asphericity in the nonspherical cases and
+retractions onto the free factors show that these are all the
+relations. This is \sref{st:21.3}{Proposition~21.3}.
+
+For example, take thin annuli around a Hopf link, add a separate
+unknotted annulus and put a disk in another ball. In this order the
+four arrows have class images $z,-z,0,0$, where $z$ generates the
+second homology of the region group $\mathbb Z^2*\mathbb Z$. Thus
+$\mathcal R_v$ consists of $(a,a,b,c)$. The last two arrows are
+distinguished even though both class images vanish. Factoring out
+the normal closure of the other boundary images then recovers the
+group belonging to any one block. The point of retaining a common
+regional group is that the boundary partition can be read from it.
+
+This characterization is used in the completeness proof. We do
+not need an algorithm for computing second homology from an arbitrary
+finite presentation. With the realization promise we can instead
+search for marked geometric models, where reducing spheres give the
+partition directly.
+
+\clearpage
+\introtitle{Reading the proof}\phantomsection\label{proofroute}
+Chapter~\sref{ch:0}{0} develops the cut model, examples and
+connected invariants. The procedures \texttt{MatchSurfaces} and
+\texttt{CompareLinks} can be read first in
+\sref{sc:17.1}{\S17.1} and \sref{sc:20.12}{\S20.12}.
+The following routes give the main steps behind those calls.
+
+\begin{itemize}
+\item \textbf{Boundary actions.} After Chapters~1--2,
+\sref{ch:3}{Chapters 3}--\sref{ch:5}{5} develop the moves,
+the data at disks and the passage from relative recognition to
+actions on a variable boundary. \sref{ch:6}{Chapters 6}
+and \sref{ch:7}{7} construct the ambient induction and specify
+which comparisons may be delegated to smaller regions.
+\item \textbf{Recognition.}
+\sref{ch:8}{Chapters 8}--\sref{ch:12}{12} treat the hyperbolic
+case. Piece counts leave a possible unbounded collar near a torus. We must compare different openings of that collar.
+\sref{ch:13}{Chapters 13}--\sref{ch:16}{16} use annular tests in
+the remaining cases. Here winding can grow while the number of
+strands stays bounded. The two recognition proofs end at
+\sref{st:12.2}{Proposition~12.2} and
+\sref{st:16.2}{Proposition~16.2}. The inductions are assembled in
+\sref{sc:17.4}{\S17.4}.
+\item \textbf{Links and direct algorithms.}
+\sref{ch:18}{Chapter~18} treats the common cut and fixed maps.
+\sref{ch:19}{Chapter~19} uses the two slopes and then solves the
+forest equations. \sref{ch:20}{Chapter~20} proves the general
+reduction and decision, including additional cases where a
+prescribed end of a product forces the other end.
+\item \textbf{Classification.}
+\sref{ch:21}{Chapter~21} realizes commuting outer actions by lifts.
+Relations among the images of oriented boundary classes in second
+group homology recover the irreducible factors of each region.
+Quotients recover the individual group maps. Realizing each whole
+boundary map and reassembling the factors proves completeness.
+\end{itemize}
+
+\medskip
+\noindent{\small\renewcommand{\arraystretch}{1.26}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Conclusion} & \textbf{Proof} & \textbf{Splitting recognition}\\
+\midrule
+\sref{result:A}{A}\quad Connected images & \sref{sc:17.4}{\S17.4} & In general\\
+\sref{result:B}{B}\quad Prescribed maps & \sref{sc:18.8}{\S18.8} & No\\
+\sref{result:C}{C}\quad Finite choices and forests & \sref{sc:19.5}{\S19.5}, \sref{sc:19.11}{\S19.11} & No\\
+\sref{result:D}{D}\quad Simultaneous reduction & \sref{sc:20.8}{\S20.8} & No\\
+\sref{result:D}{D}\quad Simultaneous decision & \sref{sc:20.12}{\S20.12} & In general\\
+\sref{result:E}{E}\quad Completeness & \sref{sc:21.8}{\S21.8} & No\\
+\sref{result:E}{E}\quad Diagram decision & \sref{sc:21.10}{\S21.10} & As for the geometric test\\
+\bottomrule
+\end{tabular*}\par}
+\medskip
+These are theoretical algorithms. In particular, a positive search
+for a PL witness is used only with a proof of existence or in a
+dovetailed search with guaranteed coverage. We give no practical
+time bound.
+
+\par\medskip
+\noindent{\small\textit{Preparation of the manuscript.}
+OpenAI Codex was used extensively to develop the arguments, write
+the text and check the manuscript. The proofs are presented for
+independent mathematical review.\par}
